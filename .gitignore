@@ -1,0 +1,10 @@
+# Secrets & local runtime data
+.env
+.env.*
+!.env.example
+backend/.env
+backend/data/.jwt_secret
+backend/data/*.db*
+backend/data/tts-cache*/
+node_modules/
+dist/

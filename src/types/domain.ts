@@ -1,0 +1,231 @@
+import type { ClassLevel } from '../config/appConfig';
+
+export type ModuleKey =
+  | 'home'
+  | 'learn'
+  | 'practice'
+  | 'challenge'
+  | 'competition'
+  | 'ai-tutor'
+  | 'progress'
+  | 'admin';
+
+export type SubjectId =
+  | 'english'
+  | 'hindi'
+  | 'malayalam'
+  | 'evs'
+  | 'maths'
+  | 'science'
+  | 'social'
+  | 'computer';
+
+export interface DashboardTile {
+  id: Exclude<ModuleKey, 'home'>;
+  number: string;
+  title: string;
+  description: string;
+  shortTag: string;
+  artwork: string;
+  bgColor: string;
+  accentColor: string;
+  borderColor: string;
+}
+
+export interface LessonExample {
+  title: string;
+  detail: string;
+  visualEmoji: string;
+}
+
+export interface WordMeaning {
+  term: string;
+  meaning: string;
+}
+
+export interface GetSetGoSection {
+  prompt: string;
+  paragraphs: string[];
+  imageUrl?: string;
+  imageAlt?: string;
+  questions: string[];
+  /** Optional printed table headers shown below the warm-up illustration */
+  tableColumns?: string[];
+  tableRows?: number;
+}
+
+export interface StoryPanel {
+  imageUrl: string;
+  imageAlt: string;
+  paragraphs: string[];
+}
+
+export interface StorySection {
+  intro?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  paragraphs: string[];
+  /** Optional multi-panel storybook layout (text-free image paired with its readable text) */
+  panels?: StoryPanel[];
+  /** Optional read-aloud transcript used by Listen to This Page for comic pages (not displayed) */
+  narrationText?: string;
+  /** Small inline green note printed inside the textbook page (no extra heading) */
+  inlineNotes?: WordMeaning[];
+  /** Index of the paragraph after which inlineNotes appears */
+  inlineNotesAfterIndex?: number;
+  author?: string;
+  continuedNote?: string;
+}
+
+export type TermLabel = 'Ribbon Term 1' | 'Ribbon Term 2' | 'Ribbon Term 3';
+
+export interface PoemContent {
+  subtitle?: string;
+  isSong?: boolean;
+  stanzas: string[][];
+  /** Optional bundled audio recording (.m4a/.mp3) for guaranteed cross-device narration */
+  audioUrl?: string;
+  /** Optional phonetic lines used by Listen to Lesson when no native OS voice is installed (e.g. Malayalam on macOS) */
+  fallbackSpeechStanzas?: string[][];
+  fallbackEnStanzas?: string[][];
+  inlineNotes?: WordMeaning[];
+  author?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  secondaryImageUrl?: string;
+  secondaryImageAlt?: string;
+}
+
+export interface LessonChapter {
+  id: string;
+  subjectId: SubjectId;
+  classLevel: ClassLevel;
+  term?: TermLabel;
+  chapterNumber: number;
+  kind?: 'chapter' | 'poem';
+  title: string;
+  subtitle: string;
+  durationMin: number;
+  xpReward: number;
+  illustrationEmoji: string;
+  storyIntro: string;
+  narrationText: string;
+  keyPoints: string[];
+  examples: LessonExample[];
+  funFact: string;
+  /** Optional poem layout matching textbook reading-for-fun pages */
+  poemContent?: PoemContent;
+  /** Optional rich storybook content matching prescribed textbook pages */
+  getSetGo?: GetSetGoSection;
+  storyContent?: StorySection;
+  /** Additional sequential textbook pages (Page 3, Page 4, etc.) */
+  extraPages?: StorySection[];
+  wordMeanings?: WordMeaning[];
+}
+
+export interface SubjectInfo {
+  id: SubjectId;
+  name: string;
+  shortName: string;
+  emoji: string;
+  bgColor: string;
+  accentColor: string;
+  description: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  subjectId: SubjectId;
+  classLevel: ClassLevel;
+  chapterTitle: string;
+  prompt: string;
+  visualEmoji: string;
+  hint: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  xp: number;
+}
+
+export interface CompetitionEvent {
+  id: string;
+  title: string;
+  scope: 'Class' | 'School' | 'Tournament';
+  subjectName: string;
+  dateLabel: string;
+  participants: number;
+  prizeBadge: string;
+  status: 'Live' | 'Upcoming' | 'Completed';
+  accentBg: string;
+  accentColor: string;
+}
+
+export interface LeaderboardEntry {
+  rank: number;
+  name: string;
+  classLabel: string;
+  points: number;
+  streak: number;
+  avatarEmoji: string;
+  isCurrentStudent?: boolean;
+}
+
+export interface BadgeItem {
+  id: string;
+  title: string;
+  description: string;
+  emoji: string;
+  unlocked: boolean;
+  bgColor: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'assistant' | 'student';
+  text: string;
+  timestamp: string;
+  topicTag?: string;
+}
+
+export interface StudentNote {
+  id: string;
+  chapterId: string;
+  chapterTitle: string;
+  content: string;
+  updatedAt: string;
+}
+
+export interface StudentState {
+  name: string;
+  classLevel: ClassLevel;
+  streak: number;
+  points: number;
+  completedChapterIds: string[];
+  quizHistory: {
+    id: string;
+    subjectId: SubjectId;
+    resultType?: 'quiz' | 'exam' | 'challenge';
+    sourceId?: string;
+    score: number;
+    total: number;
+    xpEarned?: number;
+    date: string;
+    details?: {
+      chapterId?: string;
+      chapterTitle?: string;
+      chapterContext?: string;
+      activityId?: string;
+      activityBadge?: string;
+      activityTitle?: string;
+      activitySubtitle?: string;
+      emoji?: string;
+      bgColor?: string;
+      accentColor?: string;
+    };
+  }[];
+  joinedCompetitionIds: string[];
+  challengesWon: number;
+  notes: StudentNote[];
+  weeklyMinutes: number[];
+  subjectMastery: Record<SubjectId, number>;
+}

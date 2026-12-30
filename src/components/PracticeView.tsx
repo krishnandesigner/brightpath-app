@@ -1,0 +1,2040 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronRight,
+  Lightbulb,
+  RotateCcw,
+  Trophy,
+  Volume2,
+  XCircle,
+} from 'lucide-react';
+import {
+  isSpeechSynthesisSupported,
+  playNaturalSpeech,
+  stopSpeaking,
+} from '../utils/speech';
+import {
+  ACTIVITY_QUESTIONS,
+  HAND_MATCH_PAIRS,
+  PRACTICE_CHAPTERS,
+  RIBBON_TERMS,
+  STORY_ORDER_ITEMS,
+  type ActivityMeta,
+  type MatchPair,
+  type OrderItem,
+  type PracticeChapter,
+  type TermLabel,
+} from '../data/chapter1Activities';
+import { CHAPTER_2_QUESTIONS } from '../data/chapter2Activities';
+import { CHAPTER_3_QUESTIONS } from '../data/chapter3Activities';
+import {
+  C1T1C1_ACTION_MATCH_PAIRS,
+  C1T1C1_PARTY_MATCH_PAIRS,
+  C1T1C1_QUESTIONS,
+  C1T1C1_SENTENCE_MATCH_PAIRS,
+} from '../data/class1Term1Chapter1Activities';
+import {
+  C1T1C2_HOUSE_MATCH_PAIRS,
+  C1T1C2_QUESTIONS,
+} from '../data/class1Term1Chapter2Activities';
+import {
+  C1T1C3_BABY_MATCH_PAIRS,
+  C1T1C3_CHILDREN_MATCH_PAIRS,
+  C1T1C3_GENDER_MATCH_PAIRS,
+  C1T1C3_OBJECT_MATCH_PAIRS,
+  C1T1C3_OPPOSITES_MATCH_PAIRS,
+  C1T1C3_QUESTIONS,
+} from '../data/class1Term1Chapter3Activities';
+import {
+  C1T1_LITTLE_RABBIT_QUESTIONS,
+  C1T1_RABBIT_ACTION_MATCH_PAIRS,
+} from '../data/class1Term1LittleRabbitActivities';
+import {
+  C1T1_BUS_MATCH_PAIRS,
+  C1T1_ON_THE_BUS_QUESTIONS,
+} from '../data/class1Term1OnTheBusActivities';
+import { C1T2C1_QUESTIONS } from '../data/class1Term2Chapter1Activities';
+import {
+  C1T2C2_HAS_HAVE_MATCH,
+  C1T2C2_PAIR_MATCH,
+  C1T2C2_QUESTIONS,
+} from '../data/class1Term2Chapter2Activities';
+import {
+  C1T2C3_ACTION_MATCH_PAIRS,
+  C1T2C3_QUESTIONS,
+  C1T2C3_STORY_ORDER_ITEMS,
+} from '../data/class1Term2Chapter3Activities';
+import { C1T2_MICE_QUESTIONS } from '../data/class1Term2MiceActivities';
+import {
+  C1T3_BIRD_ACTION_MATCH_PAIRS,
+  C1T3_BIRD_SONG_QUESTIONS,
+} from '../data/class1Term3BirdSongActivities';
+import {
+  C1T3C1_FOOD_MATCH_PAIRS,
+  C1T3C1_OPPOSITES_MATCH_PAIRS,
+  C1T3C1_QUESTIONS,
+  C1T3C1_RHYME_MATCH_PAIRS,
+} from '../data/class1Term3Chapter1Activities';
+import {
+  C1T3C2_JUMBLE_MATCH_PAIRS,
+  C1T3C2_QUESTIONS,
+  C1T3C2_WORKPLACE_MATCH_PAIRS,
+} from '../data/class1Term3Chapter2Activities';
+import {
+  C1T3C3_COMPOUND_MATCH_PAIRS,
+  C1T3C3_DESCRIBE_MATCH_PAIRS,
+  C1T3C3_QUESTIONS,
+} from '../data/class1Term3Chapter3Activities';
+import { GRANNY_LAPTOP_QUESTIONS } from '../data/grannyLaptopActivities';
+import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
+import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
+import { HINDI_CH3_QUESTIONS } from '../data/hindiChapter3Activities';
+import {
+  DIWALI_MATCH_PAIRS,
+  HINDI_CH4_QUESTIONS,
+} from '../data/hindiChapter4Activities';
+import { HINDI_CH5_QUESTIONS } from '../data/hindiChapter5Activities';
+import { HINDI_CH6_QUESTIONS } from '../data/hindiChapter6Activities';
+import {
+  DEEPAK_MATCH_PAIRS,
+  HINDI_CH7_QUESTIONS,
+} from '../data/hindiChapter7Activities';
+import { HINDI_CH8_QUESTIONS } from '../data/hindiChapter8Activities';
+import { HINDI_CH9_QUESTIONS } from '../data/hindiChapter9Activities';
+import { HINDI_CH10_QUESTIONS } from '../data/hindiChapter10Activities';
+import { HINDI_CH11_QUESTIONS } from '../data/hindiChapter11Activities';
+import {
+  HINDI_CH12_QUESTIONS,
+  SWASTH_MATCH_PAIRS,
+} from '../data/hindiChapter12Activities';
+import { HINDI_CH13_QUESTIONS } from '../data/hindiChapter13Activities';
+import { HINDI_CH14_QUESTIONS } from '../data/hindiChapter14Activities';
+import { HINDI_CH15_QUESTIONS } from '../data/hindiChapter15Activities';
+import { HINDI_CH16_QUESTIONS } from '../data/hindiChapter16Activities';
+import {
+  ML_CH1_MATCH_PAIRS,
+  ML_CH1_QUESTIONS,
+} from '../data/malayalamChapter1Activities';
+import {
+  ML_CH2_MATCH_PAIRS,
+  ML_CH2_QUESTIONS,
+} from '../data/malayalamChapter2Activities';
+import {
+  ML_CH3_MATCH_PAIRS,
+  ML_CH3_QUESTIONS,
+} from '../data/malayalamChapter3Activities';
+import {
+  ML_CH4_MATCH_PAIRS,
+  ML_CH4_QUESTIONS,
+} from '../data/malayalamChapter4Activities';
+import { ML_CH5_QUESTIONS } from '../data/malayalamChapter5Activities';
+import { ML_CH6_QUESTIONS } from '../data/malayalamChapter6Activities';
+import {
+  ML_CH7_MATCH_PAIRS,
+  ML_CH7_QUESTIONS,
+} from '../data/malayalamChapter7Activities';
+import { ML_CH8_QUESTIONS } from '../data/malayalamChapter8Activities';
+import { ML_CH9_QUESTIONS } from '../data/malayalamChapter9Activities';
+import { ML_CH10_QUESTIONS } from '../data/malayalamChapter10Activities';
+import { ML_CH11_QUESTIONS } from '../data/malayalamChapter11Activities';
+import {
+  ML_CH12_MATCH_PAIRS,
+  ML_CH12_QUESTIONS,
+} from '../data/malayalamChapter12Activities';
+import { ML_CH13_QUESTIONS } from '../data/malayalamChapter13Activities';
+import { ML_CH14_QUESTIONS } from '../data/malayalamChapter14Activities';
+import {
+  ML_CH15_MATCH_PAIRS,
+  ML_CH15_QUESTIONS,
+} from '../data/malayalamChapter15Activities';
+import {
+  SILENT_SNAKE_QUESTIONS,
+  SNAKE_MOVEMENT_PAIRS,
+  SNAKE_SOUND_PAIRS,
+} from '../data/silentSnakeActivities';
+import { STORY_BOAT_QUESTIONS } from '../data/storyBoatActivities';
+import { TERM1_CH1_QUESTIONS } from '../data/term1Chapter1Activities';
+import {
+  TERM1_CH2_ORDER_ITEMS,
+  TERM1_CH2_QUESTIONS,
+} from '../data/term1Chapter2Activities';
+import { TERM1_CH3_QUESTIONS } from '../data/term1Chapter3Activities';
+import { TERM1_CH4_QUESTIONS } from '../data/term1Chapter4Activities';
+import {
+  BIRD_MATCH_PAIRS,
+  TERM2_CH1_QUESTIONS,
+} from '../data/term2Chapter1Activities';
+import { TERM2_CH2_QUESTIONS } from '../data/term2Chapter2Activities';
+import {
+  SPORTSWOMEN_MATCH_PAIRS,
+  TERM2_CH3_QUESTIONS,
+} from '../data/term2Chapter3Activities';
+import { VEGGY_LION_QUESTIONS } from '../data/veggyLionActivities';
+import { QUIZ_QUESTIONS } from '../data/syllabusData';
+import type { PublishedChapterRecord } from '../services/apiClient';
+import type { SubjectId } from '../types/domain';
+
+interface PracticeViewProps {
+  studentClassLevel?: number;
+  extraDbChapters?: PublishedChapterRecord[];
+  excludedBuiltInIds?: string[];
+  onBack: () => void;
+  onFinishQuiz: (
+    subjectId: SubjectId,
+    score: number,
+    total: number,
+    xp: number,
+    details?: {
+      chapterId?: string;
+      chapterTitle?: string;
+      chapterContext?: string;
+      activityId?: string;
+      activityBadge?: string;
+      activityTitle?: string;
+      activitySubtitle?: string;
+      emoji?: string;
+      bgColor?: string;
+      accentColor?: string;
+    }
+  ) => void;
+}
+
+export function PracticeView({
+  studentClassLevel = 4,
+  extraDbChapters = [],
+  excludedBuiltInIds = [],
+  onBack,
+  onFinishQuiz,
+}: PracticeViewProps) {
+  const [selectedSubject, setSelectedSubject] = useState<'english' | 'hindi' | 'malayalam' | 'evs'>('english');
+  const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
+  const [selectedChapter, setSelectedChapter] = useState<PracticeChapter | null>(null);
+  const [activeActivity, setActiveActivity] = useState<ActivityMeta | null>(null);
+
+  const dbPracticeData = useMemo(() => {
+    const chapters: PracticeChapter[] = [];
+    const mcqMap: Record<
+      string,
+      {
+        id: string;
+        sectionLabel: string;
+        prompt: string;
+        visualEmoji: string;
+        imageUrl?: string;
+        ruleHint: string;
+        options: string[];
+        correctIndex: number;
+        explanation: string;
+        xp: number;
+      }[]
+    > = {};
+    const ribbonMap: Record<string, TermLabel> = {
+      'Ribbon 1': 'Ribbon Term 1',
+      'Ribbon 2': 'Ribbon Term 2',
+      'Ribbon 3': 'Ribbon Term 3',
+    };
+    for (const ch of extraDbChapters) {
+      const acts = (ch.activities ?? []).filter((a) => (a.questions?.length ?? 0) > 0);
+      if (acts.length === 0) continue;
+      const mappedActs: ActivityMeta[] = acts.map((a, idx) => {
+        const actId = a.id || `db-act-${ch.id}-${idx}`;
+        mcqMap[actId] = a.questions.map((q, qi) => ({
+          id: q.id || `${actId}-q${qi}`,
+          sectionLabel: a.title,
+          prompt: q.prompt,
+          visualEmoji: ch.emoji || '📘',
+          imageUrl: q.imageUrl,
+          ruleHint: `From ${ch.title}`,
+          options: q.options,
+          correctIndex: q.correctIndex,
+          explanation: q.explanation || 'Check the chapter reading page to review.',
+          xp: q.xp ?? 15,
+        }));
+        return {
+          id: actId,
+          badge: a.badge || String.fromCharCode(65 + idx),
+          title: a.title,
+          subtitle: a.subtitle || `${a.questions.length} interactive questions`,
+          type: 'mcq',
+          countLabel: `${a.questions.length} Qs`,
+          emoji: ch.emoji || '📝',
+          bgColor: '#EEF6F1',
+          accentColor: '#4E8A6E',
+        };
+      });
+      chapters.push({
+        id: ch.id,
+        chapterNumber: ch.chapterNumber,
+        term: ch.ribbon ? ribbonMap[ch.ribbon] : undefined,
+        subjectLabel:
+          ch.subjectSlug === 'hindi'
+            ? 'Hindi'
+            : ch.subjectSlug === 'malayalam'
+              ? 'Malayalam'
+              : ch.subjectSlug === 'evs'
+                ? 'EVS'
+                : 'English',
+        title: ch.title,
+        subtitle: ch.subtitle || ch.term,
+        emoji: ch.emoji || '📖',
+        bgColor: '#EEF6F1',
+        accentColor: '#4E8A6E',
+        activities: mappedActs,
+      });
+    }
+    return { chapters, mcqMap };
+  }, [extraDbChapters]);
+
+  const allPracticeChapters = [
+    ...PRACTICE_CHAPTERS.filter(
+      (c) =>
+        Number(c.classLevel ?? 4) === Number(studentClassLevel) &&
+        !excludedBuiltInIds.includes(c.id)
+    ),
+    ...dbPracticeData.chapters,
+  ];
+
+  const availableEnglishTerms = RIBBON_TERMS.filter((t) =>
+    allPracticeChapters.some((ch) => ch.subjectLabel.startsWith('English') && ch.term === t)
+  );
+  const effectiveTerm: TermLabel =
+    availableEnglishTerms.length > 0 && !availableEnglishTerms.includes(selectedTerm)
+      ? availableEnglishTerms[0]
+      : selectedTerm;
+
+  const visibleChapters = allPracticeChapters.filter((ch) => {
+    if (selectedSubject === 'hindi') {
+      return ch.subjectLabel === 'Hindi';
+    }
+    if (selectedSubject === 'malayalam') {
+      return ch.subjectLabel === 'Malayalam';
+    }
+    if (selectedSubject === 'evs') {
+      return ch.subjectLabel === 'EVS';
+    }
+    return ch.subjectLabel.startsWith('English') && (!ch.term || ch.term === effectiveTerm);
+  });
+
+  // Step 1: Choose Chapter
+  if (!selectedChapter && !activeActivity) {
+    return (
+      <div className="mx-auto w-full max-w-3xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
+        <div className="flex items-center gap-3 py-3">
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Back to dashboard"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151] transition hover:bg-[#E8EEF5]"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <div>
+            <h1 className="font-display text-xl font-extrabold text-[#1F2937]">
+              Practice · Class {studentClassLevel} ICSE
+            </h1>
+            <p className="text-xs font-medium text-[#6B7280]">
+              Choose a subject and chapter to start its activities
+            </p>
+          </div>
+        </div>
+
+        {/* Subject Pills */}
+        <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setSelectedSubject('english')}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+              selectedSubject === 'english'
+                ? 'bg-[#4E8A6E] text-white shadow-sm'
+                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+            }`}
+          >
+            <span>📖</span> English
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedSubject('hindi')}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+              selectedSubject === 'hindi'
+                ? 'bg-[#C46A2C] text-white shadow-sm'
+                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+            }`}
+          >
+            <span>🪔</span> Hindi
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedSubject('malayalam')}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+              selectedSubject === 'malayalam'
+                ? 'bg-[#7A739C] text-white shadow-sm'
+                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+            }`}
+          >
+            <span>🌺</span> Malayalam
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedSubject('evs')}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+              selectedSubject === 'evs'
+                ? 'bg-[#4E8A6E] text-white shadow-sm'
+                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+            }`}
+          >
+            <span>🌱</span> EVS
+          </button>
+        </div>
+
+        {/* Ribbon Term Tabs (English only) */}
+        {selectedSubject === 'english' && (
+          <div className="mt-1.5 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+            {RIBBON_TERMS.map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => setSelectedTerm(term)}
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition ${
+                  effectiveTerm === term
+                    ? 'bg-[#4E8A6E] text-white shadow-sm'
+                    : 'bg-[#EEF6F1] text-[#4E8A6E] hover:bg-[#E0EFE6]'
+                }`}
+              >
+                {term}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-3 space-y-3">
+          {visibleChapters.length === 0 ? (
+            <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] px-5 py-8 text-center">
+              <p className="font-display text-sm font-bold text-[#374151]">
+                {selectedSubject === 'english'
+                  ? `${effectiveTerm} activities coming soon`
+                  : `${
+                      selectedSubject === 'malayalam'
+                        ? 'Malayalam'
+                        : selectedSubject === 'evs'
+                          ? 'EVS'
+                          : 'Hindi'
+                    } activities coming soon`}
+              </p>
+              <p className="mt-1 text-xs text-[#8B98A9]">
+                Share activities for this chapter to add interactive quizzes here.
+              </p>
+            </div>
+          ) : (
+            visibleChapters.map((chapter) => (
+              <button
+                key={chapter.id}
+                type="button"
+                onClick={() => setSelectedChapter(chapter)}
+                className="group flex w-full items-center gap-4 rounded-[26px] border border-[#EEF2F6] bg-white p-4 text-left shadow-[0_3px_14px_rgba(31,41,55,0.03)] transition hover:-translate-y-0.5 hover:border-[#D3E3F0] hover:shadow-[0_10px_24px_rgba(31,41,55,0.06)] active:scale-[0.99] sm:p-5"
+              >
+                <div
+                  style={{ backgroundColor: chapter.bgColor }}
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl transition-transform group-hover:scale-105"
+                >
+                  {chapter.emoji}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      style={{ color: chapter.accentColor }}
+                      className="text-[11px] font-extrabold tracking-wide uppercase"
+                    >
+                      {chapter.chapterNumber > 0
+                        ? `${chapter.subjectLabel} · Ch ${chapter.chapterNumber}`
+                        : chapter.subjectLabel}
+                    </span>
+                    {chapter.term && (
+                      <span className="rounded-full bg-[#EEF6F1] px-2 py-0.5 text-[10px] font-bold text-[#4E8A6E]">
+                        {chapter.term}
+                      </span>
+                    )}
+                    <span
+                      style={{
+                        backgroundColor: chapter.bgColor,
+                        color: chapter.accentColor,
+                      }}
+                      className="rounded-full px-2 py-0.5 text-[10px] font-bold"
+                    >
+                      {chapter.activities.length} activities
+                    </span>
+                  </div>
+                  <h2 className="mt-0.5 truncate font-display text-base font-extrabold text-[#1F2937] sm:text-[17px]">
+                    {chapter.title}
+                  </h2>
+                  <p className="mt-0.5 line-clamp-1 text-xs font-medium text-[#6B7280]">
+                    {chapter.subtitle}
+                  </p>
+                </div>
+
+                <ChevronRight className="h-5 w-5 shrink-0 text-[#CBD5E1] transition-transform group-hover:translate-x-0.5 group-hover:text-[#3B7FA6]" />
+              </button>
+            ))
+          )}
+
+          {/* Quiet hint for upcoming chapters */}
+          <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] px-5 py-4 text-center">
+            <p className="text-xs font-semibold text-[#8B98A9]">
+              More Class 4 chapters and activities will appear here as they are added.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Step 2: Show Selected Chapter's Activities
+  if (selectedChapter && !activeActivity) {
+    return (
+      <div className="mx-auto w-full max-w-3xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
+        <div className="flex items-center gap-3 py-3">
+          <button
+            type="button"
+            onClick={() => setSelectedChapter(null)}
+            aria-label="Back to chapters"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151] transition hover:bg-[#E8EEF5]"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <div>
+            <p
+              style={{ color: selectedChapter.accentColor }}
+              className="text-[11px] font-extrabold tracking-wide uppercase"
+            >
+              {selectedChapter.subjectLabel}
+              {selectedChapter.term ? ` · ${selectedChapter.term}` : ''}
+              {selectedChapter.chapterNumber > 0
+                ? ` · Ch ${selectedChapter.chapterNumber}`
+                : ''}
+            </p>
+            <h1 className="font-display text-xl font-extrabold leading-tight text-[#1F2937]">
+              {selectedChapter.title}
+            </h1>
+          </div>
+        </div>
+
+        {/* Selected Chapter Activities Grid */}
+        <div className="mt-3 grid grid-cols-2 gap-3.5 sm:gap-4">
+          {selectedChapter.activities.map((act, idx) => (
+            <button
+              key={act.id}
+              type="button"
+              onClick={() => setActiveActivity(act)}
+              style={{
+                backgroundColor: act.bgColor,
+                animationDelay: `${idx * 35}ms`,
+              }}
+              className="group flex flex-col items-start justify-between rounded-[26px] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] sm:p-5 animate-fade-up"
+            >
+              <div className="flex w-full items-center justify-between">
+                <span
+                  style={{ color: act.accentColor }}
+                  className="rounded-full bg-white/80 px-2.5 py-0.5 font-display text-[11px] font-extrabold"
+                >
+                  {act.badge}
+                </span>
+                <span className="text-xl transition-transform group-hover:scale-110">
+                  {act.emoji}
+                </span>
+              </div>
+
+              <div className="mt-3">
+                <h2
+                  style={{ color: act.accentColor }}
+                  className="font-display text-[15px] font-extrabold leading-tight sm:text-base"
+                >
+                  {act.title}
+                </h2>
+                <p className="mt-0.5 text-[11.5px] font-medium text-[#6B7280]">
+                  {act.subtitle}
+                </p>
+              </div>
+
+              <span className="mt-3 rounded-full bg-white/70 px-2.5 py-0.5 text-[10px] font-bold text-[#4B5563]">
+                {act.countLabel}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (!activeActivity) return null;
+
+  const chapterContext = selectedChapter
+    ? [
+        selectedChapter.term,
+        selectedChapter.chapterNumber > 0
+          ? `Ch ${selectedChapter.chapterNumber}`
+          : 'Poem',
+        selectedChapter.title,
+      ]
+        .filter(Boolean)
+        .join(' · ')
+    : undefined;
+
+  const activeSubjectId: SubjectId =
+    selectedChapter?.subjectLabel === 'Hindi'
+      ? 'hindi'
+      : selectedChapter?.subjectLabel === 'Malayalam'
+        ? 'malayalam'
+        : selectedChapter?.subjectLabel === 'EVS'
+          ? 'evs'
+          : 'english';
+
+  const activityDetails = selectedChapter
+    ? {
+        chapterId: selectedChapter.id,
+        chapterTitle: selectedChapter.title,
+        chapterContext: [
+          selectedChapter.subjectLabel ?? activeSubjectId.toUpperCase(),
+          selectedChapter.term,
+          selectedChapter.chapterNumber > 0
+            ? `Ch ${selectedChapter.chapterNumber}`
+            : 'Poem',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+          .toUpperCase(),
+        activityId: activeActivity.id,
+        activityBadge: activeActivity.badge,
+        activityTitle: activeActivity.title,
+        activitySubtitle: activeActivity.subtitle,
+        emoji: activeActivity.emoji,
+        bgColor: activeActivity.bgColor,
+        accentColor: activeActivity.accentColor,
+      }
+    : undefined;
+
+  if (activeActivity.type === 'match') {
+    const matchPairs =
+      activeActivity.id === 'c1t1c3-getsetgo-match'
+        ? C1T1C3_OBJECT_MATCH_PAIRS
+        : activeActivity.id === 'c1t1c3-a-match'
+          ? C1T1C3_CHILDREN_MATCH_PAIRS
+          : activeActivity.id === 'c1t1c3-e-opposites'
+            ? C1T1C3_OPPOSITES_MATCH_PAIRS
+            : activeActivity.id === 'c1t1c3-f-gender'
+              ? C1T1C3_GENDER_MATCH_PAIRS
+              : activeActivity.id === 'c1t1c3-m-babies'
+                ? C1T1C3_BABY_MATCH_PAIRS
+                  : activeActivity.id === 'c1t1c2-g-nouns'
+                    ? C1T1C2_HOUSE_MATCH_PAIRS
+                    : activeActivity.id === 'c1t2c2-d-pairs'
+                      ? C1T2C2_PAIR_MATCH
+                      : activeActivity.id === 'c1t2c2-j-table'
+                        ? C1T2C2_HAS_HAVE_MATCH
+                        : activeActivity.id === 'c1t2c3-h-actions'
+                          ? C1T2C3_ACTION_MATCH_PAIRS
+                          : activeActivity.id === 'c1t1-rabbit-match'
+                    ? C1T1_RABBIT_ACTION_MATCH_PAIRS
+                    : activeActivity.id === 'c1t1-bus-b-match'
+                      ? C1T1_BUS_MATCH_PAIRS
+                      : activeActivity.id === 'c1t1c1-getsetgo-party'
+        ? C1T1C1_PARTY_MATCH_PAIRS
+        : activeActivity.id === 'c1t1c1-e-match'
+          ? C1T1C1_ACTION_MATCH_PAIRS
+          : activeActivity.id === 'c1t1c1-i-join'
+            ? C1T1C1_SENTENCE_MATCH_PAIRS
+            : activeActivity.id === 'c1t3-bird-c-match'
+        ? C1T3_BIRD_ACTION_MATCH_PAIRS
+        : activeActivity.id === 'c1t3c1-getsetgo-food'
+        ? C1T3C1_FOOD_MATCH_PAIRS
+        : activeActivity.id === 'c1t3c1-e-opposites'
+          ? C1T3C1_OPPOSITES_MATCH_PAIRS
+          : activeActivity.id === 'c1t3c1-f-rhymes'
+            ? C1T3C1_RHYME_MATCH_PAIRS
+            : activeActivity.id === 'c1t3c2-e-places'
+              ? C1T3C2_WORKPLACE_MATCH_PAIRS
+              : activeActivity.id === 'c1t3c2-f-animals'
+                ? C1T3C2_JUMBLE_MATCH_PAIRS
+                : activeActivity.id === 'c1t3c3-f-compounds'
+                  ? C1T3C3_COMPOUND_MATCH_PAIRS
+                  : activeActivity.id === 'c1t3c3-j-describe'
+                    ? C1T3C3_DESCRIBE_MATCH_PAIRS
+                    : activeActivity.id === 't2c1-e1-match-birds'
+              ? BIRD_MATCH_PAIRS
+              : activeActivity.id === 't2p-snake-c1-movement'
+                ? SNAKE_MOVEMENT_PAIRS
+                : activeActivity.id === 't2p-snake-c2-sound'
+                  ? SNAKE_SOUND_PAIRS
+                  : activeActivity.id === 't2c3-getsetgo-sportswomen'
+                    ? SPORTSWOMEN_MATCH_PAIRS
+                    : activeActivity.id === 'hi4-g-match'
+                      ? DIWALI_MATCH_PAIRS
+                      : activeActivity.id === 'hi7-g-match'
+                        ? DEEPAK_MATCH_PAIRS
+                        : activeActivity.id === 'hi12-ng-match'
+                          ? SWASTH_MATCH_PAIRS
+                          : activeActivity.id === 'ml1-b-match'
+                            ? ML_CH1_MATCH_PAIRS
+                            : activeActivity.id === 'ml2-b-match'
+                              ? ML_CH2_MATCH_PAIRS
+                              : activeActivity.id === 'ml3-g-match'
+                                ? ML_CH3_MATCH_PAIRS
+                                : activeActivity.id === 'ml4-c-match'
+                                  ? ML_CH4_MATCH_PAIRS
+                                  : activeActivity.id === 'ml7-b-match'
+                                    ? ML_CH7_MATCH_PAIRS
+                                    : activeActivity.id === 'ml12-b-match'
+                                      ? ML_CH12_MATCH_PAIRS
+                                      : activeActivity.id === 'ml15-b-match'
+                                        ? ML_CH15_MATCH_PAIRS
+                                        : HAND_MATCH_PAIRS;
+    return (
+      <MatchPairsRunner
+        title={activeActivity.title}
+        contextLabel={chapterContext}
+        subjectId={activeSubjectId}
+        pairs={matchPairs}
+        onBack={() => setActiveActivity(null)}
+        onComplete={(score, total, xp) =>
+          onFinishQuiz(activeSubjectId, score, total, xp, activityDetails)
+        }
+      />
+    );
+  }
+
+  if (activeActivity.type === 'order') {
+    const orderItems =
+      activeActivity.id === 'c1t2c3-b-order'
+        ? C1T2C3_STORY_ORDER_ITEMS
+        : activeActivity.id === 't1c2-c-order-story'
+          ? TERM1_CH2_ORDER_ITEMS
+          : STORY_ORDER_ITEMS;
+    return (
+      <OrderStoryRunner
+        title={activeActivity.title}
+        contextLabel={chapterContext}
+        subjectId={activeSubjectId}
+        items={orderItems}
+        onBack={() => setActiveActivity(null)}
+        onComplete={(score, total, xp) =>
+          onFinishQuiz(activeSubjectId, score, total, xp, activityDetails)
+        }
+      />
+    );
+  }
+
+  return (
+    <McqRunner
+      activity={activeActivity}
+      contextLabel={chapterContext}
+      subjectId={activeSubjectId}
+      extraMcqMap={dbPracticeData.mcqMap}
+      onBack={() => setActiveActivity(null)}
+      onComplete={(score, total, xp) =>
+        onFinishQuiz(activeSubjectId, score, total, xp, activityDetails)
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Speech helpers for Practice Runners                                       */
+/* -------------------------------------------------------------------------- */
+function cleanForSpeech(text: string): string {
+  return text
+    .replace(/_{2,}/g, ' dash ')
+    .replace(/→|↔/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+interface PromptSpeechChunk {
+  text: string;
+  pauseBeforeMs: number;
+  langOverride?: string;
+}
+
+function pushSpelledLetters(
+  chunks: PromptSpeechChunk[],
+  letters: string[],
+  pauseBeforeFirstMs: number
+) {
+  const LETTER_PAUSE_MS = 600;
+  letters.forEach((letter, idx) => {
+    chunks.push({
+      text: letter.toUpperCase(),
+      pauseBeforeMs: idx === 0 ? pauseBeforeFirstMs : LETTER_PAUSE_MS,
+      langOverride: 'en-IN',
+    });
+  });
+}
+
+function cleanChunkText(raw: string): string {
+  const cleaned = raw
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s.,!?;:–—-]+/, '')
+    .replace(/[\s.,!;:–—-]+$/, '')
+    .trim();
+  return /[\p{L}\p{N}]/u.test(cleaned) ? cleaned : '';
+}
+
+function buildPromptSpeechChunks(prompt: string): PromptSpeechChunk[] {
+  const normalized = prompt.replace(/`/g, '').replace(/→|↔/g, ' ');
+  const tokenRegex =
+    /(_{2,})|((?:unscramble|rearrange)(?:\s+the\s+letters)?\s*:\s*[A-Za-z]{3,}(?![A-Za-z]))|((?<![A-Za-z])[A-Za-z](?:[\s-]+[A-Za-z]){2,}(?![A-Za-z]))/gi;
+
+  const chunks: PromptSpeechChunk[] = [];
+  let lastIndex = 0;
+  let prevPauseAfterMs = 0;
+
+  for (const match of normalized.matchAll(tokenRegex)) {
+    const matchIndex = match.index ?? 0;
+    const beforeClean = cleanChunkText(normalized.slice(lastIndex, matchIndex));
+
+    if (beforeClean) {
+      chunks.push({
+        text: beforeClean,
+        pauseBeforeMs: chunks.length > 0 ? prevPauseAfterMs : 0,
+      });
+      prevPauseAfterMs = 0;
+    }
+
+    if (match[1]) {
+      // Blank space (e.g. ______) — shorter pause since Google TTS adds brief natural silence
+      chunks.push({
+        text: 'dash',
+        pauseBeforeMs: chunks.length > 0 ? 300 : 0,
+        langOverride: 'en-IN',
+      });
+      prevPauseAfterMs = 300;
+    } else if (match[2]) {
+      // Unspaced scramble (e.g. "Rearrange the letters: VALTIFES")
+      const [labelPart, wordPart] = match[2].split(':');
+      const labelClean = cleanChunkText(labelPart);
+      const letters = wordPart.trim().split('');
+      if (labelClean) {
+        chunks.push({
+          text: labelClean,
+          pauseBeforeMs: chunks.length > 0 ? prevPauseAfterMs : 0,
+        });
+      }
+      pushSpelledLetters(chunks, letters, chunks.length > 0 ? 500 : 0);
+      prevPauseAfterMs = 500;
+    } else if (match[3]) {
+      // Spaced or hyphenated letters (e.g. "a s t h m", "F E A T H E R S")
+      const letters = match[3].split(/[\s-]+/).filter(Boolean);
+      pushSpelledLetters(chunks, letters, chunks.length > 0 ? Math.max(prevPauseAfterMs, 500) : 0);
+      prevPauseAfterMs = 500;
+    }
+
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  const tailClean = cleanChunkText(normalized.slice(lastIndex));
+  if (tailClean) {
+    chunks.push({
+      text: tailClean,
+      pauseBeforeMs: chunks.length > 0 ? prevPauseAfterMs : 0,
+    });
+  }
+
+  return chunks;
+}
+
+function resolveSpeechLang(text: string, subjectId?: SubjectId): string {
+  if (/[\u0900-\u097F]/.test(text)) return 'hi-IN';
+  if (/[\u0D00-\u0D7F]/.test(text)) return 'ml-IN';
+  if (subjectId === 'hindi') return 'hi-IN';
+  if (subjectId === 'malayalam') return 'ml-IN';
+  return 'en-IN';
+}
+
+/* -------------------------------------------------------------------------- */
+/*  MCQ Quiz Runner (2330_frame / 2388_frame style)                           */
+/* -------------------------------------------------------------------------- */
+function McqRunner({
+  activity,
+  contextLabel,
+  subjectId,
+  extraMcqMap = {},
+  onBack,
+  onComplete,
+}: {
+  activity: ActivityMeta;
+  contextLabel?: string;
+  subjectId?: SubjectId;
+  extraMcqMap?: Record<
+    string,
+    {
+      id: string;
+      sectionLabel: string;
+      prompt: string;
+      visualEmoji: string;
+      imageUrl?: string;
+      ruleHint: string;
+      options: string[];
+      correctIndex: number;
+      explanation: string;
+      xp: number;
+    }[]
+  >;
+  onBack: () => void;
+  onComplete: (score: number, total: number, xp: number) => void;
+}) {
+  const questions = useMemo(() => {
+    if (extraMcqMap[activity.id]) return extraMcqMap[activity.id];
+    if (activity.id === 'mixed-icse') {
+      return QUIZ_QUESTIONS.slice(0, 5).map((q) => ({
+        id: q.id,
+        sectionLabel: q.chapterTitle,
+        prompt: q.prompt,
+        visualEmoji: q.visualEmoji,
+        imageUrl: undefined,
+        ruleHint: q.hint,
+        options: q.options,
+        correctIndex: q.correctIndex,
+        explanation: q.explanation,
+        xp: q.xp,
+      }));
+    }
+    return (
+      ACTIVITY_QUESTIONS[activity.id] ??
+      CHAPTER_2_QUESTIONS[activity.id] ??
+      CHAPTER_3_QUESTIONS[activity.id] ??
+      C1T1C1_QUESTIONS[activity.id] ??
+      C1T1C2_QUESTIONS[activity.id] ??
+      C1T1C3_QUESTIONS[activity.id] ??
+      C1T1_LITTLE_RABBIT_QUESTIONS[activity.id] ??
+      C1T1_ON_THE_BUS_QUESTIONS[activity.id] ??
+      C1T2C1_QUESTIONS[activity.id] ??
+      C1T2C2_QUESTIONS[activity.id] ??
+      C1T2C3_QUESTIONS[activity.id] ??
+      C1T2_MICE_QUESTIONS[activity.id] ??
+      C1T3_BIRD_SONG_QUESTIONS[activity.id] ??
+      C1T3C1_QUESTIONS[activity.id] ??
+      C1T3C2_QUESTIONS[activity.id] ??
+      C1T3C3_QUESTIONS[activity.id] ??
+      GRANNY_LAPTOP_QUESTIONS[activity.id] ??
+      HINDI_CH1_QUESTIONS[activity.id] ??
+      HINDI_CH2_QUESTIONS[activity.id] ??
+      HINDI_CH3_QUESTIONS[activity.id] ??
+      HINDI_CH4_QUESTIONS[activity.id] ??
+      HINDI_CH5_QUESTIONS[activity.id] ??
+      HINDI_CH6_QUESTIONS[activity.id] ??
+      HINDI_CH7_QUESTIONS[activity.id] ??
+      HINDI_CH8_QUESTIONS[activity.id] ??
+      HINDI_CH9_QUESTIONS[activity.id] ??
+      HINDI_CH10_QUESTIONS[activity.id] ??
+      HINDI_CH11_QUESTIONS[activity.id] ??
+      HINDI_CH12_QUESTIONS[activity.id] ??
+      HINDI_CH13_QUESTIONS[activity.id] ??
+      HINDI_CH14_QUESTIONS[activity.id] ??
+      HINDI_CH15_QUESTIONS[activity.id] ??
+      HINDI_CH16_QUESTIONS[activity.id] ??
+      ML_CH1_QUESTIONS[activity.id] ??
+      ML_CH2_QUESTIONS[activity.id] ??
+      ML_CH3_QUESTIONS[activity.id] ??
+      ML_CH4_QUESTIONS[activity.id] ??
+      ML_CH5_QUESTIONS[activity.id] ??
+      ML_CH6_QUESTIONS[activity.id] ??
+      ML_CH7_QUESTIONS[activity.id] ??
+      ML_CH8_QUESTIONS[activity.id] ??
+      ML_CH9_QUESTIONS[activity.id] ??
+      ML_CH10_QUESTIONS[activity.id] ??
+      ML_CH11_QUESTIONS[activity.id] ??
+      ML_CH12_QUESTIONS[activity.id] ??
+      ML_CH13_QUESTIONS[activity.id] ??
+      ML_CH14_QUESTIONS[activity.id] ??
+      ML_CH15_QUESTIONS[activity.id] ??
+      TERM1_CH1_QUESTIONS[activity.id] ??
+      TERM1_CH2_QUESTIONS[activity.id] ??
+      TERM1_CH3_QUESTIONS[activity.id] ??
+      TERM1_CH4_QUESTIONS[activity.id] ??
+      TERM2_CH1_QUESTIONS[activity.id] ??
+      TERM2_CH2_QUESTIONS[activity.id] ??
+      TERM2_CH3_QUESTIONS[activity.id] ??
+      SILENT_SNAKE_QUESTIONS[activity.id] ??
+      STORY_BOAT_QUESTIONS[activity.id] ??
+      VEGGY_LION_QUESTIONS[activity.id] ??
+      []
+    );
+  }, [activity.id]);
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [xpEarned, setXpEarned] = useState(0);
+  const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
+  const [showHint, setShowHint] = useState(false);
+  const [done, setDone] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const delayTimerRef = useRef<number | null>(null);
+  const playTokenRef = useRef(0);
+  const canSpeak = isSpeechSynthesisSupported();
+
+  const clearAudioTimer = () => {
+    if (delayTimerRef.current !== null) {
+      window.clearTimeout(delayTimerRef.current);
+      delayTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      playTokenRef.current += 1;
+      clearAudioTimer();
+      stopSpeaking();
+    };
+  }, []);
+
+  const currentQ = questions[currentIndex];
+  const answered = selectedOption !== null;
+  const isCorrect = selectedOption === currentQ?.correctIndex;
+
+  const stopAudio = () => {
+    playTokenRef.current += 1;
+    clearAudioTimer();
+    stopSpeaking();
+    setSpeakingId(null);
+    setIsPlayingAudio(false);
+  };
+
+  const handleReadQuestionAndOptions = () => {
+    if (!canSpeak || !currentQ) return;
+    if (isPlayingAudio) {
+      stopAudio();
+      return;
+    }
+    stopAudio();
+    const token = playTokenRef.current;
+    const promptChunks = buildPromptSpeechChunks(currentQ.prompt);
+    const optionItems = currentQ.options.map((opt, idx) => {
+      const cleanedOpt = cleanForSpeech(opt);
+      return {
+        id: `opt-${idx}`,
+        text: cleanedOpt,
+        lang: resolveSpeechLang(cleanedOpt, subjectId),
+      };
+    });
+
+    const normalizedOpts = currentQ.options.map((o) =>
+      o.trim().toLowerCase().replace(/[.?!]+$/, '')
+    );
+    const isTrueFalse =
+      normalizedOpts.length === 2 &&
+      normalizedOpts.includes('true') &&
+      normalizedOpts.includes('false');
+
+    const playOptionAt = (idx: number) => {
+      if (token !== playTokenRef.current) return;
+      if (idx >= optionItems.length) {
+        setSpeakingId(null);
+        setIsPlayingAudio(false);
+        return;
+      }
+      const item = optionItems[idx];
+      const speakOne = () => {
+        if (token !== playTokenRef.current) return;
+        setSpeakingId(item.id);
+        playNaturalSpeech(
+          item.text,
+          () => {
+            if (token !== playTokenRef.current) return;
+            playOptionAt(idx + 1);
+          },
+          item.lang
+        );
+      };
+      if (idx > 0) {
+        setSpeakingId(null);
+        delayTimerRef.current = window.setTimeout(() => {
+          delayTimerRef.current = null;
+          speakOne();
+        }, 450);
+      } else {
+        speakOne();
+      }
+    };
+
+    const playOptionsAfterDelay = () => {
+      if (token !== playTokenRef.current) return;
+      setSpeakingId(null);
+      delayTimerRef.current = window.setTimeout(() => {
+        delayTimerRef.current = null;
+        if (token !== playTokenRef.current) return;
+        if (isTrueFalse) {
+          setSpeakingId('tf-prompt');
+          playNaturalSpeech(
+            'Is this true, or false?',
+            () => {
+              if (token !== playTokenRef.current) return;
+              setSpeakingId(null);
+              setIsPlayingAudio(false);
+            },
+            'en-IN'
+          );
+          return;
+        }
+        playOptionAt(0);
+      }, 1500);
+    };
+
+    const playPromptChunk = (index: number) => {
+      if (token !== playTokenRef.current) return;
+      if (index >= promptChunks.length) {
+        playOptionsAfterDelay();
+        return;
+      }
+      const chunk = promptChunks[index];
+      const runSpeak = () => {
+        if (token !== playTokenRef.current) return;
+        setSpeakingId('prompt');
+        playNaturalSpeech(
+          chunk.text,
+          () => {
+            if (token !== playTokenRef.current) return;
+            playPromptChunk(index + 1);
+          },
+          chunk.langOverride ?? resolveSpeechLang(chunk.text, subjectId)
+        );
+      };
+
+      if (chunk.pauseBeforeMs > 0) {
+        setSpeakingId(null);
+        delayTimerRef.current = window.setTimeout(() => {
+          delayTimerRef.current = null;
+          runSpeak();
+        }, chunk.pauseBeforeMs);
+      } else {
+        runSpeak();
+      }
+    };
+
+    setIsPlayingAudio(true);
+    playPromptChunk(0);
+  };
+
+  const reset = () => {
+    stopAudio();
+    setCurrentIndex(0);
+    setSelectedOption(null);
+    setScore(0);
+    setXpEarned(0);
+    setMistakes([]);
+    setShowHint(false);
+    setDone(false);
+  };
+
+  const handleChoose = (idx: number) => {
+    if (answered || !currentQ) return;
+    stopAudio();
+    setSelectedOption(idx);
+    if (idx === currentQ.correctIndex) {
+      setScore((s) => s + 1);
+      setXpEarned((x) => x + currentQ.xp);
+      if (canSpeak) {
+        playNaturalSpeech('Amazing! You are correct!', undefined, 'en-IN');
+      }
+    } else {
+      setMistakes((prev) => [
+        ...prev,
+        {
+          id: currentQ.id,
+          prompt: currentQ.prompt,
+          yourAnswer: currentQ.options[idx],
+          correctAnswer: currentQ.options[currentQ.correctIndex],
+          explanation: currentQ.explanation,
+        },
+      ]);
+      if (canSpeak) {
+        const token = playTokenRef.current;
+        const correctClean = cleanForSpeech(currentQ.options[currentQ.correctIndex]);
+        const correctLang = resolveSpeechLang(correctClean, subjectId);
+        if (correctLang.startsWith('en')) {
+          playNaturalSpeech(
+            `Your answer is wrong. The correct answer is ${correctClean}.`,
+            undefined,
+            'en-IN'
+          );
+        } else {
+          playNaturalSpeech(
+            'Your answer is wrong. The correct answer is',
+            () => {
+              if (token !== playTokenRef.current) return;
+              delayTimerRef.current = window.setTimeout(() => {
+                delayTimerRef.current = null;
+                if (token !== playTokenRef.current) return;
+                playNaturalSpeech(correctClean, undefined, correctLang);
+              }, 250);
+            },
+            'en-IN'
+          );
+        }
+      }
+    }
+  };
+
+  const handleNext = () => {
+    stopAudio();
+    if (currentIndex + 1 >= questions.length) {
+      setDone(true);
+      onComplete(score, questions.length, xpEarned);
+      return;
+    }
+    setCurrentIndex((i) => i + 1);
+    setSelectedOption(null);
+    setShowHint(false);
+  };
+
+  if (done) {
+    return (
+      <QuizResultCard
+        score={score}
+        total={questions.length}
+        xp={xpEarned}
+        contextLabel={contextLabel}
+        mistakes={mistakes}
+        onRetry={reset}
+        onBack={onBack}
+      />
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
+      {contextLabel && (
+        <div className="mb-1 flex justify-center pt-2">
+          <span className="rounded-full bg-[#EEF6F1] px-3 py-1 text-[11px] font-extrabold text-[#4E8A6E]">
+            {contextLabel}
+          </span>
+        </div>
+      )}
+      {/* Top Progress */}
+      <div className="flex items-center gap-3 py-3">
+        <button
+          type="button"
+          onClick={() => {
+            stopAudio();
+            onBack();
+          }}
+          aria-label="Back to activities"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151] hover:bg-[#E8EEF5]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+
+        <div className="flex flex-1 items-center gap-1">
+          {questions.map((_, i) => (
+            <div
+              key={i}
+              className={`h-2 flex-1 rounded-full transition-colors ${
+                i < currentIndex
+                  ? 'bg-[#73A557]'
+                  : i === currentIndex
+                    ? 'bg-[#3B7FA6]'
+                    : 'bg-[#E9EEF4]'
+              }`}
+            />
+          ))}
+        </div>
+
+        <span className="text-xs font-extrabold text-[#6B7280]">
+          {currentIndex + 1}/{questions.length}
+        </span>
+      </div>
+
+      {/* Prompt */}
+      <div className="mt-4 text-center">
+        <p className="text-[11px] font-extrabold tracking-wider text-[#3B7FA6] uppercase">
+          {currentQ.sectionLabel}
+        </p>
+        <div className="mt-2 flex items-start justify-center gap-2">
+          <h1
+            className={`font-display text-xl font-extrabold leading-snug text-[#1F2937] sm:text-[22px] ${
+              speakingId === 'prompt' ? 'text-[#28668A]' : ''
+            }`}
+          >
+            {currentQ.prompt}
+          </h1>
+          {canSpeak && (
+            <button
+              type="button"
+              onClick={handleReadQuestionAndOptions}
+              aria-label={isPlayingAudio ? 'Stop audio' : 'Read question and options'}
+              title={isPlayingAudio ? 'Stop audio' : 'Read question and options'}
+              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
+                isPlayingAudio
+                  ? 'bg-[#3B7FA6] text-white shadow-sm animate-pulse'
+                  : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+              }`}
+            >
+              <Volume2 className="h-4.5 w-4.5" />
+            </button>
+          )}
+        </div>
+
+        {currentQ.imageUrl ? (
+          <div className="mx-auto my-5 flex max-w-full justify-center overflow-hidden rounded-[22px] bg-[#FAF6F0] p-2 shadow-sm sm:max-w-[420px]">
+            <img
+              src={currentQ.imageUrl}
+              alt={currentQ.prompt}
+              className="h-auto max-h-[260px] w-auto max-w-full rounded-[16px] object-contain"
+            />
+          </div>
+        ) : (
+          currentQ.visualEmoji && (
+            <div className="mx-auto my-5 flex h-24 w-24 items-center justify-center rounded-[28px] bg-[#FAF6F0] text-5xl">
+              {currentQ.visualEmoji}
+            </div>
+          )
+        )}
+
+        {!answered && currentQ.ruleHint && (
+          <button
+            type="button"
+            onClick={() => setShowHint((h) => !h)}
+            className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#FDF7E3] px-3 py-1 text-xs font-bold text-[#9A6E14]"
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            {showHint ? currentQ.ruleHint : 'Show rule / hint'}
+          </button>
+        )}
+      </div>
+
+      {/* Options */}
+      <div
+        className={`grid gap-3 ${
+          currentQ.options.length === 2 || currentQ.options.length === 4
+            ? 'grid-cols-2'
+            : 'grid-cols-1'
+        }`}
+      >
+        {currentQ.options.map((opt, idx) => {
+          let cls =
+            'bg-[#3B7FA6] text-white hover:bg-[#326E91] shadow-[0_4px_0_rgba(40,94,125,0.2)]';
+
+          if (answered) {
+            if (idx === currentQ.correctIndex) {
+              cls = 'bg-[#73A557] text-white shadow-[0_4px_0_rgba(78,120,55,0.25)]';
+            } else if (idx === selectedOption) {
+              cls = 'bg-[#D44F47] text-white shadow-[0_4px_0_rgba(165,54,47,0.25)]';
+            } else {
+              cls = 'bg-[#E5EBF1] text-[#8B98A9]';
+            }
+          }
+
+          const isOptSpeaking = speakingId === `opt-${idx}`;
+
+          return (
+            <button
+              key={opt}
+              type="button"
+              disabled={answered}
+              onClick={() => handleChoose(idx)}
+              className={`min-h-[58px] rounded-2xl px-4 py-3 font-display text-[15px] font-extrabold transition-all active:scale-[0.97] ${cls} ${
+                isOptSpeaking ? 'ring-4 ring-[#F59E0B]/70 scale-[1.01]' : ''
+              }`}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Feedback Banner */}
+      {answered && (
+        <div
+          className={`mt-5 rounded-2xl p-4 animate-fade-up ${
+            isCorrect
+              ? 'bg-[#EEF5EC] text-[#3F6B28]'
+              : 'bg-[#FCECEB] text-[#9E352F]'
+          }`}
+        >
+          <div className="flex items-start gap-2.5">
+            {isCorrect ? (
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5B8E44]" />
+            ) : (
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D44F47]" />
+            )}
+            <div>
+              <p className="font-display text-sm font-extrabold">
+                {isCorrect ? 'Amazing! You are correct!' : 'Good try!'}
+              </p>
+              <p className="mt-0.5 text-xs font-medium leading-relaxed opacity-90">
+                {currentQ.explanation}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className={`mt-3.5 w-full rounded-xl py-3 font-display text-sm font-extrabold text-white transition active:scale-[0.98] ${
+              isCorrect
+                ? 'bg-[#73A557] hover:bg-[#629048]'
+                : 'bg-[#D44F47] hover:bg-[#BE443D]'
+            }`}
+          >
+            {currentIndex + 1 >= questions.length ? 'See Results' : 'Next'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Exercise G: Match the Pairs Runner (2482_frame style)                     */
+/* -------------------------------------------------------------------------- */
+const PAIR_COLORS = [
+  'bg-[#73A557] text-white',
+  'bg-[#E88B5A] text-white',
+  'bg-[#3B7FA6] text-white',
+  'bg-[#7D74C7] text-white',
+  'bg-[#4A9E99] text-white',
+];
+
+function MatchPairsRunner({
+  title,
+  contextLabel,
+  subjectId,
+  pairs,
+  onBack,
+  onComplete,
+}: {
+  title: string;
+  contextLabel?: string;
+  subjectId?: SubjectId;
+  pairs: MatchPair[];
+  onBack: () => void;
+  onComplete: (score: number, total: number, xp: number) => void;
+}) {
+  const rightOptions = useMemo(() => {
+    // Deterministic shuffled order so items don't line up directly across
+    const order = [2, 4, 0, 1, 3];
+    return order
+      .filter((i) => i < pairs.length)
+      .map((i) => pairs[i])
+      .concat(pairs.filter((_, i) => !order.includes(i)));
+  }, [pairs]);
+
+  const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
+  const [matchedIds, setMatchedIds] = useState<string[]>([]);
+  const [wrongPair, setWrongPair] = useState<string | null>(null);
+  const [mistakes, setMistakes] = useState(0);
+  const [mistakeList, setMistakeList] = useState<MistakeItem[]>([]);
+  const [done, setDone] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const canSpeak = isSpeechSynthesisSupported();
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const handleSpeakItem = (id: string, text: string) => {
+    if (!canSpeak) return;
+    if (speakingId === id) {
+      stopSpeaking();
+      setSpeakingId(null);
+      return;
+    }
+    const cleaned = cleanForSpeech(text);
+    setSpeakingId(id);
+    playNaturalSpeech(
+      cleaned,
+      () => setSpeakingId((cur) => (cur === id ? null : cur)),
+      resolveSpeechLang(cleaned, subjectId)
+    );
+  };
+
+  const handleRightPick = (pairId: string) => {
+    if (!selectedLeft || matchedIds.includes(pairId)) return;
+
+    if (selectedLeft === pairId) {
+      const next = [...matchedIds, pairId];
+      setMatchedIds(next);
+      setSelectedLeft(null);
+      setWrongPair(null);
+      if (next.length === pairs.length) {
+        stopSpeaking();
+        setSpeakingId(null);
+        const finalScore = Math.max(1, pairs.length - mistakes);
+        onComplete(finalScore, pairs.length, 60);
+        window.setTimeout(() => setDone(true), 450);
+      }
+    } else {
+      const leftItem = pairs.find((p) => p.id === selectedLeft);
+      const wrongItem = pairs.find((p) => p.id === pairId);
+      if (leftItem && wrongItem) {
+        setMistakeList((prev) => {
+          const alreadyLogged = prev.some(
+            (m) => m.id === `${leftItem.id}-${wrongItem.id}`
+          );
+          if (alreadyLogged) return prev;
+          return [
+            ...prev,
+            {
+              id: `${leftItem.id}-${wrongItem.id}`,
+              prompt: leftItem.left,
+              yourAnswer: wrongItem.right,
+              correctAnswer: leftItem.right,
+            },
+          ];
+        });
+      }
+      setMistakes((m) => m + 1);
+      setWrongPair(pairId);
+      window.setTimeout(() => setWrongPair(null), 650);
+    }
+  };
+
+  const reset = () => {
+    stopSpeaking();
+    setSpeakingId(null);
+    setSelectedLeft(null);
+    setMatchedIds([]);
+    setWrongPair(null);
+    setMistakes(0);
+    setMistakeList([]);
+    setDone(false);
+  };
+
+  if (done) {
+    return (
+      <QuizResultCard
+        score={Math.max(1, pairs.length - mistakes)}
+        total={pairs.length}
+        xp={60}
+        contextLabel={contextLabel}
+        mistakes={mistakeList}
+        onRetry={reset}
+        onBack={onBack}
+      />
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
+      {contextLabel && (
+        <div className="mb-1 flex justify-center pt-2">
+          <span className="rounded-full bg-[#EEF6F1] px-3 py-1 text-[11px] font-extrabold text-[#4E8A6E]">
+            {contextLabel}
+          </span>
+        </div>
+      )}
+      <div className="flex items-center gap-3 py-3">
+        <button
+          type="button"
+          onClick={() => {
+            stopSpeaking();
+            onBack();
+          }}
+          aria-label="Back to activities"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <div className="flex-1">
+          <h1 className="font-display text-lg font-extrabold text-[#1F2937]">
+            {title}
+          </h1>
+          <p className="text-xs text-[#6B7280]">
+            Tap a phrase on the left, then match its meaning on the right!
+          </p>
+        </div>
+        {canSpeak && (
+          <button
+            type="button"
+            onClick={() => handleSpeakItem('title', `${title}. Tap a phrase on the left, then match its meaning on the right.`)}
+            aria-label="Listen to instructions"
+            title="Listen to instructions"
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
+              speakingId === 'title'
+                ? 'bg-[#3B7FA6] text-white animate-pulse'
+                : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+            }`}
+          >
+            <Volume2 className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="space-y-2.5">
+          {pairs.map((p) => {
+            const matchIdx = matchedIds.indexOf(p.id);
+            const isMatched = matchIdx !== -1;
+            const isSelected = selectedLeft === p.id;
+            const speakKey = `left-${p.id}`;
+            return (
+              <div key={p.id} className="flex items-stretch gap-1.5">
+                <button
+                  type="button"
+                  disabled={isMatched}
+                  onClick={() => setSelectedLeft(p.id)}
+                  className={`min-h-[60px] flex-1 rounded-2xl px-2.5 py-2.5 font-display text-xs font-extrabold transition active:scale-95 sm:px-3 sm:text-sm ${
+                    isMatched
+                      ? PAIR_COLORS[matchIdx % PAIR_COLORS.length]
+                      : isSelected
+                        ? 'bg-[#3B7FA6] text-white ring-4 ring-[#3B7FA6]/25'
+                        : 'bg-[#F5F7FA] text-[#1F2937] hover:bg-[#E9EFF5]'
+                  }`}
+                >
+                  {p.left}
+                </button>
+                {canSpeak && (
+                  <button
+                    type="button"
+                    onClick={() => handleSpeakItem(speakKey, p.left)}
+                    aria-label={`Listen to ${p.left}`}
+                    className={`flex w-8 shrink-0 items-center justify-center rounded-xl transition active:scale-95 sm:w-9 ${
+                      speakingId === speakKey
+                        ? 'bg-[#3B7FA6] text-white animate-pulse'
+                        : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+                    }`}
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="space-y-2.5">
+          {rightOptions.map((p) => {
+            const matchIdx = matchedIds.indexOf(p.id);
+            const isMatched = matchIdx !== -1;
+            const isWrong = wrongPair === p.id;
+            const speakKey = `right-${p.id}`;
+            return (
+              <div key={p.id} className="flex items-stretch gap-1.5">
+                <button
+                  type="button"
+                  disabled={isMatched}
+                  onClick={() => handleRightPick(p.id)}
+                  className={`min-h-[60px] flex-1 rounded-2xl px-2.5 py-2.5 text-xs font-bold leading-snug transition active:scale-95 sm:px-3 ${
+                    isMatched
+                      ? PAIR_COLORS[matchIdx % PAIR_COLORS.length]
+                      : isWrong
+                        ? 'bg-[#D44F47] text-white'
+                        : 'bg-[#F5F7FA] text-[#374151] hover:bg-[#E9EFF5]'
+                  }`}
+                >
+                  {p.right}
+                </button>
+                {canSpeak && (
+                  <button
+                    type="button"
+                    onClick={() => handleSpeakItem(speakKey, p.right)}
+                    aria-label={`Listen to ${p.right}`}
+                    className={`flex w-8 shrink-0 items-center justify-center rounded-xl transition active:scale-95 sm:w-9 ${
+                      speakingId === speakKey
+                        ? 'bg-[#3B7FA6] text-white animate-pulse'
+                        : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+                    }`}
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <p className="mt-5 text-center text-xs font-bold text-[#6B7280]">
+        Matched {matchedIds.length} of {pairs.length} pairs
+      </p>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Exercise C: Number the Sentences in Correct Order (1–10)                  */
+/* -------------------------------------------------------------------------- */
+function OrderStoryRunner({
+  title,
+  contextLabel,
+  subjectId,
+  items,
+  onBack,
+  onComplete,
+}: {
+  title: string;
+  contextLabel?: string;
+  subjectId?: SubjectId;
+  items: OrderItem[];
+  onBack: () => void;
+  onComplete: (score: number, total: number, xp: number) => void;
+}) {
+  const [pickedIds, setPickedIds] = useState<string[]>([]);
+  const [checked, setChecked] = useState(false);
+  const [done, setDone] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const canSpeak = isSpeechSynthesisSupported();
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const handleSpeakSentence = (id: string, text: string) => {
+    if (!canSpeak) return;
+    if (speakingId === id) {
+      stopSpeaking();
+      setSpeakingId(null);
+      return;
+    }
+    const cleaned = cleanForSpeech(text);
+    setSpeakingId(id);
+    playNaturalSpeech(
+      cleaned,
+      () => setSpeakingId((cur) => (cur === id ? null : cur)),
+      resolveSpeechLang(cleaned, subjectId)
+    );
+  };
+
+  const toggleItem = (id: string) => {
+    if (checked) return;
+    setPickedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const correctCount = items.filter(
+    (item) => pickedIds.indexOf(item.id) + 1 === item.correctPosition
+  ).length;
+
+  const reset = () => {
+    stopSpeaking();
+    setSpeakingId(null);
+    setPickedIds([]);
+    setChecked(false);
+    setDone(false);
+  };
+
+  const orderMistakes: MistakeItem[] = items.filter(
+    (item) => pickedIds.indexOf(item.id) + 1 !== item.correctPosition
+  )
+    .sort((a, b) => a.correctPosition - b.correctPosition)
+    .map((item) => ({
+      id: item.id,
+      prompt: item.text,
+      yourAnswer: `Position #${pickedIds.indexOf(item.id) + 1}`,
+      correctAnswer: `Position #${item.correctPosition}`,
+    }));
+
+  if (done) {
+    return (
+      <QuizResultCard
+        score={correctCount}
+        total={items.length}
+        xp={correctCount * 10}
+        contextLabel={contextLabel}
+        mistakes={orderMistakes}
+        onRetry={reset}
+        onBack={onBack}
+      />
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-2xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
+      {contextLabel && (
+        <div className="mb-1 flex justify-center pt-2">
+          <span className="rounded-full bg-[#EEF6F1] px-3 py-1 text-[11px] font-extrabold text-[#4E8A6E]">
+            {contextLabel}
+          </span>
+        </div>
+      )}
+      <div className="flex items-center justify-between gap-3 py-3">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              stopSpeaking();
+              onBack();
+            }}
+            aria-label="Back to activities"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <div>
+            <h1 className="font-display text-lg font-extrabold text-[#1F2937]">
+              {title}
+            </h1>
+            <p className="text-xs text-[#6B7280]">
+              Tap the sentences in story order from 1 to {items.length}!
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {canSpeak && (
+            <button
+              type="button"
+              onClick={() =>
+                handleSpeakSentence(
+                  'title',
+                  `${title}. Tap the sentences in story order from 1 to ${items.length}.`
+                )
+              }
+              aria-label="Listen to instructions"
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
+                speakingId === 'title'
+                  ? 'bg-[#3B7FA6] text-white animate-pulse'
+                  : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+              }`}
+            >
+              <Volume2 className="h-4 w-4" />
+            </button>
+          )}
+          {!checked && pickedIds.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setPickedIds([])}
+              className="text-xs font-bold text-[#3B7FA6]"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2">
+        {items.map((item) => {
+          const pickedPos = pickedIds.indexOf(item.id) + 1;
+          const isPicked = pickedPos > 0;
+          const isRight = checked && pickedPos === item.correctPosition;
+          const isWrong = checked && pickedPos !== item.correctPosition;
+          const isSpeaking = speakingId === item.id;
+
+          return (
+            <div key={item.id} className="flex items-stretch gap-2">
+              <button
+                type="button"
+                onClick={() => toggleItem(item.id)}
+                className={`flex flex-1 items-start gap-3 rounded-2xl p-3.5 text-left text-sm transition active:scale-[0.99] ${
+                  isRight
+                    ? 'bg-[#EEF5EC] text-[#2F4F20] ring-2 ring-[#73A557]'
+                    : isWrong
+                      ? 'bg-[#FCECEB] text-[#8E2D28] ring-2 ring-[#D44F47]'
+                      : isPicked
+                        ? 'bg-[#E9F3FA] text-[#1F2937] ring-2 ring-[#3B7FA6]/40'
+                        : 'bg-[#F6F7F9] text-[#374151] hover:bg-[#ECEFF3]'
+                } ${isSpeaking ? 'ring-2 ring-[#F59E0B]/70' : ''}`}
+              >
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold ${
+                    isRight
+                      ? 'bg-[#73A557] text-white'
+                      : isWrong
+                        ? 'bg-[#D44F47] text-white'
+                        : isPicked
+                          ? 'bg-[#3B7FA6] text-white'
+                          : 'bg-white text-[#94A3B8]'
+                  }`}
+                >
+                  {isPicked ? pickedPos : '?'}
+                </span>
+                <div className="flex-1">
+                  <p className="font-medium leading-snug">{item.text}</p>
+                  {isWrong && (
+                    <p className="mt-1 text-[11px] font-bold text-[#B33933]">
+                      Correct position: #{item.correctPosition}
+                    </p>
+                  )}
+                </div>
+              </button>
+              {canSpeak && (
+                <button
+                  type="button"
+                  onClick={() => handleSpeakSentence(item.id, item.text)}
+                  aria-label={`Listen to sentence`}
+                  className={`flex w-10 shrink-0 items-center justify-center rounded-2xl transition active:scale-95 ${
+                    isSpeaking
+                      ? 'bg-[#3B7FA6] text-white animate-pulse'
+                      : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+                  }`}
+                >
+                  <Volume2 className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mt-5">
+        {!checked ? (
+          <button
+            type="button"
+            disabled={pickedIds.length < items.length}
+            onClick={() => setChecked(true)}
+            className={`w-full rounded-2xl py-3.5 font-display text-sm font-extrabold text-white transition ${
+              pickedIds.length < items.length
+                ? 'bg-[#CBD5E1] cursor-not-allowed'
+                : 'bg-[#3B7FA6] hover:bg-[#2F6A8C]'
+            }`}
+          >
+            {pickedIds.length < items.length
+              ? `Pick ${items.length - pickedIds.length} more sentence(s)`
+              : 'Check Order'}
+          </button>
+        ) : (
+          <div className="flex gap-2.5">
+            <button
+              type="button"
+              onClick={reset}
+              className="flex-1 rounded-2xl bg-[#F5F7FA] py-3.5 font-display text-sm font-extrabold text-[#4B5563]"
+            >
+              Try Again
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                stopSpeaking();
+                onComplete(correctCount, items.length, correctCount * 10);
+                setDone(true);
+              }}
+              className="flex-1 rounded-2xl bg-[#73A557] py-3.5 font-display text-sm font-extrabold text-white"
+            >
+              Finish ({correctCount}/{items.length})
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Shared Result Card with Mistake Review                                    */
+/* -------------------------------------------------------------------------- */
+interface MistakeItem {
+  id: string;
+  prompt: string;
+  yourAnswer: string;
+  correctAnswer: string;
+  explanation?: string;
+}
+
+function QuizResultCard({
+  score,
+  total,
+  xp,
+  contextLabel,
+  mistakes = [],
+  onRetry,
+  onBack,
+}: {
+  score: number;
+  total: number;
+  xp: number;
+  contextLabel?: string;
+  mistakes?: MistakeItem[];
+  onRetry: () => void;
+  onBack: () => void;
+}) {
+  const pct = Math.round((score / total) * 100);
+  return (
+    <div className="mx-auto flex w-full max-w-lg flex-col items-center px-6 pt-safe pb-28 text-center md:pt-12 animate-pop-in">
+      {contextLabel && (
+        <span className="mt-2 rounded-full bg-[#EEF6F1] px-3.5 py-1 text-[11px] font-extrabold text-[#4E8A6E]">
+          {contextLabel}
+        </span>
+      )}
+      <div className="mt-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#FDF7E3] text-[#C59227] ring-8 ring-[#FDF7E3]/50">
+        <Trophy className="h-12 w-12" />
+      </div>
+      <h1 className="mt-5 font-display text-2xl font-extrabold text-[#1F2937]">
+        {pct >= 80 ? 'Superstar Effort!' : pct >= 50 ? 'Well Done!' : 'Great Practice!'}
+      </h1>
+      <p className="mt-1 text-sm text-[#6B7280]">
+        You scored {score} out of {total}.
+      </p>
+
+      <div className="mt-6 grid w-full grid-cols-2 gap-3">
+        <div className="rounded-2xl bg-[#EEF5EC] p-4">
+          <p className="text-[11px] font-bold text-[#5B8E44] uppercase">Accuracy</p>
+          <p className="mt-1 font-display text-2xl font-extrabold text-[#2F4F20]">
+            {pct}%
+          </p>
+        </div>
+        <div className="rounded-2xl bg-[#E9F3FA] p-4">
+          <p className="text-[11px] font-bold text-[#3B7FA6] uppercase">XP Earned</p>
+          <p className="mt-1 font-display text-2xl font-extrabold text-[#204C66]">
+            +{xp}
+          </p>
+        </div>
+      </div>
+
+      {/* Review Wrong Answers */}
+      {mistakes.length > 0 && (
+        <div className="mt-6 w-full text-left">
+          <h2 className="mb-2.5 flex items-center gap-2 px-1 font-display text-sm font-extrabold text-[#1F2937]">
+            <XCircle className="h-4 w-4 text-[#D44F47]" />
+            Review Mistakes ({mistakes.length})
+          </h2>
+          <div className="space-y-2.5">
+            {mistakes.map((m) => (
+              <div
+                key={m.id}
+                className="rounded-2xl border border-[#F3D8D6] bg-[#FFF8F7] p-4"
+              >
+                <p className="font-display text-sm font-bold leading-snug text-[#1F2937]">
+                  {m.prompt}
+                </p>
+
+                <div className="mt-2.5 space-y-1.5 text-xs font-semibold">
+                  <p className="flex items-start gap-1.5 text-[#B33933]">
+                    <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      <span className="font-bold">Your answer:</span> {m.yourAnswer}
+                    </span>
+                  </p>
+                  <p className="flex items-start gap-1.5 text-[#3F6B28]">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5B8E44]" />
+                    <span>
+                      <span className="font-bold">Correct answer:</span> {m.correctAnswer}
+                    </span>
+                  </p>
+                </div>
+
+                {m.explanation && (
+                  <p className="mt-2 border-t border-[#F3E2E0] pt-2 text-[11.5px] leading-relaxed text-[#6B7280]">
+                    {m.explanation}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-6 flex w-full flex-col gap-2.5">
+        <button
+          type="button"
+          onClick={onRetry}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#3B7FA6] py-3.5 text-sm font-extrabold text-white transition hover:bg-[#2F6A8C] active:scale-[0.98]"
+        >
+          <RotateCcw className="h-4 w-4" />
+          Play Again
+        </button>
+        <button
+          type="button"
+          onClick={onBack}
+          className="w-full rounded-2xl bg-[#F5F7FA] py-3.5 text-sm font-bold text-[#4B5563] transition hover:bg-[#E8EEF5]"
+        >
+          Back to Activities
+        </button>
+      </div>
+    </div>
+  );
+}
