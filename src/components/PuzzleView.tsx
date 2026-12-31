@@ -16,13 +16,16 @@ import {
 import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import {
   IMAGE_PUZZLES,
-  LETTER_PUZZLES,
-  PUZZLE_CHAPTERS,
   type ImagePuzzleItem,
   type LetterPuzzleItem,
   type PuzzleChapter,
   type PuzzleSubject,
 } from '../data/puzzleData';
+import {
+  getAllPuzzleChapters,
+  getLetterPuzzlesForChapter,
+  splitGraphemes,
+} from '../data/puzzleGenerator';
 import type { ClassLevel } from '../config/appConfig';
 
 interface PuzzleViewProps {
@@ -161,20 +164,28 @@ interface WordSpan {
   color: string;
 }
 
+function getGridMatrix(item: LetterPuzzleItem): string[][] {
+  if (item.gridCells && item.gridCells.length > 0) return item.gridCells;
+  return item.grid.map((row) => splitGraphemes(row));
+}
+
 function solveGridWords(item: LetterPuzzleItem): Record<string, WordSpan> {
   const out: Record<string, WordSpan> = {};
-  const R = item.grid.length;
-  const C = item.grid[0].length;
+  const matrix = getGridMatrix(item);
+  const R = matrix.length;
+  const C = matrix[0].length;
   for (const wObj of item.words) {
     const word = wObj.word;
+    const g = splitGraphemes(word);
     for (let r = 0; r < R; r += 1) {
       for (let c = 0; c < C; c += 1) {
+        if (matrix[r][c] !== g[0]) continue;
         for (const [dr, dc] of DIRS) {
           let ok = true;
-          for (let i = 0; i < word.length; i += 1) {
+          for (let i = 1; i < g.length; i += 1) {
             const nr = r + dr * i;
             const nc = c + dc * i;
-            if (nr < 0 || nr >= R || nc < 0 || nc >= C || item.grid[nr][nc] !== word[i]) {
+            if (nr < 0 || nr >= R || nc < 0 || nc >= C || matrix[nr][nc] !== g[i]) {
               ok = false;
               break;
             }
@@ -184,8 +195,8 @@ function solveGridWords(item: LetterPuzzleItem): Record<string, WordSpan> {
               word,
               r1: r,
               c1: c,
-              r2: r + dr * (word.length - 1),
-              c2: c + dc * (word.length - 1),
+              r2: r + dr * (g.length - 1),
+              c2: c + dc * (g.length - 1),
               color: wObj.color,
             };
           }
@@ -563,15 +574,20 @@ function LetterPuzzleBoard({
     'Read a question below & tap the FIRST and LAST letter of its answer!'
   );
 
+  const matrix = useMemo(() => getGridMatrix(item), [item]);
   const solutions = useMemo(() => solveGridWords(item), [item]);
-  const rows = item.grid.length;
-  const cols = item.grid[0].length;
+  const rows = matrix.length;
+  const cols = matrix[0].length;
+  const isIndicGrid = useMemo(
+    () => matrix.some((row) => row.some((ch) => /[\u0900-\u097F\u0D00-\u0D7F]/.test(ch))),
+    [matrix]
+  );
   const cellSize = 100; // SVG viewBox unit per cell
 
   const handleCellTap = (r: number, c: number) => {
     if (!startCell) {
       setStartCell([r, c]);
-      setMessage(`Start letter "${item.grid[r][c]}" selected — now tap the LAST letter!`);
+      setMessage(`Start letter "${matrix[r][c]}" selected — now tap the LAST letter!`);
       return;
     }
     if (startCell[0] === r && startCell[1] === c) {
@@ -582,11 +598,12 @@ function LetterPuzzleBoard({
     const line = lineCellsBetween(startCell, [r, c]);
     if (!line) {
       setStartCell([r, c]);
-      setMessage(`Pick a straight or diagonal line from "${item.grid[r][c]}"!`);
+      setMessage(`Pick a straight or diagonal line from "${matrix[r][c]}"!`);
       return;
     }
-    const fwd = line.map(([rr, cc]) => item.grid[rr][cc]).join('');
-    const rev = fwd.split('').reverse().join('');
+    const cells = line.map(([rr, cc]) => matrix[rr][cc]);
+    const fwd = cells.join('');
+    const rev = [...cells].reverse().join('');
     const hit = item.words.find(
       (w) => !foundWords.includes(w.word) && (w.word === fwd || w.word === rev)
     );
@@ -693,15 +710,19 @@ function LetterPuzzleBoard({
               gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
             }}
           >
-            {item.grid.flatMap((row, r) =>
-              row.split('').map((ch, c) => {
+            {matrix.flatMap((row, r) =>
+              row.map((ch, c) => {
                 const isStart = startCell && startCell[0] === r && startCell[1] === c;
                 return (
                   <button
                     key={`${r}-${c}`}
                     type="button"
                     onClick={() => handleCellTap(r, c)}
-                    className={`flex items-center justify-center rounded-full font-display text-[15px] font-black tracking-tight transition active:scale-90 sm:text-[18px] ${
+                    className={`flex items-center justify-center rounded-full font-display font-black tracking-tight transition active:scale-90 ${
+                      isIndicGrid
+                        ? 'text-[12px] leading-none sm:text-[14px]'
+                        : 'text-[15px] sm:text-[18px]'
+                    } ${
                       isStart
                         ? 'text-[#4C1D95] ring-2 ring-[#7C5CFC]'
                         : 'text-[#0F172A] hover:bg-[#F1F5F9]/70'
@@ -725,9 +746,10 @@ function LetterPuzzleBoard({
           {item.words.map((wObj, idx) => {
             const done = foundWords.includes(wObj.word);
             const showHint = activeHint === wObj.word;
+            const g = splitGraphemes(wObj.word);
             const maskedAnswer = showHint
-              ? `${wObj.word[0]} ${'_ '.repeat(wObj.word.length - 1).trim()}`
-              : '_ '.repeat(wObj.word.length).trim();
+              ? `${g[0]} ${'_ '.repeat(Math.max(0, g.length - 1)).trim()}`.trim()
+              : '_ '.repeat(g.length).trim();
 
             return (
               <div
@@ -763,7 +785,7 @@ function LetterPuzzleBoard({
                       )}
                     </div>
                     <span className="text-[10px] font-extrabold text-[#64748B]">
-                      {done ? 'Solved!' : `${wObj.word.length} letters`}
+                      {done ? 'Solved!' : `${g.length} letters`}
                     </span>
                   </div>
 
@@ -875,17 +897,14 @@ const SUBJECT_META: {
 ];
 
 export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
-  const [selectedSubject, setSelectedSubject] = useState<PuzzleSubject>(() => {
-    const classChapters = PUZZLE_CHAPTERS.filter((c) => c.classLevel === studentClassLevel);
-    return classChapters[0]?.subject ?? 'english';
-  });
+  const [selectedSubject, setSelectedSubject] = useState<PuzzleSubject>('english');
   const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
   const [selectedChapter, setSelectedChapter] = useState<PuzzleChapter | null>(null);
   const [active, setActive] = useState<ActivePuzzle>({ type: 'menu' });
   const [stars, setStars] = useState(0);
 
   const classChapters = useMemo(
-    () => PUZZLE_CHAPTERS.filter((c) => c.classLevel === studentClassLevel),
+    () => getAllPuzzleChapters(studentClassLevel),
     [studentClassLevel]
   );
 
@@ -907,9 +926,10 @@ export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
   const chapterImagePuzzles = selectedChapter
     ? IMAGE_PUZZLES.filter((p) => p.chapterId === selectedChapter.id)
     : [];
-  const chapterLetterPuzzles = selectedChapter
-    ? LETTER_PUZZLES.filter((p) => p.chapterId === selectedChapter.id)
-    : [];
+  const chapterLetterPuzzles = useMemo(
+    () => (selectedChapter ? getLetterPuzzlesForChapter(selectedChapter) : []),
+    [selectedChapter]
+  );
 
   const handleBack = () => {
     if (active.type !== 'menu') {
@@ -1013,18 +1033,29 @@ export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
           ) : (
             visibleChapters.map((chapter) => {
               const imgCount = IMAGE_PUZZLES.filter((p) => p.chapterId === chapter.id).length;
-              const letCount = LETTER_PUZZLES.filter((p) => p.chapterId === chapter.id).length;
+              const letCount = getLetterPuzzlesForChapter(chapter).length;
               const totalCount = imgCount + letCount;
+              const chapterTag =
+                chapter.chapterNumber > 0
+                  ? `${chapter.subjectLabel} · Ch ${chapter.chapterNumber}`
+                  : chapter.subjectLabel === 'English Poem'
+                    ? 'English Poem'
+                    : chapter.subjectLabel;
               return (
                 <button
                   key={chapter.id}
                   type="button"
                   onClick={() => {
+                    if (totalCount === 0) return;
                     setSelectedChapter(chapter);
                     setActive({ type: 'menu' });
                   }}
                   style={{ borderColor: `${chapter.accentColor}28` }}
-                  className="group flex w-full items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_6px_20px_rgba(92,66,214,0.07)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(92,66,214,0.14)] active:scale-[0.99] sm:p-5"
+                  className={`group flex w-full items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_6px_20px_rgba(92,66,214,0.07)] transition sm:p-5 ${
+                    totalCount === 0
+                      ? 'cursor-default opacity-65'
+                      : 'hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(92,66,214,0.14)] active:scale-[0.99]'
+                  }`}
                 >
                   <div
                     style={{ backgroundColor: chapter.bgColor }}
@@ -1041,22 +1072,28 @@ export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
                         }}
                         className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide"
                       >
-                        {chapter.subjectLabel} · Ch {chapter.chapterNumber}
+                        {chapterTag}
                       </span>
                       <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-[10px] font-extrabold text-[#C2410C]">
-                        {totalCount} {totalCount === 1 ? 'Puzzle' : 'Puzzles'}
+                        {totalCount === 0
+                          ? 'Coming soon'
+                          : `${totalCount} ${totalCount === 1 ? 'Puzzle' : 'Puzzles'}`}
                       </span>
                     </div>
                     <h3 className="mt-1 font-display text-base font-extrabold text-[#1F2242]">
                       {chapter.title}
                     </h3>
                     <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
-                      {imgCount > 0 ? `${imgCount} Image` : ''}
-                      {imgCount > 0 && letCount > 0 ? ' · ' : ''}
-                      {letCount > 0 ? `${letCount} Letter` : ''}
+                      {totalCount === 0
+                        ? chapter.subtitle
+                        : `${imgCount > 0 ? `${imgCount} Image` : ''}${
+                            imgCount > 0 && letCount > 0 ? ' · ' : ''
+                          }${letCount > 0 ? `${letCount} Letter` : ''}`}
                     </p>
                   </div>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#7C5CFC]" />
+                  {totalCount > 0 && (
+                    <ChevronRight className="h-5 w-5 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#7C5CFC]" />
+                  )}
                 </button>
               );
             })

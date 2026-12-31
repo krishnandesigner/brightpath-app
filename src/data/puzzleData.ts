@@ -50,6 +50,8 @@ export interface LetterPuzzleItem {
   title: string;
   subtitle: string;
   grid: string[];
+  /** Optional pre-segmented grapheme matrix for Indic scripts (Hindi/Malayalam). */
+  gridCells?: string[][];
   words: LetterPuzzleWord[];
   accentColor: string;
   bgColor: string;
