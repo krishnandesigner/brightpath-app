@@ -1004,11 +1004,6 @@ export function LearnView({
                               >
                                 {item.year}
                               </span>
-                              {item.capacity && (
-                                <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#1F2242] shadow-sm">
-                                  {item.capacity}
-                                </span>
-                              )}
                             </div>
 
                             <h3 className="mt-1.5 font-display text-[16px] font-extrabold leading-tight text-[#1F2242]">
@@ -1023,7 +1018,21 @@ export function LearnView({
                             </span>
 
                             <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-[#2D3748]">
-                              {item.detail}
+                              {item.detail
+                                .split(/(\d+(?:\.\d+)?\s*(?:KB|MB|GB|TB))/g)
+                                .map((part, pIdx) =>
+                                  /^\d+(?:\.\d+)?\s*(?:KB|MB|GB|TB)$/.test(part) ? (
+                                    <span
+                                      key={pIdx}
+                                      style={{ color: item.accentColor }}
+                                      className="rounded-md bg-white/95 px-1.5 py-0.5 font-extrabold shadow-xs"
+                                    >
+                                      {part}
+                                    </span>
+                                  ) : (
+                                    <span key={pIdx}>{part}</span>
+                                  )
+                                )}
                             </p>
                           </div>
                         </div>
