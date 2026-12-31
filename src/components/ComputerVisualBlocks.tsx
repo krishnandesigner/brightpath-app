@@ -11,7 +11,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         {/* Input → Process → Output Flow */}
         <div className="rounded-[24px] bg-gradient-to-r from-[#EDE8FF] via-[#E6F4FF] to-[#E4F8EC] p-4 shadow-[0_8px_22px_rgba(92,66,214,0.08)]">
           <p className="mb-3 text-center font-display text-xs font-extrabold uppercase tracking-wider text-[#5D3FE0]">
-            ✨ Easy Memory Flow
+            Data and Information
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:items-center">
             <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
@@ -20,7 +20,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                 Data
               </p>
               <p className="text-[11px] font-semibold text-[#6E7391]">
-                Raw facts &amp; input
+                Collected facts &amp; figures (input)
               </p>
             </div>
             <div className="rounded-2xl bg-[#6F52F5] p-3 text-center text-white shadow-md">
@@ -29,7 +29,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                 Computer
               </p>
               <p className="text-[11px] font-semibold text-white/85">
-                Processes data
+                Works on input data
               </p>
             </div>
             <div className="rounded-2xl bg-white p-3 text-center shadow-sm">
@@ -38,7 +38,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                 Information
               </p>
               <p className="text-[11px] font-semibold text-[#6E7391]">
-                Organized output
+                Output from collected data
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             {/* Secondary */}
             <div className="rounded-2xl bg-[#E8F2FF] p-3.5 ring-2 ring-[#9BD3F3]">
               <p className="text-center font-display text-xs font-extrabold uppercase tracking-wide text-[#1A4E8A]">
-                Secondary Memory (External)
+                Secondary Memory (Auxiliary / External)
               </p>
               <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
                 {[
@@ -99,7 +99,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                   { img: '/images/comp1-vec-cd.svg', label: 'CD' },
                   { img: '/images/comp1-vec-dvd.svg', label: 'DVD' },
                   { img: '/images/comp1-vec-bluray.svg', label: 'Blu-ray' },
-                  { img: '/images/comp1-vec-pendrive.jpg', label: 'USB Drive' },
+                  { img: '/images/comp1-vec-pendrive.jpg', label: 'Pen Drive' },
                   { img: '/images/comp1-vec-memorycard.svg', label: 'Memory Card' },
                 ].map((d) => (
                   <div key={d.label} className="rounded-xl bg-white p-1.5 shadow-xs">
@@ -121,7 +121,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                   className="h-7 w-7 object-contain"
                 />
                 <span className="text-[11px] font-extrabold text-[#1E6DA8]">
-                  Cloud Storage (Online)
+                  Cloud Storage
                 </span>
               </div>
             </div>
@@ -144,7 +144,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
               />
               <div>
                 <p className="font-display text-sm font-extrabold text-[#125429]">
-                  ROM (Locked 🔒)
+                  Read-Only Memory (ROM)
                 </p>
                 <p className="text-[10.5px] font-bold text-[#1E7A45]">
                   Non-volatile · Permanent
@@ -152,9 +152,9 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
               </div>
             </div>
             <ul className="mt-2.5 space-y-1 text-xs font-semibold text-[#1E3B2B]">
-              <li>✅ Keeps data when power is OFF</li>
-              <li>✅ CPU can only <strong>read</strong> data</li>
-              <li>✅ Cannot be changed</li>
+              <li>✅ Keeps data when power is turned off</li>
+              <li>✅ CPU only <strong>reads</strong> from ROM</li>
+              <li>✅ Data cannot be changed</li>
             </ul>
           </div>
 
@@ -167,7 +167,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
               />
               <div>
                 <p className="font-display text-sm font-extrabold text-[#0B4A75]">
-                  RAM (Fast ⚡)
+                  Random Access Memory (RAM)
                 </p>
                 <p className="text-[10.5px] font-bold text-[#0E78A8]">
                   Volatile · Temporary
@@ -175,24 +175,17 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
               </div>
             </div>
             <ul className="mt-2.5 space-y-1 text-xs font-semibold text-[#123854]">
-              <li>⚡ Loses data when power is OFF</li>
-              <li>⚡ CPU can <strong>read &amp; write</strong> data</li>
-              <li>⚡ Holds active work in use</li>
+              <li>⚡ Loses data when power is switched off</li>
+              <li>⚡ CPU can <strong>read and write</strong> onto RAM</li>
+              <li>⚡ Keeps programs and data currently in use</li>
             </ul>
           </div>
-        </div>
-
-        {/* Fun Memory Trick */}
-        <div className="rounded-2xl bg-[#FFF6D6] px-4 py-2.5 text-center ring-2 ring-[#FFE17D]">
-          <p className="font-display text-xs font-extrabold text-[#7D5400]">
-            💡 Memory Trick: ROM stays Rock-solid forever · RAM Resets when power is off!
-          </p>
         </div>
 
         {/* Cache Memory Diagram */}
         <div className="rounded-2xl bg-[#F3EEFF] px-4 py-3 text-center">
           <p className="mb-2 text-[10.5px] font-extrabold uppercase tracking-wider text-[#5D3FE0]">
-            ⚡ Super-Fast Cache Memory Position
+            Cache Memory (very fast temporary memory)
           </p>
           <div className="flex items-center justify-center gap-2 text-xs font-extrabold">
             <span className="rounded-xl bg-white px-3 py-1.5 text-[#1F2242] shadow-xs">
@@ -214,17 +207,17 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
 
   if (kind === 'storage-units-ladder') {
     const units = [
-      { label: 'Bit (0 or 1)', val: 'Smallest unit', color: '#9C94F5', width: '48%' },
-      { label: '1 Byte', val: '8 bits (1 letter)', color: '#2B7FFF', width: '58%' },
-      { label: '1 KB (Kilobyte)', val: '1024 bytes', color: '#249456', width: '68%' },
-      { label: '1 MB (Megabyte)', val: '1024 KB', color: '#F5B400', width: '78%' },
-      { label: '1 GB (Gigabyte)', val: '1024 MB', color: '#F97A2B', width: '88%' },
+      { label: 'Bit', val: '0 or 1 (binary digit)', color: '#9C94F5', width: '56%' },
+      { label: '1 byte', val: '8 bits (1 letter or number)', color: '#2B7FFF', width: '66%' },
+      { label: '1 KB (Kilobyte)', val: '1024 bytes', color: '#249456', width: '74%' },
+      { label: '1 MB (Megabyte)', val: '1024 KB', color: '#F5B400', width: '82%' },
+      { label: '1 GB (Gigabyte)', val: '1024 MB', color: '#F97A2B', width: '91%' },
       { label: '1 TB (Terabyte)', val: '1024 GB', color: '#E04F5F', width: '100%' },
     ];
     return (
       <div className="mt-4 rounded-[26px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_8px_24px_rgba(92,66,214,0.08)]">
         <p className="mb-3 text-center font-display text-sm font-extrabold text-[#1F2242]">
-          🪜 Data Storage Units Ladder (Small → Huge)
+          Data Storage Units
         </p>
         <div className="space-y-2">
           {units.map((u) => (
@@ -241,9 +234,6 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-center text-[11px] font-bold text-[#6E7391]">
-          ⭐ Tip: Every step up multiplies by <strong className="text-[#5D3FE0]">1024</strong>!
-        </p>
       </div>
     );
   }
@@ -254,7 +244,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           {
             name: 'Hard Disk (HDD)',
             size: '250 GB – 3 TB',
-            note: 'Fixed inside CPU box · OS & files',
+            note: 'Fixed inside CPU box · OS, software & files',
             img: '/images/comp1-vec-harddisk.svg',
             bg: '#F1ECFF',
             accent: '#5D3FE0',
@@ -262,15 +252,15 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           {
             name: 'Compact Disc (CD)',
             size: '700 MB',
-            note: 'CD-R (once) · CD-RW (rewrite)',
+            note: 'CD-R (write once) · CD-RW (erase & rewrite)',
             img: '/images/comp1-vec-cd.svg',
             bg: '#E6F8F5',
             accent: '#1D7A74',
           },
           {
-            name: 'DVD',
-            size: '4.7 GB (9.4 GB dual)',
-            note: 'Movies & larger files',
+            name: 'Digital Versatile Disc (DVD)',
+            size: '4.7 GB (9.4 GB double-sided)',
+            note: 'Movies and storing data',
             img: '/images/comp1-vec-dvd.svg',
             bg: '#FFF2E8',
             accent: '#C45B1A',
@@ -280,31 +270,31 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           {
             name: 'Blu-ray Disc',
             size: '25 GB',
-            note: 'Blue-violet laser · HD video',
+            note: 'Blue-violet laser · high-quality video & audio',
             img: '/images/comp1-vec-bluray.svg',
             bg: '#E7F0FF',
             accent: '#2463B8',
           },
           {
-            name: 'Pen Drive (USB)',
+            name: 'Pen Drive (USB Flash Drive)',
             size: '4 GB – 512 GB',
-            note: 'Pocket-size · rewrite anytime',
+            note: 'Small, compact, durable · rewritable',
             img: '/images/comp1-vec-pendrive.jpg',
             bg: '#FFF0E6',
             accent: '#C9413D',
           },
           {
-            name: 'Memory Card',
+            name: 'Memory Card (Flash Card)',
             size: '2 GB – 512 GB',
-            note: 'Cameras, phones & consoles',
+            note: 'Cameras, MP3 players, cell phones & consoles',
             img: '/images/comp1-vec-memorycard.svg',
             bg: '#E7FBF1',
             accent: '#176E64',
           },
           {
             name: 'Cloud Storage',
-            size: 'Online Anytime',
-            note: 'Google Drive & Dropbox',
+            size: 'Online Storage',
+            note: 'Google Drive and Dropbox',
             img: '/images/comp1-vec-cloud.svg',
             bg: '#EAF6FF',
             accent: '#1E6DA8',
