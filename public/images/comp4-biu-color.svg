@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" width="640" height="215">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#F0FDF4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="215" rx="20" fill="url(#bg)"/>
+  <!-- Toolbar buttons -->
+  <rect x="132" y="22" width="376" height="52" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- B button -->
+  <rect x="150" y="30" width="52" height="36" rx="9" fill="#DBEAFE">
+    <animate attributeName="fill" values="#2563EB;#F1F5F9;#F1F5F9;#F1F5F9" keyTimes="0;0.25;0.75;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="176" y="54" font-family="Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1E293B">
+    <animate attributeName="fill" values="#FFFFFF;#1E293B;#1E293B;#1E293B" keyTimes="0;0.25;0.75;1" dur="6s" repeatCount="indefinite"/>
+    B
+  </text>
+
+  <!-- I button -->
+  <rect x="218" y="30" width="52" height="36" rx="9" fill="#F1F5F9">
+    <animate attributeName="fill" values="#F1F5F9;#7C3AED;#F1F5F9;#F1F5F9" keyTimes="0;0.25;0.5;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="244" y="54" font-family="Georgia, serif" font-size="19" font-style="italic" text-anchor="middle" fill="#1E293B">
+    <animate attributeName="fill" values="#1E293B;#FFFFFF;#1E293B;#1E293B" keyTimes="0;0.25;0.5;1" dur="6s" repeatCount="indefinite"/>
+    I
+  </text>
+
+  <!-- U button -->
+  <rect x="286" y="30" width="52" height="36" rx="9" fill="#F1F5F9">
+    <animate attributeName="fill" values="#F1F5F9;#F1F5F9;#0D9488;#F1F5F9" keyTimes="0;0.5;0.75;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="312" y="54" font-family="Arial, sans-serif" font-size="19" text-decoration="underline" text-anchor="middle" fill="#1E293B">
+    <animate attributeName="fill" values="#1E293B;#1E293B;#FFFFFF;#1E293B" keyTimes="0;0.5;0.75;1" dur="6s" repeatCount="indefinite"/>
+    U
+  </text>
+
+  <!-- Font Color A button -->
+  <rect x="358" y="30" width="60" height="36" rx="9" fill="#F1F5F9">
+    <animate attributeName="fill" values="#F1F5F9;#F1F5F9;#F1F5F9;#DC2626" keyTimes="0;0.74;0.76;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="384" y="51" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#1E293B">
+    <animate attributeName="fill" values="#1E293B;#1E293B;#1E293B;#FFFFFF" keyTimes="0;0.74;0.76;1" dur="6s" repeatCount="indefinite"/>
+    A
+  </text>
+  <rect x="372" y="55" width="24" height="5" rx="2" fill="#EF4444"/>
+
+  <!-- Clear Formatting -->
+  <rect x="434" y="30" width="56" height="36" rx="9" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="462" y="53" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#92400E">A⌫</text>
+
+  <!-- Live Preview Document Card -->
+  <rect x="64" y="96" width="512" height="96" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="320" y="148" font-family="Arial, sans-serif" font-size="27" text-anchor="middle" fill="#1E293B" font-weight="bold">
+    <animate attributeName="opacity" values="1;0;0;0" keyTimes="0;0.24;0.99;1" dur="6s" repeatCount="indefinite"/>
+    PLANT MORE TREES
+  </text>
+  <text x="320" y="148" font-family="Georgia, serif" font-size="27" font-style="italic" text-anchor="middle" fill="#5B21B6" opacity="0">
+    <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.49;1" dur="6s" repeatCount="indefinite"/>
+    PLANT MORE TREES
+  </text>
+  <text x="320" y="148" font-family="Arial, sans-serif" font-size="27" text-decoration="underline" text-anchor="middle" fill="#0F766E" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.5;0.74;1" dur="6s" repeatCount="indefinite"/>
+    PLANT MORE TREES
+  </text>
+  <text x="320" y="148" font-family="Arial, sans-serif" font-size="27" font-weight="bold" text-anchor="middle" fill="#DC2626" opacity="0">
+    <animate attributeName="opacity" values="0;0;0;1" keyTimes="0;0.74;0.76;1" dur="6s" repeatCount="indefinite"/>
+    PLANT MORE TREES
+  </text>
+  <!-- Caption pill -->
+  <text x="320" y="177" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2563EB">
+    <animate attributeName="opacity" values="1;0;0;0" keyTimes="0;0.24;0.99;1" dur="6s" repeatCount="indefinite"/>
+    Bold — darker than normal text (Ctrl + B)
+  </text>
+  <text x="320" y="177" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#6D28D9" opacity="0">
+    <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.49;1" dur="6s" repeatCount="indefinite"/>
+    Italic — slanted text (Ctrl + I)
+  </text>
+  <text x="320" y="177" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0F766E" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.5;0.74;1" dur="6s" repeatCount="indefinite"/>
+    Underline — a line below text (Ctrl + U)
+  </text>
+  <text x="320" y="177" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#DC2626" opacity="0">
+    <animate attributeName="opacity" values="0;0;0;1" keyTimes="0;0.74;0.76;1" dur="6s" repeatCount="indefinite"/>
+    Font Color — colorful text in Home → Font
+  </text>
+</svg>

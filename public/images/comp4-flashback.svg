@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120">
+  <rect width="640" height="120" rx="18" fill="#FFFBEB"/>
+  <!-- 6 labeled topic chips matching all 6 Flashback bullets -->
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <!-- 1 Formatting -->
+    <rect x="16" y="16" width="90" height="88" rx="14" fill="#DBEAFE" stroke="#60A5FA" stroke-width="2"/>
+    <text x="61" y="54" font-size="22" font-weight="bold" fill="#1D4ED8">Aa</text>
+    <text x="61" y="84" font-size="11" font-weight="bold" fill="#1E40AF">Formatting</text>
+
+    <!-- 2 Character -->
+    <rect x="118" y="16" width="90" height="88" rx="14" fill="#DCFCE7" stroke="#4ADE80" stroke-width="2"/>
+    <text x="163" y="54" font-size="19" font-weight="bold" fill="#15803D">A 1 @</text>
+    <text x="163" y="84" font-size="11" font-weight="bold" fill="#166534">Character</text>
+
+    <!-- 3 B I U -->
+    <rect x="220" y="16" width="90" height="88" rx="14" fill="#EDE9FE" stroke="#A78BFA" stroke-width="2"/>
+    <text x="265" y="54" font-size="19" fill="#5B21B6"><tspan font-weight="bold">B</tspan> <tspan font-style="italic">I</tspan> <tspan text-decoration="underline">U</tspan></text>
+    <text x="265" y="84" font-size="11" font-weight="bold" fill="#4C1D95">Style</text>
+
+    <!-- 4 Alignment -->
+    <rect x="322" y="16" width="90" height="88" rx="14" fill="#FFEDD5" stroke="#FB923C" stroke-width="2"/>
+    <g fill="#C2410C">
+      <rect x="342" y="34" width="50" height="5" rx="2"/>
+      <rect x="348" y="44" width="38" height="5" rx="2"/>
+      <rect x="342" y="54" width="50" height="5" rx="2"/>
+    </g>
+    <text x="367" y="84" font-size="11" font-weight="bold" fill="#9A3412">Alignment</text>
+
+    <!-- 5 Lists -->
+    <rect x="424" y="16" width="90" height="88" rx="14" fill="#CCFBF1" stroke="#2DD4BF" stroke-width="2"/>
+    <text x="469" y="53" font-size="17" font-weight="bold" fill="#0F766E">1. • 2.</text>
+    <text x="469" y="84" font-size="11" font-weight="bold" fill="#115E59">Lists</text>
+
+    <!-- 6 Spacing -->
+    <rect x="526" y="16" width="98" height="88" rx="14" fill="#FCE7F3" stroke="#F472B6" stroke-width="2"/>
+    <text x="575" y="53" font-size="18" font-weight="bold" fill="#BE185D">↕ 1.0</text>
+    <text x="575" y="84" font-size="11" font-weight="bold" fill="#9D174D">Spacing</text>
+  </g>
+</svg>

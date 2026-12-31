@@ -3,6 +3,7 @@ import { CHAPTER_3_ACTIVITIES } from './chapter3Activities';
 import { COMP_CH1_ACTIVITIES } from './computerChapter1Activities';
 import { COMP_CH2_ACTIVITIES } from './computerChapter2Activities';
 import { COMP_CH3_ACTIVITIES } from './computerChapter3Activities';
+import { COMP_CH4_ACTIVITIES } from './computerChapter4Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1399,5 +1400,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#E8F7EE',
     accentColor: '#1E824C',
     activities: COMP_CH3_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-ch4-formatting-ms-word',
+    subjectLabel: 'Computer',
+    classLevel: 4,
+    chapterNumber: 4,
+    title: 'Formatting Tools in MS Word',
+    subtitle: 'Fonts, B/I/U, Alignment, Lists, Spacing, Shortcuts & Printing',
+    emoji: '🎨',
+    bgColor: '#FFF3E8',
+    accentColor: '#C45B1A',
+    activities: COMP_CH4_ACTIVITIES,
   },
 ];

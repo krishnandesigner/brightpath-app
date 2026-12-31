@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230">
+  <rect width="640" height="230" rx="20" fill="#F0F9FF"/>
+  <!-- 4 alignment cards -->
+  <!-- Left -->
+  <rect x="24" y="24" width="136" height="182" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2">
+    <animate attributeName="stroke" values="#2563EB;#CBD5E1;#CBD5E1;#CBD5E1" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="3.5;1.5;1.5;1.5" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(42,50)">
+    <rect x="0" y="0" width="96" height="9" rx="4" fill="#2563EB"/>
+    <rect x="0" y="18" width="72" height="9" rx="4" fill="#60A5FA"/>
+    <rect x="0" y="36" width="90" height="9" rx="4" fill="#2563EB"/>
+    <rect x="0" y="54" width="58" height="9" rx="4" fill="#60A5FA"/>
+    <rect x="0" y="72" width="84" height="9" rx="4" fill="#2563EB"/>
+  </g>
+  <rect x="38" y="148" width="108" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="92" y="165" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E40AF" text-anchor="middle">Left (Ctrl + L)</text>
+  <text x="92" y="191" font-family="Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Default margin</text>
+
+  <!-- Center -->
+  <rect x="176" y="24" width="136" height="182" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+    <animate attributeName="stroke" values="#CBD5E1;#7C3AED;#CBD5E1;#CBD5E1" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="1.5;3.5;1.5;1.5" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(194,50)">
+    <rect x="4" y="0" width="92" height="9" rx="4" fill="#7C3AED"/>
+    <rect x="16" y="18" width="68" height="9" rx="4" fill="#A78BFA"/>
+    <rect x="8" y="36" width="84" height="9" rx="4" fill="#7C3AED"/>
+    <rect x="22" y="54" width="56" height="9" rx="4" fill="#A78BFA"/>
+    <rect x="10" y="72" width="80" height="9" rx="4" fill="#7C3AED"/>
+  </g>
+  <rect x="190" y="148" width="108" height="26" rx="13" fill="#EDE9FE"/>
+  <text x="244" y="165" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#5B21B6" text-anchor="middle">Center (Ctrl + E)</text>
+  <text x="244" y="191" font-family="Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Middle of page</text>
+
+  <!-- Right -->
+  <rect x="328" y="24" width="136" height="182" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+    <animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#0D9488;#CBD5E1" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="1.5;1.5;3.5;1.5" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(346,50)">
+    <rect x="4" y="0" width="96" height="9" rx="4" fill="#0D9488"/>
+    <rect x="28" y="18" width="72" height="9" rx="4" fill="#5EEAD4"/>
+    <rect x="10" y="36" width="90" height="9" rx="4" fill="#0D9488"/>
+    <rect x="42" y="54" width="58" height="9" rx="4" fill="#5EEAD4"/>
+    <rect x="16" y="72" width="84" height="9" rx="4" fill="#0D9488"/>
+  </g>
+  <rect x="342" y="148" width="108" height="26" rx="13" fill="#CCFBF1"/>
+  <text x="396" y="165" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F766E" text-anchor="middle">Right (Ctrl + R)</text>
+  <text x="396" y="191" font-family="Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Right margin</text>
+
+  <!-- Justify -->
+  <rect x="480" y="24" width="136" height="182" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+    <animate attributeName="stroke" values="#CBD5E1;#CBD5E1;#CBD5E1;#EA580C" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-width" values="1.5;1.5;1.5;3.5" keyTimes="0;0.25;0.5;0.75" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <g transform="translate(498,50)">
+    <rect x="0" y="0" width="100" height="9" rx="4" fill="#EA580C"/>
+    <rect x="0" y="18" width="100" height="9" rx="4" fill="#FB923C"/>
+    <rect x="0" y="36" width="100" height="9" rx="4" fill="#EA580C"/>
+    <rect x="0" y="54" width="100" height="9" rx="4" fill="#FB923C"/>
+    <rect x="0" y="72" width="100" height="9" rx="4" fill="#EA580C"/>
+  </g>
+  <rect x="502" y="148" width="92" height="26" rx="13" fill="#FFEDD5"/>
+  <text x="548" y="165" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="middle">Justify</text>
+  <text x="548" y="191" font-family="Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="middle">Both margins even</text>
+</svg>

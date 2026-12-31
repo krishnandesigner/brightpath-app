@@ -95,7 +95,15 @@ export type VisualBlockKey =
   | 'ch3-practice-clipboard'
   | 'ch3-spelling-grammar'
   | 'ch3-thesaurus'
-  | 'ch3-flashback-lab';
+  | 'ch3-flashback-lab'
+  | 'ch4-intro-fonts'
+  | 'ch4-color-biu'
+  | 'ch4-alignment'
+  | 'ch4-lists'
+  | 'ch4-spacing'
+  | 'ch4-shortcuts'
+  | 'ch4-printing'
+  | 'ch4-flashback-lab';
 
 export interface StorySection {
   intro?: string;

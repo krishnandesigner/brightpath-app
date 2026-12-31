@@ -5672,6 +5672,115 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     funFact:
       'Microsoft Word was originally named ‘Multi-Tool Word’ — its first developers were Charles Simonyi, Bill Gates, Paul Allen and Richard Brodie!',
   },
+  {
+    id: 'comp-c4-ch4-formatting-ms-word',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 4,
+    kind: 'chapter',
+    title: 'Formatting Tools in MS Word',
+    subtitle: 'Computer · Ch 4 · Font, Size, Color, B/I/U, Alignment, Lists, Spacing, Shortcuts & Printing',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🎨',
+    storyIntro:
+      'Children, you all have read story books, they are so colorful. Do you want your word documents to look as colorful and interesting as those storybooks. You can do so by formatting the text in Word. In this chapter you will learn to change the appearance of text.',
+    narrationText: 'Computer, Chapter 4: Formatting Tools in MS Word.',
+    storyContent: {
+      visualBlock: 'ch4-intro-fonts',
+      paragraphs: [
+        'Children, you all have read story books, they are so colorful. Do you want your word documents to look as colorful and interesting as those storybooks. You can do so by formatting the text in Word. In this chapter you will learn to change the appearance of text.',
+        'You can change the font, size and color of the text in a Word document. Changing the appearance of text is called formatting. You can also make other changes to the text such as changing the alignment, making the text bold, italic or underline and so on. All such changes can make a document look attractive. The Font group of the HOME tab has various options that you can use to format the text. (Fig. 4.1)',
+        'CHANGING THE FONT AND FONT SIZE: Each letter, number or symbol used in a text document is called a character. A character designed in a particular way is called a font. Font size is the overall size of a font shown on a screen or when printed on a page. There are many fonts that you can use. Each font has a different appearance from other fonts (Fig. 4.2).',
+        'To change the font and font size of the typed text, follow these steps (Fig. 4.3). 1. Select the text. The selected text will be highlighted in grey. 2. Click on the drop-down arrow of the Font box in the Font group of the HOME tab. Choose a font from the list. 3. Then, click on the drop-down arrow of the Font Size box in the Font group of the HOME tab. Choose a font size from the list.',
+        'BrightPath Cool Tip: You can use the Increase Font Size option or the Decrease Font Size option to change the font size. These two options are found in the Font group.',
+      ],
+    },
+    extraPages: [
+      {
+        visualBlock: 'ch4-color-biu',
+        paragraphs: [
+          'CHANGING THE FONT COLOR: To change the color of text, follow these steps (Fig. 4.4). 1. Select the text. 2. Click on the Font Color drop-down arrow in the Font group of the Home tab. Choose a color from the drop-down menu. The color of the text changes.',
+          'BrightPath Cool Tip: To remove any formatting applied to the text, click on the Clear All Formatting option in the Font group of the Home tab.',
+          'MAKING TEXT BOLD, ITALIC OR UNDERLINED: Text can be made to draw attention by making it bold, italic or underlined (Fig. 4.5). Bold text appears darker than normal text. Italicized text appears slanted. Underlined text has a line below it. To make text bold, italic or underlined, follow these steps (Fig. 4.6). 1. Select the text. 2. In the Font group of the HOME tab, Click on the Bold B option to make the text bold. Click on the Italic I option to make the text italic. Click on the Underline U option to make the text underlined.',
+          'Info Box: You can click on the Text Effects and Typography drop-down arrow in the Font group of the Home tab to apply various text effects in the document.',
+          'Let’s Review — Write the function of the following icons of the Font group. 1. Font color. 2. Decrease font size. 3. Italic.',
+        ],
+      },
+      {
+        visualBlock: 'ch4-alignment',
+        paragraphs: [
+          'CHANGING TEXT ALIGNMENT: Alignment of text implies its arrangement on a page. By default, Word aligns text to the left margin in a new document.',
+          'There are four options you can use to align text (Fig. 4.7). Align Text Left: Aligns the selected text to the left margin of the page. Center: Aligns the selected text to the centre of the page. Align Text Right: Aligns the selected text to the right margin of the page. Justify: Distributes the text evenly between the margins.',
+          'To align a paragraph, select the text and click on one of the alignment options in the Paragraph group of the HOME tab.',
+          'Figure 4.8 shows a paragraph aligned in four different ways: Left-aligned, Right-aligned, Center-aligned, Justified.',
+        ],
+      },
+      {
+        visualBlock: 'ch4-lists',
+        paragraphs: [
+          'USING BULLETS AND NUMBERING: When you make a list of items, you number the items or put a dot (bullet) at the beginning of each item for easy reading. You can also create a list of items with numbers and bullets in a Word document.',
+          'Creating a numbered list: 1. Select the list. 2. Click on the drop-down arrow of the Numbering option in the Paragraph group of the HOME tab. 3. Choose a style from the Numbering Library.',
+          'Creating a bulleted list: 1. Select the list. 2. Click on the drop-down arrow of the Bullets option in the Paragraph group of the HOME tab. 3. Choose a style from the Bullet Library',
+          'BrightPath Cool Tip: When the ordering of the items is important, you must use numbered list, else you can use bulleted list.',
+          'Let’s Review — Fill in the blanks. 1. The Font group is found on the Home tab. 2. Each letter, number or symbol used in a text document is called a character. 3. Click on the Underline option to draw a line under the selected text. 4. There are 4 alignment options by which you can align text. 5. The Justify alignment option distributes the text equally between the margins.',
+        ],
+      },
+      {
+        visualBlock: 'ch4-spacing',
+        paragraphs: [
+          'CHANGING LINE AND PARAGRAPH SPACING: Line spacing is the vertical space between two adjacent lines of a paragraph. By default, line spacing is set at 1.0. Figure 4.11 shows two different options of line spacing: a. 1.0 line spacing, b. 2.0 line spacing.',
+          'To change the line spacing of a paragraph, follow these steps (Fig. 4.12). 1. Select the paragraph. 2. Click on the Line and Paragraph Spacing drop-down arrow in the Paragraph group of the HOME tab. 3. Choose an option from the list that appears.',
+          'Paragraph spacing is the vertical space before and after a paragraph. To change paragraph spacing, follow these steps (Fig. 4.13). 1. Select the paragraph. 2. Click on the Line and Paragraph Spacing drop-down arrow in the Paragraph group of the HOME tab. 3. Click on Add Space Before Paragraph or Add Space After Paragraph from the list that appears.',
+          'You can also use the Paragraph dialog box (Fig. 4.14). 1. Click on the Paragraph dialog box launcher at the bottom-right corner of the Paragraph group of the HOME tab. 2. The Paragraph dialog box appears. 3. Click on the Line spacing drop-down list arrow and choose an option. 4. Choose options to set the Before and After spacing',
+        ],
+      },
+      {
+        visualBlock: 'ch4-shortcuts',
+        paragraphs: [
+          'USING SHORTCUT KEYS: Keyboard shortcuts are a combination of keys you can press on a keyboard to perform a variety of tasks. Using keyboard shortcuts is often faster than using a mouse. Table 4.1 lists some common keyboard shortcuts.',
+          'Open: Ctrl + O. Save: Ctrl + S. Close: Ctrl + W. Cut: Ctrl + X. Copy: Ctrl + C. Paste: Ctrl + V. Select all: Ctrl + A. Bold: Ctrl + B. New: Ctrl + N.',
+          'Italic: Ctrl + I. Underline: Ctrl + U. Centre text: Ctrl + E. Left align text: Ctrl + L. Right align text: Ctrl + R. Undo: Ctrl + Z. Redo: Ctrl + Y. Spelling and Grammar: F7.',
+        ],
+      },
+      {
+        visualBlock: 'ch4-printing',
+        paragraphs: [
+          'PRINTING A DOCUMENT: You can take a printout of a Word document. To do so, follow these steps.',
+          '1. Click on the Print option of the File tab (Fig. 4.15). 2. Choose whether you want to print all the pages or a selected number of pages. 3. Choose whether you want to print on one side or both sides of the paper. 4. Type the number of copies you want in the Copies box. 5. Click on Print to print the document.',
+        ],
+      },
+      {
+        visualBlock: 'ch4-flashback-lab',
+        paragraphs: [
+          'Flashback: Changing the appearance of the text in a document is called formatting. Each letter, number or symbol used in a text document is called a character. Bold text appears darker than normal text. Italicized text appears slanted. Underlined text has a line below it. There are four options you can use to align text: Align text left, Align text Right, Center and Justify. You can create a bulleted or numbered list in a Word document. You can change the line spacing and the paragraph spacing to format a paragraph.',
+          'BrightPath Activity Zone: A. Write any short story in a Word document. B. Collect information on any five festivals of India and write the title as Festivals of India.',
+          'Lab Activity: MUKESH KEEPS A GOAT — Make the heading bold and underlined, center-align the heading, change the color of the heading to blue, change the color of the text to green, and justify the text.',
+          'Group Discussion: Using the Internet, find out the names of any five famous I.T. personalities. Write 2–3 contributions on each personality using the bullets.',
+          'Teacher’s Notes: Make the kids write a paragraph on The Benefits of Healthy Food. Bring the heading to the center and give it a bold effect. Change the font size of the heading to 18 and color to brown. Center-align the paragraph and make it italic.',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Formatting', meaning: 'Changing the appearance of the text in a document is called formatting.' },
+      { term: 'Character', meaning: 'Each letter, number or symbol used in a text document is called a character.' },
+      { term: 'Font', meaning: 'A character designed in a particular way is called a font.' },
+      { term: 'Line spacing', meaning: 'Line spacing is the vertical space between two adjacent lines of a paragraph.' },
+      { term: 'Paragraph spacing', meaning: 'Paragraph spacing is the vertical space before and after a paragraph.' },
+    ],
+    keyPoints: [
+      'Font, Font Size, Font Color, Bold, Italic & Underline are in the Font group (HOME tab)',
+      'Alignments, Bullets, Numbering & Line/Paragraph Spacing are in the Paragraph group (HOME tab)',
+      'Default alignment = Left margin · Default line spacing = 1.0 · Print = File tab > Print',
+    ],
+    examples: [
+      { title: 'Bold, Italic, Underline', detail: 'Ctrl + B (Bold) · Ctrl + I (Italic) · Ctrl + U (Underline)', visualEmoji: '🔤' },
+      { title: 'Alignment Shortcuts', detail: 'Ctrl + L (Left) · Ctrl + E (Centre) · Ctrl + R (Right)', visualEmoji: '📐' },
+      { title: 'Numbered vs Bulleted', detail: 'Use numbered list when order matters; else use bulleted list.', visualEmoji: '📋' },
+    ],
+    funFact:
+      'Use Clear All Formatting in the Font group of the Home tab to quickly remove any formatting applied to the text!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
