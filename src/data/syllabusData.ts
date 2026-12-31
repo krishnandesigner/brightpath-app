@@ -5902,6 +5902,112 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     funFact:
       'The first search engine was named Archie. Veronica and Jughead are search tools — all three are well-known comic characters!',
   },
+  {
+    id: 'comp-c4-ch6-presentation-software',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 6,
+    kind: 'chapter',
+    title: 'Presentation Software',
+    subtitle: 'Computer · Ch 6 · PowerPoint Window, Slides, Layouts, Views, Slide Show & .pptx',
+    durationMin: 14,
+    xpReward: 60,
+    illustrationEmoji: '📊',
+    storyIntro:
+      'Children, your teacher must have showed you images of animals and plants using a presentation. You enjoy watching such presentations. These presentations display information with the help of pictures, charts, audios, videos and text. A presentation helps the students to easily understand the lesson. To make such presentations, you need a presentation software in your computer. One such software is Microsoft PowerPoint.',
+    narrationText: 'Computer, Chapter 6: Presentation Software.',
+    storyContent: {
+      visualBlock: 'ch6-intro-start',
+      paragraphs: [
+        'Info Box: A Smart Class is one that uses an interactive smartboard and other devices. Students learn through modules that include videos, animations and presentations.',
+        'STARTING MICROSOFT POWERPOINT: Microsoft PowerPoint is a part of the Microsoft Office package. You use it to create a presentation on the computer.',
+        'A student can use a presentation to make projects more interesting (Fig. 6.1). A salesperson can use a presentation to talk about his products (Fig. 6.2). A teacher can use a presentation to teach in her class (Fig. 6.3). Pratibha works in an office. She can use a presentation to talk about her work (Fig. 6.4).',
+        'Info Box: A company called Forethought developed PowerPoint in 1984. Forethought was later bought by another company called Microsoft.',
+        'To start Microsoft PowerPoint 2013, follow these steps (Fig. 6.5). 1. Click on the Start button. 2. Click on All Programs. 3. Click on Microsoft Office. 4. Click on Microsoft PowerPoint 2013. The Microsoft PowerPoint window appears.',
+      ],
+    },
+    extraPages: [
+      {
+        visualBlock: 'ch6-window-components',
+        paragraphs: [
+          'COMPONENTS OF THE POWERPOINT WINDOW: The Microsoft PowerPoint 2013 window (Fig. 6.6) has many components. Some of these are Title bar, Tabs, Ribbon, Dialog box launcher, Slide Navigation pane, Placeholder, Notes, Comments, View buttons, Zoom Control and Scroll bars.',
+          '1. Title bar: Displayed at the top of the PowerPoint window. To the left of the title bar is the Quick Access toolbar. To the right of the title bar, there are five buttons – Minimize, Maximize/Restore Down, and Close. 2. Ribbon: Lies just below the title bar. 3. Dialog Box Launcher: Appears in some groups at the bottom-right corner. 4. Slide Navigation pane: View all the slides in your presentation. 5. Placeholder: A dotted rectangular box on a slide that can hold text, images and so on.',
+          '6. Notes: Add speaker’s notes to the current slide. 7. Comments: Used by reviewers to insert comments. 8. View Buttons: Normal, Slide Sorter, Reading View, Slide Show. 9. Zoom Control: Click and drag the slider. 10. Scroll Bars: Vertical and horizontal.',
+        ],
+      },
+      {
+        visualBlock: 'ch6-create-insert',
+        paragraphs: [
+          'CREATING A PRESENTATION: When you start PowerPoint, it opens a new presentation with the title ‘Presentation1’. The slide pane shows a slide with two placeholders. This slide is known as the Title slide.',
+          'Adding text into a placeholder: Just click inside a placeholder and start typing (Fig. 6.9).',
+          'Adding text anywhere — Inserting a text box: 1. Click on the Text Box option in the Text group of the INSERT tab. 2. Click on the slide. 3. Type your text in the text box. To delete a text box, click on the border of the text box and press the Delete key.',
+          'Inserting a picture on a slide: 1. Click on the Pictures button in the Images group of the INSERT tab. 2. Select a picture from the Pictures library. 3. Click Insert. Or use ONLINE PICTURES to insert pictures from the Internet.',
+        ],
+      },
+      {
+        visualBlock: 'ch6-save-review',
+        paragraphs: [
+          'SAVING A PRESENTATION: 1. Click on the FILE tab. 2. Click on Save. 3. Select Computer and click Browse. 4. Save As dialog box appears. 5. Type a file name in the File name box. 6. Click Save.',
+          'All PowerPoint presentations are saved with the extension .pptx. If you name your presentation as Supercomputer, then PowerPoint will save it as Supercomputer.pptx.',
+          'Let’s Review — State True (T) or False (F). 1. PowerPoint 2013 opens a new presentation with name Presentation1. True. 2. All PowerPoint presentations are saved with the extension .ptx. False. 3. The Slide pane is the main working area. True. 4. You can add text to a slide by just clicking inside a placeholder and start typing. True.',
+        ],
+      },
+      {
+        visualBlock: 'ch6-views-slideshow',
+        paragraphs: [
+          'VIEWING A SLIDE SHOW: A slide show displays a series of slides on the full computer screen. PowerPoint views are found in the Presentation Views group on the VIEW tab and on the bottom-right side of the status bar.',
+          'Normal view: default view. Outline view: quick editing of slide text. Slide Sorter view: thumbnail form. Notes Page view: add notes. Reading view: preview presentation.',
+          'Press the F5 key on the keyboard to start the slide show from the first slide. Click on the Slide Show button on the status bar to start from the current slide. BrightPath Cool Tip: During the slide show, use the Right arrow key for next slide and Left arrow key for previous slide.',
+          'CLOSING A PRESENTATION: 1. Click on the FILE tab. 2. Click on Close. Choose Save, Don’t Save or Cancel.',
+        ],
+      },
+      {
+        visualBlock: 'ch6-open-layouts',
+        paragraphs: [
+          'OPENING A SAVED PRESENTATION: 1. Click on the Open tab. 2. Click on Recent Presentations. 3. Click on the file you wish to open.',
+          'Adding a slide: Click on the New Slide option in the Slides group of the HOME tab (Fig. 6.18).',
+          'Slide layout: Microsoft PowerPoint includes nine built-in slide layouts. Title Slide, Title and Content, Title Only, Blank.',
+          'BrightPath Cool Tip: You can go to the Navigation pane and right click and select new slide to add a slide wherever you want.',
+          'BrightPath Practice Time: Kiara has made a presentation called Penguins. Open it, select the slide, and press Ctrl + M to insert a new slide.',
+        ],
+      },
+      {
+        visualBlock: 'ch6-delete-nav-exit',
+        paragraphs: [
+          'DELETING A SLIDE: 1. Select a slide from the Navigation pane. 2. Right-click and select Delete Slide, or press the Delete key.',
+          'NAVIGATE BETWEEN SLIDES: Press the down arrow key to move to the next slide. Press the up arrow key to move to the previous slide.',
+          'EXITING POWERPOINT: 1. Click FILE tab. 2. Click Close. 3. If not saved, Save / Don’t Save / Cancel dialog appears.',
+        ],
+      },
+      {
+        visualBlock: 'ch6-flashback',
+        paragraphs: [
+          'Flashback: A presentation is a way of displaying information using pictures, charts, music and speech. Microsoft PowerPoint is a software used to create presentations. You can create, save, open and edit a PowerPoint presentation using various tools. You can add text and pictures to a slide in a presentation. All PowerPoint presentations are saved with the extension .pptx. PowerPoint includes nine built-in slide layouts. You can add and delete slides in a presentation.',
+          'BrightPath Activity Zone · Lab Activity A: Create a presentation on Pollution (Steps 1–11: Blank Presentation, Title Slide, Insert Picture, New Slide, Save as Pollution, press F5 to start slide show).',
+          'Lab Activity B: Create a PowerPoint Presentation on The Four Seasons (Slide 1: Winters, Spring, Summer and Autumn; Slide 2: Winter; Slide 3: Spring; Slide 4: Summer; Slide 5: Autumn).',
+          'Group Discussion: Create slides introducing yourself, things you like, things you dislike, and your hobbies. Teacher’s Notes: Explain the importance of creating presentations and situations in which they are used.',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Placeholder', meaning: 'A dotted rectangular box on a slide that can hold text, images and so on.' },
+      { term: 'Slide show', meaning: 'Displays a series of slides on the full computer screen.' },
+      { term: 'Slide layout', meaning: 'An arrangement of all the items that make up a slide in a presentation.' },
+      { term: '.pptx', meaning: 'The file extension used to save all PowerPoint presentations.' },
+    ],
+    keyPoints: [
+      'Default presentation name = Presentation1 · File extension = .pptx',
+      '9 built-in slide layouts · Start slide show from first slide = F5',
+      'Add new slide = Ctrl + M (or Home → Slides → New Slide)',
+    ],
+    examples: [
+      { title: 'Navigate Slides (Editing)', detail: 'Down arrow = Next slide · Up arrow = Previous slide', visualEmoji: '↕️' },
+      { title: 'Navigate Slides (Slide Show)', detail: 'Right arrow = Next slide · Left arrow = Previous slide', visualEmoji: '↔️' },
+      { title: 'Slide Sorter View', detail: 'Displays thumbnails of all slides in a presentation.', visualEmoji: '🗂️' },
+    ],
+    funFact:
+      'A company called Forethought developed PowerPoint in 1984 — it was later bought by Microsoft!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

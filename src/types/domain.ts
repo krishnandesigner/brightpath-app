@@ -111,7 +111,15 @@ export type VisualBlockKey =
   | 'ch5-search-engine'
   | 'ch5-keywords-safety'
   | 'ch5-flashback-lab'
-  | 'ch5-worksheet2';
+  | 'ch5-worksheet2'
+  | 'ch6-intro-start'
+  | 'ch6-window-components'
+  | 'ch6-create-insert'
+  | 'ch6-save-review'
+  | 'ch6-views-slideshow'
+  | 'ch6-open-layouts'
+  | 'ch6-delete-nav-exit'
+  | 'ch6-flashback';
 
 export interface StorySection {
   intro?: string;

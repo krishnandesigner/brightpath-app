@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190">
+  <rect width="640" height="190" rx="20" fill="#EFF6FF"/>
+  <!-- Left Slide -->
+  <rect x="30" y="24" width="276" height="142" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+  <rect x="52" y="44" width="232" height="48" rx="6" fill="#FEF2F2" stroke="#F87171" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="168" y="75" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#991B1B" text-anchor="middle">Supercomputer</text>
+  <rect x="70" y="102" width="196" height="28" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="168" y="120" font-family="Arial, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Jaguar, Nebulae and Roadrunner</text>
+  <text x="168" y="152" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#64748B" text-anchor="middle">Default name: Presentation1</text>
+
+  <!-- Animated Arrow -->
+  <path d="M322,95 H376" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="374,86 390,95 374,104" fill="#16A34A">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.4s" repeatCount="indefinite"/>
+  </polygon>
+  <text x="352" y="78" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803D" text-anchor="middle">Save</text>
+
+  <!-- Saved file card -->
+  <rect x="404" y="24" width="206" height="142" rx="14" fill="#FFFFFF" stroke="#22C55E" stroke-width="2.5"/>
+  <rect x="466" y="42" width="82" height="60" rx="10" fill="#DC2626"/>
+  <text x="507" y="82" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#FFFFFF" text-anchor="middle">P</text>
+  <text x="507" y="128" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">Supercomputer<tspan fill="#DC2626">.pptx</tspan></text>
+  <rect x="436" y="138" width="142" height="18" rx="9" fill="#DCFCE7">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <text x="507" y="151" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#14532D" text-anchor="middle">Extension = .pptx</text>
+</svg>
