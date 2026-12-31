@@ -81,7 +81,7 @@ export const DASHBOARD_TILES: DashboardTile[] = [
     title: 'Puzzle',
     description: 'Play word scramble, memory match & maze games',
     shortTag: 'Brain Games & Fun',
-    artwork: '/images/tile3d-puzzle.png',
+    artwork: '/images/tile3d-puzzle.svg',
     bgColor: '#FFD1A9',
     accentColor: '#5C2600',
     borderColor: '#D96218',

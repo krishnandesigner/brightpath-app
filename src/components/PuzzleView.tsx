@@ -1153,7 +1153,7 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
           </div>
           <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[22px] bg-white/90 p-1.5 shadow-md">
             <img
-              src="/images/tile3d-puzzle.png"
+              src="/images/tile3d-puzzle.svg"
               alt="Puzzle game icon"
               className="h-full w-full object-contain"
             />

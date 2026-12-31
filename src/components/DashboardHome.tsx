@@ -151,7 +151,9 @@ export function DashboardHome({
                     src={tile.artwork}
                     alt=""
                     className={`h-full w-full object-contain select-none ${
-                      tile.artwork.endsWith('.png') ? 'scale-105' : 'scale-115 tile-3d-icon'
+                      tile.artwork.endsWith('.png') || tile.artwork.endsWith('.svg')
+                        ? 'scale-105'
+                        : 'scale-115 tile-3d-icon'
                     }`}
                   />
                 </div>
