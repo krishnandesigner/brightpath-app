@@ -961,6 +961,16 @@ export function LearnView({
                   const speaker = isDialogue ? speakerCandidate : null;
                   const dialogueText = isDialogue ? para.slice(colonIdx + 2) : null;
 
+                  const headingMatch = !isDialogue
+                    ? para.match(/^([A-Z0-9][A-Za-z0-9\s()’'&/–—-]{1,56}):(?:\s+(.*))?$/)
+                    : null;
+                  const headingLabel =
+                    headingMatch && !headingMatch[1].includes('. ')
+                      ? headingMatch[1]
+                      : null;
+                  const headingBody = headingLabel ? (headingMatch?.[2] ?? '') : '';
+                  const isSectionHeading = Boolean(headingLabel);
+
                   return (
                     <div key={idx}>
                       {isDialogue && speaker && dialogueText ? (
@@ -970,6 +980,13 @@ export function LearnView({
                           </span>{' '}
                           <span>{dialogueText}</span>
                         </div>
+                      ) : isSectionHeading && headingLabel ? (
+                        <p>
+                          <span className="font-display font-extrabold text-[#2E7D4F]">
+                            {headingLabel}:
+                          </span>
+                          {headingBody ? ` ${headingBody}` : ''}
+                        </p>
                       ) : (
                         <p>{para}</p>
                       )}
