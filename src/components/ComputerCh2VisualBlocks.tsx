@@ -701,9 +701,9 @@ export function ComputerCh2VisualBlock({
           Follow these steps to change the time zone of your computer.
         </p>
         <img
-          src="/images/comp2-timezone.svg"
-          alt="Animated 5-step process to change the time zone: Clock, Change settings, Change time zone, UTC+05:30 drop-down, OK"
-          className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#C9F0DA]"
+          src="/images/comp2-timezone.svg?v=2"
+          alt="Animated monitor showing mouse clicking bottom-right Clock, Change date and time settings, Change time zone, UTC+05:30 drop-down, and OK"
+          className="mt-3 h-auto w-full rounded-2xl bg-white shadow-sm ring-1 ring-[#C9F0DA]"
         />
         <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
           {labBSteps.map((step, i) => (
