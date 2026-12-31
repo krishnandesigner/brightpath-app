@@ -179,42 +179,69 @@ export function AuthScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F9FC] px-5 py-8 pt-safe sm:py-12">
-      <div className="mx-auto w-full max-w-md animate-fade-up">
-        {onCancel && mode !== 'setup' && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#374151] shadow-sm hover:bg-[#EDF3F8]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back
-          </button>
-        )}
+    <div className="min-h-screen bg-[#F4F0FF] pb-10">
+      {/* Vibrant Purple Hero Header matching DashboardHome */}
+      <div className="bp-hero-gradient relative overflow-hidden rounded-b-[38px] px-5 pt-8 pb-16 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] pt-safe sm:px-6">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-8 h-40 w-40 rounded-full bg-white/10"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-4 -left-10 h-28 w-28 rounded-full bg-white/10"
+        />
 
-        <div className="rounded-[28px] border border-[#E6EDF5] bg-white p-6 shadow-[0_12px_36px_rgba(31,41,55,0.06)]">
-          {/* Brand Header */}
-          <div className="text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E9F3FA] text-3xl">
+        <div className="relative mx-auto w-full max-w-md">
+          {onCancel && mode !== 'setup' && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3.5 py-2 text-xs font-extrabold text-white backdrop-blur-sm transition hover:bg-white/30"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back
+            </button>
+          )}
+
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide text-white backdrop-blur-sm">
+                <Sparkles className="h-3 w-3 text-[#FFE45E]" />
+                {APP_CONFIG.curriculum} · Classes 1–5
+              </span>
+              <h1 className="mt-2 font-display text-[28px] font-black leading-tight tracking-wide text-white sm:text-[32px]">
+                BRIGHT<span className="text-[#FFE45E]">PATH</span>
+              </h1>
+              <p className="mt-1 text-[13px] font-semibold text-white/90">
+                {mode === 'setup'
+                  ? 'Set your password to activate your account'
+                  : mode === 'register'
+                    ? 'Request a new BrightPath account'
+                    : 'Welcome back! Sign in to keep learning.'}
+              </p>
+            </div>
+
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[24px] shadow-[0_10px_22px_rgba(38,21,115,0.3)] ring-2 ring-white/30 sm:h-24 sm:w-24 animate-float-gentle">
               {mode === 'setup' ? (
-                <KeyRound className="h-7 w-7 text-[#3B7FA6]" />
+                <div className="flex h-full w-full items-center justify-center bg-white/20 backdrop-blur-sm">
+                  <KeyRound className="h-9 w-9 text-[#FFE45E]" />
+                </div>
               ) : (
-                avatarEmoji
+                <img
+                  src="/images/mascot-star-reader.jpg"
+                  alt="BrightPath star mascot reading"
+                  className="h-full w-full object-cover"
+                />
               )}
             </div>
-            <h1 className="mt-3 font-display text-2xl font-extrabold text-[#1F2937]">
-              {APP_CONFIG.appName}
-            </h1>
-            <p className="mt-0.5 text-xs font-medium text-[#6B7280]">
-              {mode === 'setup'
-                ? 'Set your password to activate your account'
-                : mode === 'register'
-                  ? 'Request a new BrightPath account'
-                  : 'Sign in to your BrightPath account'}
-            </p>
           </div>
+        </div>
+      </div>
 
+      {/* Overlapping Playful White Card */}
+      <div className="relative z-10 mx-auto -mt-10 w-full max-w-md px-4 sm:px-0 animate-fade-up">
+        <div className="rounded-[30px] border-2 border-[#EAE4FF] bg-white p-6 shadow-[0_14px_38px_rgba(92,66,214,0.14)]">
           {mode !== 'setup' && (
-            <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F3F6F9] p-1">
+            <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F4F0FF] p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -223,8 +250,8 @@ export function AuthScreen({
                 }}
                 className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
                   mode === 'login'
-                    ? 'bg-white text-[#1F2937] shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#374151]'
+                    ? 'bg-white text-[#5D3FE0] shadow-sm'
+                    : 'text-[#6E7391] hover:text-[#1F2242]'
                 }`}
               >
                 <LogIn className="h-3.5 w-3.5" /> Sign In
@@ -239,10 +266,10 @@ export function AuthScreen({
                 }}
                 className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
                   mode === 'register'
-                    ? 'bg-white text-[#1F2937] shadow-sm'
+                    ? 'bg-white text-[#5D3FE0] shadow-sm'
                     : !publicRegEnabled && settingsLoaded
-                      ? 'cursor-not-allowed text-[#A0ABB9]'
-                      : 'text-[#6B7280] hover:text-[#374151]'
+                      ? 'cursor-not-allowed text-[#A0A4BD]'
+                      : 'text-[#6E7391] hover:text-[#1F2242]'
                 }`}
               >
                 {!publicRegEnabled && settingsLoaded ? (
@@ -256,8 +283,8 @@ export function AuthScreen({
           )}
 
           {settingsLoaded && !publicRegEnabled && mode === 'login' && (
-            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[#DCE7F2] bg-[#F4F9FD] p-3 text-[11.5px] leading-relaxed text-[#385E78]">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#3B7FA6]" />
+            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[#DDD4FF] bg-[#F7F4FF] p-3 text-[11.5px] leading-relaxed text-[#4C3A8F]">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#7C5CFC]" />
               <p>
                 <strong>Admin-managed accounts:</strong> Public registration is currently
                 disabled. Ask your BrightPath Admin to create your account and share your
@@ -277,7 +304,7 @@ export function AuthScreen({
             {mode === 'setup' && (
               <>
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     New Password
                   </label>
                   <input
@@ -286,11 +313,11 @@ export function AuthScreen({
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="At least 6 characters"
                     autoComplete="new-password"
-                    className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                    className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     Confirm Password
                   </label>
                   <input
@@ -299,7 +326,7 @@ export function AuthScreen({
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
                     autoComplete="new-password"
-                    className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                    className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                   />
                 </div>
               </>
@@ -307,12 +334,12 @@ export function AuthScreen({
 
             {mode === 'register' && (
               <>
-                <div className="rounded-xl border border-[#F3D9A4] bg-[#FEF9E6] px-3 py-2 text-[11px] font-semibold text-[#7A5B14]">
+                <div className="rounded-2xl border border-[#F5D97E] bg-[#FFFBEB] px-3 py-2 text-[11px] font-semibold text-[#854D0E]">
                   Self-registered accounts stay <strong>Pending Approval</strong> until an
                   Admin reviews and activates them.
                 </div>
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     Full Name
                   </label>
                   <input
@@ -321,7 +348,7 @@ export function AuthScreen({
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Enter full name"
                     autoComplete="name"
-                    className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                    className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                   />
                 </div>
 
@@ -329,10 +356,10 @@ export function AuthScreen({
                   <button
                     type="button"
                     onClick={() => setRequestedRole('student')}
-                    className={`rounded-xl py-2 text-xs font-extrabold transition ${
+                    className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
                       requestedRole === 'student'
-                        ? 'bg-[#3B7FA6] text-white'
-                        : 'bg-[#F5F7FA] text-[#4B5563]'
+                        ? 'bg-[#7C5CFC] text-white shadow-sm'
+                        : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
                     }`}
                   >
                     Student
@@ -340,10 +367,10 @@ export function AuthScreen({
                   <button
                     type="button"
                     onClick={() => setRequestedRole('parent')}
-                    className={`rounded-xl py-2 text-xs font-extrabold transition ${
+                    className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
                       requestedRole === 'parent'
-                        ? 'bg-[#3B7FA6] text-white'
-                        : 'bg-[#F5F7FA] text-[#4B5563]'
+                        ? 'bg-[#7C5CFC] text-white shadow-sm'
+                        : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
                     }`}
                   >
                     Parent
@@ -351,7 +378,7 @@ export function AuthScreen({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     Pick Avatar
                   </label>
                   <div className="mt-1.5 grid grid-cols-6 gap-2">
@@ -362,8 +389,8 @@ export function AuthScreen({
                         onClick={() => setAvatarEmoji(em)}
                         className={`flex h-10 items-center justify-center rounded-xl text-xl transition ${
                           avatarEmoji === em
-                            ? 'bg-[#E9F3FA] ring-2 ring-[#3B7FA6]'
-                            : 'bg-[#F5F7FA] hover:bg-[#E8EEF5]'
+                            ? 'bg-[#EDE6FF] ring-2 ring-[#7C5CFC] scale-105'
+                            : 'bg-[#F4F0FF] hover:bg-[#EAE4FF]'
                         }`}
                       >
                         {em}
@@ -374,7 +401,7 @@ export function AuthScreen({
 
                 {requestedRole === 'student' && (
                   <div>
-                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                       Class
                     </label>
                     <div className="mt-1.5 flex gap-1.5">
@@ -385,8 +412,8 @@ export function AuthScreen({
                           onClick={() => setClassLevel(lvl)}
                           className={`flex-1 rounded-xl py-2 text-xs font-extrabold transition ${
                             classLevel === lvl
-                              ? 'bg-[#3B7FA6] text-white shadow-sm'
-                              : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E8EEF5]'
+                              ? 'bg-[#7C5CFC] text-white shadow-sm'
+                              : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
                           }`}
                         >
                           C{lvl}
@@ -404,7 +431,7 @@ export function AuthScreen({
                   <div>
                     <label
                       htmlFor="login-role-select"
-                      className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]"
+                      className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]"
                     >
                       Role
                     </label>
@@ -419,7 +446,7 @@ export function AuthScreen({
                         }
                         setError(null);
                       }}
-                      className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                      className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                     >
                       <option value="admin">Admin</option>
                       <option value="student">Student</option>
@@ -430,7 +457,7 @@ export function AuthScreen({
                 )}
 
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     Email
                   </label>
                   <input
@@ -439,7 +466,7 @@ export function AuthScreen({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
                     autoComplete="email"
-                    className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                    className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                   />
                 </div>
 
@@ -447,7 +474,7 @@ export function AuthScreen({
                   <div>
                     <label
                       htmlFor="login-class-select"
-                      className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]"
+                      className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]"
                     >
                       Class {loginRole === 'student' ? '*' : ''}
                     </label>
@@ -460,7 +487,7 @@ export function AuthScreen({
                           e.target.value ? (Number(e.target.value) as ClassLevel) : ''
                         )
                       }
-                      className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                      className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                     >
                       <option value="">Select class...</option>
                       {APP_CONFIG.supportedClasses.map((lvl) => (
@@ -473,7 +500,7 @@ export function AuthScreen({
                 )}
 
                 <div>
-                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     Password
                   </label>
                   <input
@@ -486,14 +513,14 @@ export function AuthScreen({
                     autoComplete={
                       mode === 'register' ? 'new-password' : 'current-password'
                     }
-                    className="mt-1 w-full rounded-xl border border-[#DCE3EC] bg-[#FAFBFD] px-3.5 py-2.5 text-sm font-semibold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
+                    className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                   />
                 </div>
               </>
             )}
 
             {error && (
-              <p className="rounded-xl bg-[#FEF2F2] px-3 py-2 text-xs font-bold text-[#D44F47]">
+              <p className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-bold text-[#DC2626]">
                 {error}
               </p>
             )}
@@ -501,14 +528,14 @@ export function AuthScreen({
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#3B7FA6] py-3 font-display text-sm font-extrabold text-white shadow-sm transition hover:bg-[#316B8C] disabled:opacity-60"
+              className="bp-hero-gradient flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-display text-sm font-extrabold text-white shadow-[0_10px_22px_rgba(103,75,232,0.3)] transition hover:brightness-105 active:scale-[0.98] disabled:opacity-60"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : mode === 'setup' ? (
                 <KeyRound className="h-4 w-4" />
               ) : (
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 text-[#FFE45E]" />
               )}
               {mode === 'setup'
                 ? 'Save Password & Enter'
@@ -525,13 +552,17 @@ export function AuthScreen({
                   setMode('login');
                   setError(null);
                 }}
-                className="w-full py-1.5 text-xs font-bold text-[#6B7280] hover:text-[#1F2937]"
+                className="w-full py-1.5 text-xs font-bold text-[#6E7391] hover:text-[#1F2242]"
               >
                 Back to Sign In
               </button>
             )}
           </form>
         </div>
+
+        <p className="mt-5 text-center text-[11px] font-bold tracking-wide text-[#8A8EAF]">
+          {APP_CONFIG.schoolName} · {APP_CONFIG.tagline}
+        </p>
       </div>
     </div>
   );

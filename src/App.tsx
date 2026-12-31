@@ -435,8 +435,11 @@ export function App() {
 
   if (!authReady) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F5F9FC]">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#3B7FA6] border-t-transparent" />
+      <div className="bp-hero-gradient flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-white">
+        <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#FFE45E] border-t-transparent" />
+        <p className="font-display text-sm font-extrabold tracking-wide text-white/90">
+          Opening BrightPath...
+        </p>
       </div>
     );
   }
