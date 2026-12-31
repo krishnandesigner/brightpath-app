@@ -950,7 +950,87 @@ export function LearnView({
               </div>
             )}
 
-            {activeStoryPage.paragraphs.length > 0 && (
+            {activeStoryPage.timeline && activeStoryPage.timeline.length > 0 ? (
+              <div className="mt-4">
+                <div className="mb-4 rounded-2xl bp-hero-gradient px-4 py-3 text-center text-white shadow-[0_8px_20px_rgba(103,75,232,0.25)]">
+                  <p className="font-display text-base font-extrabold">
+                    🕰️ Timeline of Storage Devices
+                  </p>
+                  <p className="mt-0.5 text-[11.5px] font-semibold text-white/90">
+                    Follow the rainbow path from 1920s to Today — spot Who, Size &amp; Key Fact!
+                  </p>
+                </div>
+
+                <div className="relative pl-4 sm:pl-5">
+                  {/* Glowing vertical rainbow spine */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-3 bottom-3 left-[7px] w-1.5 rounded-full bg-[linear-gradient(180deg,#9C94F5_0%,#2B7FFF_22%,#249456_42%,#F5B400_62%,#F97A2B_82%,#6F52F5_100%)]"
+                  />
+
+                  <div className="space-y-3.5">
+                    {activeStoryPage.timeline.map((item, idx) => (
+                      <div key={`${item.year}-${item.device}`} className="relative flex items-start gap-3">
+                        {/* Timeline dot */}
+                        <span
+                          aria-hidden="true"
+                          style={{ backgroundColor: item.accentColor }}
+                          className="absolute top-5 -left-[14px] h-4 w-4 rounded-full ring-4 ring-white shadow-sm sm:-left-[18px]"
+                        />
+
+                        {/* Colorful memory card */}
+                        <div
+                          style={{
+                            backgroundColor: item.bgColor,
+                            animationDelay: `${idx * 40}ms`,
+                          }}
+                          className="flex w-full flex-col gap-3 rounded-[24px] p-3.5 shadow-[0_6px_18px_rgba(31,34,66,0.08)] sm:flex-row sm:items-center sm:gap-4 sm:p-4 animate-fade-up"
+                        >
+                          {item.imageUrl && (
+                            <div className="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm sm:h-20 sm:w-24">
+                              <img
+                                src={item.imageUrl}
+                                alt={item.device}
+                                className="h-full w-full rounded-xl object-contain"
+                              />
+                            </div>
+                          )}
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                style={{ backgroundColor: item.accentColor }}
+                                className="rounded-full px-2.5 py-0.5 font-display text-[11px] font-extrabold text-white shadow-sm"
+                              >
+                                {item.year}
+                              </span>
+                              {item.capacity && (
+                                <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#1F2242] shadow-sm">
+                                  📦 {item.capacity}
+                                </span>
+                              )}
+                            </div>
+
+                            <h3 className="mt-1.5 font-display text-[16px] font-extrabold leading-tight text-[#1F2242]">
+                              {item.device}
+                            </h3>
+
+                            <p className="mt-1 inline-flex flex-wrap items-center gap-1 rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-bold text-[#374151]">
+                              <span>👤</span>
+                              {item.inventor}
+                            </p>
+
+                            <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-[#2D3748]">
+                              {item.detail}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : activeStoryPage.paragraphs.length > 0 && (
               <div className="mt-5 space-y-3.5 text-[15.5px] leading-[1.75] text-[#2D3748]">
                 {activeStoryPage.paragraphs.map((para, idx) => {
                   const colonIdx = para.indexOf(': “');

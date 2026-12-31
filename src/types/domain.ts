@@ -60,11 +60,24 @@ export interface StoryPanel {
   paragraphs: string[];
 }
 
+export interface TimelineEntry {
+  year: string;
+  device: string;
+  inventor: string;
+  capacity?: string;
+  detail: string;
+  imageUrl?: string;
+  bgColor: string;
+  accentColor: string;
+}
+
 export interface StorySection {
   intro?: string;
   imageUrl?: string;
   imageAlt?: string;
   paragraphs: string[];
+  /** Optional visual vertical timeline cards (e.g. history of storage devices) */
+  timeline?: TimelineEntry[];
   /** Optional multi-panel storybook layout (text-free image paired with its readable text) */
   panels?: StoryPanel[];
   /** Optional read-aloud transcript used by Listen to This Page for comic pages (not displayed) */
