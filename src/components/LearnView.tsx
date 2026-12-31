@@ -1015,10 +1015,16 @@ export function LearnView({
                               {item.device}
                             </h3>
 
-                            <p className="mt-1 inline-flex flex-wrap items-center gap-1 rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-bold text-[#374151]">
-                              <span>👤</span>
+                            <span
+                              style={{
+                                backgroundColor: `${item.accentColor}20`,
+                                color: item.accentColor,
+                                borderColor: `${item.accentColor}45`,
+                              }}
+                              className="mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold"
+                            >
                               {item.inventor}
-                            </p>
+                            </span>
 
                             <p className="mt-1.5 text-[12.5px] font-medium leading-snug text-[#2D3748]">
                               {item.detail}
