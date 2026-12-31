@@ -25,9 +25,9 @@ export function BottomNav({ active, userName, userAvatar, onSelect }: BottomNavP
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed right-0 bottom-0 left-0 z-30 px-3 pb-safe pointer-events-none"
+      className="fixed right-0 bottom-0 left-0 z-30 w-full border-t border-[#ECE6FF] bg-white/98 pb-safe backdrop-blur-md shadow-[0_-6px_26px_rgba(92,66,214,0.1)]"
     >
-      <div className="pointer-events-auto mx-auto mb-2.5 flex max-w-md items-center justify-between gap-1 rounded-[28px] border border-[#EAE4FF] bg-white/95 p-2 shadow-[0_12px_34px_rgba(92,66,214,0.18)] backdrop-blur-md">
+      <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-2 px-4 py-2.5">
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const isActive = normalizedActive === id;
           const isProfile = id === 'progress';
@@ -40,10 +40,10 @@ export function BottomNav({ active, userName, userAvatar, onSelect }: BottomNavP
               onClick={() => onSelect(id)}
               aria-current={isActive ? 'page' : undefined}
               aria-label={isProfile && userName ? `${userName} Profile` : label}
-              className={`flex items-center justify-center gap-2 rounded-[22px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus:outline-none ${
+              className={`flex items-center justify-center gap-2 rounded-[20px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus:outline-none ${
                 isActive
-                  ? 'bp-hero-gradient flex-1 px-4 py-3 text-white shadow-[0_6px_18px_rgba(111,82,245,0.38)]'
-                  : 'h-12 w-12 shrink-0 text-[#6F7394] hover:bg-[#F3EEFF] hover:text-[#6F52F5]'
+                  ? 'bp-hero-gradient flex-1 px-4 py-3 text-white shadow-[0_6px_18px_rgba(111,82,245,0.35)]'
+                  : 'h-12 w-14 shrink-0 text-[#6F7394] hover:bg-[#F3EEFF] hover:text-[#6F52F5]'
               }`}
             >
               {isProfile && userAvatar ? (
@@ -55,7 +55,7 @@ export function BottomNav({ active, userName, userAvatar, onSelect }: BottomNavP
                 />
               )}
               {isActive && (
-                <span className="max-w-[84px] truncate font-display text-[13px] font-extrabold leading-none">
+                <span className="max-w-[96px] truncate font-display text-[13px] font-extrabold leading-none">
                   {displayLabel}
                 </span>
               )}
