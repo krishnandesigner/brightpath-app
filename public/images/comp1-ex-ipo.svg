@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140">
+  <defs>
+    <linearGradient id="ipoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EEFF"/>
+      <stop offset="50%" stop-color="#EBF5FF"/>
+      <stop offset="100%" stop-color="#E9F9F0"/>
+    </linearGradient>
+    <linearGradient id="lapScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C5CFC"/>
+      <stop offset="100%" stop-color="#2B7FFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="140" rx="22" fill="url(#ipoBg)"/>
+
+  <!-- Left: Raw data chips -->
+  <g>
+    <rect x="24" y="34" width="60" height="22" rx="7" fill="#FFFFFF" stroke="#9C94F5" stroke-width="2.5"/>
+    <circle cx="38" cy="45" r="4.5" fill="#F97A2B"/>
+    <rect x="48" y="42" width="26" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="34" y="64" width="54" height="22" rx="7" fill="#FFFFFF" stroke="#9C94F5" stroke-width="2.5"/>
+    <circle cx="48" cy="75" r="4.5" fill="#2B7FFF"/>
+    <rect x="58" y="72" width="20" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="26" y="94" width="58" height="22" rx="7" fill="#FFFFFF" stroke="#9C94F5" stroke-width="2.5"/>
+    <circle cx="40" cy="105" r="4.5" fill="#E85B7B"/>
+    <rect x="50" y="102" width="24" height="6" rx="3" fill="#CBD5E1"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.2s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Flowing data dots: Left -> Laptop -->
+  <path d="M98 70 H148" stroke="#9C94F5" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <circle cy="70" r="6" fill="#F97A2B">
+    <animate attributeName="cx" values="98;148" dur="1.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cy="70" r="6" fill="#6F52F5">
+    <animate attributeName="cx" values="98;148" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.4s" begin="0.7s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Center: Cute Laptop Processing -->
+  <g transform="translate(154,28)">
+    <rect x="8" y="4" width="96" height="64" rx="10" fill="#2A2F45"/>
+    <rect x="15" y="11" width="82" height="50" rx="6" fill="url(#lapScreen)"/>
+    <!-- Spinning gear inside laptop screen -->
+    <g transform="translate(56,36)">
+      <g fill="#FFE17D">
+        <circle r="11"/>
+        <rect x="-3" y="-17" width="6" height="34" rx="2"/>
+        <rect x="-17" y="-3" width="34" height="6" rx="2"/>
+        <rect x="-3" y="-17" width="6" height="34" rx="2" transform="rotate(45)"/>
+        <rect x="-3" y="-17" width="6" height="34" rx="2" transform="rotate(-45)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite"/>
+      </g>
+      <circle r="5" fill="#5D3FE0"/>
+    </g>
+    <!-- Laptop base -->
+    <path d="M0 70 H112 L106 82 C105 84 102 86 98 86 H14 C10 86 7 84 6 82 Z" fill="#4C5574"/>
+    <rect x="44" y="73" width="24" height="4" rx="2" fill="#94A3B8"/>
+  </g>
+
+  <!-- Flowing output dots: Laptop -> Right -->
+  <path d="M272 70 H322" stroke="#249456" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <circle cy="70" r="6" fill="#249456">
+    <animate attributeName="cx" values="272;322" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.4s" begin="0.35s" repeatCount="indefinite"/>
+  </circle>
+  <circle cy="70" r="6" fill="#FFCA28">
+    <animate attributeName="cx" values="272;322" dur="1.4s" begin="1.05s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.4s" begin="1.05s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Right: Organized Information Card -->
+  <g transform="translate(328,24)">
+    <g>
+      <rect width="70" height="92" rx="12" fill="#FFFFFF" stroke="#249456" stroke-width="3"/>
+      <rect x="10" y="14" width="50" height="10" rx="5" fill="#249456"/>
+      <rect x="10" y="34" width="44" height="7" rx="3.5" fill="#94DCAA"/>
+      <rect x="10" y="48" width="38" height="7" rx="3.5" fill="#9BD3F3"/>
+      <rect x="10" y="62" width="48" height="7" rx="3.5" fill="#FFE17D"/>
+      <circle cx="58" cy="80" r="9" fill="#249456"/>
+      <path d="M54 80 L57 83 L63 77" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>

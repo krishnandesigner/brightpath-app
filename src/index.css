@@ -247,13 +247,100 @@
   animation: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes bp-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bp-ladder-wave {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: brightness(1.08);
+  }
+}
+
+@keyframes bp-pulse-pill {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 6px rgba(31, 34, 66, 0.14);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 4px 12px rgba(93, 63, 224, 0.28);
+  }
+}
+
+@keyframes bp-arrow-nudge {
+  0%, 100% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes bp-packet-move {
+  0% {
+    left: 6%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    left: 48%;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 90%;
+    opacity: 0;
+  }
+}
+
+.bp-anim-bob {
+  animation: bp-bob 2.8s ease-in-out infinite;
+}
+
+.bp-anim-ladder {
+  animation: bp-ladder-wave 2.6s ease-in-out infinite;
+}
+
+.bp-anim-pulse-pill {
+  animation: bp-pulse-pill 2.4s ease-in-out infinite;
+}
+
+.bp-anim-arrow {
+  display: inline-block;
+  animation: bp-arrow-nudge 1.3s ease-in-out infinite;
+}
+
+.bp-anim-packet {
+  animation: bp-packet-move 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-gentle,
   .animate-fade-up,
   .animate-pop-in,
   .animate-dot-bounce,
   .animate-flame,
-  .animate-shimmer-bar {
+  .animate-shimmer-bar,
+  .bp-anim-bob,
+  .bp-anim-ladder,
+  .bp-anim-pulse-pill,
+  .bp-anim-arrow,
+  .bp-anim-packet {
     animation: none !important;
   }
 }

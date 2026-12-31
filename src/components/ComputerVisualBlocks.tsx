@@ -63,24 +63,28 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             information.
           </p>
 
-          <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:items-stretch">
+          {/* Animated IPO Flow illustration */}
+          <img
+            src="/images/comp1-ex-ipo.svg"
+            alt="Data flows into the computer and comes out as organized information"
+            className="mt-3.5 h-auto w-full rounded-2xl bg-white shadow-sm ring-1 ring-[#E4DCFF]"
+          />
+
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:items-stretch">
             <div className="rounded-2xl bg-white p-3 text-center shadow-sm ring-1 ring-[#DFD8FF]">
-              <span className="text-2xl" aria-hidden="true">📥</span>
-              <p className="mt-1 font-display text-sm font-extrabold text-[#5D3FE0]">Data</p>
+              <p className="font-display text-sm font-extrabold text-[#5D3FE0]">Data</p>
               <p className="text-[11px] font-semibold text-[#5A607F]">
                 The input you give to a computer
               </p>
             </div>
             <div className="rounded-2xl bg-[#6F52F5] p-3 text-center text-white shadow-md">
-              <span className="text-2xl" aria-hidden="true">💻</span>
-              <p className="mt-1 font-display text-sm font-extrabold">Computer</p>
+              <p className="font-display text-sm font-extrabold">Computer</p>
               <p className="text-[11px] font-semibold text-white/90">
                 Works on the input data and gives output
               </p>
             </div>
             <div className="rounded-2xl bg-white p-3 text-center shadow-sm ring-1 ring-[#B5E8C8]">
-              <span className="text-2xl" aria-hidden="true">📤</span>
-              <p className="mt-1 font-display text-sm font-extrabold text-[#1E824C]">
+              <p className="font-display text-sm font-extrabold text-[#1E824C]">
                 Information
               </p>
               <p className="text-[11px] font-semibold text-[#5A607F]">
@@ -153,7 +157,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                   <img
                     src="/images/comp1-vec-rom.jpg"
                     alt="Read-Only Memory (ROM)"
-                    className="mx-auto h-14 w-14 rounded-lg object-cover"
+                    className="bp-anim-bob mx-auto h-14 w-14 rounded-lg object-cover"
                   />
                   <p className="mt-1.5 font-display text-[11px] font-extrabold leading-tight text-[#1E7A45]">
                     Read-Only Memory (ROM)
@@ -265,7 +269,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           <img
             src="/images/comp1-vec-rom.jpg"
             alt="Read-Only Memory (ROM)"
-            className="h-36 w-full shrink-0 rounded-2xl object-cover shadow-xs sm:h-32 sm:w-40"
+            className="bp-anim-bob h-36 w-full shrink-0 rounded-2xl object-cover shadow-xs sm:h-32 sm:w-40"
           />
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-sm font-extrabold text-[#125429]">
@@ -441,16 +445,24 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             between the CPU and the main memory. It can be accessed very quickly due to its high
             speed.
           </p>
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
-            <span className="rounded-xl bg-white px-3.5 py-2 text-[#1F2242] shadow-xs">CPU</span>
-            <span className="text-[#6F52F5]">↔</span>
-            <span className="rounded-xl bg-[#6F52F5] px-3.5 py-2 text-white shadow-sm">
-              Cache Memory
-            </span>
-            <span className="text-[#6F52F5]">↔</span>
-            <span className="rounded-xl bg-white px-3.5 py-2 text-[#1F2242] shadow-xs">
-              Main Memory
-            </span>
+          <div className="relative mt-3 overflow-hidden rounded-2xl bg-white/70 px-3 py-3">
+            <div
+              aria-hidden="true"
+              className="bp-anim-packet pointer-events-none absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#6F52F5] shadow-[0_0_10px_#6F52F5]"
+            />
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+              <span className="rounded-xl bg-white px-3.5 py-2 text-[#1F2242] shadow-xs ring-1 ring-[#E2DCFF]">
+                CPU
+              </span>
+              <span className="bp-anim-arrow text-[#6F52F5]">↔</span>
+              <span className="bp-anim-pulse-pill rounded-xl bg-[#6F52F5] px-3.5 py-2 text-white shadow-sm">
+                Cache Memory
+              </span>
+              <span className="bp-anim-arrow text-[#6F52F5]">↔</span>
+              <span className="rounded-xl bg-white px-3.5 py-2 text-[#1F2242] shadow-xs ring-1 ring-[#E2DCFF]">
+                Main Memory
+              </span>
+            </div>
           </div>
         </section>
       </div>
@@ -493,11 +505,15 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             Table 1.2 Relationship between different units of computer memory
           </p>
           <div className="space-y-2">
-            {units.map((u) => (
+            {units.map((u, idx) => (
               <div key={u.label} className="flex items-center gap-2">
                 <div
-                  style={{ width: u.width, backgroundColor: u.color }}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-full px-3.5 py-2 text-white shadow-xs"
+                  style={{
+                    width: u.width,
+                    backgroundColor: u.color,
+                    animationDelay: `${idx * 0.28}s`,
+                  }}
+                  className="bp-anim-ladder flex flex-wrap items-center justify-between gap-2 rounded-full px-3.5 py-2 text-white shadow-xs"
                 >
                   <span className="font-display text-xs font-extrabold">{u.label}</span>
                   <span className="rounded-full bg-white/25 px-2 py-0.5 text-[10.5px] font-extrabold">
@@ -675,7 +691,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                 <img
                   src={item.img}
                   alt={item.name}
-                  className="h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1 shadow-xs"
+                  className={`${item.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1 shadow-xs`}
                 />
                 <div className="min-w-0">
                   <p
@@ -686,7 +702,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                   </p>
                   <span
                     style={{ backgroundColor: item.accent }}
-                    className="mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold text-white"
+                    className="bp-anim-pulse-pill mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold text-white"
                   >
                     {item.size}
                   </span>
@@ -792,7 +808,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           <img
             src={d.img}
             alt={d.name}
-            className="h-28 w-28 shrink-0 self-center rounded-2xl bg-white object-contain p-1.5 shadow-xs sm:h-24 sm:w-24"
+            className={`${d.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-28 w-28 shrink-0 self-center rounded-2xl bg-white object-contain p-1.5 shadow-xs sm:h-24 sm:w-24`}
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
@@ -804,7 +820,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
               </p>
               <span
                 style={{ backgroundColor: d.accent }}
-                className="rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold text-white"
+                className="bp-anim-pulse-pill rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold text-white"
               >
                 {d.size}
               </span>
