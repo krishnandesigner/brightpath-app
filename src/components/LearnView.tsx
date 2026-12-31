@@ -1016,12 +1016,8 @@ export function LearnView({
                             </h3>
 
                             <span
-                              style={{
-                                backgroundColor: `${item.accentColor}20`,
-                                color: item.accentColor,
-                                borderColor: `${item.accentColor}45`,
-                              }}
-                              className="mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold"
+                              style={{ backgroundColor: item.accentColor }}
+                              className="mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-sm"
                             >
                               {item.inventor}
                             </span>
