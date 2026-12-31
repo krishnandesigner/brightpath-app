@@ -5798,7 +5798,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     storyContent: {
       visualBlock: 'ch5-internet-basics',
       paragraphs: [
-        'Hello kids! The Internet is a fascinating creation! It is a network or connection of many computers all over the world. You can do so many things on the Internet like search for information for a project, send letters, order books, and learn music! In this chapter, you will learn more about the Internet, the basic requirements for an Internet connection, different parts of a browser window and what a search engine is.',
         'THE INTERNET: While traveling on the road, you must have seen a lot of highways and flyovers criss-crossing each other at the same place. These are called a ‘network’ of roads. They connect one place to other. In the same way, when computers are connected they form a network.',
         'The Internet is a global network of computers (Fig. 5.2). It links millions of people, businesses, government offices and educational institutions. The word ‘Internet’ stands for Interconnected network. Internet enables all the connected computers to share information and services.',
         'BASIC REQUIREMENTS FOR AN INTERNET CONNECTION: To connect to the Internet, you need a computer system with an Internet Service Provider (ISP), a modem, a phone line and a web browser (Fig. 5.3).',

@@ -19,16 +19,6 @@ export function ComputerCh5VisualBlock({ kind }: ComputerCh5VisualBlockProps) {
     ];
     return (
       <div className="mt-4 space-y-4">
-        <section className="rounded-[26px] border-[3px] border-[#FDBA74] bg-gradient-to-br from-[#FFF7ED] via-white to-[#FEF3C7] p-4 shadow-sm">
-          <p className="text-[15px] leading-[1.7] text-[#2D3748]">
-            Hello kids! The Internet is a fascinating creation! It is a network or connection of
-            many computers all over the world. You can do so many things on the Internet like
-            search for information for a project, send letters, order books, and learn music! In
-            this chapter, you will learn more about the Internet, the basic requirements for an
-            Internet connection, different parts of a browser window and what a search engine is.
-          </p>
-        </section>
-
         <section className="rounded-[26px] border-[3px] border-[#86EFAC] bg-[#F0FDF4] p-4 shadow-sm">
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#166534]">
             Let&apos;s Learn About
