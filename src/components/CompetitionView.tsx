@@ -68,8 +68,8 @@ export function CompetitionView({
 }: CompetitionViewProps) {
   const [tab, setTab] = useState<'school' | 'create'>('school');
   const [selectedSchoolSubject, setSelectedSchoolSubject] = useState<
-    'All' | 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer'
-  >('All');
+    'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer'
+  >('English');
   const [selectedSchoolTerm, setSelectedSchoolTerm] = useState<ExamTerm>('Term 1');
 
   // Create Exam Builder state
@@ -455,23 +455,21 @@ export function CompetitionView({
                 1. Select Subject
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {(['All', 'English', 'Hindi', 'Malayalam', 'EVS', 'Computer'] as const).map((subj) => {
+                {(['English', 'Hindi', 'Malayalam', 'EVS', 'Computer'] as const).map((subj) => {
                   const active = selectedSchoolSubject === subj;
                   const count = allSchoolPapers.filter((p) =>
                     matchesSchoolSubject(p.subject, subj)
                   ).length;
                   const emoji =
-                    subj === 'All'
-                      ? '📚'
-                      : subj === 'English'
-                        ? '📖'
-                        : subj === 'Hindi'
-                          ? '🪔'
-                          : subj === 'Malayalam'
-                            ? '🌺'
-                            : subj === 'Computer'
-                              ? '💻'
-                              : '🌱';
+                    subj === 'English'
+                      ? '📖'
+                      : subj === 'Hindi'
+                        ? '🪔'
+                        : subj === 'Malayalam'
+                          ? '🌺'
+                          : subj === 'Computer'
+                            ? '💻'
+                            : '🌱';
                   return (
                     <button
                       key={subj}
@@ -490,7 +488,7 @@ export function CompetitionView({
                       }`}
                     >
                       <span>{emoji}</span>
-                      <span>{subj === 'All' ? 'All Subjects' : subj}</span>
+                      <span>{subj}</span>
                       {count > 0 && (
                         <span
                           className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
@@ -553,9 +551,7 @@ export function CompetitionView({
             <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] p-8 text-center">
               <FileText className="mx-auto h-8 w-8 text-[#CBD5E1]" />
               <p className="mt-2 font-display text-sm font-bold text-[#374151]">
-                {selectedSchoolSubject === 'All'
-                  ? `${selectedSchoolTerm} paper not added yet`
-                  : `${selectedSchoolSubject} · ${selectedSchoolTerm} paper not added yet`}
+                {selectedSchoolSubject} · {selectedSchoolTerm} paper not added yet
               </p>
               <p className="mt-1 text-xs text-[#8B98A9]">
                 Once your {selectedSchoolTerm} school exam paper is uploaded, it will appear right here automatically.
