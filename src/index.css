@@ -60,6 +60,12 @@
   filter: contrast(1.03) saturate(1.04);
 }
 
+/* Seamless edge feathering for color-matched 3D tile icons */
+.tile-3d-icon {
+  -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 96%);
+  mask-image: radial-gradient(circle, #000 62%, transparent 96%);
+}
+
 /* Hide scrollbars cleanly on horizontal pill bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

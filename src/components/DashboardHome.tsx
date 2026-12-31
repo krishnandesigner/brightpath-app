@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, Search, Sparkles, Trophy, X } from 'lucide-react';
+import { ArrowRight, ChevronRight, Search, Sparkles, Trophy, X } from 'lucide-react';
 import { DASHBOARD_TILES, LESSON_CHAPTERS, QUIZ_QUESTIONS } from '../data/syllabusData';
 import type { ModuleKey, StudentState } from '../types/domain';
 
@@ -119,43 +119,61 @@ export function DashboardHome({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3">
-          {filteredTiles.map((tile, index) => (
-            <button
-              key={tile.id}
-              type="button"
-              onClick={() => onOpenModule(tile.id)}
-              style={{
-                backgroundColor: tile.bgColor,
-                borderColor: tile.borderColor,
-                animationDelay: `${index * 45}ms`,
-              }}
-              aria-label={tile.title}
-              className="group relative flex aspect-square flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[30px] border-2 p-4 text-center shadow-[0_8px_20px_rgba(31,34,66,0.06)] transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(92,66,214,0.14)] active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:rounded-[32px] sm:p-5 animate-fade-up"
-            >
-              {/* Crisp soft white circle tightly around the icon only */}
-              <div className="relative flex h-[52%] w-[52%] aspect-square items-center justify-center rounded-full bg-white/70 p-2.5 shadow-[0_4px_14px_rgba(255,255,255,0.65)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-2">
-                <img
-                  src={tile.artwork}
-                  alt=""
-                  className="h-full w-full object-contain tile-artwork select-none"
-                />
-              </div>
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3">
+          {filteredTiles.map((tile, index) => {
+            const isLightText = tile.accentColor === '#FFFFFF';
+            return (
+              <button
+                key={tile.id}
+                type="button"
+                onClick={() => onOpenModule(tile.id)}
+                style={{
+                  backgroundColor: tile.bgColor,
+                  animationDelay: `${index * 45}ms`,
+                }}
+                aria-label={tile.title}
+                className="group relative flex min-h-[158px] flex-col justify-between overflow-hidden rounded-[26px] p-4 text-left shadow-[0_8px_20px_rgba(31,34,66,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(31,34,66,0.14)] active:scale-[0.97] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:min-h-[172px] sm:rounded-[28px] sm:p-5 animate-fade-up"
+              >
+                {/* Top-left glossy 3D icon */}
+                <div className="relative h-14 w-14 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 sm:h-16 sm:w-16">
+                  <img
+                    src={tile.artwork}
+                    alt=""
+                    className="h-full w-full scale-115 object-contain tile-3d-icon select-none"
+                  />
+                </div>
 
-              {/* Bold colorful label + mini tag */}
-              <div className="relative">
-                <h2
-                  style={{ color: tile.accentColor }}
-                  className="font-display text-[16px] font-extrabold leading-tight sm:text-[17px]"
-                >
-                  {tile.title}
-                </h2>
-                <p className="mt-0.5 text-[10.5px] font-bold text-[#1F2242]/55">
-                  {tile.shortTag}
-                </p>
-              </div>
-            </button>
-          ))}
+                {/* Bottom row: title + subtitle on left, white circular arrow on right */}
+                <div className="mt-3 flex items-end justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <h2
+                      style={{ color: tile.accentColor }}
+                      className="font-display text-[17px] font-extrabold leading-tight sm:text-[18px]"
+                    >
+                      {tile.title}
+                    </h2>
+                    <p
+                      style={{
+                        color: isLightText
+                          ? 'rgba(255,255,255,0.9)'
+                          : 'rgba(31,34,66,0.72)',
+                      }}
+                      className="mt-1 line-clamp-2 text-[11px] font-semibold leading-snug sm:text-[11.5px]"
+                    >
+                      {tile.description}
+                    </p>
+                  </div>
+
+                  <span
+                    style={{ color: tile.borderColor }}
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_4px_10px_rgba(31,34,66,0.1)] transition-transform duration-200 group-hover:translate-x-0.5 sm:h-9 sm:w-9"
+                  >
+                    <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+                  </span>
+                </div>
+              </button>
+            );
+          })}
         </div>
 
         {/* Vibrant Daily Challenge Banner (inspired by Image 2) */}
