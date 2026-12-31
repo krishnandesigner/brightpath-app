@@ -9,6 +9,7 @@ import { COMP_CH6_ACTIVITIES } from './computerChapter6Activities';
 import { COMP_CH7_ACTIVITIES } from './computerChapter7Activities';
 import { COMP_CH8_ACTIVITIES } from './computerChapter8Activities';
 import { COMP_EXTRAS_ACTIVITIES } from './computerExtrasActivities';
+import { COMP_TEST_PAPERS_ACTIVITIES } from './computerTestPapersActivities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1477,5 +1478,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FFFBEB',
     accentColor: '#B45309',
     activities: COMP_EXTRAS_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-test-papers',
+    subjectLabel: 'Computer · Test Papers',
+    classLevel: 4,
+    chapterNumber: 0,
+    title: 'Test Paper 1 & Test Paper 2',
+    subtitle: 'Full exam practice · Ch 1–3 (TP1) & Ch 4–8 (TP2)',
+    emoji: '🎯',
+    bgColor: '#FEF2F2',
+    accentColor: '#B91C1C',
+    activities: COMP_TEST_PAPERS_ACTIVITIES,
   },
 ];
