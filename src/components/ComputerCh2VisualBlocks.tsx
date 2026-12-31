@@ -587,7 +587,12 @@ export function ComputerCh2VisualBlock({
         {/* Keyboard Shortcuts */}
         <section ref={multiRef('p-1', 'p-2')} className={`rounded-[26px] border-[3px] border-[#C4B5FD] bg-white p-4 shadow-sm ${hl('p-1', 'p-2')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Keyboard Shortcuts</h3>
-          <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#2D3748]">
+          <img
+            src="/images/comp2-keyboard.svg"
+            alt="Animated keyboard highlighting Ctrl+Esc, Shift+F10, and Alt+Spacebar shortcuts"
+            className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#E2DCFF]"
+          />
+          <p className="mt-3 text-[14.5px] leading-[1.65] text-[#2D3748]">
             You can open, close and navigate the Start Menu, desktop menus, dialog boxes and web
             pages using keyboard shortcuts. A keyboard shortcut is a combination of keys pressed
             from the keyboard to perform a task. Keyboard shortcuts make it easier for you to
