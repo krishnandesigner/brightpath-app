@@ -14,18 +14,27 @@ import type { VisualBlockKey } from '../types/domain';
 
 interface ComputerCh2VisualBlockProps {
   kind: VisualBlockKey;
+  activeSegmentId?: string | null;
+  registerSectionRef?: (id: string, el: HTMLElement | null) => void;
 }
 
 export function isCh2VisualBlock(kind: VisualBlockKey): boolean {
   return kind.startsWith('ch2-');
 }
 
-export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
+export function ComputerCh2VisualBlock({
+  kind,
+  activeSegmentId,
+  registerSectionRef,
+}: ComputerCh2VisualBlockProps) {
+  const hl = (...ids: string[]) => (activeSegmentId && ids.includes(activeSegmentId) ? 'bp-reading-active' : '');
+  const refFn = (id: string) => (el: HTMLElement | null) => registerSectionRef?.(id, el);
+  const multiRef = (...ids: string[]) => (el: HTMLElement | null) => ids.forEach((id) => registerSectionRef?.(id, el));
   if (kind === 'ch2-os-cui-gui') {
     return (
       <div className="mt-4 space-y-4">
         {/* Operating System intro (exact p. 20 text) */}
-        <section className="rounded-[26px] border-[3px] border-[#C7D2FE] bg-gradient-to-br from-[#F2F0FF] via-white to-[#EEF7FF] p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[26px] border-[3px] border-[#C7D2FE] bg-gradient-to-br from-[#F2F0FF] via-white to-[#EEF7FF] p-4 shadow-sm ${hl('p-0')}`}>
           <span className="inline-block rounded-full bg-[#5D3FE0] px-3 py-0.5 font-display text-xs font-extrabold uppercase tracking-wide text-white">
             Operating System
           </span>
@@ -49,7 +58,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
 
         {/* CUI vs GUI paired cards */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <section className="rounded-[26px] border-[3px] border-[#475569] bg-[#F4F6FA] p-4 shadow-sm">
+          <section ref={refFn('p-1')} className={`rounded-[26px] border-[3px] border-[#475569] bg-[#F4F6FA] p-4 shadow-sm ${hl('p-1')}`}>
             <img
               src="/images/comp2-cui.svg"
               alt="Command line interface with blinking cursor"
@@ -70,7 +79,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
             </p>
           </section>
 
-          <section className="rounded-[26px] border-[3px] border-[#60A5FA] bg-[#EFF7FF] p-4 shadow-sm">
+          <section ref={refFn('p-2')} className={`rounded-[26px] border-[3px] border-[#60A5FA] bg-[#EFF7FF] p-4 shadow-sm ${hl('p-2')}`}>
             <img
               src="/images/comp2-gui.svg"
               alt="Graphical user interface with icons, window, and moving mouse pointer"
@@ -93,7 +102,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
           </section>
         </div>
 
-        <section className="rounded-[22px] border-2 border-[#BFE8CD] bg-[#F2FBF5] px-4 py-3">
+        <section ref={refFn('p-3')} className={`rounded-[22px] border-2 border-[#BFE8CD] bg-[#F2FBF5] px-4 py-3 ${hl('p-3')}`}>
           <p className="text-[14.5px] leading-[1.65] text-[#1E3B2B]">
             You will learn how to use the various icons, buttons and menus of a Windows desktop.
             You will also learn how to customize the Windows operating system and its various
@@ -116,7 +125,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Desktop */}
-        <section className="rounded-[26px] border-[3px] border-[#93C5FD] bg-gradient-to-b from-[#EFF6FF] to-white p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[26px] border-[3px] border-[#93C5FD] bg-gradient-to-b from-[#EFF6FF] to-white p-4 shadow-sm ${hl('p-0')}`}>
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#2E7D4F]">
             WINDOWS DESKTOP AND ITS COMPONENTS
           </h3>
@@ -135,7 +144,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Icons */}
-        <section className="rounded-[26px] border-2 border-[#BFE8CD] bg-[#F2FBF5] p-4 shadow-sm">
+        <section ref={refFn('p-1')} className={`rounded-[26px] border-2 border-[#BFE8CD] bg-[#F2FBF5] p-4 shadow-sm ${hl('p-1')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">Icons</h3>
           <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#2D3748]">
             The small pictures on the desktop are called{' '}
@@ -162,7 +171,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Taskbar */}
-        <section className="rounded-[26px] border-2 border-[#DDD1FF] bg-white p-4 shadow-sm">
+        <section ref={refFn('p-2')} className={`rounded-[26px] border-2 border-[#DDD1FF] bg-white p-4 shadow-sm ${hl('p-2')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Taskbar</h3>
           <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#2D3748]">
             The long bar displayed at the bottom of the desktop is called the{' '}
@@ -219,11 +228,12 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
 
     return (
       <div className="mt-4 space-y-4">
-        {items.map((item) => (
+        {items.map((item, idx) => (
           <section
             key={item.title}
+            ref={refFn(`p-${idx}`)}
             style={{ backgroundColor: item.bg, borderColor: item.ring }}
-            className="flex flex-col gap-3.5 rounded-[26px] border-2 p-4 shadow-sm sm:flex-row sm:items-center"
+            className={`flex flex-col gap-3.5 rounded-[26px] border-2 p-4 shadow-sm sm:flex-row sm:items-center ${hl(`p-${idx}`)}`}
           >
             <img
               src={item.img}
@@ -259,7 +269,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Speaker Volume */}
-        <section className="rounded-[26px] border-[3px] border-[#93C5FD] bg-[#F2F8FF] p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[26px] border-[3px] border-[#93C5FD] bg-[#F2F8FF] p-4 shadow-sm ${hl('p-0')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#134B8A]">
             Setting the speaker volume
           </h3>
@@ -283,7 +293,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Clock */}
-        <section className="rounded-[26px] border-[3px] border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm">
+        <section ref={refFn('p-1')} className={`rounded-[26px] border-[3px] border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm ${hl('p-1')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Clock</h3>
           <img
             src="/images/comp2-clock.svg"
@@ -302,7 +312,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Setting the Date and Time (exact 7 steps) */}
-        <section className="rounded-[26px] border-2 border-[#BFE8CD] bg-[#F2FBF5] p-4 shadow-sm">
+        <section ref={refFn('p-2')} className={`rounded-[26px] border-2 border-[#BFE8CD] bg-[#F2FBF5] p-4 shadow-sm ${hl('p-2')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
             Setting the Date and Time
           </h3>
@@ -339,7 +349,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Show Desktop button */}
-        <section className="rounded-[24px] border-2 border-[#93C5FD] bg-[#EFF7FF] p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[24px] border-2 border-[#93C5FD] bg-[#EFF7FF] p-4 shadow-sm ${hl('p-0')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#134B8A]">
             Show Desktop button
           </h3>
@@ -350,7 +360,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Jump Lists */}
-        <section className="flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm sm:flex-row sm:items-center">
+        <section ref={refFn('p-1')} className={`flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm sm:flex-row sm:items-center ${hl('p-1')}`}>
           <img
             src="/images/comp2-jumplist.svg"
             alt="Animated Jump List pop-up above taskbar icon"
@@ -369,7 +379,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* BrightPath Practice Time (renamed from publisher mascot Ava) */}
-        <section className="rounded-[26px] border-[3px] border-[#FBBF24] bg-gradient-to-br from-[#FFFBEB] to-[#FFF3D1] p-4 shadow-sm">
+        <section ref={refFn('p-2')} className={`rounded-[26px] border-[3px] border-[#FBBF24] bg-gradient-to-br from-[#FFFBEB] to-[#FFF3D1] p-4 shadow-sm ${hl('p-2')}`}>
           <span className="inline-block rounded-full bg-[#D97706] px-3 py-0.5 font-display text-xs font-extrabold text-white">
             BrightPath Practice Time
           </span>
@@ -465,7 +475,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
 
     return (
       <div className="mt-4 space-y-4">
-        <section className="rounded-[26px] border-[3px] border-[#C4B5FD] bg-gradient-to-br from-[#F5F2FF] via-white to-[#EEF6FF] p-4 shadow-sm">
+        <section ref={multiRef('p-0', 'p-1')} className={`rounded-[26px] border-[3px] border-[#C4B5FD] bg-gradient-to-br from-[#F5F2FF] via-white to-[#EEF6FF] p-4 shadow-sm ${hl('p-0', 'p-1')}`}>
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#2E7D4F]">
             CUSTOMIZING WINDOWS AND TASKBARS
           </h3>
@@ -511,16 +521,17 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Table 2.1 — All 8 categories as crisp colorful cards */}
-        <section className="space-y-3">
+        <section ref={refFn('p-2')} className={`space-y-3 ${hl('p-2')}`}>
           <h3 className="text-center font-display text-sm font-extrabold text-[#1F2242]">
             Table 2.1 Categories of the Control Panel
           </h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {categories.map(({ name, use, Icon, bg, ring, color }) => (
+            {categories.map(({ name, use, Icon, bg, ring, color }, idx) => (
               <div
                 key={name}
+                ref={refFn(`p-${idx + 3}`)}
                 style={{ backgroundColor: bg, borderColor: ring }}
-                className="flex items-start gap-3 rounded-[22px] border-2 p-3.5 shadow-xs"
+                className={`flex items-start gap-3 rounded-[22px] border-2 p-3.5 shadow-xs ${hl(`p-${idx + 3}`)}`}
               >
                 <div
                   style={{ backgroundColor: color }}
@@ -555,7 +566,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Shortcut Menu */}
-        <section className="flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#93C5FD] bg-[#F2F7FF] p-4 shadow-sm sm:flex-row sm:items-center">
+        <section ref={refFn('p-0')} className={`flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#93C5FD] bg-[#F2F7FF] p-4 shadow-sm sm:flex-row sm:items-center ${hl('p-0')}`}>
           <img
             src="/images/comp2-shortcutmenu.svg"
             alt="Right-click mouse opening shortcut menu"
@@ -574,7 +585,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
         </section>
 
         {/* Keyboard Shortcuts */}
-        <section className="rounded-[26px] border-[3px] border-[#C4B5FD] bg-white p-4 shadow-sm">
+        <section ref={multiRef('p-1', 'p-2')} className={`rounded-[26px] border-[3px] border-[#C4B5FD] bg-white p-4 shadow-sm ${hl('p-1', 'p-2')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Keyboard Shortcuts</h3>
           <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#2D3748]">
             You can open, close and navigate the Start Menu, desktop menus, dialog boxes and web
@@ -586,11 +597,12 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
             Some popular keyboard shortcuts are:
           </p>
           <div className="mt-2.5 space-y-2.5">
-            {shortcuts.map((s) => (
+            {shortcuts.map((s, idx) => (
               <div
                 key={s.keys}
+                ref={refFn(`p-${idx + 3}`)}
                 style={{ backgroundColor: s.bg }}
-                className="flex flex-col gap-1.5 rounded-2xl p-3 sm:flex-row sm:items-center sm:gap-3"
+                className={`flex flex-col gap-1.5 rounded-2xl p-3 sm:flex-row sm:items-center sm:gap-3 ${hl(`p-${idx + 3}`)}`}
               >
                 <span
                   style={{ backgroundColor: s.color }}
@@ -635,7 +647,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
   return (
     <div className="mt-4 space-y-4">
       {/* Flashback */}
-      <section className="rounded-[24px] border-2 border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm">
+      <section ref={refFn('p-0')} className={`rounded-[24px] border-2 border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm ${hl('p-0')}`}>
         <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Flashback</h3>
         <img
           src="/images/comp2-flashback.svg"
@@ -650,7 +662,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
       </section>
 
       {/* Lab Activity A */}
-      <section className="rounded-[24px] border-2 border-[#93C5FD] bg-[#F0F8FF] p-4 shadow-sm">
+      <section ref={refFn('p-1')} className={`rounded-[24px] border-2 border-[#93C5FD] bg-[#F0F8FF] p-4 shadow-sm ${hl('p-1')}`}>
         <p className="font-display text-[11px] font-extrabold uppercase tracking-wide text-[#2563EB]">
           Lab Activity
         </p>
@@ -671,7 +683,7 @@ export function ComputerCh2VisualBlock({ kind }: ComputerCh2VisualBlockProps) {
       </section>
 
       {/* Lab Activity B */}
-      <section className="rounded-[24px] border-2 border-[#86EFAC] bg-[#EFFCF4] p-4 shadow-sm">
+      <section ref={refFn('p-2')} className={`rounded-[24px] border-2 border-[#86EFAC] bg-[#EFFCF4] p-4 shadow-sm ${hl('p-2')}`}>
         <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
           B. Changing the time zone
         </h3>

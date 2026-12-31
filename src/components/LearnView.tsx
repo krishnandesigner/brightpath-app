@@ -128,7 +128,7 @@ export function LearnView({
   const [readingSectionId, setReadingSectionId] = useState<string | null>(null);
   const [activeSongLine, setActiveSongLine] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState('');
-  const sectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const ttsAbortRef = useRef<number>(0);
 
@@ -247,28 +247,55 @@ export function LearnView({
         intro && /^(പേജ്|page|पृष्ठ|पेज)\s*\d+/i.test(intro.trim()) ? '' : (intro ?? '');
 
       if (currentPage === storyOffset && chapter.storyContent) {
-        const panelText = chapter.storyContent.panels
-          ? chapter.storyContent.panels.map((p) => p.paragraphs.join(' ')).join(' ')
-          : '';
-        const bodySpoken =
-          chapter.storyContent.narrationText ??
-          `${stripPageLabel(chapter.storyContent.intro)} ${chapter.storyContent.paragraphs.join(' ')} ${panelText}`.trim();
-        return [
-          { id: 'header', text: chapterIntroLine },
-          { id: 'storyContent', text: bodySpoken },
-        ];
+        if (chapter.storyContent.narrationText) {
+          return [
+            { id: 'header', text: chapterIntroLine },
+            { id: 'storyContent', text: chapter.storyContent.narrationText },
+          ];
+        }
+        const segs: SpeechSegment[] = [{ id: 'header', text: chapterIntroLine }];
+        const intro = stripPageLabel(chapter.storyContent.intro).trim();
+        if (intro) {
+          segs.push({ id: 'p-0', text: intro });
+        }
+        chapter.storyContent.paragraphs.forEach((p, idx) => {
+          const clean = p.trim();
+          if (clean) segs.push({ id: `p-${idx}`, text: clean });
+        });
+        if (chapter.storyContent.panels) {
+          chapter.storyContent.panels.forEach((panel, pIdx) => {
+            const text = panel.paragraphs.join(' ').trim();
+            if (text) segs.push({ id: `panel-${pIdx}`, text });
+          });
+        }
+        return segs;
       }
 
       const extraPage = chapter.extraPages?.[currentPage - storyOffset - 1];
       if (extraPage) {
+        if (extraPage.narrationText) {
+          return [{ id: 'storyContent', text: extraPage.narrationText }];
+        }
         const authorSuffix = extraPage.author ? ` By ${extraPage.author}.` : '';
-        const panelText = extraPage.panels
-          ? extraPage.panels.map((p) => p.paragraphs.join(' ')).join(' ')
-          : '';
-        const spoken =
-          extraPage.narrationText ??
-          `${stripPageLabel(extraPage.intro)} ${panelText} ${extraPage.paragraphs.join(' ')}${authorSuffix}`.trim();
-        return [{ id: 'storyContent', text: spoken }];
+        const segs: SpeechSegment[] = [];
+        const intro = stripPageLabel(extraPage.intro).trim();
+        if (intro) {
+          segs.push({ id: 'p-0', text: intro });
+        }
+        if (extraPage.panels) {
+          extraPage.panels.forEach((panel, pIdx) => {
+            const text = panel.paragraphs.join(' ').trim();
+            if (text) segs.push({ id: `panel-${pIdx}`, text });
+          });
+        }
+        extraPage.paragraphs.forEach((p, idx) => {
+          const clean = p.trim();
+          if (clean) {
+            const isLast = idx === extraPage.paragraphs.length - 1;
+            segs.push({ id: `p-${idx}`, text: isLast ? `${clean}${authorSuffix}` : clean });
+          }
+        });
+        return segs;
       }
     }
 
@@ -317,27 +344,30 @@ export function LearnView({
   const playDynamicTtsLines = (
     chapter: LessonChapter,
     langCode: 'hi' | 'ml',
-    lines: string[]
+    items: Array<{ segmentId: string; text: string }>
   ) => {
     const apiRoot = APP_CONFIG.apiBaseUrl.replace(/\/+$/, '');
     const base = APP_CONFIG.ttsApiUrl || (apiRoot ? `${apiRoot}/api/tts` : '/api/tts');
     const token = ++ttsAbortRef.current;
     setIsSpeaking(true);
-    setReadingSectionId('poem');
-    sectionRefs.current.poem?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center',
-    });
 
     const playAt = (idx: number) => {
       if (token !== ttsAbortRef.current) return;
-      if (idx >= lines.length) {
+      if (idx >= items.length) {
         audioElRef.current = null;
         setIsSpeaking(false);
         setReadingSectionId(null);
         return;
       }
-      const url = `${base}?lang=${langCode}&text=${encodeURIComponent(lines[idx])}`;
+      const currentItem = items[idx];
+      setReadingSectionId(currentItem.segmentId);
+      if (currentItem.segmentId && currentItem.segmentId !== 'header') {
+        sectionRefs.current[currentItem.segmentId]?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+      }
+      const url = `${base}?lang=${langCode}&text=${encodeURIComponent(currentItem.text)}`;
       const audio = new Audio(url);
       audioElRef.current = audio;
       audio.onended = () => {
@@ -351,7 +381,15 @@ export function LearnView({
           audioElRef.current = null;
           speakSegments(
             buildPageSegments(chapter, pageIndex),
-            (segmentId) => setReadingSectionId(segmentId),
+            (segmentId) => {
+              setReadingSectionId(segmentId);
+              if (segmentId && segmentId !== 'header') {
+                sectionRefs.current[segmentId]?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+              }
+            },
             () => {
               setIsSpeaking(false);
               setReadingSectionId(null);
@@ -367,7 +405,15 @@ export function LearnView({
           audioElRef.current = null;
           speakSegments(
             buildPageSegments(chapter, pageIndex),
-            (segmentId) => setReadingSectionId(segmentId),
+            (segmentId) => {
+              setReadingSectionId(segmentId);
+              if (segmentId && segmentId !== 'header') {
+                sectionRefs.current[segmentId]?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'center',
+                });
+              }
+            },
             () => {
               setIsSpeaking(false);
               setReadingSectionId(null);
@@ -390,22 +436,28 @@ export function LearnView({
     if (chapter.subjectId === 'hindi' || chapter.subjectId === 'malayalam') {
       stopSpeaking();
       const langCode = chapter.subjectId === 'hindi' ? 'hi' : 'ml';
-      let lines: string[] = [];
+      let items: Array<{ segmentId: string; text: string }> = [];
       if (chapter.poemContent) {
         const cleanTitle = chapter.title.replace(/\s*\([^)]*\)\s*/g, '').trim();
-        lines = [
-          `${chapter.poemContent.subtitle ? `${chapter.poemContent.subtitle}. ` : ''}${cleanTitle}.`,
-          ...chapter.poemContent.stanzas.flat(),
+        items = [
+          {
+            segmentId: 'header',
+            text: `${chapter.poemContent.subtitle ? `${chapter.poemContent.subtitle}. ` : ''}${cleanTitle}.`,
+          },
+          ...chapter.poemContent.stanzas.flat().map((text) => ({ segmentId: 'poem', text })),
         ];
       } else {
         const segs = buildPageSegments(chapter, pageIndex);
-        lines = segs
-          .flatMap((s) => s.text.split(/(?<=[।.!?])\s+/))
-          .map((l) => l.trim())
-          .filter(Boolean);
+        items = segs.flatMap((s) =>
+          s.text
+            .split(/(?<=[।.!?])\s+/)
+            .map((l) => l.trim())
+            .filter(Boolean)
+            .map((text) => ({ segmentId: s.id, text }))
+        );
       }
-      if (lines.length > 0) {
-        playDynamicTtsLines(chapter, langCode, lines);
+      if (items.length > 0) {
+        playDynamicTtsLines(chapter, langCode, items);
         return;
       }
     }
@@ -954,9 +1006,21 @@ export function LearnView({
 
             {activeStoryPage.visualBlock &&
               (isCh2VisualBlock(activeStoryPage.visualBlock) ? (
-                <ComputerCh2VisualBlock kind={activeStoryPage.visualBlock} />
+                <ComputerCh2VisualBlock
+                  kind={activeStoryPage.visualBlock}
+                  activeSegmentId={readingSectionId}
+                  registerSectionRef={(id, el) => {
+                    sectionRefs.current[id] = el;
+                  }}
+                />
               ) : (
-                <ComputerVisualBlock kind={activeStoryPage.visualBlock} />
+                <ComputerVisualBlock
+                  kind={activeStoryPage.visualBlock}
+                  activeSegmentId={readingSectionId}
+                  registerSectionRef={(id, el) => {
+                    sectionRefs.current[id] = el;
+                  }}
+                />
               ))}
 
             {activeStoryPage.timeline && activeStoryPage.timeline.length > 0 ? (
@@ -989,11 +1053,16 @@ export function LearnView({
 
                         {/* Colorful memory card */}
                         <div
+                          ref={(el) => {
+                            sectionRefs.current[`p-${idx + 1}`] = el;
+                          }}
                           style={{
                             backgroundColor: item.bgColor,
                             animationDelay: `${idx * 40}ms`,
                           }}
-                          className="flex w-full flex-col gap-3 rounded-[24px] p-3.5 shadow-[0_6px_18px_rgba(31,34,66,0.08)] sm:flex-row sm:items-center sm:gap-4 sm:p-4 animate-fade-up"
+                          className={`flex w-full flex-col gap-3 rounded-[24px] p-3.5 shadow-[0_6px_18px_rgba(31,34,66,0.08)] sm:flex-row sm:items-center sm:gap-4 sm:p-4 animate-fade-up ${
+                            readingSectionId === `p-${idx + 1}` ? 'bp-reading-active' : ''
+                          }`}
                         >
                           {item.imageUrl && (
                             <div className="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-sm sm:h-20 sm:w-24">
@@ -1071,8 +1140,20 @@ export function LearnView({
                   const headingBody = headingLabel ? (headingMatch?.[2] ?? '') : '';
                   const isSectionHeading = Boolean(headingLabel);
 
+                  const isParaActive = readingSectionId === `p-${idx}`;
+
                   return (
-                    <div key={idx}>
+                    <div
+                      key={idx}
+                      ref={(el) => {
+                        sectionRefs.current[`p-${idx}`] = el;
+                      }}
+                      className={`rounded-2xl transition-all duration-200 ${
+                        isParaActive
+                          ? 'bg-[#FFF7D6] px-3.5 py-2.5 ring-[3px] ring-[#F5B400] shadow-[0_6px_18px_rgba(245,180,0,0.22)]'
+                          : ''
+                      }`}
+                    >
                       {isDialogue && speaker && dialogueText ? (
                         <div className="rounded-2xl bg-[#F5F8FB] px-4 py-2.5 text-[15px] leading-relaxed text-[#1F2937]">
                           <span className="font-display font-extrabold text-[#3B7FA6]">

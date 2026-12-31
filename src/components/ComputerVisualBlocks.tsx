@@ -2,9 +2,18 @@ import type { VisualBlockKey } from '../types/domain';
 
 interface ComputerVisualBlockProps {
   kind: VisualBlockKey;
+  activeSegmentId?: string | null;
+  registerSectionRef?: (id: string, el: HTMLElement | null) => void;
 }
 
-export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
+export function ComputerVisualBlock({
+  kind,
+  activeSegmentId,
+  registerSectionRef,
+}: ComputerVisualBlockProps) {
+  const hl = (...ids: string[]) => (activeSegmentId && ids.includes(activeSegmentId) ? 'bp-reading-active' : '');
+  const refFn = (id: string) => (el: HTMLElement | null) => registerSectionRef?.(id, el);
+  const multiRef = (...ids: string[]) => (el: HTMLElement | null) => ids.forEach((id) => registerSectionRef?.(id, el));
   if (kind === 'data-info-memory-tree') {
     const examples = [
       {
@@ -42,7 +51,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     return (
       <div className="mt-4 space-y-5">
         {/* 1. DATA AND INFORMATION — Exact textbook text paired directly with visual flow */}
-        <section className="rounded-[26px] border-2 border-[#E4E8FA] bg-gradient-to-br from-[#F4F1FF] via-white to-[#EDF9F2] p-4 shadow-[0_8px_22px_rgba(92,66,214,0.06)]">
+        <section ref={multiRef('p-0', 'p-1')} className={`rounded-[26px] border-2 border-[#E4E8FA] bg-gradient-to-br from-[#F4F1FF] via-white to-[#EDF9F2] p-4 shadow-[0_8px_22px_rgba(92,66,214,0.06)] ${hl('p-0', 'p-1')}`}>
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#2E7D4F]">
             DATA AND INFORMATION
           </h3>
@@ -95,7 +104,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* 2. Some examples of data and information — exact text with custom vector illustrations */}
-        <section className="space-y-3">
+        <section ref={refFn('p-2')} className={`space-y-3 ${hl('p-2')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#C45B1A]">
             Some examples of data and information
           </h3>
@@ -147,7 +156,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Exact textbook MEMORY definition card */}
-        <section className="rounded-[26px] border-[3px] border-[#F6B4C4] bg-gradient-to-r from-[#FFF0F4] via-white to-[#F2EEFF] p-4 shadow-[0_8px_22px_rgba(232,91,123,0.10)] sm:p-5">
+        <section ref={refFn('p-0')} className={`rounded-[26px] border-[3px] border-[#F6B4C4] bg-gradient-to-r from-[#FFF0F4] via-white to-[#F2EEFF] p-4 shadow-[0_8px_22px_rgba(232,91,123,0.10)] sm:p-5 ${hl('p-0')}`}>
           <span className="inline-block rounded-full bg-[#E85B7B] px-3.5 py-0.5 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
             MEMORY
           </span>
@@ -169,7 +178,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Full-page Animated Computer Memory Hierarchy Showcase */}
-        <section className="rounded-[28px] border-[3px] border-[#E0D6FF] bg-gradient-to-b from-white via-[#FAF8FF] to-[#F4F8FF] p-4 shadow-[0_12px_30px_rgba(92,66,214,0.10)] sm:p-5">
+        <section ref={refFn('p-1')} className={`rounded-[28px] border-[3px] border-[#E0D6FF] bg-gradient-to-b from-white via-[#FAF8FF] to-[#F4F8FF] p-4 shadow-[0_12px_30px_rgba(92,66,214,0.10)] sm:p-5 ${hl('p-1')}`}>
           {/* Root Hub */}
           <div className="flex justify-center">
             <div className="bp-anim-pulse-pill rounded-2xl bg-gradient-to-r from-[#E85B7B] to-[#F06C8A] px-7 py-2.5 font-display text-base font-extrabold text-white shadow-lg sm:text-lg">
@@ -311,7 +320,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Primary Memory exact text */}
-        <section className="rounded-[26px] border-2 border-[#C8EDD5] bg-[#F2FBF5] p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[26px] border-2 border-[#C8EDD5] bg-[#F2FBF5] p-4 shadow-sm ${hl('p-0')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#2E7D4F]">
             Primary Memory
           </h3>
@@ -323,7 +332,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* ROM exact text paired right with ROM illustration */}
-        <section className="flex flex-col gap-4 rounded-[26px] border-2 border-[#BFE8CD] bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+        <section ref={refFn('p-1')} className={`flex flex-col gap-4 rounded-[26px] border-2 border-[#BFE8CD] bg-white p-4 shadow-sm sm:flex-row sm:items-center ${hl('p-1')}`}>
           <img
             src="/images/comp1-vec-rom.jpg"
             alt="Read-Only Memory (ROM)"
@@ -347,15 +356,16 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Types of ROM exact text */}
-        <section className="space-y-2.5">
+        <section ref={refFn('p-2')} className={`space-y-2.5 ${hl('p-2')}`}>
           <p className="text-[14.5px] font-semibold text-[#2D3748]">
             There are several types of ROM that are used in computers. Some of these types are:
           </p>
-          {romTypes.map((t) => (
+          {romTypes.map((t, idx) => (
             <div
               key={t.code}
+              ref={refFn(`p-${idx + 3}`)}
               style={{ backgroundColor: t.bg, borderColor: t.ring }}
-              className="flex flex-col gap-3 rounded-[22px] border-2 p-3.5 shadow-sm sm:flex-row sm:items-center"
+              className={`flex flex-col gap-3 rounded-[22px] border-2 p-3.5 shadow-sm sm:flex-row sm:items-center ${hl(`p-${idx + 3}`)}`}
             >
               <img
                 src={t.img}
@@ -379,7 +389,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* RAM exact text paired with RAM illustration */}
-        <section className="flex flex-col gap-4 rounded-[26px] border-2 border-[#B3DCF8] bg-[#F2F9FF] p-4 shadow-sm sm:flex-row sm:items-center">
+        <section ref={refFn('p-0')} className={`flex flex-col gap-4 rounded-[26px] border-2 border-[#B3DCF8] bg-[#F2F9FF] p-4 shadow-sm sm:flex-row sm:items-center ${hl('p-0')}`}>
           <img
             src="/images/comp1-vec-ram.svg"
             alt="Random Access Memory (RAM)"
@@ -405,7 +415,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Table 1.1 Differences between RAM and ROM — exact textbook wording */}
-        <section className="space-y-2.5">
+        <section ref={refFn('p-1')} className={`space-y-2.5 ${hl('p-1')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#2E7D4F]">
             Table 1.1 Differences between RAM and ROM
           </h3>
@@ -460,7 +470,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Secondary Memory exact text paired with device icons */}
-        <section className="rounded-[24px] border-2 border-[#C7DCFF] bg-white p-4 shadow-sm">
+        <section ref={refFn('p-2')} className={`rounded-[24px] border-2 border-[#C7DCFF] bg-white p-4 shadow-sm ${hl('p-2')}`}>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#EEF5FF] p-3">
               <img
@@ -495,7 +505,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Info Box — Cache memory exact text with animated chip bridge */}
-        <section className="rounded-[26px] border-[3px] border-[#B4A0FF] bg-gradient-to-br from-[#F4F0FF] via-white to-[#EEF7FF] p-4 shadow-[0_10px_24px_rgba(93,63,224,0.12)]">
+        <section ref={refFn('p-3')} className={`rounded-[26px] border-[3px] border-[#B4A0FF] bg-gradient-to-br from-[#F4F0FF] via-white to-[#EEF7FF] p-4 shadow-[0_10px_24px_rgba(93,63,224,0.12)] ${hl('p-3')}`}>
           <span className="inline-block rounded-full bg-[#5D3FE0] px-3 py-0.5 font-display text-xs font-extrabold text-white shadow-xs">
             Info Box
           </span>
@@ -536,7 +546,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* DATA STORAGE UNITS exact text */}
-        <section className="rounded-[26px] border-2 border-[#DDD1FF] bg-[#F8F6FF] p-4 shadow-sm">
+        <section ref={multiRef('p-0', 'p-1')} className={`rounded-[26px] border-2 border-[#DDD1FF] bg-[#F8F6FF] p-4 shadow-sm ${hl('p-0', 'p-1')}`}>
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#2E7D4F]">
             DATA STORAGE UNITS
           </h3>
@@ -556,7 +566,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Table 1.2 exact text + visual ladder */}
-        <section className="rounded-[26px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_8px_24px_rgba(92,66,214,0.08)]">
+        <section ref={multiRef('p-2', 'p-3')} className={`rounded-[26px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_8px_24px_rgba(92,66,214,0.08)] ${hl('p-2', 'p-3')}`}>
           <p className="mb-3 text-center font-display text-sm font-extrabold text-[#1F2242]">
             Table 1.2 Relationship between different units of computer memory
           </p>
@@ -587,7 +597,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Info Box — Binary system exact text paired with Off (0) / On (1) illustration */}
-        <section className="flex flex-col gap-4 rounded-[26px] border-2 border-[#B3DCF8] bg-[#F2F9FF] p-4 shadow-sm sm:flex-row sm:items-center">
+        <section ref={refFn('p-4')} className={`flex flex-col gap-4 rounded-[26px] border-2 border-[#B3DCF8] bg-[#F2F9FF] p-4 shadow-sm sm:flex-row sm:items-center ${hl('p-4')}`}>
           <img
             src="/images/comp1-ex-binary.svg"
             alt="Off (0) and On (1) states representing one bit"
@@ -658,7 +668,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     return (
       <div className="mt-4 space-y-4">
         {/* Flashback — exact 6 bullets with wide animated recap banner */}
-        <section className="rounded-[24px] border-2 border-[#FFE19A] bg-[#FFF9E8] p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[24px] border-2 border-[#FFE19A] bg-[#FFF9E8] p-4 shadow-sm ${hl('p-0')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#9A6700]">Flashback</h3>
           <img
             src="/images/comp1-lab-flashback.svg?v=2"
@@ -673,7 +683,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Lab Activity — Inserting a pen drive */}
-        <section className="rounded-[24px] border-2 border-[#BFE0FF] bg-[#F0F8FF] p-4 shadow-sm">
+        <section ref={refFn('p-1')} className={`rounded-[24px] border-2 border-[#BFE0FF] bg-[#F0F8FF] p-4 shadow-sm ${hl('p-1')}`}>
           <div>
             <p className="font-display text-[11px] font-extrabold uppercase tracking-wide text-[#2B7FFF]">
               Lab Activity · A. Using a pen drive
@@ -700,7 +710,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* Removing a pen drive */}
-        <section className="rounded-[24px] border-2 border-[#B7E9CC] bg-[#EFFCF4] p-4 shadow-sm">
+        <section ref={refFn('p-2')} className={`rounded-[24px] border-2 border-[#B7E9CC] bg-[#EFFCF4] p-4 shadow-sm ${hl('p-2')}`}>
           <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
             Removing a pen drive
           </h3>
@@ -726,7 +736,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </section>
 
         {/* B. Identify the following storage devices — Prominent, high-memory showcase */}
-        <section className="rounded-[28px] border-2 border-[#94DCAA] bg-gradient-to-br from-[#F3FCF6] via-white to-[#EEF5FF] p-4 shadow-[0_10px_28px_rgba(36,148,86,0.12)] sm:p-5">
+        <section ref={refFn('p-3')} className={`rounded-[28px] border-2 border-[#94DCAA] bg-gradient-to-br from-[#F3FCF6] via-white to-[#EEF5FF] p-4 shadow-[0_10px_28px_rgba(36,148,86,0.12)] sm:p-5 ${hl('p-3')}`}>
           <div className="mb-4 rounded-2xl bg-gradient-to-r from-[#1E824C] to-[#249456] px-4 py-3 text-white shadow-sm">
             <h3 className="font-display text-sm font-extrabold leading-snug sm:text-[15px]">
               Identify the following storage devices and state their maximum storage capacity in the
@@ -842,7 +852,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
   return (
     <div className="mt-4 space-y-3.5">
       {isPart1 && (
-        <section className="rounded-[24px] border-2 border-[#C8EDD5] bg-[#F2FBF5] p-4 shadow-sm">
+        <section ref={refFn('p-0')} className={`rounded-[24px] border-2 border-[#C8EDD5] bg-[#F2FBF5] p-4 shadow-sm ${hl('p-0')}`}>
           <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#2E7D4F]">
             STORAGE DEVICES
           </h3>
@@ -853,11 +863,14 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           </p>
         </section>
       )}
-      {devices.map((d) => (
+      {devices.map((d, idx) => {
+        const segId = isPart1 ? `p-${idx + 1}` : idx === 0 ? 'p-0' : idx === 1 ? 'p-1' : idx === 2 ? 'p-3' : 'p-4';
+        return (
         <div
           key={d.name}
+          ref={refFn(segId)}
           style={{ backgroundColor: d.bg, borderColor: d.ring }}
-          className="flex flex-col gap-3.5 rounded-[24px] border-2 p-4 shadow-[0_6px_16px_rgba(31,34,66,0.05)] sm:flex-row sm:items-center"
+          className={`flex flex-col gap-3.5 rounded-[24px] border-2 p-4 shadow-[0_6px_16px_rgba(31,34,66,0.05)] sm:flex-row sm:items-center ${hl(segId)}`}
         >
           <img
             src={d.img}
@@ -882,9 +895,10 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#2D3748]">{d.text}</p>
           </div>
         </div>
-      ))}
+        );
+      })}
       {isPart1 ? (
-        <section className="flex flex-col gap-3 rounded-[24px] border-[3px] border-[#6BB8FF] bg-gradient-to-r from-[#EBF5FF] via-white to-[#EEF7FF] p-4 shadow-[0_8px_20px_rgba(36,99,184,0.10)] sm:flex-row sm:items-center">
+        <section ref={refFn('p-4')} className={`flex flex-col gap-3 rounded-[24px] border-[3px] border-[#6BB8FF] bg-gradient-to-r from-[#EBF5FF] via-white to-[#EEF7FF] p-4 shadow-[0_8px_20px_rgba(36,99,184,0.10)] sm:flex-row sm:items-center ${hl('p-4')}`}>
           <img
             src="/images/comp1-vec-dvd.svg"
             alt="Double-sided DVD"
@@ -908,7 +922,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           </div>
         </section>
       ) : (
-        <section className="flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#F5B400] bg-gradient-to-r from-[#FFF6D1] via-[#FFFBF0] to-[#FFECC2] p-4 shadow-[0_10px_24px_rgba(197,138,0,0.16)] sm:flex-row sm:items-center">
+        <section ref={refFn('p-2')} className={`flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#F5B400] bg-gradient-to-r from-[#FFF6D1] via-[#FFFBF0] to-[#FFECC2] p-4 shadow-[0_10px_24px_rgba(197,138,0,0.16)] sm:flex-row sm:items-center ${hl('p-2')}`}>
           <img
             src="/images/comp1-info-kingston.svg"
             alt="1 TB USB flash drive illustration"
