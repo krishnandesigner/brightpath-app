@@ -5239,20 +5239,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     storyIntro:
       'Just like your brain remembers things you did, a computer has its own memory to store data, instructions, and files. Learn about primary & secondary memory, storage units, and modern storage devices!',
     narrationText: 'Computer, Chapter 1: Memory and Storage Devices.',
-    getSetGo: {
-      prompt: 'Look at the sports table carefully and answer the questions below:',
-      paragraphs: [
-        'Grade 3: Basketball 12 · Football 10 · Badminton 18 · Total 40',
-        'Grade 4: Basketball 15 · Football 15 · Badminton 10 · Total 40',
-        'Grade 5: Basketball 8 · Football 17 · Badminton 15 · Total 40',
-      ],
-      questions: [
-        'How many students in Grade 4 play football? → 15',
-        'What are the total number of students in Grade 5? → 40',
-        'Which game is most preferred by Grade 3 students? → Badminton',
-      ],
-      tableColumns: ['Let’s Learn About'],
-    },
     storyContent: {
       imageUrl: '/images/comp-ch1-memory-chart.jpg',
       imageAlt: 'Computer Memory hierarchy chart showing Primary Memory (ROM, RAM) and Secondary Memory devices',

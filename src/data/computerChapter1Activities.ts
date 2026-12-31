@@ -327,8 +327,8 @@ export const COMP_CH1_QUESTIONS: Record<string, ActivityQuestion[]> = {
     {
       id: 'comp1e-1',
       sectionLabel: 'Data & Information · 1',
-      prompt: 'From the sports table (Grade 4: Basketball 15, Football 15, Badminton 10): How many students in Grade 4 play football?',
-      visualEmoji: '⚽',
+      prompt: 'Look at the sports table carefully: How many students in Grade 4 play football?',
+      imageUrl: '/images/comp-ch1-sports-table.jpg',
       options: ['10', '12', '15', '17'],
       correctIndex: 2,
       explanation: 'In the Grade 4 row, 15 students play football.',
@@ -337,8 +337,8 @@ export const COMP_CH1_QUESTIONS: Record<string, ActivityQuestion[]> = {
     {
       id: 'comp1e-2',
       sectionLabel: 'Data & Information · 2',
-      prompt: 'From the sports table (Grade 5: Basketball 8, Football 17, Badminton 15): What is the total number of students in Grade 5?',
-      visualEmoji: '🏀',
+      prompt: 'Look at the sports table carefully: What is the total number of students in Grade 5?',
+      imageUrl: '/images/comp-ch1-sports-table.jpg',
       options: ['35', '38', '40', '42'],
       correctIndex: 2,
       explanation: '8 + 17 + 15 = 40 total students in Grade 5.',
@@ -347,8 +347,8 @@ export const COMP_CH1_QUESTIONS: Record<string, ActivityQuestion[]> = {
     {
       id: 'comp1e-3',
       sectionLabel: 'Data & Information · 3',
-      prompt: 'From the sports table (Grade 3: Basketball 12, Football 10, Badminton 18): Which game is most preferred by Grade 3 students?',
-      visualEmoji: '🏸',
+      prompt: 'Look at the sports table carefully: Which game is most preferred by Grade 3 students?',
+      imageUrl: '/images/comp-ch1-sports-table.jpg',
       options: ['Basketball', 'Football', 'Badminton', 'Cricket'],
       correctIndex: 2,
       explanation: '18 students in Grade 3 play Badminton — the highest number.',
