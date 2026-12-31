@@ -119,7 +119,12 @@ export type VisualBlockKey =
   | 'ch6-views-slideshow'
   | 'ch6-open-layouts'
   | 'ch6-delete-nav-exit'
-  | 'ch6-flashback';
+  | 'ch6-flashback'
+  | 'ch7-intro-stepwise'
+  | 'ch7-reasoning'
+  | 'ch7-problem-solving'
+  | 'ch7-algorithm'
+  | 'ch7-flashback-lab';
 
 export interface StorySection {
   intro?: string;

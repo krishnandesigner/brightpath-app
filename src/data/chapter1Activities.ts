@@ -6,6 +6,7 @@ import { COMP_CH3_ACTIVITIES } from './computerChapter3Activities';
 import { COMP_CH4_ACTIVITIES } from './computerChapter4Activities';
 import { COMP_CH5_ACTIVITIES } from './computerChapter5Activities';
 import { COMP_CH6_ACTIVITIES } from './computerChapter6Activities';
+import { COMP_CH7_ACTIVITIES } from './computerChapter7Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1438,5 +1439,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FEF2F2',
     accentColor: '#B91C1C',
     activities: COMP_CH6_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-ch7-stepwise-thinking',
+    subjectLabel: 'Computer',
+    classLevel: 4,
+    chapterNumber: 7,
+    title: 'Stepwise Thinking',
+    subtitle: 'Stepwise thinking, Reasoning, Problem solving & Algorithm',
+    emoji: '🪜',
+    bgColor: '#FFF7ED',
+    accentColor: '#C2410C',
+    activities: COMP_CH7_ACTIVITIES,
   },
 ];

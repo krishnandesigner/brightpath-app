@@ -22,6 +22,7 @@ import { ComputerCh3VisualBlock, isCh3VisualBlock } from './ComputerCh3VisualBlo
 import { ComputerCh4VisualBlock, isCh4VisualBlock } from './ComputerCh4VisualBlocks';
 import { ComputerCh5VisualBlock, isCh5VisualBlock } from './ComputerCh5VisualBlocks';
 import { ComputerCh6VisualBlock, isCh6VisualBlock } from './ComputerCh6VisualBlocks';
+import { ComputerCh7VisualBlock, isCh7VisualBlock } from './ComputerCh7VisualBlocks';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -1043,7 +1044,9 @@ export function LearnView({
             )}
 
             {activeStoryPage.visualBlock &&
-              (isCh6VisualBlock(activeStoryPage.visualBlock) ? (
+              (isCh7VisualBlock(activeStoryPage.visualBlock) ? (
+                <ComputerCh7VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isCh6VisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerCh6VisualBlock kind={activeStoryPage.visualBlock} />
               ) : isCh5VisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerCh5VisualBlock kind={activeStoryPage.visualBlock} />

@@ -6003,6 +6003,78 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     funFact:
       'A company called Forethought developed PowerPoint in 1984 — it was later bought by Microsoft!',
   },
+  {
+    id: 'comp-c4-ch7-stepwise-thinking',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 7,
+    kind: 'chapter',
+    title: 'Stepwise Thinking',
+    subtitle: 'Computer · Ch 7 · Stepwise Thinking, Reasoning, Problem Solving & Algorithm',
+    durationMin: 10,
+    xpReward: 60,
+    illustrationEmoji: '🪜',
+    storyIntro:
+      'Students, during exams, you need to plan your studies so that you can study for each subject properly. For this you need to plan and organise your time-table so that you can study well. How can you do this? By using the stepwise thinking approach! We will learn more about it in this chapter.',
+    narrationText: 'Computer, Chapter 7: Stepwise Thinking.',
+    storyContent: {
+      visualBlock: 'ch7-intro-stepwise',
+      paragraphs: [
+        'Figure 7.1 shows the steps to make a dog’s face by folding paper. If you follow the steps in the correct order, you can make a dog’s face. If you do not follow the order of the steps, you will not be able to make it. So, it is important to follow stepwise instructions.',
+        'Steps to get ready for school in the morning: 1. Wake up on time. 2. Brush your teeth. 3. Take a bath. 4. Comb your hair. 5. Wear your school uniform. 6. Eat your breakfast. 7. Wear your socks and shoes. 8. Put your lunchbox and water-bottle in your packed school-bag.',
+        'STEPWISE THINKING: When all your thoughts are put together in the correct order, it is known as stepwise thinking. Stepwise thinking helps you to break up a task into a sequence of steps. Harnidh gets a cookie from the jar in 7 steps.',
+      ],
+    },
+    extraPages: [
+      {
+        visualBlock: 'ch7-reasoning',
+        paragraphs: [
+          'REASONING: Miss Nafisi should first make a list of the students who are going. Then she should book the bus or buses.',
+          'Thinking about doing a task logically is called reasoning.',
+        ],
+      },
+      {
+        visualBlock: 'ch7-problem-solving',
+        paragraphs: [
+          'PROBLEM SOLVING: Calvin cannot ride a bicycle. To solve a problem, follow these steps: 1. Identify the problem. 2. Think of possible solutions. 3. Select the best solution. 4. Test the solution.',
+          'Calvin was not able to ride a bicycle on his own. He asked his friend Hobbes to help him out (trying another solution).',
+        ],
+      },
+      {
+        visualBlock: 'ch7-algorithm',
+        paragraphs: [
+          'Hari wants to calculate (10 × 2) + 3 using his computer. The result is displayed on the monitor as 23.',
+          'The step-by-step instructions used to solve a problem is called an algorithm. Creating an algorithm is the first step in the process of giving instructions to computers.',
+          'Info Box: Google makes changes to its algorithm roughly 500 times a year.',
+          'BrightPath Practice Time: Ambika birthday party algorithm — make a list of friends, order decorations, order cake, arrange food and drinks, list games, list songs, arrange return gifts.',
+        ],
+      },
+      {
+        visualBlock: 'ch7-flashback-lab',
+        paragraphs: [
+          'Flashback: Stepwise thinking is used to break up a task into a sequence of steps. The step of problem solving are: Identify the problem; Think of possible solutions; Select the best solution and Test the solution. Creating an algorithm is the first step used in the process of giving instructions to computers.',
+          'BrightPath Activity Zone: Help the thirsty camel reach the water. List the tasks to plan a family vacation.',
+          'Lab Activity: First Aid algorithm for a friend who fell down and hurt his knee (Steps 1–6).',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Stepwise thinking', meaning: 'Putting all your thoughts together in the correct order to break up a task into a sequence of steps.' },
+      { term: 'Reasoning', meaning: 'Thinking about doing a task logically is called reasoning.' },
+      { term: 'Algorithm', meaning: 'The step-by-step instructions used to solve a problem is called an algorithm.' },
+    ],
+    keyPoints: [
+      '4 steps of problem solving: Identify → Think → Select best → Test',
+      'Creating an algorithm is the first step in giving instructions to computers',
+      'A computer cannot think on its own — it works using our instructions',
+    ],
+    examples: [
+      { title: 'Miss Nafisi (Reasoning)', detail: 'First list the students, then book the buses.', visualEmoji: '🚌' },
+      { title: 'Hari’s Math Problem', detail: '(10 × 2) + 3 = 23 using step-by-step instructions.', visualEmoji: '🧮' },
+      { title: 'Calvin & Hobbes', detail: 'If one solution fails, try another until you succeed!', visualEmoji: '🚲' },
+    ],
+    funFact: 'Google makes changes to its algorithm roughly 500 times a year!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

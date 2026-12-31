@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" width="640" height="165">
+  <rect width="640" height="165" rx="20" fill="#FFF7ED"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <!-- 1 Diamond -->
+    <polygon points="62,42 94,74 62,106 30,74" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+    <text x="62" y="136" font-size="11" font-weight="bold" fill="#475569">1. Start</text>
+    <!-- 2 Triangle -->
+    <polygon points="130,52 194,52 162,106" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+    <text x="162" y="136" font-size="11" font-weight="bold" fill="#9A3412">2. Fold down</text>
+    <!-- 3 Ears -->
+    <polygon points="230,52 294,52 262,106" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+    <polygon points="230,52 246,52 222,82" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+    <polygon points="294,52 278,52 302,82" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="262" y="136" font-size="11" font-weight="bold" fill="#9A3412">3. Fold ears</text>
+    <!-- 4 Snout -->
+    <polygon points="338,52 386,52 402,94 362,108 322,94" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+    <polygon points="322,52 338,52 316,84" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+    <polygon points="386,52 402,52 408,84" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="362" y="136" font-size="11" font-weight="bold" fill="#9A3412">4. Fold tip</text>
+    <!-- 5 Fold nose up -->
+    <polygon points="444,52 492,52 508,94 468,108 428,94" fill="#FDBA74" stroke="#C2410C" stroke-width="2"/>
+    <polygon points="452,96 468,78 484,96" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5"/>
+    <text x="468" y="136" font-size="11" font-weight="bold" fill="#9A3412">5. Lift flap</text>
+    <!-- 6 Finished dog face -->
+    <g>
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2.2s" repeatCount="indefinite"/>
+      <polygon points="548,52 596,52 612,94 572,108 532,94" fill="#FB923C" stroke="#9A3412" stroke-width="2.5"/>
+      <polygon points="532,52 548,52 526,86" fill="#EA580C" stroke="#9A3412" stroke-width="1.5"/>
+      <polygon points="596,52 612,52 618,86" fill="#EA580C" stroke="#9A3412" stroke-width="1.5"/>
+      <circle cx="560" cy="72" r="4" fill="#1E293B"/>
+      <circle cx="584" cy="72" r="4" fill="#1E293B"/>
+      <polygon points="564,90 572,82 580,90" fill="#1E293B"/>
+    </g>
+    <text x="572" y="136" font-size="11.5" font-weight="bold" fill="#166534">6. Dog Face! ✓</text>
+  </g>
+</svg>

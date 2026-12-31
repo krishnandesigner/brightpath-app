@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 165" width="640" height="165">
+  <rect width="640" height="165" rx="20" fill="#F5F3FF"/>
+  <g stroke="#8B5CF6" stroke-width="3" stroke-dasharray="6 5">
+    <line x1="150" y1="82" x2="180" y2="82"/>
+    <line x1="306" y1="82" x2="336" y2="82"/>
+    <line x1="462" y1="82" x2="492" y2="82"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="24" y="24" width="128" height="116" rx="16" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2.5">
+      <animate attributeName="stroke-width" values="4;2;2;2" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="88" y="66" font-size="28">🔍</text>
+    <text x="88" y="100" font-size="12" font-weight="bold" fill="#1E40AF">Step 1</text>
+    <text x="88" y="118" font-size="11" fill="#475569">Identify problem</text>
+
+    <rect x="180" y="24" width="128" height="116" rx="16" fill="#FFFFFF" stroke="#A78BFA" stroke-width="2">
+      <animate attributeName="stroke-width" values="2;4;2;2" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="244" y="66" font-size="28">💡</text>
+    <text x="244" y="100" font-size="12" font-weight="bold" fill="#5B21B6">Step 2</text>
+    <text x="244" y="118" font-size="11" fill="#475569">Think solutions</text>
+
+    <rect x="336" y="24" width="128" height="116" rx="16" fill="#FFFFFF" stroke="#FBBF24" stroke-width="2">
+      <animate attributeName="stroke-width" values="2;2;4;2" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="400" y="66" font-size="28">⭐</text>
+    <text x="400" y="100" font-size="12" font-weight="bold" fill="#92400E">Step 3</text>
+    <text x="400" y="118" font-size="11" fill="#475569">Select the best</text>
+
+    <rect x="492" y="24" width="124" height="116" rx="16" fill="#DCFCE7" stroke="#22C55E" stroke-width="2">
+      <animate attributeName="stroke-width" values="2;2;2;4" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="554" y="66" font-size="28">✅</text>
+    <text x="554" y="100" font-size="12" font-weight="bold" fill="#166534">Step 4</text>
+    <text x="554" y="118" font-size="11" fill="#166534">Test solution</text>
+  </g>
+</svg>
