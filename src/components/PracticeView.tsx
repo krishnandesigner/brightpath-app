@@ -85,6 +85,10 @@ import {
   C1T3C3_DESCRIBE_MATCH_PAIRS,
   C1T3C3_QUESTIONS,
 } from '../data/class1Term3Chapter3Activities';
+import {
+  COMP_CH1_MATCH_PAIRS,
+  COMP_CH1_QUESTIONS,
+} from '../data/computerChapter1Activities';
 import { GRANNY_LAPTOP_QUESTIONS } from '../data/grannyLaptopActivities';
 import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
@@ -206,7 +210,7 @@ export function PracticeView({
   onBack,
   onFinishQuiz,
 }: PracticeViewProps) {
-  const [selectedSubject, setSelectedSubject] = useState<'english' | 'hindi' | 'malayalam' | 'evs'>('english');
+  const [selectedSubject, setSelectedSubject] = useState<'english' | 'hindi' | 'malayalam' | 'evs' | 'computer'>('english');
   const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
   const [selectedChapter, setSelectedChapter] = useState<PracticeChapter | null>(null);
   const [activeActivity, setActiveActivity] = useState<ActivityMeta | null>(null);
@@ -312,6 +316,9 @@ export function PracticeView({
     if (selectedSubject === 'evs') {
       return ch.subjectLabel === 'EVS';
     }
+    if (selectedSubject === 'computer') {
+      return ch.subjectLabel === 'Computer';
+    }
     return ch.subjectLabel.startsWith('English') && (!ch.term || ch.term === effectiveTerm);
   });
 
@@ -384,6 +391,17 @@ export function PracticeView({
           >
             <span>🌱</span> EVS
           </button>
+          <button
+            type="button"
+            onClick={() => setSelectedSubject('computer')}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+              selectedSubject === 'computer'
+                ? 'bg-gradient-to-r from-[#38BDF8] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.3)]'
+                : 'border border-[#BFE6FF] bg-white text-[#53587A] hover:bg-[#EFF8FF]'
+            }`}
+          >
+            <span>💻</span> Computer
+          </button>
         </div>
 
         {/* Ribbon Term Tabs (English only) */}
@@ -417,7 +435,9 @@ export function PracticeView({
                         ? 'Malayalam'
                         : selectedSubject === 'evs'
                           ? 'EVS'
-                          : 'Hindi'
+                          : selectedSubject === 'computer'
+                            ? 'Computer'
+                            : 'Hindi'
                     } activities coming soon`}
               </p>
               <p className="mt-1 text-xs text-[#8B98A9]">
@@ -587,7 +607,9 @@ export function PracticeView({
         ? 'malayalam'
         : selectedChapter?.subjectLabel === 'EVS'
           ? 'evs'
-          : 'english';
+          : selectedChapter?.subjectLabel === 'Computer'
+            ? 'computer'
+            : 'english';
 
   const activityDetails = selectedChapter
     ? {
@@ -687,7 +709,9 @@ export function PracticeView({
                                       ? ML_CH12_MATCH_PAIRS
                                       : activeActivity.id === 'ml15-b-match'
                                         ? ML_CH15_MATCH_PAIRS
-                                        : HAND_MATCH_PAIRS;
+                                        : activeActivity.id === 'comp1-g-timeline'
+                                          ? COMP_CH1_MATCH_PAIRS
+                                          : HAND_MATCH_PAIRS;
     return (
       <MatchPairsRunner
         title={activeActivity.title}
@@ -914,6 +938,7 @@ function McqRunner({
       C1T3C1_QUESTIONS[activity.id] ??
       C1T3C2_QUESTIONS[activity.id] ??
       C1T3C3_QUESTIONS[activity.id] ??
+      COMP_CH1_QUESTIONS[activity.id] ??
       GRANNY_LAPTOP_QUESTIONS[activity.id] ??
       HINDI_CH1_QUESTIONS[activity.id] ??
       HINDI_CH2_QUESTIONS[activity.id] ??

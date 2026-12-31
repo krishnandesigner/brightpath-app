@@ -114,6 +114,15 @@ export const SUBJECTS: SubjectInfo[] = [
     accentColor: '#4E8A6E',
     description: 'Nature, environment and everyday science chapters',
   },
+  {
+    id: 'computer',
+    name: 'Computer Science',
+    shortName: 'Computer',
+    emoji: '💻',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    description: 'Memory, storage devices, software and digital skills',
+  },
 ];
 
 export interface TermContentEntry {
@@ -5215,6 +5224,141 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       { title: 'Rhymes', detail: 'nice, all, night, much', visualEmoji: '🧀' },
     ],
     funFact: 'Rose Fyleman is famous for writing fun, musical poems for children about animals and fairies!',
+  },
+  {
+    id: 'comp-c4-ch1-memory-storage',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 1,
+    kind: 'chapter',
+    title: 'Memory and Storage Devices',
+    subtitle: 'Computer · Ch 1 · Data, RAM/ROM, storage units, devices & timeline',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '💻',
+    storyIntro:
+      'Just like your brain remembers things you did, a computer has its own memory to store data, instructions, and files. Learn about primary & secondary memory, storage units, and modern storage devices!',
+    narrationText: 'Computer, Chapter 1: Memory and Storage Devices.',
+    getSetGo: {
+      prompt: 'Look at the sports table carefully and answer the questions below:',
+      paragraphs: [
+        'Grade 3: Basketball 12 · Football 10 · Badminton 18 · Total 40',
+        'Grade 4: Basketball 15 · Football 15 · Badminton 10 · Total 40',
+        'Grade 5: Basketball 8 · Football 17 · Badminton 15 · Total 40',
+      ],
+      questions: [
+        'How many students in Grade 4 play football? → 15',
+        'What are the total number of students in Grade 5? → 40',
+        'Which game is most preferred by Grade 3 students? → Badminton',
+      ],
+      tableColumns: ['Let’s Learn About'],
+    },
+    storyContent: {
+      imageUrl: '/images/comp-ch1-memory-chart.jpg',
+      imageAlt: 'Computer Memory hierarchy chart showing Primary Memory (ROM, RAM) and Secondary Memory devices',
+      paragraphs: [
+        'DATA AND INFORMATION: The collected facts and figures are known as data. When the data is presented in an organized form, it answers certain questions. The answers you get from the collected data are known as information.',
+        'Data is the input you give to a computer. The computer works on the input data and gives output. The output we get from the computer is known as information.',
+        'Examples: (1) A store worker keeps product quantity and price (data) to quickly find price and stock (information). (2) Admission form details (data) are used to print your ID card (information). (3) Subject marks (data) are used to calculate your final grade (information).',
+        'MEMORY: Computer memory is the hardware of a computer that stores data and information. There are two types of memory — primary memory and secondary memory.',
+      ],
+    },
+    extraPages: [
+      {
+        imageUrl: '/images/comp-ch1-rom.jpg',
+        imageAlt: 'ROM chip located on the computer motherboard',
+        paragraphs: [
+          'PRIMARY MEMORY: Primary memory stores programs and instructions that can be directly read by the CPU. It is also called main or internal memory (built-in memory). It is of two types: Read-Only Memory (ROM) and Random Access Memory (RAM).',
+          'Read-Only Memory (ROM): Located on the motherboard, ROM contains programs and instructions that a computer needs to operate. The data stored in ROM can only be read — it cannot be changed. ROM retains its contents even after the computer is turned off, so it is called permanent or non-volatile memory.',
+          'Types of ROM: PROM (Programmable Read-Only Memory — modified by a programmer only once) · EPROM (Erasable Programmable Read-Only Memory — erased using strong ultraviolet light and rewritten) · EEPROM (Electrically Erasable Programmable Read-Only Memory — erased or rewritten using an electrical charge).',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch1-ram.jpg',
+        imageAlt: 'RAM memory sticks',
+        paragraphs: [
+          'Random Access Memory (RAM): Keeps programs and data currently in use. It lets the CPU access data randomly and quickly. Data is stored temporarily in RAM and requires power to stay accessible. If the computer is switched off, all data in RAM is lost — so it is called temporary or volatile memory.',
+          'Differences between ROM and RAM: Storage — ROM is permanent (keeps data when off), RAM is temporary (loses data when off). Nature — ROM is non-volatile, RAM is volatile. Use — CPU only reads from ROM, CPU can read and write onto RAM.',
+          'Secondary Memory: Stores data permanently until it is deleted or overwritten. It does not get erased when the computer is shut down. Also called auxiliary memory or external memory. Required because internal memory has limited capacity.',
+          'Cache Memory (Info Box): A third, very fast temporary memory located between the CPU and main memory that stores data likely to be used again.',
+        ],
+      },
+      {
+        paragraphs: [
+          'DATA STORAGE UNITS: Computer memory is measured in binary digits or bits. A computer understands only two digits: 0 and 1 (called binary digits). All instructions are converted into binary digits before processing.',
+          'Memory is represented in bytes, where 1 byte = 8 bits. A byte is the memory needed to store a single letter or number.',
+          'Table of Units: 1 byte = 8 bits · 1 KB (Kilobyte) = 1024 bytes · 1 MB (Megabyte) = 1024 KB · 1 GB (Gigabyte) = 1024 MB · 1 TB (Terabyte) = 1024 GB.',
+          'Megabyte and Gigabyte are the most commonly used units of memory. New computers usually have between 4 GB and 8 GB of RAM.',
+          'Binary System: Off or on states of tiny memory elements represent 0 and 1 — each element stores one bit.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch1-harddisk.jpg',
+        imageAlt: 'Hard disk drive external and internal views',
+        paragraphs: [
+          'STORAGE DEVICES: Secondary storage devices help us save data permanently — e.g., hard disks, CDs, DVDs, pen drives, and memory cards (flash cards).',
+          'Hard Disk (HDD): The most important secondary storage device, usually fixed inside the CPU box (external hard disks are also used for backups). Stores the operating system, software applications, and all files and folders. Capacity ranges from 250 GB to 3 TB.',
+          'Compact Disc (CD): Stores up to 700 MB of pictures, sounds, and video clips. Two main types: CD-R (Recordable — write once only) and CD-RW (Rewritable — erase and rewrite).',
+          'Digital Versatile Disc (DVD): Looks like a CD but holds much more — up to 4.7 GB (a double-sided DVD can store up to 9.4 GB). Widely used for movies and storing data.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch1-cloud.jpg',
+        imageAlt: 'Cloud storage icon representing online files and apps',
+        paragraphs: [
+          'Blu-ray Disc: Higher capacity than a DVD — holds up to 25 GB of high-quality video and audio. Uses a blue-violet laser to read and write data.',
+          'Pen Drive (USB Flash Drive): Small, compact, durable, and keeps data safe. Plugs into the USB port; capacity ranges from 4 GB to 512 GB, and data can be rewritten any number of times. Kingston Technology Corporation launched a 1 TB USB flash drive in 2013.',
+          'Memory Card (Flash Card): Used in digital cameras, MP3 players, cell phones, and video game consoles. Capacity ranges from 2 GB to 512 GB; rewritable any number of times.',
+          'Cloud Storage: Online storage space on the Internet (e.g., Google Drive, Dropbox). Lets you upload and access your data anytime without using computer memory.',
+        ],
+      },
+      {
+        paragraphs: [
+          'TIMELINE OF STORAGE DEVICES:',
+          '1920s — Magnetic tape: Invented by Fritz Pfleumer (1928); thin narrow plastic film with magnetic coating.',
+          '1930s — Magnetic drum: Invented by Gustav Tauschek in Austria; metal cylinder storing data and programs.',
+          '1950s — Hard disk drive: Introduced by IBM in 1956; flat round plates called platters coated with magnetic material.',
+          '1960s — Cassette: Invented by Philips in 1963; plastic film with magnetic coating.',
+          '1970s — Floppy disk: Invented by IBM engineers led by Alan Shugart; capacity 1.44 MB.',
+          '1980s — Compact disc (CD): Invented by James Russell (late 1960s); Sony & Philips models (late 1970s); 700 MB.',
+          '1990s — Digital Versatile Disc (DVD): Developed by Panasonic, Philips, Sony & Toshiba (1995); 4.7 GB.',
+          '2001–10 — Pen drive (flash memory by Masuoka Fujio, early 1980s) & Blu-ray disc (Blu-ray Disc Association, 2002).',
+          'Today — Cloud storage: Concept by Joseph Licklider (1960s); examples include Google Drive and Dropbox.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch1-floppy.jpg',
+        imageAlt: 'Floppy disk',
+        paragraphs: [
+          'FLASHBACK: Input given to a computer is data; output obtained is information. Memory has two types: primary (RAM & ROM) and secondary. Secondary memory stores data permanently until deleted or overwritten. Binary digits (bits) are 0 and 1. Cloud is online storage accessible anytime.',
+          'LAB ACTIVITY — Inserting a Pen Drive: (1) Find the USB port on the CPU. (2) Insert the pen drive carefully with your teacher’s help. (3) Wait for the pen drive icon in the notification area. (4) In AutoPlay, click “Open folder to view files”.',
+          'Removing a Pen Drive Safely: (1) Never pull it out directly. (2) Right-click the pen drive icon in the notification bar. (3) Click “Eject” (e.g., Eject Cruzer Blade). (4) Wait for “Safe To Remove Hardware”, then gently pull it out.',
+          'Identify Storage Devices (Lab B): Floppy disk (1.44 MB) · Blu-ray disc (25 GB) · Pen drive (up to 512 GB).',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Data', meaning: 'Collected raw facts and figures given as input to a computer' },
+      { term: 'Information', meaning: 'Organized output / answers we get from processed data' },
+      { term: 'Non-volatile (ROM)', meaning: 'Permanent memory that keeps data even when power is turned off' },
+      { term: 'Volatile (RAM)', meaning: 'Temporary memory that loses its data when power is switched off' },
+      { term: 'Cache memory', meaning: 'Very fast temporary memory between the CPU and main memory' },
+      { term: 'Binary digits (bits)', meaning: 'The two digits 0 and 1 understood by a computer' },
+      { term: 'Byte', meaning: '8 bits — memory needed to store a single letter or number' },
+      { term: 'Cloud storage', meaning: 'Online storage space on the Internet accessible anytime' },
+    ],
+    keyPoints: [
+      '1 byte = 8 bits · 1 KB = 1024 bytes · 1 MB = 1024 KB · 1 GB = 1024 MB · 1 TB = 1024 GB',
+      'CD = 700 MB · DVD = 4.7 GB (double-sided 9.4 GB) · Blu-ray = 25 GB · Floppy = 1.44 MB',
+      'Hard disk = 250 GB–3 TB · Pen drive = 4 GB–512 GB · Memory card = 2 GB–512 GB',
+    ],
+    examples: [
+      { title: 'CD-R vs CD-RW', detail: 'CD-R writes data only once. CD-RW lets you erase and rewrite data.', visualEmoji: '💿' },
+      { title: 'Safe USB Eject', detail: 'Always right-click the notification icon and click Eject before pulling out a pen drive.', visualEmoji: '🔌' },
+      { title: 'Cloud Examples', detail: 'Google Drive and Dropbox store files online on the Internet.', visualEmoji: '☁️' },
+    ],
+    funFact:
+      'Kingston Technology Corporation launched a tiny USB flash drive with a huge 1 TB storage capacity back in 2013!',
   },
 ];
 

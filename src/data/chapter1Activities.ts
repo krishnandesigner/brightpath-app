@@ -1,5 +1,6 @@
 import { CHAPTER_2_ACTIVITIES } from './chapter2Activities';
 import { CHAPTER_3_ACTIVITIES } from './chapter3Activities';
+import { COMP_CH1_ACTIVITIES } from './computerChapter1Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1360,5 +1361,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#EEF2FC',
     accentColor: '#4A5FA8',
     activities: ML_CH15_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-ch1-memory-storage',
+    subjectLabel: 'Computer',
+    classLevel: 4,
+    chapterNumber: 1,
+    title: 'Memory and Storage Devices',
+    subtitle: 'Data & info, RAM/ROM, storage units, devices, timeline & Q&A',
+    emoji: '💻',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    activities: COMP_CH1_ACTIVITIES,
   },
 ];
