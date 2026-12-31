@@ -12,7 +12,9 @@
   <rect width="240" height="160" rx="22" fill="url(#bgEprom)"/>
   <!-- UV lamp + light beam -->
   <rect x="86" y="14" width="68" height="12" rx="6" fill="#6F52F5"/>
-  <polygon points="94,26 146,26 164,86 76,86" fill="url(#uvLight)"/>
+  <polygon points="94,26 146,26 164,86 76,86" fill="url(#uvLight)">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="1.7s" repeatCount="indefinite"/>
+  </polygon>
   <!-- Pins -->
   <g fill="#F5B400">
     <rect x="66" y="120" width="8" height="16" rx="2"/><rect x="86" y="120" width="8" height="16" rx="2"/><rect x="106" y="120" width="8" height="16" rx="2"/><rect x="126" y="120" width="8" height="16" rx="2"/><rect x="146" y="120" width="8" height="16" rx="2"/><rect x="166" y="120" width="8" height="16" rx="2"/>

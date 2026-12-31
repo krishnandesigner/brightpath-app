@@ -19,8 +19,13 @@
   <rect x="52" y="46" width="136" height="68" rx="14" fill="url(#chipDark)"/>
   <rect x="62" y="56" width="116" height="48" rx="9" fill="#5D3FE0" fill-opacity="0.35" stroke="#9C94F5" stroke-width="2"/>
   <!-- Padlock (write once & locked) -->
-  <path d="M107 78 V68 A13 13 0 0 1 133 68 V78" fill="none" stroke="#FFE166" stroke-width="6" stroke-linecap="round"/>
-  <rect x="99" y="75" width="42" height="24" rx="6" fill="#FFE166"/>
-  <circle cx="120" cy="86" r="3.5" fill="#4A4E69"/>
-  <rect x="118.5" y="88" width="3" height="6" rx="1.5" fill="#4A4E69"/>
+  <g transform="translate(120,82)">
+    <g>
+      <path d="M-13 -4 V-14 A13 13 0 0 1 13 -14 V-4" fill="none" stroke="#FFE166" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-21" y="-7" width="42" height="24" rx="6" fill="#FFE166"/>
+      <circle cx="0" cy="4" r="3.5" fill="#4A4E69"/>
+      <rect x="-1.5" y="6" width="3" height="6" rx="1.5" fill="#4A4E69"/>
+      <animateTransform attributeName="transform" type="rotate" values="0;-4;4;0" dur="2.6s" repeatCount="indefinite"/>
+    </g>
+  </g>
 </svg>

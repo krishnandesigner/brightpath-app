@@ -21,10 +21,24 @@
     <rect x="20" y="18" width="224" height="22" rx="10" fill="#FF9E44"/>
     <!-- Tape window -->
     <rect x="52" y="52" width="160" height="44" rx="10" fill="#2A324B"/>
-    <circle cx="94" cy="74" r="16" fill="#FFFFFF"/>
-    <circle cx="94" cy="74" r="8" fill="#2A324B"/>
-    <circle cx="170" cy="74" r="16" fill="#FFFFFF"/>
-    <circle cx="170" cy="74" r="8" fill="#2A324B"/>
+    <g transform="translate(94,74)">
+      <g>
+        <circle cx="0" cy="0" r="16" fill="#FFFFFF"/>
+        <circle cx="0" cy="0" r="8" fill="#2A324B"/>
+        <rect x="-2" y="-15" width="4" height="7" fill="#2A324B"/>
+        <rect x="-2" y="8" width="4" height="7" fill="#2A324B"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.5s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(170,74)">
+      <g>
+        <circle cx="0" cy="0" r="16" fill="#FFFFFF"/>
+        <circle cx="0" cy="0" r="8" fill="#2A324B"/>
+        <rect x="-2" y="-15" width="4" height="7" fill="#2A324B"/>
+        <rect x="-2" y="8" width="4" height="7" fill="#2A324B"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.5s" repeatCount="indefinite"/>
+      </g>
+    </g>
     <!-- Bottom trapezoid -->
     <path d="M52 162 L68 124 H196 L212 162 Z" fill="#176E67"/>
     <circle cx="92" cy="144" r="7" fill="#FFF7D6"/>

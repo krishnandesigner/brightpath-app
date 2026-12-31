@@ -37,18 +37,29 @@
   <circle cx="74" cy="74" r="3" fill="#FFF"/>
   <circle cx="106" cy="68" r="3" fill="#FFF"/>
   <!-- Arrow -->
-  <path d="M135 82 H152" stroke="#6F52F5" stroke-width="6" stroke-linecap="round"/>
-  <path d="M148 72 L160 82 L148 92" fill="none" stroke="#6F52F5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <path d="M135 82 H152" stroke="#6F52F5" stroke-width="6" stroke-linecap="round"/>
+    <path d="M148 72 L160 82 L148 92" fill="none" stroke="#6F52F5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <animateTransform attributeName="transform" type="translate" values="-2 0;4 0;-2 0" dur="1.4s" repeatCount="indefinite"/>
+  </g>
   <!-- Organized clipboard -->
   <rect x="166" y="34" width="54" height="92" rx="10" fill="#FFFFFF" stroke="#6F52F5" stroke-width="3.5"/>
   <rect x="180" y="26" width="26" height="14" rx="5" fill="#6F52F5"/>
   <circle cx="193" cy="33" r="2.5" fill="#FFF"/>
   <!-- Organized rows -->
-  <circle cx="179" cy="56" r="4.5" fill="#249456"/>
+  <circle cx="179" cy="56" r="4.5" fill="#249456">
+    <animate attributeName="opacity" values="0.3;1;1;0.3" keyTimes="0;0.2;0.85;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
   <rect x="188" y="53" width="22" height="6" rx="3" fill="#C9D6FF"/>
-  <circle cx="179" cy="74" r="4.5" fill="#249456"/>
+  <circle cx="179" cy="74" r="4.5" fill="#249456">
+    <animate attributeName="opacity" values="0.3;0.3;1;1;0.3" keyTimes="0;0.2;0.4;0.85;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
   <rect x="188" y="71" width="22" height="6" rx="3" fill="#FFE17D"/>
-  <circle cx="179" cy="92" r="4.5" fill="#249456"/>
+  <circle cx="179" cy="92" r="4.5" fill="#249456">
+    <animate attributeName="opacity" values="0.3;0.3;1;1;0.3" keyTimes="0;0.4;0.6;0.85;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
   <rect x="188" y="89" width="18" height="6" rx="3" fill="#F9A9A9"/>
-  <rect x="176" y="106" width="34" height="10" rx="5" fill="#249456"/>
+  <rect x="176" y="106" width="34" height="10" rx="5" fill="#249456">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="1.8s" repeatCount="indefinite"/>
+  </rect>
 </svg>

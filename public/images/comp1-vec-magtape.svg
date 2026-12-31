@@ -15,14 +15,17 @@
   <rect width="400" height="300" rx="28" fill="url(#bg)"/>
   <path d="M90 218 Q160 264 250 232 T346 210" fill="none" stroke="#4D352C" stroke-width="10" stroke-linecap="round"/>
   <g transform="translate(200,136)" filter="url(#sh)">
-    <circle r="84" fill="#5A4640"/>
-    <circle r="88" fill="none" stroke="url(#reel)" stroke-width="14"/>
-    <circle r="68" fill="#E9E3FF" opacity="0.2"/>
-    <circle r="24" fill="url(#reel)"/>
-    <circle r="10" fill="#FFE17D"/>
-    <!-- 3 reel cutouts -->
-    <path d="M-12 -32 L12 -32 L26 -64 A68 68 0 0 0 -26 -64 Z" fill="url(#bg)"/>
-    <path d="M22 26 L34 6 L68 18 A68 68 0 0 1 42 56 Z" fill="url(#bg)"/>
-    <path d="M-22 26 L-34 6 L-68 18 A68 68 0 0 0 -42 56 Z" fill="url(#bg)"/>
+    <g>
+      <circle r="84" fill="#5A4640"/>
+      <circle r="88" fill="none" stroke="url(#reel)" stroke-width="14"/>
+      <circle r="68" fill="#E9E3FF" opacity="0.2"/>
+      <circle r="24" fill="url(#reel)"/>
+      <circle r="10" fill="#FFE17D"/>
+      <!-- 3 reel cutouts -->
+      <path d="M-12 -32 L12 -32 L26 -64 A68 68 0 0 0 -26 -64 Z" fill="url(#bg)"/>
+      <path d="M22 26 L34 6 L68 18 A68 68 0 0 1 42 56 Z" fill="url(#bg)"/>
+      <path d="M-22 26 L-34 6 L-68 18 A68 68 0 0 0 -42 56 Z" fill="url(#bg)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+    </g>
   </g>
 </svg>

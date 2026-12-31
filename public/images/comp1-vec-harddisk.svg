@@ -41,26 +41,37 @@
     <circle cx="198" cy="180" r="5" fill="#8C97B4"/>
 
     <!-- Spinning platter -->
-    <circle cx="116" cy="88" r="68" fill="url(#platter)" stroke="#8CA4BF" stroke-width="3"/>
-    <circle cx="116" cy="88" r="52" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
-    <circle cx="116" cy="88" r="36" fill="none" stroke="#8FB8E0" stroke-width="2" opacity="0.6"/>
-    <!-- Shine slice -->
-    <path d="M116 88 L156 32 A68 68 0 0 1 178 72 Z" fill="#FFFFFF" opacity="0.55"/>
-    <circle cx="116" cy="88" r="19" fill="#6F52F5" stroke="#FFFFFF" stroke-width="4"/>
-    <circle cx="116" cy="88" r="7" fill="#FFE17D"/>
+    <g transform="translate(116,88)">
+      <g>
+        <circle cx="0" cy="0" r="68" fill="url(#platter)" stroke="#8CA4BF" stroke-width="3"/>
+        <circle cx="0" cy="0" r="52" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
+        <circle cx="0" cy="0" r="36" fill="none" stroke="#8FB8E0" stroke-width="2" opacity="0.6"/>
+        <path d="M0 0 L40 -56 A68 68 0 0 1 62 -16 Z" fill="#FFFFFF" opacity="0.55"/>
+        <circle cx="0" cy="0" r="19" fill="#6F52F5" stroke="#FFFFFF" stroke-width="4"/>
+        <circle cx="0" cy="0" r="7" fill="#FFE17D"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+      </g>
+    </g>
 
     <!-- Read/Write Arm -->
-    <g>
-      <circle cx="54" cy="158" r="21" fill="#535D7C"/>
-      <circle cx="54" cy="158" r="10" fill="#FFE17D"/>
-      <path d="M58 148 L112 96 L121 104 L68 164 Z" fill="url(#arm)"/>
-      <circle cx="116" cy="100" r="5" fill="#FFFFFF"/>
+    <g transform="translate(54,158)">
+      <g>
+        <circle cx="0" cy="0" r="21" fill="#535D7C"/>
+        <circle cx="0" cy="0" r="10" fill="#FFE17D"/>
+        <path d="M4 -10 L58 -62 L67 -54 L14 6 Z" fill="url(#arm)"/>
+        <circle cx="62" cy="-58" r="5" fill="#FFFFFF"/>
+        <animateTransform attributeName="transform" type="rotate" values="-8;10;-8" dur="2.2s" repeatCount="indefinite"/>
+      </g>
     </g>
 
     <!-- Status LED -->
     <rect x="136" y="168" width="44" height="10" rx="5" fill="#20283E"/>
-    <circle cx="148" cy="173" r="3.5" fill="#3BE083"/>
-    <circle cx="162" cy="173" r="3.5" fill="#FFE17D"/>
+    <circle cx="148" cy="173" r="3.5" fill="#3BE083">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="0.9s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="162" cy="173" r="3.5" fill="#FFE17D">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.3s" repeatCount="indefinite"/>
+    </circle>
   </g>
   <!-- Sparkles -->
   <path d="M58 76 L62 88 L74 92 L62 96 L58 108 L54 96 L42 92 L54 88 Z" fill="#FFD147"/>

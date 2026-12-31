@@ -19,10 +19,15 @@
   <circle cx="48" cy="91" r="4.5" fill="#94A3B8"/>
   <!-- ON card (1) -->
   <rect x="132" y="16" width="90" height="88" rx="16" fill="#FFFFFF" stroke="#249456" stroke-width="3"/>
-  <circle cx="177" cy="50" r="22" fill="#FFE166" fill-opacity="0.35"/>
+  <circle cx="177" cy="50" r="22" fill="#FFE166" fill-opacity="0.35">
+    <animate attributeName="r" values="20;27;20" dur="1.6s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0.25;0.6;0.25" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
   <circle cx="177" cy="50" r="18" fill="url(#bulbOn)"/>
   <rect x="169" y="68" width="16" height="10" rx="3" fill="#475569"/>
   <text x="177" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#5D3A00">1</text>
   <rect x="154" y="84" width="46" height="14" rx="7" fill="#249456"/>
-  <circle cx="192" cy="91" r="4.5" fill="#FFFFFF"/>
+  <circle cx="192" cy="91" r="4.5" fill="#FFFFFF">
+    <animate attributeName="cx" values="192;186;192" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
 </svg>
