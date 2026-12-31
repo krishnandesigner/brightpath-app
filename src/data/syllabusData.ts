@@ -86,6 +86,17 @@ export const DASHBOARD_TILES: DashboardTile[] = [
     accentColor: '#5C2600',
     borderColor: '#D96218',
   },
+  {
+    id: 'treasure-hunt',
+    number: '08',
+    title: 'Treasure Hunt',
+    description: 'Exciting adventure game coming soon',
+    shortTag: 'Coming Soon',
+    artwork: '/images/tile3d-treasure-hunt.jpg',
+    bgColor: '#96e6df',
+    accentColor: '#0A3B38',
+    borderColor: '#0F766E',
+  },
 ];
 
 export const SUBJECTS: SubjectInfo[] = [

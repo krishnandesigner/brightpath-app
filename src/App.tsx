@@ -12,6 +12,7 @@ import { PracticeView } from './components/PracticeView';
 import { ProgressView } from './components/ProgressView';
 import { PuzzleView } from './components/PuzzleView';
 import { SplashScreen } from './components/SplashScreen';
+import { TreasureHuntView } from './components/TreasureHuntView';
 import type { ClassLevel } from './config/appConfig';
 import {
   addNoteInDb,
@@ -615,6 +616,10 @@ export function App() {
             studentClassLevel={student.classLevel}
             onBack={() => handleOpenModule('home')}
           />
+        )}
+
+        {activeView === 'treasure-hunt' && (
+          <TreasureHuntView onBack={() => handleOpenModule('home')} />
         )}
       </main>
 
