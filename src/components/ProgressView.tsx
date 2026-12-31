@@ -239,56 +239,72 @@ export function ProgressView({
         </button>
       </div>
 
-      {/* Top KPI Cards — XP Points is display-only; click Activities, Exams, or Lessons Done */}
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-        <div className="rounded-2xl border border-[#D1E6F3] bg-[#E9F3FA] p-3.5 text-center">
-          <Sparkles className="mx-auto h-4 w-4 text-[#3B7FA6]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#204C66]">
+      {/* Top KPI Cards — Rich saturated pastel fills matching reference (XP Points is display-only) */}
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-[24px] bg-[#9C94F5] p-4 text-center text-white shadow-[0_8px_18px_rgba(124,114,235,0.28)]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/25 text-white">
+            <Sparkles className="h-4.5 w-4.5" />
+          </span>
+          <p className="mt-2 font-display text-2xl font-extrabold leading-none">
             {student.points}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#3B7FA6]">XP Points</p>
+          <p className="mt-1 text-[10.5px] font-extrabold uppercase tracking-wide text-white/95">
+            XP Points
+          </p>
         </div>
 
         <button
           type="button"
           onClick={() => setActiveCard('activities')}
-          className={`rounded-2xl border border-[#F7DFCE] bg-[#FDF1E8] p-3.5 text-center transition hover:-translate-y-0.5 active:scale-[0.98] ${
-            activeCard === 'activities' ? 'ring-2 ring-[#E07A28] ring-offset-1' : ''
+          className={`rounded-[24px] bg-[#F9A9A9] p-4 text-center text-[#3D1515] shadow-[0_8px_18px_rgba(249,169,169,0.38)] transition hover:-translate-y-0.5 active:scale-[0.97] ${
+            activeCard === 'activities' ? 'ring-3 ring-[#C93B3B] ring-offset-2' : ''
           }`}
         >
-          <ClipboardList className="mx-auto h-4 w-4 text-[#E07A28]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#8A4414]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#C93B3B]">
+            <ClipboardList className="h-4.5 w-4.5" />
+          </span>
+          <p className="mt-2 font-display text-2xl font-extrabold leading-none">
             {activitiesCount}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#D47342]">Activities</p>
+          <p className="mt-1 text-[10.5px] font-extrabold uppercase tracking-wide text-[#5C1F1F]">
+            Activities
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveCard('exams')}
-          className={`rounded-2xl border border-[#D9DDF8] bg-[#EEF0FC] p-3.5 text-center transition hover:-translate-y-0.5 active:scale-[0.98] ${
-            activeCard === 'exams' ? 'ring-2 ring-[#4C55C6] ring-offset-1' : ''
+          className={`rounded-[24px] bg-[#FFE17D] p-4 text-center text-[#3F2E00] shadow-[0_8px_18px_rgba(255,225,125,0.45)] transition hover:-translate-y-0.5 active:scale-[0.97] ${
+            activeCard === 'exams' ? 'ring-3 ring-[#B87A00] ring-offset-2' : ''
           }`}
         >
-          <FileCheck2 className="mx-auto h-4 w-4 text-[#4C55C6]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#2E3580]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#B87A00]">
+            <FileCheck2 className="h-4.5 w-4.5" />
+          </span>
+          <p className="mt-2 font-display text-2xl font-extrabold leading-none">
             {examsCount}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#4C55C6]">Exams</p>
+          <p className="mt-1 text-[10.5px] font-extrabold uppercase tracking-wide text-[#594200]">
+            Exams
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveCard('lessons')}
-          className={`rounded-2xl border border-[#DCEBD7] bg-[#EEF5EC] p-3.5 text-center transition hover:-translate-y-0.5 active:scale-[0.98] ${
-            activeCard === 'lessons' ? 'ring-2 ring-[#5B8E44] ring-offset-1' : ''
+          className={`rounded-[24px] bg-[#94DCAA] p-4 text-center text-[#0F3F20] shadow-[0_8px_18px_rgba(148,220,170,0.45)] transition hover:-translate-y-0.5 active:scale-[0.97] ${
+            activeCard === 'lessons' ? 'ring-3 ring-[#1F7F44] ring-offset-2' : ''
           }`}
         >
-          <CheckCircle2 className="mx-auto h-4 w-4 text-[#5B8E44]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#2F4F20]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#1F7F44]">
+            <CheckCircle2 className="h-4.5 w-4.5" />
+          </span>
+          <p className="mt-2 font-display text-2xl font-extrabold leading-none">
             {student.completedChapterIds.length}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#5B8E44]">Lessons Done</p>
+          <p className="mt-1 text-[10.5px] font-extrabold uppercase tracking-wide text-[#16572D]">
+            Lessons Done
+          </p>
         </button>
       </div>
 
@@ -431,12 +447,12 @@ export function ProgressView({
                 grp.items.push(item);
               }
               const pastelPalette = [
-                { bg: '#EEF5EC', accent: '#4E8A6E' },
-                { bg: '#FDF9E7', accent: '#9A7420' },
-                { bg: '#FDF1E8', accent: '#B8662E' },
-                { bg: '#EFF6F6', accent: '#3D7E7F' },
-                { bg: '#F2F0FC', accent: '#5D55A6' },
-                { bg: '#EEF4FA', accent: '#3B7FA6' },
+                { bg: '#9C94F5', badge: '#5D3FE0', text: '#FFFFFF', sub: '#F0EEFF' },
+                { bg: '#94DCAA', badge: '#125429', text: '#0F3F20', sub: '#1A522E' },
+                { bg: '#F9A9A9', badge: '#8F2424', text: '#3D1515', sub: '#5C1F1F' },
+                { bg: '#FFE17D', badge: '#7D5400', text: '#3F2E00', sub: '#594200' },
+                { bg: '#9ED7F9', badge: '#0C4F78', text: '#0A334D', sub: '#1A4E6E' },
+                { bg: '#F5B3DE', badge: '#7A1E5A', text: '#421030', sub: '#611C48' },
               ];
               return groups.map((grp) => (
                 <div key={grp.key}>
@@ -451,9 +467,9 @@ export function ProgressView({
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3">
                     {grp.items.map((item, idx) => {
                       const subj = SUBJECTS.find((s) => s.id === item.subjectId);
-                      const fallbackPal = pastelPalette[idx % pastelPalette.length];
-                      const bg = item.details?.bgColor || fallbackPal.bg;
-                      const accent = item.details?.accentColor || fallbackPal.accent;
+                      const pal = pastelPalette[idx % pastelPalette.length];
+                      const bg = pal.bg;
+                      const accent = pal.badge;
                       const badge =
                         item.details?.activityBadge ||
                         (item.resultType === 'exam'
@@ -490,26 +506,29 @@ export function ProgressView({
                         <div
                           key={item.id}
                           style={{ backgroundColor: bg }}
-                          className="flex h-full flex-col justify-between rounded-2xl border border-black/[0.04] p-3.5"
+                          className="flex h-full flex-col justify-between rounded-[22px] p-3.5 shadow-[0_6px_14px_rgba(31,34,66,0.08)]"
                         >
                           <div>
                             <div className="flex items-start justify-between gap-2">
                               <span
                                 style={{ color: accent }}
-                                className="rounded-full bg-white/90 px-2 py-0.5 text-[9.5px] font-extrabold uppercase"
+                                className="rounded-full bg-white/95 px-2 py-0.5 text-[9.5px] font-extrabold uppercase"
                               >
                                 {badge}
                               </span>
                               <span className="text-lg leading-none">{emoji}</span>
                             </div>
                             <p
-                              style={{ color: accent }}
+                              style={{ color: pal.text }}
                               className="mt-2 line-clamp-2 font-display text-[13.5px] font-extrabold leading-snug"
                             >
                               {title}
                             </p>
                             {subtitle && (
-                              <p className="mt-0.5 line-clamp-1 text-[10.5px] font-medium text-[#5B6472]">
+                              <p
+                                style={{ color: pal.sub }}
+                                className="mt-0.5 line-clamp-1 text-[10.5px] font-semibold opacity-95"
+                              >
                                 {subtitle}
                               </p>
                             )}
@@ -518,12 +537,15 @@ export function ProgressView({
                             <span className="rounded-full bg-white/95 px-2 py-0.5 text-[10.5px] font-extrabold text-[#1F2937]">
                               {item.score}/{item.total} ({pct}%)
                             </span>
-                            <span className="rounded-full bg-[#EAF8F2] px-2 py-0.5 text-[10.5px] font-extrabold text-[#0F6E50]">
+                            <span className="rounded-full bg-white/95 px-2 py-0.5 text-[10.5px] font-extrabold text-[#0F6E50]">
                               +{item.xpEarned ?? 0} XP
                             </span>
                           </div>
                           {item.details?.activitySubtitle && dateLabel && (
-                            <p className="mt-1.5 text-[9.5px] font-semibold text-[#6B7280]">
+                            <p
+                              style={{ color: pal.sub }}
+                              className="mt-1.5 text-[9.5px] font-bold opacity-85"
+                            >
                               {dateLabel}
                             </p>
                           )}
