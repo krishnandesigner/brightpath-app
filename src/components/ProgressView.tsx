@@ -115,25 +115,37 @@ export function ProgressView({
             : b.unlocked,
   }));
 
+  const level = Math.max(1, Math.floor(student.points / 150) + 1);
+  const xpIntoLevel = student.points % 150;
+  const levelPct = Math.min(100, Math.round((xpIntoLevel / 150) * 100));
+  const levelTitle =
+    level >= 10
+      ? 'Galaxy Champion'
+      : level >= 6
+        ? 'Super Scholar'
+        : level >= 3
+          ? 'Star Explorer'
+          : 'Rising Learner';
+
   return (
-    <div className="mx-auto w-full max-w-3xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-3 py-3">
-        <div className="flex items-center gap-3">
+    <div className="mx-auto w-full max-w-3xl px-4 pt-safe pb-32 sm:px-6 md:pt-6 animate-fade-up">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between gap-2 py-2.5">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to dashboard"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151] hover:bg-[#E8EEF5]"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#53587A] shadow-[0_4px_12px_rgba(92,66,214,0.12)] ring-1 ring-[#EAE4FF] transition hover:bg-[#F3EEFF] active:scale-95"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div>
-            <h1 className="font-display text-xl font-extrabold text-[#1F2937]">
+            <h1 className="font-display text-xl font-extrabold text-[#1F2242]">
               My Profile
             </h1>
-            <p className="text-xs font-medium text-[#6B7280]">
-              {currentUser.fullName} · {currentUser.role.replace('_', ' ').toUpperCase()}
+            <p className="text-[11px] font-bold text-[#6F52F5]">
+              {currentUser.role.replace('_', ' ').toUpperCase()}
             </p>
           </div>
         </div>
@@ -143,7 +155,7 @@ export function ProgressView({
             <button
               type="button"
               onClick={onOpenAdmin}
-              className="inline-flex items-center gap-1 rounded-full bg-[#E9F3FA] px-3 py-1.5 text-[11px] font-bold text-[#3B7FA6] hover:bg-[#DCEBF6]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#EDE6FF] px-3 py-1.5 text-[11px] font-extrabold text-[#5D3FE0] ring-1 ring-[#D9CCFF] transition hover:bg-[#E2D6FF]"
             >
               <ShieldCheck className="h-3.5 w-3.5" /> Admin
             </button>
@@ -151,45 +163,95 @@ export function ProgressView({
           <button
             type="button"
             onClick={onReplaySplash}
-            className="inline-flex items-center gap-1 rounded-full bg-[#F5F7FA] px-3 py-1.5 text-[11px] font-bold text-[#4B5563] hover:bg-[#E8EEF5]"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-extrabold text-[#53587A] ring-1 ring-[#E8E2FC] shadow-sm transition hover:bg-[#F3EEFF]"
             title="Replay the app loading screen"
           >
-            <Play className="h-3 w-3" /> Splash
+            <Play className="h-3 w-3 text-[#6F52F5]" /> Splash
           </button>
         </div>
       </div>
 
-      {/* Logged-in User Profile Card */}
-      <div className="mt-2 flex items-center gap-3.5 rounded-[22px] border border-[#EEF2F6] bg-white p-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E9F3FA] text-3xl">
-          {currentUser.avatarEmoji}
+      {/* Vibrant Hero Profile Banner */}
+      <div className="bp-hero-gradient relative mt-1 overflow-hidden rounded-[32px] p-5 text-white shadow-[0_16px_36px_rgba(103,75,232,0.28)] sm:p-6">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-8 h-36 w-36 rounded-full bg-white/12"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-10 left-8 h-24 w-24 rounded-full bg-white/10"
+        />
+
+        <div className="relative flex flex-wrap items-center gap-4">
+          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white text-4xl shadow-[0_8px_22px_rgba(52,32,140,0.3)] ring-4 ring-white/35 animate-float-gentle">
+            {currentUser.avatarEmoji}
+            <span className="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#FFE45E] text-[11px] font-extrabold text-[#5B3E00] ring-2 ring-white shadow-sm">
+              L{level}
+            </span>
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white backdrop-blur-sm">
+              ⭐ {levelTitle}
+            </span>
+            <h2 className="mt-1 truncate font-display text-xl font-extrabold leading-tight sm:text-2xl">
+              {currentUser.fullName}
+            </h2>
+            <p className="truncate text-xs font-semibold text-white/85">
+              {currentUser.email}
+              {currentUser.role === 'student'
+                ? ` · Class ${currentUser.classLevel} ICSE`
+                : ''}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onLogout}
+            className="relative inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3.5 py-2 text-[11px] font-extrabold text-[#E04352] shadow-[0_4px_12px_rgba(31,34,66,0.18)] transition hover:scale-105 active:scale-95"
+          >
+            <LogOut className="h-3.5 w-3.5" /> Log Out
+          </button>
         </div>
-        <div className="min-w-0 flex-1">
-          <h2 className="truncate font-display text-base font-extrabold text-[#1F2937]">
-            {currentUser.fullName}
-          </h2>
-          <p className="truncate text-xs font-medium text-[#6B7280]">
-            {currentUser.email}
-            {currentUser.role === 'student'
-              ? ` · Class ${currentUser.classLevel} ICSE · ${student.challengesWon} wins`
-              : ''}
-          </p>
+
+        {/* Active Level XP Progress Bar */}
+        <div className="relative mt-4 rounded-2xl bg-white/15 p-3 backdrop-blur-sm">
+          <div className="mb-1.5 flex items-center justify-between text-[11px] font-extrabold">
+            <span className="flex items-center gap-1.5">
+              <span>🚀</span> Level {level} Progress
+            </span>
+            <span className="rounded-full bg-[#FFE45E] px-2 py-0.5 text-[10px] text-[#5B3E00]">
+              {xpIntoLevel} / 150 XP
+            </span>
+          </div>
+          <div className="h-3 w-full overflow-hidden rounded-full bg-white/25 p-0.5">
+            <div
+              style={{ width: `${Math.max(levelPct, student.points > 0 ? 8 : 0)}%` }}
+              className="h-full rounded-full bg-gradient-to-r from-[#FFE45E] via-[#FFB74D] to-[#FF8A65] transition-all duration-700 shadow-sm"
+            />
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5">
+              🔥 {student.streak} day streak
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5">
+              🏆 {student.challengesWon} {student.challengesWon === 1 ? 'win' : 'wins'}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5">
+              🎖️ {liveBadges.filter((b) => b.unlocked).length}/{liveBadges.length} badges
+            </span>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={onLogout}
-          className="inline-flex items-center gap-1 rounded-full bg-[#FEF2F2] px-3 py-1.5 text-[11px] font-extrabold text-[#D44F47] hover:bg-[#FDE4E4]"
-        >
-          <LogOut className="h-3 w-3" /> Log Out
-        </button>
       </div>
 
       {/* Notifications */}
       {notifications.length > 0 && (
-        <div className="mt-3 rounded-[22px] border border-[#EEF2F6] bg-white p-4">
-          <div className="mb-2 flex items-center gap-1.5">
-            <Bell className="h-4 w-4 text-[#3B7FA6]" />
-            <h2 className="font-display text-sm font-extrabold text-[#1F2937]">
+        <div className="mt-4 rounded-[26px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_6px_20px_rgba(92,66,214,0.06)]">
+          <div className="mb-2.5 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EDE6FF] text-[#6341D4]">
+              <Bell className="h-4 w-4" />
+            </span>
+            <h2 className="font-display text-sm font-extrabold text-[#1F2242]">
               Notifications
             </h2>
           </div>
@@ -198,10 +260,10 @@ export function ProgressView({
               <div
                 key={n.id}
                 onClick={() => !n.is_read && onMarkNotificationRead(n.id)}
-                className={`cursor-pointer rounded-xl px-3 py-2 text-xs transition ${
+                className={`cursor-pointer rounded-2xl px-3.5 py-2.5 text-xs transition ${
                   n.is_read
-                    ? 'bg-[#FAFBFD] text-[#6B7280]'
-                    : 'bg-[#E9F3FA] font-semibold text-[#1F2937]'
+                    ? 'bg-[#F8F6FF] text-[#6E7391]'
+                    : 'border border-[#D5C6FF] bg-[#F1ECFF] font-bold text-[#1F2242]'
                 }`}
               >
                 <p className="font-extrabold">{n.title}</p>
@@ -213,25 +275,25 @@ export function ProgressView({
       )}
 
       {/* Student / Parent Toggle */}
-      <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F5F6F8] p-1">
+      <div className="mt-4 grid grid-cols-2 gap-1.5 rounded-full border border-[#E5DCFF] bg-white p-1.5 shadow-[0_4px_14px_rgba(92,66,214,0.07)]">
         <button
           type="button"
           onClick={() => setViewMode('student')}
-          className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
+          className={`rounded-full py-2.5 font-display text-xs font-extrabold transition ${
             viewMode === 'student'
-              ? 'bg-white text-[#1F2937] shadow-sm'
-              : 'text-[#6B7280]'
+              ? 'bp-hero-gradient text-white shadow-[0_4px_12px_rgba(111,82,245,0.3)]'
+              : 'text-[#6E7391] hover:bg-[#F5F2FF]'
           }`}
         >
-          My Progress
+          ⭐ My Progress
         </button>
         <button
           type="button"
           onClick={() => setViewMode('parent')}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold transition ${
+          className={`inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 font-display text-xs font-extrabold transition ${
             viewMode === 'parent'
-              ? 'bg-white text-[#3B7FA6] shadow-sm'
-              : 'text-[#6B7280]'
+              ? 'bp-hero-gradient text-white shadow-[0_4px_12px_rgba(111,82,245,0.3)]'
+              : 'text-[#6E7391] hover:bg-[#F5F2FF]'
           }`}
         >
           <ShieldCheck className="h-3.5 w-3.5" />
@@ -240,60 +302,76 @@ export function ProgressView({
       </div>
 
       {/* Top KPI Cards — XP Points is display-only; click Activities, Exams, or Lessons Done */}
-      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-        <div className="rounded-2xl border border-[#D1E6F3] bg-[#E9F3FA] p-3.5 text-center">
-          <Sparkles className="mx-auto h-4 w-4 text-[#3B7FA6]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#204C66]">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="rounded-[24px] border-2 border-[#B9E5FF] bg-[#DFF4FF] p-3.5 text-center shadow-[0_6px_16px_rgba(14,120,168,0.1)]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0E78A8] shadow-sm">
+            <Sparkles className="h-4 w-4" />
+          </span>
+          <p className="mt-1.5 font-display text-2xl font-extrabold text-[#0B5A7E]">
             {student.points}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#3B7FA6]">XP Points</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#0E78A8]">
+            XP Points
+          </p>
         </div>
 
         <button
           type="button"
           onClick={() => setActiveCard('activities')}
-          className={`rounded-2xl border border-[#F7DFCE] bg-[#FDF1E8] p-3.5 text-center transition hover:-translate-y-0.5 active:scale-[0.98] ${
-            activeCard === 'activities' ? 'ring-2 ring-[#E07A28] ring-offset-1' : ''
+          className={`rounded-[24px] border-2 border-[#FFD3AC] bg-[#FFECDB] p-3.5 text-center shadow-[0_6px_16px_rgba(212,95,26,0.1)] transition hover:-translate-y-1 active:scale-[0.97] ${
+            activeCard === 'activities' ? 'ring-3 ring-[#F97A2B] ring-offset-2' : ''
           }`}
         >
-          <ClipboardList className="mx-auto h-4 w-4 text-[#E07A28]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#8A4414]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#D45F1A] shadow-sm">
+            <ClipboardList className="h-4 w-4" />
+          </span>
+          <p className="mt-1.5 font-display text-2xl font-extrabold text-[#9A3E0A]">
             {activitiesCount}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#D47342]">Activities</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#D45F1A]">
+            Activities
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveCard('exams')}
-          className={`rounded-2xl border border-[#D9DDF8] bg-[#EEF0FC] p-3.5 text-center transition hover:-translate-y-0.5 active:scale-[0.98] ${
-            activeCard === 'exams' ? 'ring-2 ring-[#4C55C6] ring-offset-1' : ''
+          className={`rounded-[24px] border-2 border-[#D5C6FF] bg-[#EDE6FF] p-3.5 text-center shadow-[0_6px_16px_rgba(99,65,212,0.1)] transition hover:-translate-y-1 active:scale-[0.97] ${
+            activeCard === 'exams' ? 'ring-3 ring-[#6F52F5] ring-offset-2' : ''
           }`}
         >
-          <FileCheck2 className="mx-auto h-4 w-4 text-[#4C55C6]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#2E3580]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#6341D4] shadow-sm">
+            <FileCheck2 className="h-4 w-4" />
+          </span>
+          <p className="mt-1.5 font-display text-2xl font-extrabold text-[#40239B]">
             {examsCount}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#4C55C6]">Exams</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#6341D4]">
+            Exams
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveCard('lessons')}
-          className={`rounded-2xl border border-[#DCEBD7] bg-[#EEF5EC] p-3.5 text-center transition hover:-translate-y-0.5 active:scale-[0.98] ${
-            activeCard === 'lessons' ? 'ring-2 ring-[#5B8E44] ring-offset-1' : ''
+          className={`rounded-[24px] border-2 border-[#B8EBD0] bg-[#DEF7E9] p-3.5 text-center shadow-[0_6px_16px_rgba(30,130,76,0.1)] transition hover:-translate-y-1 active:scale-[0.97] ${
+            activeCard === 'lessons' ? 'ring-3 ring-[#2EAD63] ring-offset-2' : ''
           }`}
         >
-          <CheckCircle2 className="mx-auto h-4 w-4 text-[#5B8E44]" />
-          <p className="mt-1 font-display text-xl font-extrabold text-[#2F4F20]">
+          <span className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#1E824C] shadow-sm">
+            <CheckCircle2 className="h-4 w-4" />
+          </span>
+          <p className="mt-1.5 font-display text-2xl font-extrabold text-[#145B35]">
             {student.completedChapterIds.length}
           </p>
-          <p className="text-[10px] font-bold uppercase text-[#5B8E44]">Lessons Done</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#1E824C]">
+            Lessons Done
+          </p>
         </button>
       </div>
 
       {/* Filtered Detail List for Selected Card */}
-      <div className="mt-4 rounded-[22px] border border-[#EEF2F6] bg-white p-5">
+      <div className="mt-4 rounded-[28px] border-2 border-[#ECE6FF] bg-white p-5 shadow-[0_10px_28px_rgba(92,66,214,0.07)]">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-extrabold text-[#1F2937]">
@@ -539,26 +617,41 @@ export function ProgressView({
       </div>
 
       {/* Subject Mastery */}
-      <div className="mt-4 rounded-[22px] border border-[#EEF2F6] bg-white p-5">
-        <h2 className="font-display text-base font-extrabold text-[#1F2937]">
-          Subject Mastery (Class {student.classLevel} ICSE)
-        </h2>
-        <div className="mt-3.5 space-y-3">
+      <div className="mt-4 rounded-[28px] border-2 border-[#ECE6FF] bg-white p-5 shadow-[0_10px_28px_rgba(92,66,214,0.07)]">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-base font-extrabold text-[#1F2242]">
+            Subject Mastery
+          </h2>
+          <span className="rounded-full bg-[#EDE6FF] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#6341D4]">
+            Class {student.classLevel} ICSE
+          </span>
+        </div>
+        <div className="mt-4 space-y-3.5">
           {SUBJECTS.map((subj) => {
             const pct = student.subjectMastery[subj.id];
             return (
               <div key={subj.id}>
-                <div className="mb-1 flex items-center justify-between text-xs font-bold">
-                  <span className="flex items-center gap-1.5 text-[#374151]">
-                    <span>{subj.emoji}</span>
+                <div className="mb-1.5 flex items-center justify-between text-xs font-extrabold">
+                  <span className="flex items-center gap-2 text-[#1F2242]">
+                    <span
+                      style={{ backgroundColor: subj.bgColor }}
+                      className="flex h-8 w-8 items-center justify-center rounded-xl text-base shadow-sm"
+                    >
+                      {subj.emoji}
+                    </span>
                     {subj.name}
                   </span>
-                  <span style={{ color: subj.accentColor }}>{pct}%</span>
+                  <span
+                    style={{ backgroundColor: subj.bgColor, color: subj.accentColor }}
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
+                  >
+                    {pct}%
+                  </span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                <div className="h-3 w-full overflow-hidden rounded-full bg-[#F1ECFA] p-0.5">
                   <div
                     style={{ width: `${pct}%`, backgroundColor: subj.accentColor }}
-                    className="h-full rounded-full transition-all duration-500"
+                    className="h-full rounded-full transition-all duration-700"
                   />
                 </div>
               </div>
@@ -568,21 +661,23 @@ export function ProgressView({
       </div>
 
       {viewMode === 'parent' ? (
-        <div className="mt-4 rounded-[22px] border border-[#D1E6F3] bg-[#F4F9FD] p-5">
+        <div className="mt-4 rounded-[28px] border-2 border-[#B9E5FF] bg-[#EFF9FF] p-5 shadow-[0_8px_22px_rgba(14,120,168,0.08)]">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-[#3B7FA6]" />
-            <h2 className="font-display text-base font-extrabold text-[#1F2937]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0E78A8] shadow-sm">
+              <ShieldCheck className="h-5 w-5" />
+            </span>
+            <h2 className="font-display text-base font-extrabold text-[#1F2242]">
               Parent Insights
             </h2>
           </div>
           {linkedStudents.length > 0 ? (
             <div className="mt-3 space-y-2.5">
               {linkedStudents.map((ls) => (
-                <div key={ls.user.id} className="rounded-xl bg-white p-3.5 text-xs">
-                  <p className="font-display text-sm font-extrabold text-[#1F2937]">
+                <div key={ls.user.id} className="rounded-2xl bg-white p-3.5 text-xs shadow-sm">
+                  <p className="font-display text-sm font-extrabold text-[#1F2242]">
                     {ls.user.avatarEmoji} {ls.user.fullName} · Class {ls.user.classLevel} ICSE
                   </p>
-                  <p className="mt-1 text-[#4B5563]">
+                  <p className="mt-1 text-[#53587A]">
                     Completed <strong>{ls.completedChapterIds.length}</strong> lessons ·{' '}
                     <strong>{ls.user.points} XP</strong> ·{' '}
                     <strong>{ls.quizHistory.length}</strong> quiz/exam records ·{' '}
@@ -592,7 +687,7 @@ export function ProgressView({
               ))}
             </div>
           ) : (
-            <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">
+            <p className="mt-2 text-xs leading-relaxed text-[#53587A]">
               All progress, XP, quiz results, and challenge records are stored securely in the
               central database. Ask the Admin to link a Parent account to a student under{' '}
               <strong>Admin Dashboard → Users</strong>.
@@ -600,27 +695,41 @@ export function ProgressView({
           )}
         </div>
       ) : (
-        <div className="mt-4 rounded-[22px] border border-[#EEF2F6] bg-white p-5">
-          <div className="flex items-center gap-2">
-            <Award className="h-5 w-5 text-[#C59227]" />
-            <h2 className="font-display text-base font-extrabold text-[#1F2937]">
-              Earned Badges
-            </h2>
+        <div className="mt-4 rounded-[28px] border-2 border-[#FFE58A] bg-gradient-to-br from-[#FFFDF2] to-[#FFF6D6] p-5 shadow-[0_10px_28px_rgba(245,180,0,0.12)]">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#D48A00] shadow-sm">
+                <Award className="h-5 w-5" />
+              </span>
+              <h2 className="font-display text-base font-extrabold text-[#1F2242]">
+                Earned Badges
+              </h2>
+            </div>
+            <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#B57A05] shadow-sm">
+              {liveBadges.filter((b) => b.unlocked).length}/{liveBadges.length} unlocked
+            </span>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="mt-3.5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {liveBadges.map((badge) => (
               <div
                 key={badge.id}
-                style={{ backgroundColor: badge.unlocked ? badge.bgColor : '#F5F6F8' }}
-                className={`rounded-2xl p-3 text-center transition ${
-                  badge.unlocked ? 'opacity-100' : 'opacity-50 grayscale'
+                style={{ backgroundColor: badge.unlocked ? '#FFFFFF' : '#F4F1FA' }}
+                className={`rounded-2xl border-2 p-3.5 text-center transition ${
+                  badge.unlocked
+                    ? 'border-[#FFE082] shadow-[0_6px_16px_rgba(245,180,0,0.16)] hover:-translate-y-0.5'
+                    : 'border-dashed border-[#DDD6EF] opacity-65 grayscale'
                 }`}
               >
-                <div className="text-2xl">{badge.emoji}</div>
-                <p className="mt-1 font-display text-xs font-extrabold text-[#1F2937]">
+                <div
+                  style={{ backgroundColor: badge.unlocked ? badge.bgColor : '#ECE7F6' }}
+                  className="mx-auto flex h-12 w-12 items-center justify-center rounded-full text-2xl shadow-inner"
+                >
+                  {badge.emoji}
+                </div>
+                <p className="mt-2 font-display text-xs font-extrabold text-[#1F2242]">
                   {badge.title}
                 </p>
-                <p className="mt-0.5 text-[10px] font-medium text-[#6B7280]">
+                <p className="mt-0.5 text-[10px] font-semibold text-[#6E7391]">
                   {badge.description}
                 </p>
               </div>
