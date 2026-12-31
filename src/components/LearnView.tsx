@@ -24,6 +24,7 @@ import { ComputerCh5VisualBlock, isCh5VisualBlock } from './ComputerCh5VisualBlo
 import { ComputerCh6VisualBlock, isCh6VisualBlock } from './ComputerCh6VisualBlocks';
 import { ComputerCh7VisualBlock, isCh7VisualBlock } from './ComputerCh7VisualBlocks';
 import { ComputerCh8VisualBlock, isCh8VisualBlock } from './ComputerCh8VisualBlocks';
+import { ComputerExtrasVisualBlock, isExtraVisualBlock } from './ComputerExtrasVisualBlocks';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -1045,7 +1046,9 @@ export function LearnView({
             )}
 
             {activeStoryPage.visualBlock &&
-              (isCh8VisualBlock(activeStoryPage.visualBlock) ? (
+              (isExtraVisualBlock(activeStoryPage.visualBlock) ? (
+                <ComputerExtrasVisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isCh8VisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerCh8VisualBlock kind={activeStoryPage.visualBlock} />
               ) : isCh7VisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerCh7VisualBlock kind={activeStoryPage.visualBlock} />
@@ -1728,7 +1731,9 @@ export function LearnView({
                   >
                     {chapter.kind === 'poem'
                       ? `${subject?.shortName} · Poem`
-                      : `${subject?.shortName} · Ch ${chapter.chapterNumber}`}
+                      : chapter.kind === 'extra'
+                        ? `${subject?.shortName} · Bonus`
+                        : `${subject?.shortName} · Ch ${chapter.chapterNumber}`}
                   </span>
                   {chapter.term && (
                     <span className="rounded-full bg-[#EEF6F1] px-2 py-0.5 text-[10px] font-bold text-[#4E8A6E]">

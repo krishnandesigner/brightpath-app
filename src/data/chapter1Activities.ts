@@ -8,6 +8,7 @@ import { COMP_CH5_ACTIVITIES } from './computerChapter5Activities';
 import { COMP_CH6_ACTIVITIES } from './computerChapter6Activities';
 import { COMP_CH7_ACTIVITIES } from './computerChapter7Activities';
 import { COMP_CH8_ACTIVITIES } from './computerChapter8Activities';
+import { COMP_EXTRAS_ACTIVITIES } from './computerExtrasActivities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1464,5 +1465,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#EEF6FF',
     accentColor: '#1E6DA8',
     activities: COMP_CH8_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-extras',
+    subjectLabel: 'Computer · Bonus',
+    classLevel: 4,
+    chapterNumber: 0,
+    title: 'Windows 10, Word 2019, Worksheets & Glossary',
+    subtitle: 'Worksheet 1, Worksheet 3, Bonus Updates & A–W Glossary Quiz',
+    emoji: '📘',
+    bgColor: '#FFFBEB',
+    accentColor: '#B45309',
+    activities: COMP_EXTRAS_ACTIVITIES,
   },
 ];

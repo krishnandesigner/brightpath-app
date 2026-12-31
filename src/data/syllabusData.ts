@@ -5571,6 +5571,38 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       'Jump Lists were first introduced in Windows 7 — right-click any pinned taskbar icon to jump straight to recent files!',
   },
   {
+    id: 'comp-c4-extra-win10-basics',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 0,
+    kind: 'extra',
+    title: 'A Glimpse of Windows 10',
+    subtitle: 'Bonus · Desktop, File Explorer, Volume, Date/Time, Jump List & Microsoft Edge',
+    durationMin: 8,
+    xpReward: 40,
+    illustrationEmoji: '🪟',
+    storyIntro:
+      'Kids, as you know there are various versions of Windows Operating System. Windows 10 is the most advanced OS presently. You will get to learn more about how Windows 10 is different from Windows 7.',
+    narrationText: 'Computer Bonus: A Glimpse of Windows 10.',
+    storyContent: {
+      visualBlock: 'extra-win10-basics',
+      paragraphs: [
+        'WINDOWS 10 DESKTOP AND ITS COMPONENTS: Desktop icons include This PC, Network, Recycle Bin and so on. All work is stored in files inside folders.',
+        'FILE EXPLORER: Windows Explorer from Windows 7 is called File Explorer in Windows 10. Left pane = Navigation Pane; right pane = Frequent folders and Recent files.',
+        'Setting Speaker Volume, Date & Time, Show Desktop button, Jump List, Control Panel, and Info Box: Microsoft Edge replaces venerable Internet Explorer in the new Windows.',
+      ],
+    },
+    wordMeanings: [],
+    keyPoints: [
+      'Windows Explorer → File Explorer in Windows 10',
+      'Right pane shows Frequent folders & Recent files',
+      'Microsoft Edge replaces Internet Explorer in Windows 10',
+    ],
+    examples: [],
+    funFact:
+      'Microsoft Edge replaces venerable Internet Explorer in the new Windows with a brand-new rendering engine!',
+  },
+  {
     id: 'comp-c4-ch3-editing-ms-word',
     subjectId: 'computer',
     classLevel: 4,
@@ -5778,6 +5810,38 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     ],
     funFact:
       'Use Clear All Formatting in the Font group of the Home tab to quickly remove any formatting applied to the text!',
+  },
+  {
+    id: 'comp-c4-extra-word2019',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 0,
+    kind: 'extra',
+    title: 'Word 2019 at a Glance',
+    subtitle: 'Bonus · Backstage View, Ribbon Display Options, Save As & Choose a Location',
+    durationMin: 6,
+    xpReward: 30,
+    illustrationEmoji: '📄',
+    storyIntro:
+      'Word is the word processing program of Microsoft Office 2019 suite. The new and improvised version has several new features apart from the existing features.',
+    narrationText: 'Computer Bonus: Word 2019 at a Glance.',
+    storyContent: {
+      visualBlock: 'extra-word2019',
+      paragraphs: [
+        'THE WORD 2019 INTERFACE: Start screen (Backstage view) lets you create a new document, choose a template, and open recent documents.',
+        'COMPONENTS OF WORD 2019: Title Bar, Quick Access Toolbar, Ribbon Display Options (Auto-hide Ribbon, Show Tabs, Show Tabs and Commands), Ribbon, Tabs & File Tab.',
+        'Creating, Formatting, Saving & Closing/Exiting Word 2019 — Save dialog includes Choose a Location.',
+      ],
+    },
+    wordMeanings: [],
+    keyPoints: [
+      'Start screen is also known as Backstage view',
+      'Ribbon Display Options hides or shows the Ribbon',
+      'Save message box adds Choose a Location option',
+    ],
+    examples: [],
+    funFact:
+      'Word 2019 lets you choose Auto-hide Ribbon, Show Tabs, or Show Tabs and Commands right from the Title Bar!',
   },
   {
     id: 'comp-c4-ch5-browsing-internet',
@@ -6151,6 +6215,93 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       { title: 'Multi-select Files', detail: 'Hold Ctrl and left-click the files you want.', visualEmoji: '🖱️' },
     ],
     funFact: 'The word ‘file’ was taken from the Latin word ‘filum’ which means a ‘thread’!',
+  },
+  {
+    id: 'comp-c4-extra-win10-files',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 0,
+    kind: 'extra',
+    title: 'Glimpse of Windows 10 · Files',
+    subtitle: 'Bonus · File Management, Organize Menu (Home Tab), Restore & Cortana',
+    durationMin: 6,
+    xpReward: 30,
+    illustrationEmoji: '📂',
+    storyIntro:
+      'Vijayan wants to find his project work he did on the medal winners from India at Olympics. Learn how File Management works in Windows 10!',
+    narrationText: 'Computer Bonus: Glimpse of Windows 10 — File Management.',
+    storyContent: {
+      visualBlock: 'extra-win10-files',
+      paragraphs: [
+        'FILE MANAGEMENT (WINDOWS 10): Organize files into folders like Book Covers. Copy, Move, Rename (F2), Delete (Delete key, pop-up menu, or Organize menu under Home tab), and Restore from Recycle Bin.',
+        'Info Box: Windows 10 introduces Cortana — a personal digital assistant search bar next to the Start button.',
+      ],
+    },
+    wordMeanings: [],
+    keyPoints: [
+      'Organize menu is under the Home tab in Windows 10',
+      'Restore the selected items or Restore all items from Recycle Bin',
+      'Cortana sits next to the Start button as a search bar',
+    ],
+    examples: [],
+    funFact:
+      'Windows 10 introduces ‘Cortana’ to the desktop — a personal digital assistant search bar next to the Start button!',
+  },
+  {
+    id: 'comp-c4-extra-worksheets',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 0,
+    kind: 'extra',
+    title: 'Worksheets 1 & 3 (Revision)',
+    subtitle: 'Bonus · Ch 1–2 Full Forms & Match + Ch 6–8 Word Search Maze',
+    durationMin: 8,
+    xpReward: 40,
+    illustrationEmoji: '📝',
+    storyIntro:
+      'Quick revision worksheets from your Computer textbook covering Chapters 1–2 (Worksheet 1) and Chapters 6–8 (Worksheet 3).',
+    narrationText: 'Computer Bonus: Worksheets 1 and 3 Revision.',
+    storyContent: {
+      visualBlock: 'extra-worksheets',
+      paragraphs: [
+        'WORKSHEET 1 (Chapters 1–2): Full forms of RAM, ROM, DVD, GUI, CUI & CD; Match icons; Odd one out.',
+        'WORKSHEET 3 (Chapters 6–8): Find PRESENTATION, POWERPOINT, ALGORITHM, REASONING, FOLDER, ORGANIZE & SOLUTION in the maze.',
+      ],
+    },
+    wordMeanings: [],
+    keyPoints: [
+      'Practice all Worksheet 1 & 3 answers as clickable MCQs in Practice!',
+    ],
+    examples: [],
+    funFact:
+      'Worksheet 2 (Chapters 3–5) is included at the end of Chapter 5!',
+  },
+  {
+    id: 'comp-c4-extra-glossary',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 0,
+    kind: 'extra',
+    title: 'Glossary (A–W)',
+    subtitle: 'Bonus · All 30 key Computer textbook terms & definitions',
+    durationMin: 5,
+    xpReward: 25,
+    illustrationEmoji: '📘',
+    storyIntro:
+      'A quick dictionary of all 30 important Computer terms from Algorithm to WWW.',
+    narrationText: 'Computer Bonus: Glossary.',
+    storyContent: {
+      visualBlock: 'extra-glossary',
+      paragraphs: [
+        'Glossary of 30 terms: Algorithm, Alignment of text, Bit, Character, Cloud storage, Data, Default, Desktop, File, Folder, Font, Formatting, Home page, Hyperlink, Icon, Information, Interface, Modem, Net surfing, Notification area, Placeholder, Screen Saver, Slide, Taskbar, Thesaurus, Wallpaper, Web browser, Web page, Website, WWW.',
+      ],
+    },
+    wordMeanings: [],
+    keyPoints: [
+      'Tap Practice → Computer · Bonus → Glossary Quick Quiz to test yourself!',
+    ],
+    examples: [],
+    funFact: 'Quick exam revision: study all 30 terms from Algorithm to WWW!',
   },
 ];
 

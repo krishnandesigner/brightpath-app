@@ -130,7 +130,12 @@ export type VisualBlockKey =
   | 'ch8-drag-rename'
   | 'ch8-delete-restore'
   | 'ch8-tampering-flashback'
-  | 'ch8-lab-activities';
+  | 'ch8-lab-activities'
+  | 'extra-win10-basics'
+  | 'extra-win10-files'
+  | 'extra-word2019'
+  | 'extra-glossary'
+  | 'extra-worksheets';
 
 export interface StorySection {
   intro?: string;
@@ -178,7 +183,7 @@ export interface LessonChapter {
   classLevel: ClassLevel;
   term?: TermLabel;
   chapterNumber: number;
-  kind?: 'chapter' | 'poem';
+  kind?: 'chapter' | 'poem' | 'extra';
   title: string;
   subtitle: string;
   durationMin: number;
