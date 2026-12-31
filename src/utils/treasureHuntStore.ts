@@ -101,13 +101,14 @@ export function completeTreasureStop(
     coinsEarnedNow = stopCoins;
   }
 
-  // Save the stop's collectible surprise sticker once
+  // Save the stop's collectible surprise sticker once (scoped per chapter so IDs never collide)
   const stopDef = chapter.stops.find((s) => s.id === stopId);
-  if (stopDef?.surprise && !state.stickers.some((st) => st.stopId === stopId)) {
+  const stickerKey = `${chapter.id}:${stopId}`;
+  if (stopDef?.surprise && !state.stickers.some((st) => st.stopId === stickerKey)) {
     state.stickers = [
       ...state.stickers,
       {
-        stopId,
+        stopId: stickerKey,
         title: stopDef.surprise.title,
         emoji: stopDef.surprise.emoji,
         color: stopDef.surprise.color,

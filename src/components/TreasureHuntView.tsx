@@ -13,13 +13,14 @@ import {
   Trophy,
 } from 'lucide-react';
 import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
+import { splitGraphemes } from '../data/puzzleGenerator';
 import {
   getMapTotalCoins,
-  TREASURE_HUNT_MAPS,
   type TreasureHuntMapChapter,
   type TreasureStopDef,
   type TreasureSubject,
 } from '../data/treasureHuntData';
+import { getAllTreasureMaps } from '../data/treasureHuntGenerator';
 import type { ModuleKey, StudentState } from '../types/domain';
 import {
   completeTreasureStop,
@@ -722,10 +723,11 @@ function StopChallengeModal({
   const handleWordTileTap = (tileIdx: number) => {
     if (!stop.wordLock) return;
     if (pickedIndices.includes(tileIdx)) return;
+    const answerGraphemes = splitGraphemes(stop.wordLock.answer);
     const next = [...pickedIndices, tileIdx];
     setPickedIndices(next);
     setFeedback(null);
-    if (next.length === stop.wordLock.answer.length) {
+    if (next.length === answerGraphemes.length) {
       const guess = next.map((i) => stop.wordLock!.scrambled[i]).join('');
       if (guess === stop.wordLock.answer) {
         setFeedback({ ok: true, text: `🔓 Padlock clicked open! "${guess}" is right!` });
@@ -890,7 +892,7 @@ function StopChallengeModal({
 
           {/* Answer padlock slots */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            {stop.wordLock.answer.split('').map((_, slotIdx) => {
+            {splitGraphemes(stop.wordLock.answer).map((_, slotIdx) => {
               const tileIdx = pickedIndices[slotIdx];
               const letter = tileIdx !== undefined ? stop.wordLock!.scrambled[tileIdx] : '';
               return (
@@ -962,16 +964,14 @@ export function TreasureHuntView({
   onBack,
 }: TreasureHuntViewProps) {
   const classMaps = useMemo(
-    () => TREASURE_HUNT_MAPS.filter((c) => c.classLevel === student.classLevel),
+    () => getAllTreasureMaps(student.classLevel),
     [student.classLevel]
   );
 
   const [persistState, setPersistState] = useState<TreasureMapPersistState>(() =>
     loadTreasureMapState(userId)
   );
-  const [selectedSubject, setSelectedSubject] = useState<TreasureSubject>(
-    () => classMaps[0]?.subject ?? 'computer'
-  );
+  const [selectedSubject, setSelectedSubject] = useState<TreasureSubject>('english');
   const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
   const [selectedChapter, setSelectedChapter] = useState<TreasureHuntMapChapter | null>(null);
   const [activeStop, setActiveStop] = useState<TreasureStopDef | null>(null);
@@ -1297,7 +1297,7 @@ export function TreasureHuntView({
             {earnedTrophies.length} 🏆 · {persistState.stickers.length} 🎁
           </span>
         </div>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs font-extrabold text-[#78350F]">
+        <div className="mt-1.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs font-extrabold text-[#78350F] no-scrollbar">
           {earnedTrophies.length === 0 && persistState.stickers.length === 0 ? (
             <span className="text-[11px] font-semibold text-[#A16207]">
               Complete any stop to unwrap your first surprise sticker!
@@ -1308,17 +1308,17 @@ export function TreasureHuntView({
                 <span
                   key={t.chapterId}
                   title={t.title}
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] shadow-xs ring-1 ring-[#FACC15]"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] shadow-xs ring-1 ring-[#FACC15]"
                 >
                   {t.emoji} {t.islandName}
                 </span>
               ))}
-              {persistState.stickers.map((st) => (
+              {persistState.stickers.slice(-12).map((st) => (
                 <span
                   key={st.stopId}
                   title={st.title}
                   style={{ borderColor: st.color }}
-                  className="inline-flex items-center gap-1 rounded-full border bg-white px-2 py-0.5 text-[10.5px] shadow-xs"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-white px-2 py-0.5 text-[10.5px] shadow-xs"
                 >
                   {st.emoji} {st.title}
                 </span>
@@ -1412,7 +1412,9 @@ export function TreasureHuntView({
                       style={{ backgroundColor: chapter.bgColor, color: chapter.accentColor }}
                       className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide"
                     >
-                      {chapter.subjectLabel} · Ch {chapter.chapterNumber}
+                      {chapter.chapterNumber > 0
+                        ? `${chapter.subjectLabel} · Ch ${chapter.chapterNumber}`
+                        : chapter.subjectLabel}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-extrabold text-[#854D0E]">
                       <Sparkles className="h-3 w-3 text-[#F59E0B]" />
