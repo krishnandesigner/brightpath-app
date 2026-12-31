@@ -629,7 +629,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             </h3>
           </div>
           <img
-            src="/images/comp1-lab-insert.svg"
+            src="/images/comp1-lab-insert.svg?v=2"
             alt="Animated pen drive inserting into the CPU USB port"
             className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#D4EAFF]"
           />
@@ -651,7 +651,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             Removing a pen drive
           </h3>
           <img
-            src="/images/comp1-lab-eject.svg"
+            src="/images/comp1-lab-eject.svg?v=2"
             alt="Animated safe eject followed by removing the pen drive from the USB port"
             className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#C9F0DA]"
           />
