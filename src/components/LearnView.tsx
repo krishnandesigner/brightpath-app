@@ -1006,7 +1006,7 @@ export function LearnView({
                               </span>
                               {item.capacity && (
                                 <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#1F2242] shadow-sm">
-                                  📦 {item.capacity}
+                                  {item.capacity}
                                 </span>
                               )}
                             </div>
