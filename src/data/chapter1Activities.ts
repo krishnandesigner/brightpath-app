@@ -7,6 +7,7 @@ import { COMP_CH4_ACTIVITIES } from './computerChapter4Activities';
 import { COMP_CH5_ACTIVITIES } from './computerChapter5Activities';
 import { COMP_CH6_ACTIVITIES } from './computerChapter6Activities';
 import { COMP_CH7_ACTIVITIES } from './computerChapter7Activities';
+import { COMP_CH8_ACTIVITIES } from './computerChapter8Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1451,5 +1452,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FFF7ED',
     accentColor: '#C2410C',
     activities: COMP_CH7_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-ch8-file-management',
+    subjectLabel: 'Computer',
+    classLevel: 4,
+    chapterNumber: 8,
+    title: 'Features of File Management',
+    subtitle: 'Desktop, files/folders, copy/move, rename, delete & restore',
+    emoji: '📁',
+    bgColor: '#EEF6FF',
+    accentColor: '#1E6DA8',
+    activities: COMP_CH8_ACTIVITIES,
   },
 ];

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 175" width="640" height="175">
+  <rect width="640" height="175" rx="20" fill="#FEF2F2"/>
+  <!-- File -->
+  <rect x="44" y="34" width="124" height="90" rx="14" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="106" y="78" font-size="32" text-anchor="middle">📄</text>
+  <text x="106" y="108" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E40AF" text-anchor="middle">File / Folder</text>
+
+  <!-- Delete arrow -->
+  <path d="M178,66 H252" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="6 4">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <text x="215" y="54" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B" text-anchor="middle">Delete</text>
+
+  <!-- Restore arrow -->
+  <path d="M252,96 H178" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="6 4">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </path>
+  <text x="215" y="116" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">Restore</text>
+
+  <!-- Recycle Bin -->
+  <rect x="262" y="34" width="136" height="90" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="330" y="78" font-size="32" text-anchor="middle">🗑️</text>
+  <text x="330" y="108" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E" text-anchor="middle">Recycle Bin</text>
+
+  <!-- Shift + Delete permanent -->
+  <rect x="424" y="34" width="184" height="90" rx="14" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="516" y="66" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#991B1B" text-anchor="middle">Shift + Delete</text>
+  <text x="516" y="90" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">Deletes PERMANENTLY</text>
+  <text x="516" y="108" font-family="Arial, sans-serif" font-size="10.5" fill="#7F1D1D" text-anchor="middle">(skips Recycle Bin)</text>
+
+  <text x="320" y="154" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">3 ways to delete: Delete key  ·  Pop-up menu  ·  Organize menu</text>
+</svg>

@@ -124,7 +124,13 @@ export type VisualBlockKey =
   | 'ch7-reasoning'
   | 'ch7-problem-solving'
   | 'ch7-algorithm'
-  | 'ch7-flashback-lab';
+  | 'ch7-flashback-lab'
+  | 'ch8-desktop-files'
+  | 'ch8-copy-move'
+  | 'ch8-drag-rename'
+  | 'ch8-delete-restore'
+  | 'ch8-tampering-flashback'
+  | 'ch8-lab-activities';
 
 export interface StorySection {
   intro?: string;

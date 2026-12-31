@@ -6075,6 +6075,83 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     ],
     funFact: 'Google makes changes to its algorithm roughly 500 times a year!',
   },
+  {
+    id: 'comp-c4-ch8-file-management',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 8,
+    kind: 'chapter',
+    title: 'Features of File Management',
+    subtitle: 'Computer · Ch 8 · Desktop, Files/Folders, Copy/Move, Rename, Delete, Restore & Tampering',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '📁',
+    storyIntro:
+      'Kids, did you know that a lot of schools and offices are reducing the use of paper in their daily lives? If this is so, where will they keep their documents and folders? They will use a computer to store all their important folders! In this chapter, you will learn about the following key concepts.',
+    narrationText: 'Computer, Chapter 8: Features of File Management.',
+    storyContent: {
+      visualBlock: 'ch8-desktop-files',
+      paragraphs: [
+        'WINDOWS 7 DESKTOP: Standard Windows desktop icons are Computer, Recycle Bin, Documents and Internet Explorer. Double-clicking Computer shows two panes with C: Drive and D: Drive.',
+        'Files and Folders: A file is an object that stores data. A folder can contain various files and folders inside it. Info Box: The word ‘file’ was taken from the Latin word ‘filum’ which means a ‘thread’.',
+        'FILE MANAGEMENT: A folder is a place in the memory of a computer. The process of organizing files and folders is known as file management.',
+      ],
+    },
+    extraPages: [
+      {
+        visualBlock: 'ch8-copy-move',
+        paragraphs: [
+          'COPYING A FILE OR FOLDER: Copying allows you to also keep it in its original location. Shortcuts: Ctrl + C (copy), Ctrl + V (paste).',
+          'MOVING A FILE OR FOLDER: The original file or folder itself is shifted to the new location. Shortcuts: Ctrl + X (cut), Ctrl + V (paste).',
+        ],
+      },
+      {
+        visualBlock: 'ch8-drag-rename',
+        paragraphs: [
+          'Moving a file or folder using drag and drop: Press Ctrl during drag and drop to make a copy. Press Shift during drag and drop to move the original file.',
+          'RENAMING A FILE OR FOLDER: Right-click → Rename → type new name → Enter. Shortcut: press F2 function key to rename.',
+        ],
+      },
+      {
+        visualBlock: 'ch8-delete-restore',
+        paragraphs: [
+          'DELETING A FILE OR FOLDER: Three ways — Delete key (easiest), pop-up menu, or Organize menu. Press Ctrl + left click to select multiple files. Press Shift + Delete to permanently delete.',
+          'Restoring a File/Folder: Double-click Recycle Bin → select file → click Restore this item (or Restore all items). Empty Recycle Bin deletes all files permanently.',
+        ],
+      },
+      {
+        visualBlock: 'ch8-tampering-flashback',
+        paragraphs: [
+          'TAMPERING WITH FILES OF OTHERS: Tampering includes opening, editing, moving, renaming and deleting files belonging to someone else without permission. Always work only on your own files.',
+          'Flashback: File management allows you to create, select, copy, move and rename files and folders. A folder can also contain other folders. Copying keeps the file in its original location; moving shifts it. Delete via Delete key, pop-up menu, or Organize menu. Restoring brings back a deleted file from Recycle Bin.',
+        ],
+      },
+      {
+        visualBlock: 'ch8-lab-activities',
+        paragraphs: [
+          'BrightPath Activity Zone: Create About Me, Pic1, My Pictures, Class-IV and rename Class-IV as File Management.',
+          'Lab Activity: Create My Activities on Desktop, copy to D: drive, and delete from Desktop (Steps 1–15).',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'File', meaning: 'An object that stores data. Taken from the Latin word ‘filum’ meaning ‘thread’.' },
+      { term: 'Folder', meaning: 'A place in the memory of a computer that can contain files and other folders.' },
+      { term: 'File management', meaning: 'The process of organizing files and folders on a computer.' },
+      { term: 'Tampering', meaning: 'Opening, editing, moving, renaming and deleting files of others without permission.' },
+    ],
+    keyPoints: [
+      'Copy = Ctrl + C · Cut = Ctrl + X · Paste = Ctrl + V · Rename = F2',
+      'Drag & drop: Ctrl = Copy · Shift = Move · Shift + Delete = Permanent delete',
+      'Deleted files go to Recycle Bin and can be restored with Restore this item',
+    ],
+    examples: [
+      { title: 'Standard Desktop Icons', detail: 'Computer, Recycle Bin, Documents & Internet Explorer', visualEmoji: '🖥️' },
+      { title: '3 Ways to Delete', detail: 'Delete key · Pop-up menu · Organize menu', visualEmoji: '🗑️' },
+      { title: 'Multi-select Files', detail: 'Hold Ctrl and left-click the files you want.', visualEmoji: '🖱️' },
+    ],
+    funFact: 'The word ‘file’ was taken from the Latin word ‘filum’ which means a ‘thread’!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
