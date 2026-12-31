@@ -177,13 +177,23 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             </div>
           </div>
 
-          {/* Animated SVG branching tracks with flowing dots */}
+          {/* 2-branch split arrow (accurate on both mobile & desktop) */}
           <img
             src="/images/comp1-mem-branch.svg"
             alt=""
             aria-hidden="true"
-            className="mx-auto h-auto w-full max-w-[440px]"
+            className="mx-auto block h-auto w-full max-w-[440px]"
           />
+
+          {/* Mobile-only side-by-side branch targets matching the two arrows */}
+          <div className="mb-4 grid grid-cols-2 gap-3 md:hidden">
+            <div className="rounded-xl bg-[#1E824C] px-2.5 py-2 text-center font-display text-[11px] font-extrabold uppercase tracking-wide text-white shadow-xs">
+              Primary Memory
+            </div>
+            <div className="rounded-xl bg-[#1E6DA8] px-2.5 py-2 text-center font-display text-[11px] font-extrabold uppercase tracking-wide text-white shadow-xs">
+              Secondary Memory
+            </div>
+          </div>
 
           {/* Balanced Two Main Branches */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
