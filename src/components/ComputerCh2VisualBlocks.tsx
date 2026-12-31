@@ -655,8 +655,8 @@ export function ComputerCh2VisualBlock({
       <section ref={refFn('p-0')} className={`rounded-[24px] border-2 border-[#C4B5FD] bg-[#F7F4FF] p-4 shadow-sm ${hl('p-0')}`}>
         <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Flashback</h3>
         <img
-          src="/images/comp2-flashback.svg"
-          alt="Animated recap of GUI windows, Control Panel gear, and keyboard shortcuts"
+          src="/images/comp2-flashback.svg?v=2"
+          alt="Animated recap of CUI/GUI, Start Menu, Jump List, Control Panel 8 categories, and Shortcut Menu"
           className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#E2DCFF]"
         />
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14.5px] leading-[1.6] text-[#2D3748]">
