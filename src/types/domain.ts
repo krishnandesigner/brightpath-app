@@ -103,7 +103,15 @@ export type VisualBlockKey =
   | 'ch4-spacing'
   | 'ch4-shortcuts'
   | 'ch4-printing'
-  | 'ch4-flashback-lab';
+  | 'ch4-flashback-lab'
+  | 'ch5-internet-basics'
+  | 'ch5-browser-window'
+  | 'ch5-tabs-favorites-history'
+  | 'ch5-nav-terms'
+  | 'ch5-search-engine'
+  | 'ch5-keywords-safety'
+  | 'ch5-flashback-lab'
+  | 'ch5-worksheet2';
 
 export interface StorySection {
   intro?: string;

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <rect width="640" height="160" rx="18" fill="#FEF3C7"/>
+  <!-- Criss-crossing highways / flyovers (Fig. 5.1 Network) -->
+  <path d="M0,44 L640,44" stroke="#475569" stroke-width="24"/>
+  <path d="M0,44 L640,44" stroke="#FDE047" stroke-width="2" stroke-dasharray="14 10"/>
+
+  <path d="M0,116 L640,116" stroke="#334155" stroke-width="24"/>
+  <path d="M0,116 L640,116" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="14 10"/>
+
+  <!-- Diagonal overpass -->
+  <path d="M180,0 L460,160" stroke="#64748B" stroke-width="24"/>
+  <path d="M180,0 L460,160" stroke="#F8FAFC" stroke-width="2" stroke-dasharray="12 10"/>
+
+  <!-- Curved ramp -->
+  <path d="M460,0 Q320,80 180,160" fill="none" stroke="#475569" stroke-width="20"/>
+  <path d="M460,0 Q320,80 180,160" fill="none" stroke="#FDE047" stroke-width="2" stroke-dasharray="10 10"/>
+
+  <!-- Animated little cars traveling along roads -->
+  <circle r="5" fill="#EF4444">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M0,44 L640,44"/>
+  </circle>
+  <circle r="5" fill="#3B82F6">
+    <animateMotion dur="4.2s" repeatCount="indefinite" path="M640,116 L0,116"/>
+  </circle>
+  <circle r="5" fill="#10B981">
+    <animateMotion dur="3.8s" repeatCount="indefinite" path="M180,0 L460,160"/>
+  </circle>
+  <circle r="5" fill="#A855F7">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M460,0 Q320,80 180,160"/>
+  </circle>
+
+  <rect x="230" y="66" width="180" height="28" rx="14" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <text x="320" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E" text-anchor="middle">Fig. 5.1 Network of Roads</text>
+</svg>

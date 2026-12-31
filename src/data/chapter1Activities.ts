@@ -4,6 +4,7 @@ import { COMP_CH1_ACTIVITIES } from './computerChapter1Activities';
 import { COMP_CH2_ACTIVITIES } from './computerChapter2Activities';
 import { COMP_CH3_ACTIVITIES } from './computerChapter3Activities';
 import { COMP_CH4_ACTIVITIES } from './computerChapter4Activities';
+import { COMP_CH5_ACTIVITIES } from './computerChapter5Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1412,5 +1413,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FFF3E8',
     accentColor: '#C45B1A',
     activities: COMP_CH4_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-ch5-browsing-internet',
+    subjectLabel: 'Computer',
+    classLevel: 4,
+    chapterNumber: 5,
+    title: 'Browsing the Internet',
+    subtitle: 'ISP, Modem, Browsers, URL, WWW, Search Engines & Worksheet 2',
+    emoji: '🌐',
+    bgColor: '#E6F8F5',
+    accentColor: '#0F766E',
+    activities: COMP_CH5_ACTIVITIES,
   },
 ];

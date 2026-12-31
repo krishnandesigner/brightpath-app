@@ -95,6 +95,7 @@ import {
 } from '../data/computerChapter2Activities';
 import { COMP_CH3_QUESTIONS } from '../data/computerChapter3Activities';
 import { COMP_CH4_QUESTIONS } from '../data/computerChapter4Activities';
+import { COMP_CH5_QUESTIONS } from '../data/computerChapter5Activities';
 import { GRANNY_LAPTOP_QUESTIONS } from '../data/grannyLaptopActivities';
 import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
@@ -950,6 +951,7 @@ function McqRunner({
       COMP_CH2_QUESTIONS[activity.id] ??
       COMP_CH3_QUESTIONS[activity.id] ??
       COMP_CH4_QUESTIONS[activity.id] ??
+      COMP_CH5_QUESTIONS[activity.id] ??
       GRANNY_LAPTOP_QUESTIONS[activity.id] ??
       HINDI_CH1_QUESTIONS[activity.id] ??
       HINDI_CH2_QUESTIONS[activity.id] ??

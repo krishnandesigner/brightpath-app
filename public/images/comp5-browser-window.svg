@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" width="640" height="215">
+  <rect width="640" height="215" rx="20" fill="#EFF6FF"/>
+  <!-- Browser frame -->
+  <rect x="28" y="34" width="584" height="156" rx="16" fill="#FFFFFF" stroke="#60A5FA" stroke-width="2.5"/>
+  <!-- Top bar -->
+  <rect x="28" y="34" width="584" height="44" rx="16" fill="#1D4ED8"/>
+  <rect x="28" y="62" width="584" height="16" fill="#1D4ED8"/>
+
+  <!-- Back & Forward -->
+  <circle cx="56" cy="56" r="12" fill="#3B82F6">
+    <animate attributeName="fill" values="#FACC15;#3B82F6;#3B82F6;#3B82F6" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="56" y="60" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">←</text>
+  <circle cx="86" cy="56" r="12" fill="#3B82F6"/>
+  <text x="86" y="60" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">→</text>
+
+  <!-- Address Bar -->
+  <rect x="110" y="44" width="290" height="24" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+  <text x="124" y="60" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E40AF">www.disney.in</text>
+  <!-- Refresh -->
+  <circle cx="384" cy="56" r="9" fill="#DBEAFE"/>
+  <text x="384" y="60" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8" text-anchor="middle">↻</text>
+
+  <!-- New Tab -->
+  <rect x="412" y="44" width="84" height="24" rx="6" fill="#93C5FD"/>
+  <text x="454" y="60" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E3A8A" text-anchor="middle">New Tab +</text>
+
+  <!-- Home / Favorites / Close -->
+  <text x="520" y="61" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#FFFFFF">🏠</text>
+  <text x="550" y="61" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="#FDE047">★</text>
+  <rect x="572" y="44" width="26" height="24" rx="6" fill="#EF4444"/>
+  <text x="585" y="60" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">✕</text>
+
+  <!-- Callout labels pointing cleanly inside body -->
+  <g font-family="Arial, sans-serif" font-size="11" font-weight="bold">
+    <rect x="38" y="96" width="110" height="28" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="93" y="114" fill="#92400E" text-anchor="middle">Back / Forward</text>
+
+    <rect x="164" y="96" width="136" height="28" rx="8" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="232" y="114" fill="#1E40AF" text-anchor="middle">Address Bar (URL)</text>
+
+    <rect x="316" y="96" width="82" height="28" rx="8" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.5"/>
+    <text x="357" y="114" fill="#166534" text-anchor="middle">Refresh</text>
+
+    <rect x="414" y="96" width="86" height="28" rx="8" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="457" y="114" fill="#5B21B6" text-anchor="middle">New Tab</text>
+
+    <rect x="514" y="96" width="84" height="28" rx="8" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.5"/>
+    <text x="556" y="114" fill="#9D174D" text-anchor="middle">Home / ★ / ✕</text>
+  </g>
+  <text x="320" y="162" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">Shortcut to open a new tab:  Ctrl + T</text>
+</svg>

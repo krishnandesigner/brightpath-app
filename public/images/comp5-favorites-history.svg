@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <rect width="640" height="200" rx="20" fill="#FFFBEB"/>
+  <!-- Left: Favorites -->
+  <rect x="28" y="20" width="276" height="160" rx="16" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2.5"/>
+  <text x="166" y="48" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#92400E" text-anchor="middle">★ Favorites (Bookmarks)</text>
+  <rect x="50" y="64" width="232" height="44" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="66" y="91" font-family="Arial, sans-serif" font-size="22" fill="#D97706">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+    ★
+  </text>
+  <text x="96" y="84" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350F">Add to favorites</text>
+  <text x="96" y="100" font-family="Arial, sans-serif" font-size="11" fill="#92400E">Save your favourite web pages</text>
+  <rect x="108" y="124" width="116" height="32" rx="8" fill="#D97706"/>
+  <text x="166" y="145" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Click Add</text>
+
+  <!-- Right: History -->
+  <rect x="336" y="20" width="276" height="160" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+  <text x="474" y="48" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E40AF" text-anchor="middle">🕒 History (View By Date)</text>
+  <g font-family="Arial, sans-serif" font-size="12" font-weight="bold">
+    <rect x="362" y="62" width="224" height="22" rx="6" fill="#DBEAFE">
+      <animate attributeName="fill" values="#2563EB;#DBEAFE;#DBEAFE" dur="3.6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="374" y="77" fill="#1E3A8A">Today
+      <animate attributeName="fill" values="#FFFFFF;#1E3A8A;#1E3A8A" dur="3.6s" repeatCount="indefinite"/>
+    </text>
+
+    <rect x="362" y="90" width="224" height="22" rx="6" fill="#F1F5F9"/>
+    <text x="374" y="105" fill="#334155">Tuesday</text>
+
+    <rect x="362" y="118" width="224" height="22" rx="6" fill="#F1F5F9"/>
+    <text x="374" y="133" fill="#334155">Monday</text>
+
+    <rect x="362" y="146" width="224" height="22" rx="6" fill="#F1F5F9"/>
+    <text x="374" y="161" fill="#334155">Last Week</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190">
+  <rect width="640" height="190" rx="20" fill="#ECFEFF"/>
+  <!-- 3 Operator cards -->
+  <!-- AND -->
+  <rect x="24" y="24" width="184" height="142" rx="16" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2.5"/>
+  <rect x="64" y="38" width="104" height="28" rx="14" fill="#2563EB"/>
+  <text x="116" y="57" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">AND</text>
+  <text x="116" y="92" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1E3A8A" text-anchor="middle">Asia AND tigers</text>
+  <rect x="48" y="110" width="136" height="14" rx="7" fill="#DBEAFE">
+    <animate attributeName="width" values="136;66;136" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="116" y="150" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8" text-anchor="middle">Makes search SMALLER</text>
+
+  <!-- OR -->
+  <rect x="228" y="24" width="184" height="142" rx="16" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
+  <rect x="268" y="38" width="104" height="28" rx="14" fill="#059669"/>
+  <text x="320" y="57" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OR</text>
+  <text x="320" y="92" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#065F46" text-anchor="middle">oceans OR rivers</text>
+  <rect x="252" y="110" width="66" height="14" rx="7" fill="#BBF7D0">
+    <animate attributeName="width" values="66;136;66" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="320" y="150" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857" text-anchor="middle">Makes search LARGER</text>
+
+  <!-- NOT -->
+  <rect x="432" y="24" width="184" height="142" rx="16" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="472" y="38" width="104" height="28" rx="14" fill="#D97706"/>
+  <text x="524" y="57" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NOT</text>
+  <text x="524" y="92" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">tables NOT chairs</text>
+  <rect x="456" y="110" width="136" height="14" rx="7" fill="#FDE68A">
+    <animate attributeName="width" values="136;56;136" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="524" y="150" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#B45309" text-anchor="middle">Makes search SMALLER</text>
+</svg>

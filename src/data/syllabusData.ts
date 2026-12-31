@@ -5781,6 +5781,128 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     funFact:
       'Use Clear All Formatting in the Font group of the Home tab to quickly remove any formatting applied to the text!',
   },
+  {
+    id: 'comp-c4-ch5-browsing-internet',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 5,
+    kind: 'chapter',
+    title: 'Browsing the Internet',
+    subtitle: 'Computer · Ch 5 · Internet, ISP, Modem, Browsers, URL, WWW, Search Engines & Worksheet 2',
+    durationMin: 14,
+    xpReward: 60,
+    illustrationEmoji: '🌐',
+    storyIntro:
+      'Hello kids! The Internet is a fascinating creation! It is a network or connection of many computers all over the world. You can do so many things on the Internet like search for information for a project, send letters, order books, and learn music! In this chapter, you will learn more about the Internet, the basic requirements for an Internet connection, different parts of a browser window and what a search engine is.',
+    narrationText: 'Computer, Chapter 5: Browsing the Internet.',
+    storyContent: {
+      visualBlock: 'ch5-internet-basics',
+      paragraphs: [
+        'Hello kids! The Internet is a fascinating creation! It is a network or connection of many computers all over the world. You can do so many things on the Internet like search for information for a project, send letters, order books, and learn music! In this chapter, you will learn more about the Internet, the basic requirements for an Internet connection, different parts of a browser window and what a search engine is.',
+        'THE INTERNET: While traveling on the road, you must have seen a lot of highways and flyovers criss-crossing each other at the same place. These are called a ‘network’ of roads. They connect one place to other. In the same way, when computers are connected they form a network.',
+        'The Internet is a global network of computers (Fig. 5.2). It links millions of people, businesses, government offices and educational institutions. The word ‘Internet’ stands for Interconnected network. Internet enables all the connected computers to share information and services.',
+        'BASIC REQUIREMENTS FOR AN INTERNET CONNECTION: To connect to the Internet, you need a computer system with an Internet Service Provider (ISP), a modem, a phone line and a web browser (Fig. 5.3).',
+        'Internet Connection: Internet connection is a service provided by Internet Service Providers (ISPs) at various speeds, usually measured in megabits per second (Mbps). An ISP is an organisation that provides Internet services. Some examples of Indian ISPs are Reliance, Sify and Data Infosys.',
+        'Modem: A modem is a hardware device that allows a computer to send and receive data. Its full-form is Modulator-Demodulator. It can be either internal or external to your computer. The speed of a modem is measured in bits per second (bps).',
+        'Telephone Line: A telephone line connects the computer to an Internet Service Provider. It is a wired medium. These days, wireless medium is also used to transfer data. So, a telephone line is not always required for an Internet connection.',
+        'Web browser: The word ‘browse’ means to go through the contents of something. Web browser is a type of software that allows you to access the contents of a website on the Internet. Some popular web browsers are Internet Explorer, Google Chrome, Opera and Mozilla Firefox (Fig. 5.4).',
+        'Info Box: A web browser only displays websites that are stored on the Internet, it is not itself the Internet.',
+        'Let’s Review — Fill in the blanks. 1. A network connects different computers with each other. 2. The word Internet stands for Interconnected Network. 3. The full form of modem is Modulator-Demodulator.',
+      ],
+    },
+    extraPages: [
+      {
+        visualBlock: 'ch5-browser-window',
+        paragraphs: [
+          'PARTS OF A BROWSER WINDOW: Previously, the names of some of the most commonly used web browsers are mentioned. In this section you will learn about Internet Explorer.',
+          'Internet Explorer is a web browser that comes pre-installed with the Windows operating system. To open Internet Explorer, follow these steps (Fig. 5.5): 1. Click on the Start button. 2. Click on All Programs. 3. Click on Internet Explorer.',
+          'The homepage of National Geographic website appears (Fig 5.6) after using the Internet Explorer web browser. It has various parts. You can use them to navigate: Back button, Forward button, Address bar, Refresh button, New Tab button, Home button, Favorites button, Close button.',
+          'BrightPath Cool Tip: You can also open Internet Explorer by clicking on its icon on the taskbar.',
+        ],
+      },
+      {
+        visualBlock: 'ch5-tabs-favorites-history',
+        paragraphs: [
+          'Address Bar: The address bar is the place where the website address is typed to open it. For example, to open the Disney website, type www.disney.in in the address bar and press the Enter key. The address of a website is also called the Uniform Resource Locator or URL.',
+          'Info Box: The URL in the address bar updates automatically when you move from one web page to another.',
+          'Tabs: Tabs are used to open many websites at the same time. It displays the currently open websites. You can click on any of them or type a new website address in the address bar. To open more than one tab, click on the New tab button (Fig. 5.7).',
+          'Favorites: The Favorites button helps to store (bookmark) your favorite web pages. You can access them later by clicking on the Favorite button and selecting the desired web page from the list. 1. Click on the Favorites button. 2. Click on Add to favorites. The Add a Favorite dialog box appears. 3. Type the name and folder details in the Name box and Create in box. 4. Click on Add.',
+          'History: History displays the information related to the work you have done or the websites you have visited since today, last week and so on. You can also reopen or delete the visited files or websites. 1. Click on the Favorites button (Fig. 5.9). 2. Click on History tab from the drop-down menu and choose the appropriate option.',
+        ],
+      },
+      {
+        visualBlock: 'ch5-nav-terms',
+        paragraphs: [
+          'BrightPath Cool Tip: Use the keyboard shortcut key Ctrl+T to open a new tab.',
+          'Navigation Buttons: Refresh button: This button is used to reload the current web page. Stop button: This button is used to stop the ongoing search process of the current web page. Home button: This button opens the first page of the web browser at any point of time. Backward and Forward buttons: These buttons let you browse the recently viewed web pages. Close button: This button is used to close the Internet Explorer window.',
+          'TERMS RELATED TO THE INTERNET — World Wide Web: The World Wide Web (WWW) is a huge collection of interlinked pages. These pages are called web pages and contain text, pictures, audios and videos. You can use the Internet to locate these web pages. A web browser searches for any desired information in the World Wide Web. The World Wide Web is popularly known as the Web.',
+          'URL: A Uniform Resource Locator is the address of a World Wide Web page. It provides a way to locate something on the web. It is typed in small letters and without spaces.',
+          'Net Surfing: Net surfing means to browse the internet using a web browser. It is also called web browsing. You surf the net by moving from one web page to another. This is possible because all the web pages are connected. They are linked together through hyperlinks.',
+          'A hyperlink is a highlighted text or graphic on a web page that you can click to jump to another location. When you move the cursor over a hyperlink, the arrow changes into a small hand pointing at the link. Clicking on a hyperlink can take you to another part of the same page. Or, it can take you to another page.',
+          'BrightPath Practice Time: 1. Click on a web browser on your computer (say Google Chrome). 2. Type www.animalplanet.com in the address bar and press the Enter key. 3. The web browser will display a web page. 4. Click on any hyperlink to jump to another location. The first page that appears when you open a website is called its homepage.',
+          'Info Box: The latest version of Google Chrome 68.0 was released on 14 April, 2018.',
+        ],
+      },
+      {
+        visualBlock: 'ch5-search-engine',
+        paragraphs: [
+          'SEARCH ENGINE: Suppose your teacher has given you an assignment on ‘The seventh largest country in the world’. To collect information on this, you would need to go to the school library to read books. But with the help of the Internet, you can search for information on any topic (Fig. 5.10). For this, you use a software called search engine.',
+          'Websites that provide the facility of searching for information on various topics are known as search engines. A search engine has a search box in which you can type the word or phrase related to the information you want (Fig 5.10) Some popular search engines and their addresses are as follows: Google (www.google.com), Bing (www.bing.com), Ask (www.ask.com), Yahoo Search (www.search.yahoo.com), AOL Search (www.aol.com), MSN search (www.msn.com).',
+          'Info Box: The first search engine was named Archie. Veronica and Jughead are search tools. Archie, Veronica and Jughead are well-known comic characters.',
+          'Let’s Review — State True (T) or False (F). 1. The address of a website is also called the Uniform Reverse Locator. False. 2. The Favorites button deletes your favorite web pages. False. 3. Tabs are used to open multiple websites at the same time. True.',
+        ],
+      },
+      {
+        visualBlock: 'ch5-keywords-safety',
+        paragraphs: [
+          'Keywords to collect Information: When you type a keyword (subject) in the search box, so many links appear! This is like searching for a needle in a haystack. So, you need to plan your search, otherwise you will keep on getting thousands of unwanted pages while searching.',
+          'Spell the search words correctly. Do not rush into a search for information. First note down what it is you are searching for. Know what you are looking for. Be specific. Use AND, OR and NOT operators to make your search bigger or smaller. It is a good habit to type these words in upper case letters.',
+          'Example: If you type ‘Asia AND tigers’ in the search box, you get information only on tigers from Asia. AND makes your search smaller. Example: If you type ‘oceans OR rivers’ in the search box, you get information on oceans or rivers or both. OR makes your search larger. Example: If you type ‘tables NOT chairs’, you get information only on the first keyword—tables. NOT makes your search smaller.',
+          'BrightPath Cool Tip: You can use a plus sign (+) instead of AND and a minus sign (−) instead of OR.',
+          'A Note on Responsible Browsing: Always have a parent or an adult around when you are surfing the net. Don’t post any personal information online – like your address, email address or mobile number. Check with your parents/guardians before downloading or installing software or doing anything that could harm your computer.',
+        ],
+      },
+      {
+        visualBlock: 'ch5-flashback-lab',
+        paragraphs: [
+          'Flashback: You must have a computer system with an Internet Service Provider, a modem and a web browser to connect to the Internet. An Internet Service Provider (ISP) is an organisation that provides Internet services. Internet Explorer comes pre-installed with the Windows operating system. A website is a collection of related/interlinked web pages. The address bar is the place where you type the address of the website. The address of a website is also called the Uniform Resource Locator. The first page of a website is called the homepage. The Favorites button helps to store favorite web pages that can be accessed later. The World Wide Web (WWW) is a huge collection of web pages. The web pages are linked together by hyperlinks. Some of the popular search engines Google, Bing, Ask, Yahoo and so on.',
+          'BrightPath Activity Zone: A. Search for information about ‘The deepest point on the Earth’ using the Internet. B. Use Internet to read interesting facts about the new 2000-rupee note. C. Crossword: Browser, Internet Explorer, Favorites, Modem, Network, Search Engine, Hyperlink, URL.',
+          'Lab Activity: A. Search for information about ‘The first woman astronaut from India in space’ using the Internet and write a paragraph on it.',
+          'Group Discussion: Use the Search Engine of your choice and find information on ‘Planets and the Solar System’. Make a board display on any one planet after discussion with your classmates.',
+          'Teacher’s Notes: Talk to the students about being safe online. They should be careful and should be able to protect their own privacy and that of their family, school, etc.',
+        ],
+      },
+      {
+        visualBlock: 'ch5-worksheet2',
+        paragraphs: [
+          'WORKSHEET 2 — Based on chapters 3–5.',
+          'A. Name the keys: text till the end of the line (Shift + End), beginning of the line (Shift + Home), entire document (Ctrl + A), one character right (Shift + Right Arrow), one line down (Shift + Down Arrow).',
+          'B. Order the steps to print a document: 1. Click Print on File tab. 2. Choose all or selected pages. 3. Choose one side or both sides. 4. Type number of copies. 5. Click Print.',
+          'C. Icons: Font Color (Home, Font), Align Left (Home, Paragraph), Copy (Home, Clipboard), Read Mode (View, Views).',
+          'D. Rearrange letters: CRHEIA = ARCHIE, SWTEBIE = WEBSITE, HLYPERIKN = HYPERLINK, ARSCHE GENEIN = SEARCH ENGINE.',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Internet', meaning: 'The word ‘Internet’ stands for Interconnected network.' },
+      { term: 'ISP', meaning: 'An Internet Service Provider (ISP) is an organisation that provides Internet services.' },
+      { term: 'Modem', meaning: 'A modem (Modulator-Demodulator) is a hardware device that allows a computer to send and receive data.' },
+      { term: 'URL', meaning: 'Uniform Resource Locator — the address of a World Wide Web page.' },
+      { term: 'Hyperlink', meaning: 'A highlighted text or graphic on a web page that you can click to jump to another location.' },
+    ],
+    keyPoints: [
+      'ISP speeds are measured in Mbps · Modem speed is measured in bps',
+      'URL is typed in small letters without spaces · Ctrl + T opens a new tab',
+      'AND / NOT make searches smaller · OR makes searches larger',
+    ],
+    examples: [
+      { title: 'Popular Browsers', detail: 'Internet Explorer, Google Chrome, Opera, Mozilla Firefox', visualEmoji: '🧭' },
+      { title: 'Popular Search Engines', detail: 'Google, Bing, Ask, Yahoo Search, AOL Search, MSN search', visualEmoji: '🔎' },
+      { title: 'First Page of Website', detail: 'Homepage — linked to other pages using hyperlinks.', visualEmoji: '🏠' },
+    ],
+    funFact:
+      'The first search engine was named Archie. Veronica and Jughead are search tools — all three are well-known comic characters!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
