@@ -18,6 +18,7 @@ import { LESSON_CHAPTERS, SUBJECTS } from '../data/syllabusData';
 import type { LessonChapter, StudentState, SubjectId, TermLabel } from '../types/domain';
 import { ComputerVisualBlock } from './ComputerVisualBlocks';
 import { ComputerCh2VisualBlock, isCh2VisualBlock } from './ComputerCh2VisualBlocks';
+import { ComputerCh3VisualBlock, isCh3VisualBlock } from './ComputerCh3VisualBlocks';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -1039,7 +1040,9 @@ export function LearnView({
             )}
 
             {activeStoryPage.visualBlock &&
-              (isCh2VisualBlock(activeStoryPage.visualBlock) ? (
+              (isCh3VisualBlock(activeStoryPage.visualBlock) ? (
+                <ComputerCh3VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isCh2VisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerCh2VisualBlock
                   kind={activeStoryPage.visualBlock}
                   activeSegmentId={readingSectionId}

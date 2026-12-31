@@ -2,6 +2,7 @@ import { CHAPTER_2_ACTIVITIES } from './chapter2Activities';
 import { CHAPTER_3_ACTIVITIES } from './chapter3Activities';
 import { COMP_CH1_ACTIVITIES } from './computerChapter1Activities';
 import { COMP_CH2_ACTIVITIES } from './computerChapter2Activities';
+import { COMP_CH3_ACTIVITIES } from './computerChapter3Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1386,5 +1387,17 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#EDE6FF',
     accentColor: '#5D3FE0',
     activities: COMP_CH2_ACTIVITIES,
+  },
+  {
+    id: 'comp-c4-ch3-editing-ms-word',
+    subjectLabel: 'Computer',
+    classLevel: 4,
+    chapterNumber: 3,
+    title: 'Editing Tools in MS Word',
+    subtitle: 'Selecting, Editing, Undo/Redo, Copy/Move, Spelling & Thesaurus',
+    emoji: '📝',
+    bgColor: '#E8F7EE',
+    accentColor: '#1E824C',
+    activities: COMP_CH3_ACTIVITIES,
   },
 ];

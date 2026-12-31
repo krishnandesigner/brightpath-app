@@ -5570,6 +5570,108 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     funFact:
       'Jump Lists were first introduced in Windows 7 — right-click any pinned taskbar icon to jump straight to recent files!',
   },
+  {
+    id: 'comp-c4-ch3-editing-ms-word',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 3,
+    kind: 'chapter',
+    title: 'Editing Tools in MS Word',
+    subtitle: 'Computer · Ch 3 · Selecting, Inserting, Deleting, Undo/Redo, Copy/Move, Spelling & Thesaurus',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '📝',
+    storyIntro:
+      'Kids, quite often while typing in MS Word, there are red wavy lines under certain words. These show misspelt words. MS Word 2013 has several features to correct such mistakes. In this chapter you will learn to make changes in the text that you type.',
+    narrationText: 'Computer, Chapter 3: Editing Tools in MS Word.',
+    storyContent: {
+      visualBlock: 'ch3-intro-selecting',
+      paragraphs: [
+        'A word processor is a software you can use to create a text document on a computer. Microsoft Word is an example of a word processor. You can open a Word document and type text in it. What if you need to make changes to your document? Word allows you to do this easily. Making changes to the text in a document is called editing. In a Word document, the mouse pointer is in the shape of an I-beam. This shows the place where text can be inserted or deleted. You need to select the text before making changes in it.',
+        'SELECTING TEXT: Before performing any action such as copying, moving and so on, you need to select the text. You can select text with a mouse or a keyboard. The selected text is highlighted in grey color.',
+        'BrightPath Cool Tip: The mouse pointer changes from an I-beam to an arrow when you move it to the space to the left of the text. This space is known as the selection bar. You can use it to quickly select lines, paragraphs or the entire document.',
+      ],
+    },
+    extraPages: [
+      {
+        visualBlock: 'ch3-select-tables',
+        paragraphs: [
+          'Selecting text with a mouse: You can select a word, sentence or paragraph by dragging the mouse pointer over it. You can also select text by just clicking on it as given in Table 3.1. A word: Double-click anywhere on the word. A line of text: Click on the selection bar to the left of the line. A paragraph: Triple-click anywhere on the paragraph. Or, double-click on the selection bar to the left of the paragraph. The entire document: Triple-click anywhere on the selection bar.',
+          'BrightPath Cool Tip: A character is a letter, number or symbol.',
+          'Selecting text with a keyboard: Place the cursor within the text. Use the keyboard to make different selections (Table 3.2). One character to the right of the cursor: Shift + Right Arrow. One character to the left of the cursor: Shift + Left Arrow. Text till one line up: Shift + Up Arrow. Text till one line down: Shift + Down Arrow. Text till the beginning of the line: Shift + Home. Text till the end of the line: Shift + End. Text till the beginning of the document: Shift + Ctrl + Home. Text till the end of the document: Shift + Ctrl + End. The entire document: Ctrl + A.',
+        ],
+      },
+      {
+        visualBlock: 'ch3-insert-delete-undo',
+        paragraphs: [
+          'INSERTING TEXT: You can insert new text in your document. Place the cursor to the right of the character where you want to insert the text. Start typing the new text. The existing text will shift to the right.',
+          'Info Box: Microsoft Word was originally named \'Multi-Tool Word\'. Its first developers were Charles Simonyi, Bill Gates, Paul Allen and Richard Brodie.',
+          'DELETING TEXT: You can delete or remove a character, word or paragraph in a document. To delete a character, place the cursor to its right and press the Backspace key once. Or, place the cursor to its left and press the Delete key once. You can also select the character and press the Delete key or the Backspace key. To delete a word, place the cursor to the right of the word and press Ctrl + Backspace keys together. You can also place the cursor to the left of the word and press Ctrl + Delete keys together. To delete a paragraph, select it and press either the Delete key or the Backspace key.',
+          'USING THE UNDO AND REDO OPTIONS: The Undo and Redo options are present on the Quick Access toolbar. The Undo option is used to cancel the last action done in the document. The Redo option is used to cancel the action of the Undo option.',
+        ],
+      },
+      {
+        visualBlock: 'ch3-copy-move',
+        paragraphs: [
+          'COPYING AND MOVING TEXT: Word allows you to copy the text that is already there in your document and paste it to the other areas of the document. The Copy and Paste options are used for copying text to another location, follow these steps. (1) Select the text that you wish to copy. (2) Click on the Copy option in the Clipboard group of the HOME tab. (3) Click in the document area where you wish to paste the text. (4) Click on the Paste option in the Clipboard group. The copied text will be placed at the new location. It will also be displayed at the earlier location.',
+          'To move the selected text to another location, follow these steps. (1) Click on the Cut option in the Clipboard group of the HOME tab. (2) Click in the document area where you wish to paste the text. (3) Click on the Paste option in the Clipboard group. The text will now be placed at the new location. It will be removed from its earlier location.',
+          'You can also use the following keyboard shortcuts to Cut, Copy and Paste: For copying, press Ctrl + C. For cutting, press Ctrl + X. For pasting, press Ctrl + V.',
+        ],
+      },
+      {
+        visualBlock: 'ch3-practice-clipboard',
+        paragraphs: [
+          'BrightPath Practice Time: The teacher has asked Ravi to create a Word document listing the names of the students in the Musical Group of his class. Insert the word Musical before Group. Move the first three names in the list to the end. Delete the name of the sixth student. Delete the word Group. Undo the last action to bring back the word Group.',
+          'Info Box: The clipboard is a special location in the computer\'s memory. It temporarily stores data that has been cut or copied from a document. This data can then be pasted at a new location.',
+          'BrightPath Cool Tip: For copying text, you can also right-click on the selected text and select Copy from the menu that appears. For pasting text, you can move the cursor to the location where the text is to be copied, right-click and select Paste from the menu that appears. Similarly, you can Cut and Paste the selected text.',
+        ],
+      },
+      {
+        visualBlock: 'ch3-spelling-grammar',
+        paragraphs: [
+          'CHECKING SPELLING AND GRAMMAR: When you create a Word document for others to read, it should not have any mistakes. You can find and correct spelling errors using the Spelling & Grammar feature of Word. By default, in a Word document, a spelling mistake is highlighted with a red wavy line. A grammatical mistake is highlighted with a blue wavy line.',
+          'To correct a spelling mistake, follow these steps. (1) Right-click on the underlined word. A pop-up menu appears. (2) Choose the appropriate word from the menu that opens. Click on Ignore All if you want to keep the word as it is.',
+          'To run a spelling and grammar check in a Word document, follow these steps. (1) Click on the Spelling & Grammar option in the Proofing group of the REVIEW tab. The Spelling pane appears on the right. (2) Select the correct word from the Spelling pane and click on the Change button to replace the word. Click on Change All button to replace the word throughout the document. Click on Ignore or Ignore All to keep the word as it is. Click on Add so that it will never come up as an error. Make sure the word is spelled correctly before choosing this option. (3) When Microsoft Word finishes checking the entire document, it displays a dialog box. Click on Yes to complete the spell check.',
+          'BrightPath Cool Tip: The AutoCorrect option automatically corrects a spelling as you type.',
+        ],
+      },
+      {
+        visualBlock: 'ch3-thesaurus',
+        paragraphs: [
+          'USING THESAURUS: Thesaurus helps you to improve your vocabulary. It is a dictionary of words with the same meanings (synonyms) and their opposites (antonyms). The Thesaurus option in Microsoft Word 2013 provides a list of synonyms and antonyms. To use the Thesaurus option, follow these steps. (1) Select the word. (2) Click on the Thesaurus option in the Proofing group of the Review tab. The Thesaurus pane appears on the right side of the document window. The pane displays a list of synonyms for the selected word. To use a synonym for the selected word, click on the options provided.',
+        ],
+      },
+      {
+        visualBlock: 'ch3-flashback-lab',
+        paragraphs: [
+          'Flashback: Making changes to the text in a document is called editing. The selected text in a document is highlighted in grey color. The Undo option is used to cancel the last action done in a document. The Redo option is used to cancel the action of the Undo option. Use the Copy and Paste options to copy text. Use the Cut and Paste options to move text. A spelling mistake is highlighted with a red wavy line. A grammatical mistake is highlighted with a blue wavy line. The Thesaurus option provides a list of synonyms and antonyms for a selected word.',
+          'Lab Activity: One day, a jakal called Gomaya was very hungry, and was wandering about in search of food. After some time, he wandered out of the jungle he lived in, and reached a deserted battlefield. In this deserted battlefield, a battle was. The fighting armies had left behind a drum, which was lying near a tree.',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Word processor', meaning: 'A software you can use to create a text document on a computer.' },
+      { term: 'Editing', meaning: 'Making changes to the text in a document is called editing.' },
+      { term: 'Selection bar', meaning: 'The space to the left of the text where the mouse pointer changes from an I-beam to an arrow.' },
+      { term: 'Undo', meaning: 'The Undo option is used to cancel the last action done in the document.' },
+      { term: 'Redo', meaning: 'The Redo option is used to cancel the action of the Undo option.' },
+      { term: 'Clipboard', meaning: 'A special location in the computer\'s memory that temporarily stores data that has been cut or copied from a document.' },
+      { term: 'Thesaurus', meaning: 'A dictionary of words with the same meanings (synonyms) and their opposites (antonyms).' },
+      { term: 'AutoCorrect', meaning: 'The AutoCorrect option automatically corrects a spelling as you type.' },
+    ],
+    keyPoints: [
+      'Selected text is highlighted in grey · Spelling mistake = red wavy line · Grammatical mistake = blue wavy line',
+      'Copy = Ctrl + C · Cut = Ctrl + X · Paste = Ctrl + V · Select all = Ctrl + A · Undo = Ctrl + Z',
+      'Cut/Copy/Paste are in Clipboard group (Home tab) · Spelling & Grammar and Thesaurus are in Proofing group (Review tab)',
+    ],
+    examples: [
+      { title: 'Select a Word', detail: 'Double-click anywhere on the word.', visualEmoji: '🖱️' },
+      { title: 'Select Entire Document', detail: 'Press Ctrl + A or triple-click the selection bar.', visualEmoji: '📄' },
+      { title: 'Undo & Redo', detail: 'Located on the Quick Access toolbar.', visualEmoji: '↩️' },
+    ],
+    funFact:
+      'Microsoft Word was originally named ‘Multi-Tool Word’ — its first developers were Charles Simonyi, Bill Gates, Paul Allen and Richard Brodie!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

@@ -87,7 +87,15 @@ export type VisualBlockKey =
   | 'ch2-show-jump-practice'
   | 'ch2-control-panel'
   | 'ch2-shortcut-shortcuts'
-  | 'ch2-flashback-lab';
+  | 'ch2-flashback-lab'
+  | 'ch3-intro-selecting'
+  | 'ch3-select-tables'
+  | 'ch3-insert-delete-undo'
+  | 'ch3-copy-move'
+  | 'ch3-practice-clipboard'
+  | 'ch3-spelling-grammar'
+  | 'ch3-thesaurus'
+  | 'ch3-flashback-lab';
 
 export interface StorySection {
   intro?: string;
