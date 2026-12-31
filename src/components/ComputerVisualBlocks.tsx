@@ -671,34 +671,38 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           </p>
         </section>
 
-        {/* B. Identify the following storage devices */}
-        <section className="space-y-2.5">
-          <h3 className="font-display text-sm font-extrabold text-[#2E7D4F]">
-            B. Identify the following storage devices and state their maximum storage capacity in
-            the space provided.
-          </h3>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        {/* B. Identify the following storage devices — Prominent, high-memory showcase */}
+        <section className="rounded-[28px] border-2 border-[#94DCAA] bg-gradient-to-br from-[#F3FCF6] via-white to-[#EEF5FF] p-4 shadow-[0_10px_28px_rgba(36,148,86,0.12)] sm:p-5">
+          <div className="mb-4 rounded-2xl bg-gradient-to-r from-[#1E824C] to-[#249456] px-4 py-3 text-white shadow-sm">
+            <h3 className="font-display text-sm font-extrabold leading-snug sm:text-[15px]">
+              B. Identify the following storage devices and state their maximum storage capacity in
+              the space provided.
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             {identifyItems.map((item) => (
               <div
                 key={item.name}
-                style={{ backgroundColor: item.bg, borderColor: item.ring }}
-                className="flex items-center gap-3 rounded-[20px] border-2 p-3 shadow-xs sm:flex-col sm:text-center"
+                style={{ backgroundColor: item.bg, borderColor: item.accent }}
+                className="flex items-center gap-4 rounded-[24px] border-[3px] p-3.5 shadow-[0_8px_20px_rgba(31,34,66,0.10)] sm:flex-col sm:p-4 sm:text-center"
               >
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  className={`${item.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1 shadow-xs`}
-                />
-                <div className="min-w-0">
+                <div className="aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-2xl bg-white shadow-md ring-2 ring-white sm:w-full">
+                  <img
+                    src={item.img}
+                    alt={item.name}
+                    className={`${item.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-full w-full object-cover`}
+                  />
+                </div>
+                <div className="min-w-0 flex-1 sm:w-full">
                   <p
                     style={{ color: item.accent }}
-                    className="font-display text-sm font-extrabold leading-tight"
+                    className="font-display text-lg font-extrabold leading-tight sm:text-base"
                   >
                     {item.name}
                   </p>
                   <span
                     style={{ backgroundColor: item.accent }}
-                    className="bp-anim-pulse-pill mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold text-white"
+                    className="bp-anim-pulse-pill mt-2 inline-block rounded-full px-4 py-1.5 font-display text-base font-extrabold tracking-wide text-white shadow-md sm:text-[15px]"
                   >
                     {item.size}
                   </span>
