@@ -5408,8 +5408,7 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
         ],
       },
       {
-        imageUrl: '/images/comp1-vec-floppy.jpg',
-        imageAlt: 'Colorful retro floppy disk illustration',
+        visualBlock: 'flashback-lab',
         paragraphs: [
           'FLASHBACK: Input given to a computer is data; output obtained is information. Memory has two types: primary (RAM & ROM) and secondary. Secondary memory stores data permanently until deleted or overwritten. Binary digits (bits) are 0 and 1. Cloud is online storage accessible anytime.',
           'LAB ACTIVITY — Inserting a Pen Drive: (1) Find the USB port on the CPU. (2) Insert the pen drive carefully with your teacher’s help. (3) Wait for the pen drive icon in the notification area. (4) In AutoPlay, click “Open folder to view files”.',

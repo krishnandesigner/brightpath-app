@@ -525,6 +525,155 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
     );
   }
 
+  if (kind === 'flashback-lab') {
+    const insertSteps = [
+      'Find the USB port on the CPU.',
+      'Insert the pen drive carefully with your teacher’s help.',
+      'Wait for the pen drive icon in the notification area.',
+      'In AutoPlay, click “Open folder to view files”.',
+    ];
+    const ejectSteps = [
+      'Never pull it out directly.',
+      'Right-click the pen drive icon in the notification bar.',
+      'Click “Eject” (e.g., Eject Cruzer Blade).',
+      'Wait for “Safe To Remove Hardware”, then gently pull it out.',
+    ];
+    const identifyItems = [
+      {
+        name: 'Floppy disk',
+        size: '1.44 MB',
+        img: '/images/comp1-vec-floppy.jpg',
+        bg: '#FFF0F6',
+        ring: '#F6BDD5',
+        accent: '#C43174',
+      },
+      {
+        name: 'Blu-ray disc',
+        size: '25 GB',
+        img: '/images/comp1-vec-bluray.svg',
+        bg: '#E8F1FF',
+        ring: '#B5CEFA',
+        accent: '#2463B8',
+      },
+      {
+        name: 'Pen drive',
+        size: 'up to 512 GB',
+        img: '/images/comp1-vec-pendrive.jpg',
+        bg: '#FFF1EE',
+        ring: '#F8BEB6',
+        accent: '#C9413D',
+      },
+    ];
+
+    return (
+      <div className="mt-4 space-y-4">
+        {/* FLASHBACK */}
+        <section className="flex items-start gap-3.5 rounded-[24px] border-2 border-[#FFE19A] bg-[#FFF9E8] p-4 shadow-sm">
+          <img
+            src="/images/comp1-lab-flashback.svg"
+            alt="Flashback lightbulb"
+            className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-xs"
+          />
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#9A6700]">
+              FLASHBACK:
+            </h3>
+            <p className="mt-1 text-[14.5px] leading-[1.65] text-[#2D3748]">
+              Input given to a computer is data; output obtained is information. Memory has two
+              types: primary (RAM &amp; ROM) and secondary. Secondary memory stores data
+              permanently until deleted or overwritten. Binary digits (bits) are 0 and 1. Cloud is
+              online storage accessible anytime.
+            </p>
+          </div>
+        </section>
+
+        {/* LAB ACTIVITY — Inserting a Pen Drive */}
+        <section className="rounded-[24px] border-2 border-[#BFE0FF] bg-[#F0F8FF] p-4 shadow-sm">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/comp1-lab-insert.svg"
+              alt="Inserting a pen drive into a USB port"
+              className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-xs"
+            />
+            <h3 className="font-display text-sm font-extrabold text-[#1A4E8A]">
+              LAB ACTIVITY — Inserting a Pen Drive:
+            </h3>
+          </div>
+          <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
+            {insertSteps.map((step, i) => (
+              <li key={step} className="flex items-start gap-2">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2B7FFF] font-display text-[11px] font-extrabold text-white">
+                  {i + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Removing a Pen Drive Safely */}
+        <section className="rounded-[24px] border-2 border-[#B7E9CC] bg-[#EFFCF4] p-4 shadow-sm">
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/comp1-lab-eject.svg"
+              alt="Safely ejecting a pen drive"
+              className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-xs"
+            />
+            <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
+              Removing a Pen Drive Safely:
+            </h3>
+          </div>
+          <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
+            {ejectSteps.map((step, i) => (
+              <li key={step} className="flex items-start gap-2">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#249456] font-display text-[11px] font-extrabold text-white">
+                  {i + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Identify Storage Devices (Lab B) */}
+        <section className="space-y-2.5">
+          <h3 className="font-display text-sm font-extrabold text-[#2E7D4F]">
+            Identify Storage Devices (Lab B):
+          </h3>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {identifyItems.map((item) => (
+              <div
+                key={item.name}
+                style={{ backgroundColor: item.bg, borderColor: item.ring }}
+                className="flex items-center gap-3 rounded-[20px] border-2 p-3 shadow-xs sm:flex-col sm:text-center"
+              >
+                <img
+                  src={item.img}
+                  alt={item.name}
+                  className="h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1 shadow-xs"
+                />
+                <div className="min-w-0">
+                  <p
+                    style={{ color: item.accent }}
+                    className="font-display text-sm font-extrabold leading-tight"
+                  >
+                    {item.name}
+                  </p>
+                  <span
+                    style={{ backgroundColor: item.accent }}
+                    className="mt-1 inline-block rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold text-white"
+                  >
+                    {item.size}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const isPart1 = kind === 'storage-devices-part1';
   const devices = isPart1
     ? [

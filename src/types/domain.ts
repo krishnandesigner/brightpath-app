@@ -77,7 +77,8 @@ export type VisualBlockKey =
   | 'ram-vs-rom'
   | 'storage-units-ladder'
   | 'storage-devices-part1'
-  | 'storage-devices-part2';
+  | 'storage-devices-part2'
+  | 'flashback-lab';
 
 export interface StorySection {
   intro?: string;
