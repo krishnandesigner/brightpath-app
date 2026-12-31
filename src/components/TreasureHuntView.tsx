@@ -25,6 +25,7 @@ import type { ModuleKey, StudentState } from '../types/domain';
 import {
   completeTreasureStop,
   loadTreasureMapState,
+  resetChapterTreasureStops,
   type TreasureMapPersistState,
 } from '../utils/treasureHuntStore';
 
@@ -1018,6 +1019,29 @@ export function TreasureHuntView({
     setToast('🔒 Fresh adventure started! Open Stop 1 first to unlock Stop 2.');
   };
 
+  const handleResetChapter = () => {
+    if (!selectedChapter) return;
+    const next = resetChapterTreasureStops(userId, selectedChapter.id);
+    setPersistState(next);
+    setIsReplaying(false);
+    setSessionDoneStops([]);
+    setHearts(3);
+    setHintsLeft(2);
+    setShowCelebration(false);
+    setPendingSurprise(null);
+    setActiveStop(null);
+    setToast('🔄 Reset to Stop 1! Complete each lock in order (1 → 2 → 3 → 4 → 5).');
+  };
+
+  const handleRestoreCompleted = () => {
+    setIsReplaying(false);
+    setSessionDoneStops([]);
+    setShowCelebration(false);
+    setPendingSurprise(null);
+    setActiveStop(null);
+    setToast('✅ Completed progress restored! Tap Open My Grand Gift anytime.');
+  };
+
   const handleSelectMapStop = (stop: TreasureStopDef) => {
     if (!selectedChapter) return;
     const stopIdx = selectedChapter.stops.findIndex((s) => s.id === stop.id);
@@ -1209,21 +1233,35 @@ export function TreasureHuntView({
               }
             />
 
-            {/* Quick Tap Hint + Next Stop / Open Grand Gift Buttons */}
+            {/* Quick Tap Hint + Next Stop / Open Grand Gift / Reset & Restore Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               {activeCompletedSet.size < selectedChapter.stops.length ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const next = selectedChapter.stops.find((s) => !activeCompletedSet.has(s.id));
-                    if (next) handleSelectMapStop(next);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-6 py-3 font-display text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(13,148,136,0.3)] transition hover:-translate-y-0.5 active:scale-95"
-                >
-                  <Compass className="h-4 w-4" />
-                  Play Next Stop
-                  <ChevronRight className="h-4 w-4" />
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = selectedChapter.stops.find((s) => !activeCompletedSet.has(s.id));
+                      if (next) handleSelectMapStop(next);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-6 py-3 font-display text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(13,148,136,0.3)] transition hover:-translate-y-0.5 active:scale-95"
+                  >
+                    <Compass className="h-4 w-4" />
+                    Play Next Stop
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                  {isReplaying &&
+                    (persistState.completedStopsByChapter[selectedChapter.id]?.length ?? 0) >=
+                      selectedChapter.stops.length && (
+                      <button
+                        type="button"
+                        onClick={handleRestoreCompleted}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 font-display text-sm font-extrabold text-[#166534] ring-2 ring-[#86EFAC] hover:bg-[#ECFDF5] active:scale-95"
+                      >
+                        <CheckCircle2 className="h-4 w-4" />
+                        Restore Completed
+                      </button>
+                    )}
+                </>
               ) : (
                 <>
                   <button
@@ -1238,11 +1276,11 @@ export function TreasureHuntView({
                   </button>
                   <button
                     type="button"
-                    onClick={handleReplay}
+                    onClick={handleResetChapter}
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 font-display text-sm font-extrabold text-[#92400E] ring-2 ring-[#F59E0B] hover:bg-[#FEFCE8] active:scale-95"
                   >
                     <RotateCcw className="h-4 w-4" />
-                    Replay Hunt
+                    Reset to Stop 1
                   </button>
                 </>
               )}

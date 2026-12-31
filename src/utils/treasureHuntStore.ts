@@ -142,3 +142,22 @@ export function completeTreasureStop(
     chestUnlockedNow,
   };
 }
+
+/**
+ * Resets a chapter's saved map stops back to 0/5 (Stop 1 unlocked, Stops 2–5 locked)
+ * while preserving the one-time coin ledger, stickers, and earned trophies so coins cannot be farmed.
+ */
+export function resetChapterTreasureStops(
+  userId: string,
+  chapterId: string
+): TreasureMapPersistState {
+  const state = loadTreasureMapState(userId);
+  const nextCompleted = { ...state.completedStopsByChapter };
+  delete nextCompleted[chapterId];
+  const nextState: TreasureMapPersistState = {
+    ...state,
+    completedStopsByChapter: nextCompleted,
+  };
+  saveTreasureMapState(userId, nextState);
+  return nextState;
+}
