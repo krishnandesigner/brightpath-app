@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   Check,
   CheckCircle2,
-  ChevronDown,
   Clock,
   Eye,
   FileText,
@@ -449,79 +448,102 @@ export function CompetitionView({
       {/* TAB 1: SCHOOL EXAM PAPER */}
       {tab === 'school' && (
         <div className="mt-4 space-y-4">
-          {/* Subject & Term Dropdowns */}
-          <div className="grid grid-cols-1 gap-3 rounded-[22px] border border-[#EEF2F6] bg-white p-4 shadow-[0_3px_14px_rgba(31,41,55,0.03)] sm:grid-cols-2">
+          {/* Subject & Term Pill Tabs (matching Create Exam style) */}
+          <div className="space-y-4 rounded-[22px] border border-[#EEF2F6] bg-white p-4 shadow-[0_3px_14px_rgba(31,41,55,0.03)]">
             <div>
-              <label
-                htmlFor="school-exam-subject"
-                className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]"
-              >
-                Select Subject
-              </label>
-              <div className="relative mt-2">
-                <select
-                  id="school-exam-subject"
-                  value={selectedSchoolSubject}
-                  onChange={(e) =>
-                    setSelectedSchoolSubject(
-                      e.target.value as
-                        | 'All'
-                        | 'English'
-                        | 'Hindi'
-                        | 'Malayalam'
-                        | 'EVS'
-                        | 'Computer'
-                    )
-                  }
-                  className="w-full appearance-none rounded-2xl border border-[#DCE3EC] bg-[#FAFBFD] px-4 py-3 pr-10 font-display text-sm font-extrabold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
-                >
-                  {(['All', 'English', 'Hindi', 'Malayalam', 'EVS', 'Computer'] as const).map((subj) => {
-                    const count = allSchoolPapers.filter((p) =>
-                      matchesSchoolSubject(p.subject, subj)
-                    ).length;
-                    const label = subj === 'All' ? 'All Subjects' : subj;
-                    return (
-                      <option key={subj} value={subj}>
-                        {label} {count > 0 ? `(${count})` : ''}
-                      </option>
-                    );
-                  })}
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                1. Select Subject
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {(['All', 'English', 'Hindi', 'Malayalam', 'EVS', 'Computer'] as const).map((subj) => {
+                  const active = selectedSchoolSubject === subj;
+                  const count = allSchoolPapers.filter((p) =>
+                    matchesSchoolSubject(p.subject, subj)
+                  ).length;
+                  const emoji =
+                    subj === 'All'
+                      ? '📚'
+                      : subj === 'English'
+                        ? '📖'
+                        : subj === 'Hindi'
+                          ? '🪔'
+                          : subj === 'Malayalam'
+                            ? '🌺'
+                            : subj === 'Computer'
+                              ? '💻'
+                              : '🌱';
+                  return (
+                    <button
+                      key={subj}
+                      type="button"
+                      onClick={() => setSelectedSchoolSubject(subj)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                        active
+                          ? subj === 'Hindi'
+                            ? 'bg-[#C46A2C] text-white shadow-sm'
+                            : subj === 'Malayalam'
+                              ? 'bg-[#7A739C] text-white shadow-sm'
+                              : subj === 'Computer'
+                                ? 'bg-[#0284C7] text-white shadow-sm'
+                                : 'bg-[#4E8A6E] text-white shadow-sm'
+                          : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                      }`}
+                    >
+                      <span>{emoji}</span>
+                      <span>{subj === 'All' ? 'All Subjects' : subj}</span>
+                      {count > 0 && (
+                        <span
+                          className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                            active ? 'bg-white/25 text-white' : 'bg-white text-[#4B5563]'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="school-exam-term"
-                className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]"
-              >
-                Select Term
-              </label>
-              <div className="relative mt-2">
-                <select
-                  id="school-exam-term"
-                  value={selectedSchoolTerm}
-                  onChange={(e) => setSelectedSchoolTerm(e.target.value as ExamTerm)}
-                  className="w-full appearance-none rounded-2xl border border-[#DCE3EC] bg-[#FAFBFD] px-4 py-3 pr-10 font-display text-sm font-extrabold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
-                >
-                  {EXAM_TERMS.map((term) => {
-                    const count = allSchoolPapers.filter(
-                      (p) =>
-                        p.term === term &&
-                        matchesSchoolSubject(p.subject, selectedSchoolSubject)
-                    ).length;
-                    return (
-                      <option key={term} value={term}>
-                        {term}{' '}
-                        {count > 0
-                          ? `(${count} Paper${count > 1 ? 's' : ''})`
-                          : '(Coming Soon)'}
-                      </option>
-                    );
-                  })}
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
+            <div className="border-t border-[#F1F5F9] pt-3.5">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                2. Select Term
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {EXAM_TERMS.map((term) => {
+                  const active = selectedSchoolTerm === term;
+                  const count = allSchoolPapers.filter(
+                    (p) =>
+                      p.term === term &&
+                      matchesSchoolSubject(p.subject, selectedSchoolSubject)
+                  ).length;
+                  return (
+                    <button
+                      key={term}
+                      type="button"
+                      onClick={() => setSelectedSchoolTerm(term)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                        active
+                          ? 'bg-[#3B7FA6] text-white shadow-sm'
+                          : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                      }`}
+                    >
+                      <span>{term}</span>
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                          active
+                            ? 'bg-white/25 text-white'
+                            : count > 0
+                              ? 'bg-white text-[#3B7FA6]'
+                              : 'bg-white/70 text-[#9CA3AF]'
+                        }`}
+                      >
+                        {count > 0 ? `${count} Paper${count > 1 ? 's' : ''}` : 'Soon'}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
