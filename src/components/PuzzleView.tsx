@@ -554,7 +554,9 @@ function LetterPuzzleBoard({
   const [foundWords, setFoundWords] = useState<string[]>([]);
   const [startCell, setStartCell] = useState<[number, number] | null>(null);
   const [activeHint, setActiveHint] = useState<string | null>(null);
-  const [message, setMessage] = useState('Tap the FIRST and LAST letter of any hidden word!');
+  const [message, setMessage] = useState(
+    'Read a question below & tap the FIRST and LAST letter of its answer!'
+  );
 
   const solutions = useMemo(() => solveGridWords(item), [item]);
   const rows = item.grid.length;
@@ -569,7 +571,7 @@ function LetterPuzzleBoard({
     }
     if (startCell[0] === r && startCell[1] === c) {
       setStartCell(null);
-      setMessage('Selection cleared. Tap the FIRST letter of a hidden word!');
+      setMessage('Selection cleared. Tap the FIRST letter of an answer!');
       return;
     }
     const line = lineCellsBetween(startCell, [r, c]);
@@ -586,10 +588,10 @@ function LetterPuzzleBoard({
     if (hit) {
       setFoundWords((prev) => [...prev, hit.word]);
       setActiveHint(null);
-      setMessage(`🎉 You found ${hit.word}! (+10 ★)`);
+      setMessage(`🎉 Correct! You found ${hit.word}! (+10 ★)`);
       onFindWord();
     } else {
-      setMessage(`"${fwd}" isn't on the list — try again!`);
+      setMessage(`"${fwd}" isn't an answer to the questions below — try again!`);
     }
     setStartCell(null);
   };
@@ -597,7 +599,8 @@ function LetterPuzzleBoard({
   const revealWord = (word: string) => {
     if (foundWords.includes(word)) return;
     setFoundWords((prev) => [...prev, word]);
-    setMessage(`💡 Hint revealed: ${word}!`);
+    setActiveHint(null);
+    setMessage(`💡 Answer revealed: ${word}!`);
   };
 
   const allFound = foundWords.length === item.words.length;
@@ -606,7 +609,7 @@ function LetterPuzzleBoard({
     <div className="mt-5 rounded-[28px] border-2 border-[#A7F3D0] bg-white p-4 shadow-sm sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-full bg-[#D1FAE5] px-3 py-1 text-xs font-extrabold text-[#065F46]">
-          Found {foundWords.length} / {item.words.length} words
+          Solved {foundWords.length} / {item.words.length} questions
         </span>
         <button
           type="button"
@@ -614,7 +617,7 @@ function LetterPuzzleBoard({
             setFoundWords([]);
             setStartCell(null);
             setActiveHint(null);
-            setMessage('Tap the FIRST and LAST letter of any hidden word!');
+            setMessage('Read a question below & tap the FIRST and LAST letter of its answer!');
           }}
           className="inline-flex items-center gap-1 rounded-full bg-[#F1F5F9] px-3 py-1 text-xs font-extrabold text-[#334155]"
         >
@@ -652,6 +655,20 @@ function LetterPuzzleBoard({
                 />
               );
             })}
+            {/* Hint pulse ring on the starting letter of the active hint question */}
+            {activeHint &&
+              !foundWords.includes(activeHint) &&
+              solutions[activeHint] && (
+                <circle
+                  cx={(solutions[activeHint].c1 + 0.5) * cellSize}
+                  cy={(solutions[activeHint].r1 + 0.5) * cellSize}
+                  r={40}
+                  fill="#FACC15"
+                  fillOpacity={0.35}
+                  stroke="#EAB308"
+                  strokeWidth={6}
+                />
+              )}
             {startCell && (
               <circle
                 cx={(startCell[1] + 0.5) * cellSize}
@@ -694,63 +711,109 @@ function LetterPuzzleBoard({
         </div>
       </div>
 
-      {/* Word pills + Activity clues */}
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        {item.words.map((wObj) => {
-          const done = foundWords.includes(wObj.word);
-          const showClue = activeHint === wObj.word;
-          return (
-            <div
-              key={wObj.word}
-              style={
-                done
-                  ? { backgroundColor: `${wObj.color}33`, borderColor: wObj.color }
-                  : undefined
-              }
-              className={`flex items-center justify-between gap-2 rounded-2xl border-2 px-3 py-2 transition ${
-                done ? '' : 'border-[#E2E8F0] bg-[#F8FAFC]'
-              }`}
-            >
-              <div className="min-w-0 flex-1">
-                <p
-                  className={`font-display text-sm font-extrabold ${
-                    done ? 'line-through text-[#0F172A]' : 'text-[#1E293B]'
-                  }`}
-                >
-                  {done ? '✓ ' : ''}
-                  {wObj.word}
-                </p>
-                <p className="text-[11px] font-semibold text-[#475569]">
-                  {showClue || done ? wObj.clue : 'Tap 💡 for clue or find it!'}
-                </p>
-              </div>
-              {!done && (
-                <div className="flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setActiveHint(showClue ? null : wObj.word)}
-                    aria-label={`Show clue for ${wObj.word}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FEF9C3] text-[#854D0E] hover:bg-[#FEF08A]"
-                  >
-                    <Lightbulb className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => revealWord(wObj.word)}
-                    className="rounded-xl bg-white px-2 py-1 text-[10px] font-extrabold text-[#475569] ring-1 ring-[#CBD5E1] hover:bg-[#F1F5F9]"
-                  >
-                    Show
-                  </button>
+      {/* Chapter Activity Questions (answers hidden until found in the grid!) */}
+      <div className="mt-4">
+        <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-[#065F46]">
+          Find the answer to each question in the grid:
+        </p>
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {item.words.map((wObj, idx) => {
+            const done = foundWords.includes(wObj.word);
+            const showHint = activeHint === wObj.word;
+            const maskedAnswer = showHint
+              ? `${wObj.word[0]} ${'_ '.repeat(wObj.word.length - 1).trim()}`
+              : '_ '.repeat(wObj.word.length).trim();
+
+            return (
+              <div
+                key={wObj.word}
+                style={
+                  done
+                    ? { backgroundColor: `${wObj.color}2E`, borderColor: wObj.color }
+                    : showHint
+                      ? { backgroundColor: '#FEFCE8', borderColor: '#FACC15' }
+                      : undefined
+                }
+                className={`flex flex-col justify-between gap-2 rounded-2xl border-2 px-3.5 py-2.5 transition ${
+                  done || showHint ? '' : 'border-[#E2E8F0] bg-[#F8FAFC]'
+                }`}
+              >
+                <div>
+                  <div className="mb-1 flex flex-wrap items-center justify-between gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        style={
+                          done ? { backgroundColor: wObj.color, color: '#0F172A' } : undefined
+                        }
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
+                          done ? '' : 'bg-[#E2E8F0] text-[#334155]'
+                        }`}
+                      >
+                        Q{idx + 1}
+                      </span>
+                      {wObj.sourceLabel && (
+                        <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-extrabold text-[#475569] ring-1 ring-[#CBD5E1]/70">
+                          {wObj.sourceLabel}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[10px] font-extrabold text-[#64748B]">
+                      {done ? 'Solved!' : `${wObj.word.length} letters`}
+                    </span>
+                  </div>
+
+                  <p className="text-[12.5px] font-bold leading-snug text-[#1E293B]">
+                    {wObj.clue}
+                  </p>
                 </div>
-              )}
-            </div>
-          );
-        })}
+
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <span
+                    className={`font-display text-xs font-black tracking-[0.14em] ${
+                      done
+                        ? 'text-[#065F46]'
+                        : showHint
+                          ? 'text-[#92400E]'
+                          : 'text-[#64748B]'
+                    }`}
+                  >
+                    {done ? `✓ ${wObj.word}` : `Ans: ${maskedAnswer}`}
+                  </span>
+
+                  {!done && (
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setActiveHint(showHint ? null : wObj.word)}
+                        aria-label={`Hint for question ${idx + 1}`}
+                        title="Show first letter in grid"
+                        className={`flex h-7 w-7 items-center justify-center rounded-xl transition ${
+                          showHint
+                            ? 'bg-[#FACC15] text-[#713F12]'
+                            : 'bg-[#FEF9C3] text-[#854D0E] hover:bg-[#FEF08A]'
+                        }`}
+                      >
+                        <Lightbulb className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => revealWord(wObj.word)}
+                        className="rounded-xl bg-white px-2 py-1 text-[10px] font-extrabold text-[#475569] ring-1 ring-[#CBD5E1] hover:bg-[#F1F5F9]"
+                      >
+                        Show
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {allFound && (
         <div className="mt-4 rounded-2xl bg-[#ECFDF5] p-4 text-center font-display text-base font-extrabold text-[#166534] ring-2 ring-[#86EFAC]">
-          🏆 Woohoo! You found all {item.words.length} words from {item.chapterLabel}!
+          🏆 Woohoo! You solved all {item.words.length} questions from {item.chapterLabel}!
         </div>
       )}
     </div>

@@ -17,6 +17,7 @@ export interface LetterPuzzleWord {
   word: string;
   clue: string;
   color: string;
+  sourceLabel?: string;
 }
 
 export interface LetterPuzzleItem {
@@ -64,28 +65,68 @@ export const LETTER_PUZZLES: LetterPuzzleItem[] = [
     subjectLabel: 'Computer',
     chapterLabel: 'Ch 1 · Memory & Storage Devices',
     title: 'Memory Word Search',
-    subtitle: 'Find 8 key words from Chapter 1 activities & questions!',
+    subtitle: 'Solve 8 Chapter 1 activity questions & find the answers in the grid!',
     grid: [
-      'HMKFRUKWXT',
-      'FLOPPYAYUK',
-      'YCLOUDDEJD',
-      'CDUEDJKWGY',
-      'LAGBYAXJRT',
-      'SBCJIBTOCX',
-      'PYJHBNMAAL',
-      'ETXJEEAFRU',
-      'PEUAMDCREU',
-      'BMVDRIVEYU',
+      'CERAMVAXXA',
+      'AMRSNSXXEE',
+      'CNRSHXTSLC',
+      'HLKFLOPPYL',
+      'EEPPFPETWO',
+      'EBINARYQRU',
+      'RAQBRHIPND',
+      'VHYREDTTTW',
+      'TTGOLUAKZG',
+      'ESEMLAWXSU',
     ],
     words: [
-      { word: 'MEMORY', clue: 'Primary (RAM/ROM) and Secondary storage', color: '#38BDF8' },
-      { word: 'BINARY', clue: 'Two digits (0 and 1) a computer understands', color: '#34D399' },
-      { word: 'FLOPPY', clue: 'Old disk with 1.44 MB capacity', color: '#FACC15' },
-      { word: 'CACHE', clue: 'Fast memory accessed very quickly', color: '#F472B6' },
-      { word: 'CLOUD', clue: 'Online storage like Google Drive & Dropbox', color: '#60A5FA' },
-      { word: 'DRIVE', clue: 'Hard disk or USB pen ______', color: '#FB923C' },
-      { word: 'DATA', clue: 'Raw facts and figures entered as input', color: '#A78BFA' },
-      { word: 'BYTE', clue: 'Equal to 8 bits', color: '#4ADE80' },
+      {
+        word: 'ROM',
+        sourceLabel: 'Exercises A · 1',
+        clue: 'Which memory contains programs and instructions that a computer needs to operate?',
+        color: '#38BDF8',
+      },
+      {
+        word: 'RAM',
+        sourceLabel: 'Exercises B · 1',
+        clue: '______ and ROM are the two types of primary memory.',
+        color: '#34D399',
+      },
+      {
+        word: 'BINARY',
+        sourceLabel: 'Exercises A · 2',
+        clue: 'Before processing, the instructions given to the computer are converted into ______ digits.',
+        color: '#FACC15',
+      },
+      {
+        word: 'FRITZ',
+        sourceLabel: 'Timeline Match',
+        clue: 'Match Magnetic tape (1920s) to its inventor: ______ Pfleumer (1928).',
+        color: '#F472B6',
+      },
+      {
+        word: 'FLOPPY',
+        sourceLabel: 'Identify · 1',
+        clue: 'Storage device invented by IBM engineers led by Alan Shugart (1.44 MB): ______ disk.',
+        color: '#60A5FA',
+      },
+      {
+        word: 'CACHE',
+        sourceLabel: 'Test Paper 1 · C.2',
+        clue: 'A type of memory that can be accessed very quickly is ______ memory.',
+        color: '#FB923C',
+      },
+      {
+        word: 'CLOUD',
+        sourceLabel: 'Identify · 6',
+        clue: 'Online storage space on the Internet (e.g., Google Drive, Dropbox): ______ storage.',
+        color: '#A78BFA',
+      },
+      {
+        word: 'BYTE',
+        sourceLabel: "Let's Review · 5",
+        clue: 'A ______ is the memory needed to store a single letter or number (equal to 8 bits).',
+        color: '#4ADE80',
+      },
     ],
     accentColor: '#059669',
     bgColor: '#ECFDF5',
