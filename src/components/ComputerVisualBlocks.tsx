@@ -601,16 +601,14 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
 
     return (
       <div className="mt-4 space-y-4">
-        {/* Flashback — exact 6 bullets */}
+        {/* Flashback — exact 6 bullets with wide animated recap banner */}
         <section className="rounded-[24px] border-2 border-[#FFE19A] bg-[#FFF9E8] p-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/comp1-lab-flashback.svg"
-              alt="Flashback lightbulb"
-              className="h-12 w-12 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-xs"
-            />
-            <h3 className="font-display text-sm font-extrabold text-[#9A6700]">Flashback</h3>
-          </div>
+          <h3 className="font-display text-sm font-extrabold text-[#9A6700]">Flashback</h3>
+          <img
+            src="/images/comp1-lab-flashback.svg?v=2"
+            alt="Animated recap of binary digits, CPU memory chip, and cloud storage"
+            className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#FFE8AD]"
+          />
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14.5px] leading-[1.6] text-[#2D3748]">
             {flashbackBullets.map((item) => (
               <li key={item}>{item}</li>
