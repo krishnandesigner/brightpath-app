@@ -79,7 +79,15 @@ export type VisualBlockKey =
   | 'storage-units-ladder'
   | 'storage-devices-part1'
   | 'storage-devices-part2'
-  | 'flashback-lab';
+  | 'flashback-lab'
+  | 'ch2-os-cui-gui'
+  | 'ch2-desktop-icons'
+  | 'ch2-taskbar-parts'
+  | 'ch2-volume-clock'
+  | 'ch2-show-jump-practice'
+  | 'ch2-control-panel'
+  | 'ch2-shortcut-shortcuts'
+  | 'ch2-flashback-lab';
 
 export interface StorySection {
   intro?: string;

@@ -17,6 +17,7 @@ import { APP_CONFIG } from '../config/appConfig';
 import { LESSON_CHAPTERS, SUBJECTS } from '../data/syllabusData';
 import type { LessonChapter, StudentState, SubjectId, TermLabel } from '../types/domain';
 import { ComputerVisualBlock } from './ComputerVisualBlocks';
+import { ComputerCh2VisualBlock, isCh2VisualBlock } from './ComputerCh2VisualBlocks';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -951,9 +952,12 @@ export function LearnView({
               </div>
             )}
 
-            {activeStoryPage.visualBlock && (
-              <ComputerVisualBlock kind={activeStoryPage.visualBlock} />
-            )}
+            {activeStoryPage.visualBlock &&
+              (isCh2VisualBlock(activeStoryPage.visualBlock) ? (
+                <ComputerCh2VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : (
+                <ComputerVisualBlock kind={activeStoryPage.visualBlock} />
+              ))}
 
             {activeStoryPage.timeline && activeStoryPage.timeline.length > 0 ? (
               <div className="mt-4">

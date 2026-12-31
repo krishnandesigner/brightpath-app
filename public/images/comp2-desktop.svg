@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156">
+  <defs>
+    <linearGradient id="deskSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#6F52F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="156" rx="22" fill="url(#deskSky)"/>
+  <!-- Soft sun rays wallpaper glow -->
+  <circle cx="210" cy="68" r="56" fill="#FFFFFF" opacity="0.14"/>
+  <!-- Four colorful window panes emblem -->
+  <g transform="translate(180,68)">
+    <rect x="-24" y="-22" width="21" height="19" rx="4" fill="#FF6B57" opacity="0.95"/>
+    <rect x="3" y="-22" width="21" height="19" rx="4" fill="#34D399" opacity="0.95"/>
+    <rect x="-24" y="3" width="21" height="19" rx="4" fill="#60A5FA" opacity="0.95"/>
+    <rect x="3" y="3" width="21" height="19" rx="4" fill="#FFE166" opacity="0.95"/>
+  </g>
+
+  <!-- Left desktop icons (Computer, Folder, Recycle Bin) -->
+  <g transform="translate(22,18)">
+    <rect x="0" y="0" width="28" height="20" rx="4" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1.5"/>
+    <rect x="4" y="3" width="20" height="12" rx="2" fill="#3B82F6"/>
+    <rect x="9" y="21" width="10" height="4" rx="1.5" fill="#CBD5E1"/>
+  </g>
+  <g transform="translate(22,56)">
+    <rect x="0" y="4" width="28" height="20" rx="4" fill="#FFCA28"/>
+    <path d="M0 7 Q0 1 6 1 H12 L15 5 H22 Q28 5 28 10" fill="#FFCA28"/>
+  </g>
+  <g transform="translate(22,94)">
+    <rect x="4" y="4" width="20" height="22" rx="4" fill="#94DCAA" stroke="#FFFFFF" stroke-width="1.5"/>
+    <rect x="2" y="1" width="24" height="5" rx="2.5" fill="#249456"/>
+    <line x1="10" y1="10" x2="10" y2="21" stroke="#1A6E3C" stroke-width="2" stroke-linecap="round"/>
+    <line x1="14" y1="10" x2="14" y2="21" stroke="#1A6E3C" stroke-width="2" stroke-linecap="round"/>
+    <line x1="18" y1="10" x2="18" y2="21" stroke="#1A6E3C" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Highlighted Bottom Taskbar -->
+  <rect x="0" y="128" width="360" height="28" fill="#1E293B" opacity="0.9"/>
+  <!-- Start Button pulsing gently -->
+  <circle cx="22" cy="142" r="9" fill="#38BDF8">
+    <animate attributeName="r" values="8.5;10;8.5" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Quick Launch & Open apps -->
+  <rect x="42" y="134" width="20" height="16" rx="4" fill="#FBBF24"/>
+  <rect x="68" y="134" width="20" height="16" rx="4" fill="#60A5FA"/>
+  <rect x="94" y="134" width="20" height="16" rx="4" fill="#34D399"/>
+  <!-- Notification area, Clock & Show Desktop button -->
+  <path d="M276 144 L280 139 L284 144" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="296" cy="142" r="4" fill="#93C5FD"/>
+  <rect x="308" y="135" width="36" height="14" rx="4" fill="#475569"/>
+  <rect x="350" y="132" width="6" height="20" rx="2" fill="#38BDF8">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/>
+  </rect>
+</svg>

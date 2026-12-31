@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120">
+  <defs>
+    <linearGradient id="clkBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEF8FF"/>
+      <stop offset="100%" stop-color="#F3EEFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="120" rx="20" fill="url(#clkBg)"/>
+
+  <!-- Left: Calendar grid -->
+  <g transform="translate(36,16)">
+    <rect width="124" height="88" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2.5"/>
+    <rect width="124" height="24" rx="12" fill="#2563EB"/>
+    <rect x="0" y="14" width="124" height="10" fill="#2563EB"/>
+    <circle cx="28" cy="12" r="4" fill="#FFFFFF"/>
+    <circle cx="96" cy="12" r="4" fill="#FFFFFF"/>
+    <!-- Day grid dots -->
+    <g fill="#CBD5E1">
+      <rect x="14" y="34" width="16" height="12" rx="3"/>
+      <rect x="36" y="34" width="16" height="12" rx="3"/>
+      <rect x="58" y="34" width="16" height="12" rx="3"/>
+      <rect x="80" y="34" width="16" height="12" rx="3"/>
+      <rect x="102" y="34" width="10" height="12" rx="3"/>
+      <rect x="14" y="52" width="16" height="12" rx="3"/>
+      <rect x="36" y="52" width="16" height="12" rx="3"/>
+      <rect x="80" y="52" width="16" height="12" rx="3"/>
+      <rect x="14" y="70" width="16" height="10" rx="3"/>
+      <rect x="36" y="70" width="16" height="10" rx="3"/>
+      <rect x="58" y="70" width="16" height="10" rx="3"/>
+      <rect x="80" y="70" width="16" height="10" rx="3"/>
+    </g>
+    <!-- Highlighted active date pulsing -->
+    <rect x="58" y="52" width="16" height="12" rx="3" fill="#6F52F5">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Right: Ticking Analog Clock -->
+  <g transform="translate(248,60)">
+    <circle r="44" fill="#FFFFFF" stroke="#6F52F5" stroke-width="5"/>
+    <!-- Hour ticks -->
+    <g stroke="#94A3B8" stroke-width="3" stroke-linecap="round">
+      <line x1="0" y1="-36" x2="0" y2="-30"/>
+      <line x1="0" y1="30" x2="0" y2="36"/>
+      <line x1="-36" y1="0" x2="-30" y2="0"/>
+      <line x1="30" y1="0" x2="36" y2="0"/>
+    </g>
+    <!-- Hour hand -->
+    <line x1="0" y1="0" x2="0" y2="-20" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" transform="rotate(60)"/>
+    <!-- Minute hand -->
+    <line x1="0" y1="0" x2="0" y2="-30" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+    </line>
+    <!-- Ticking second hand -->
+    <line x1="0" y1="4" x2="0" y2="-32" stroke="#E85B7B" stroke-width="2" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+    </line>
+    <circle r="4.5" fill="#6F52F5"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
+  <rect width="220" height="150" rx="20" fill="#F0F5FF"/>
+  <!-- Cute mouse showing right-click button highlighted -->
+  <g transform="translate(26,34)">
+    <rect width="46" height="72" rx="22" fill="#FFFFFF" stroke="#64748B" stroke-width="2.5"/>
+    <line x1="23" y1="2" x2="23" y2="32" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="2" y1="32" x2="44" y2="32" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Right click button blinking purple -->
+    <path d="M24 3 Q44 3 44 26 V31 H24 Z" fill="#6F52F5">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <!-- Context / Shortcut Menu -->
+  <g transform="translate(90,14)">
+    <rect width="112" height="122" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+    <rect x="10" y="12" width="92" height="14" rx="5" fill="#DBEAFE">
+      <animate attributeName="fill" values="#DBEAFE;#93C5FD;#DBEAFE" dur="2.8s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="32" width="76" height="10" rx="4" fill="#E2E8F0"/>
+    <rect x="10" y="48" width="84" height="10" rx="4" fill="#E2E8F0">
+      <animate attributeName="fill" values="#E2E8F0;#C4B5FD;#E2E8F0" dur="2.8s" begin="0.7s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="64" width="66" height="10" rx="4" fill="#E2E8F0"/>
+    <rect x="10" y="80" width="88" height="10" rx="4" fill="#E2E8F0">
+      <animate attributeName="fill" values="#E2E8F0;#A5E5BF;#E2E8F0" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="96" width="74" height="10" rx="4" fill="#E2E8F0"/>
+  </g>
+</svg>
