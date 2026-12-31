@@ -8,10 +8,18 @@ export interface EarnedTrophy {
   earnedAt: string;
 }
 
+export interface EarnedSticker {
+  stopId: string;
+  title: string;
+  emoji: string;
+  color: string;
+}
+
 export interface TreasureMapPersistState {
   completedStopsByChapter: Record<string, string[]>;
   awardedCoinKeys: string[];
   trophies: Record<string, EarnedTrophy>;
+  stickers: EarnedSticker[];
   totalCoins: number;
 }
 
@@ -27,6 +35,7 @@ export function loadTreasureMapState(userId: string): TreasureMapPersistState {
         completedStopsByChapter: {},
         awardedCoinKeys: [],
         trophies: {},
+        stickers: [],
         totalCoins: 0,
       };
     }
@@ -38,6 +47,7 @@ export function loadTreasureMapState(userId: string): TreasureMapPersistState {
           : {},
       awardedCoinKeys: Array.isArray(parsed.awardedCoinKeys) ? parsed.awardedCoinKeys : [],
       trophies: parsed.trophies && typeof parsed.trophies === 'object' ? parsed.trophies : {},
+      stickers: Array.isArray(parsed.stickers) ? parsed.stickers : [],
       totalCoins: typeof parsed.totalCoins === 'number' ? parsed.totalCoins : 0,
     };
   } catch {
@@ -45,6 +55,7 @@ export function loadTreasureMapState(userId: string): TreasureMapPersistState {
       completedStopsByChapter: {},
       awardedCoinKeys: [],
       trophies: {},
+      stickers: [],
       totalCoins: 0,
     };
   }
@@ -88,6 +99,20 @@ export function completeTreasureStop(
     awardedSet.add(stopKey);
     state.totalCoins += stopCoins;
     coinsEarnedNow = stopCoins;
+  }
+
+  // Save the stop's collectible surprise sticker once
+  const stopDef = chapter.stops.find((s) => s.id === stopId);
+  if (stopDef?.surprise && !state.stickers.some((st) => st.stopId === stopId)) {
+    state.stickers = [
+      ...state.stickers,
+      {
+        stopId,
+        title: stopDef.surprise.title,
+        emoji: stopDef.surprise.emoji,
+        color: stopDef.surprise.color,
+      },
+    ];
   }
 
   const allDone = chapter.stops.every((st) => doneList.has(st.id));

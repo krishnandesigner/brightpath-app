@@ -363,7 +363,123 @@ function IslandTreasureMap({
   );
 }
 
-/* ─── Animated Treasure Chest Celebration Modal / Card ────────────── */
+/* ─── Stop Mystery Gift Box Surprise Reveal (Stops 1–4) ──────────── */
+function StopSurpriseReveal({
+  stop,
+  coinsEarned,
+  onContinue,
+}: {
+  stop: TreasureStopDef;
+  coinsEarned: number;
+  onContinue: () => void;
+}) {
+  const [opened, setOpened] = useState(false);
+  const surprise = stop.surprise;
+
+  return (
+    <div className="relative overflow-hidden rounded-[32px] border-4 border-[#F59E0B] bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#EDE9FE] p-6 text-center shadow-[0_18px_40px_rgba(124,92,252,0.22)] animate-fade-up">
+      <style>{`
+        @keyframes thGiftWiggle {
+          0%, 100% { transform: rotate(-6deg) scale(1); }
+          50% { transform: rotate(6deg) scale(1.08); }
+        }
+        @keyframes thPopReveal {
+          0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+          60% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+          100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes thConfetti {
+          0% { transform: translateY(10px) scale(0.8); opacity: 1; }
+          100% { transform: translateY(-34px) scale(1.25); opacity: 0; }
+        }
+        .th-wiggle { animation: thGiftWiggle 0.9s ease-in-out infinite; }
+        .th-pop-rev { animation: thPopReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .th-conf { animation: thConfetti 1.6s ease-out infinite; }
+      `}</style>
+
+      {!opened ? (
+        <div className="py-3">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#7C5CFC] px-3 py-1 text-[10.5px] font-black uppercase tracking-wide text-white">
+            <Sparkles className="h-3 w-3 text-[#FFE45E]" />
+            Stop {stop.order} Cleared! Surprise Waiting
+          </span>
+          <h3 className="mt-2.5 font-display text-xl font-extrabold text-[#1F2242]">
+            Tap the Gift Box to Open Your Surprise!
+          </h3>
+
+          <button
+            type="button"
+            onClick={() => setOpened(true)}
+            aria-label="Open surprise gift box"
+            className="th-wiggle mx-auto mt-5 flex h-28 w-28 items-center justify-center rounded-[30px] bg-white text-6xl shadow-[0_14px_30px_rgba(245,158,11,0.35)] ring-4 ring-[#FACC15] transition hover:scale-110 active:scale-95"
+          >
+            🎁
+          </button>
+
+          <p className="mt-4 text-xs font-extrabold text-[#92400E]">
+            {stop.lootEmoji} {stop.lootLabel} found · Tap to unwrap!
+          </p>
+        </div>
+      ) : (
+        <div className="relative py-2">
+          {/* Confetti sparkles */}
+          <div className="pointer-events-none relative mx-auto mb-2 flex h-24 w-48 items-center justify-center">
+            <span className="th-conf absolute top-2 left-1 text-2xl">🎉</span>
+            <span className="th-conf absolute top-0 right-2 text-2xl" style={{ animationDelay: '0.3s' }}>
+              ✨
+            </span>
+            <span className="th-conf absolute bottom-2 left-6 text-xl" style={{ animationDelay: '0.6s' }}>
+              ⭐
+            </span>
+            <span className="th-conf absolute right-6 bottom-1 text-xl" style={{ animationDelay: '0.9s' }}>
+              🪙
+            </span>
+            <div
+              style={{ borderColor: surprise?.color ?? '#F59E0B' }}
+              className="th-pop-rev flex h-24 w-24 items-center justify-center rounded-full border-4 bg-white text-5xl shadow-lg"
+            >
+              {surprise?.emoji ?? stop.lootEmoji}
+            </div>
+          </div>
+
+          <span
+            style={{ backgroundColor: surprise?.color ?? '#7C5CFC' }}
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10.5px] font-black uppercase tracking-wide text-white"
+          >
+            Surprise Sticker Unlocked!
+          </span>
+          <h3 className="mt-2 font-display text-xl font-extrabold text-[#1F2242]">
+            {surprise?.title ?? stop.lootLabel}
+          </h3>
+          {surprise?.fact && (
+            <p className="mx-auto mt-2 max-w-md rounded-2xl bg-white/90 px-4 py-2.5 text-xs font-bold leading-relaxed text-[#334155] ring-1 ring-[#FDE68A]">
+              💡 Secret Fact: {surprise.fact}
+            </p>
+          )}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+            <span className="rounded-full bg-[#DCFCE7] px-3 py-1 text-[#166534]">
+              {stop.lootEmoji} {stop.lootLabel}
+            </span>
+            <span className="rounded-full bg-[#FEF9C3] px-3 py-1 text-[#854D0E]">
+              {coinsEarned > 0 ? `+${coinsEarned} Coins!` : 'Coins already collected ✓'}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onContinue}
+            className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-6 py-2.5 font-display text-sm font-extrabold text-white shadow-md transition hover:-translate-y-0.5 active:scale-95"
+          >
+            Continue Adventure
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Grand 3-Chest Mystery Surprise Celebration (Stop 5) ─────────── */
 function ChestCelebration({
   chapter,
   bonusCoins,
@@ -375,8 +491,10 @@ function ChestCelebration({
   onPlayAgain: () => void;
   onBackToMap: () => void;
 }) {
+  const [pickedChest, setPickedChest] = useState<number | null>(null);
+
   return (
-    <div className="relative overflow-hidden rounded-[32px] border-4 border-[#FACC15] bg-gradient-to-br from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] p-6 text-center shadow-[0_18px_40px_rgba(217,119,6,0.3)]">
+    <div className="relative overflow-hidden rounded-[32px] border-4 border-[#FACC15] bg-gradient-to-br from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] p-6 text-center shadow-[0_18px_40px_rgba(217,119,6,0.3)] animate-fade-up">
       <style>{`
         @keyframes thChestPop {
           0% { transform: scale(0.75) rotate(-8deg); }
@@ -384,65 +502,108 @@ function ChestCelebration({
           65% { transform: scale(0.98) rotate(-3deg); }
           100% { transform: scale(1) rotate(0deg); }
         }
+        @keyframes thChestShake {
+          0%, 100% { transform: rotate(-4deg) scale(1); }
+          50% { transform: rotate(4deg) scale(1.06); }
+        }
         @keyframes thSparkleFloat {
           0% { transform: translateY(0) scale(0.8); opacity: 1; }
-          100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+          100% { transform: translateY(-30px) scale(1.25); opacity: 0; }
         }
         .th-chest-pop { animation: thChestPop 0.7s ease-out both; }
-        .th-sp { animation: thSparkleFloat 1.8s ease-out infinite; }
+        .th-chest-shake { animation: thChestShake 1.1s ease-in-out infinite; }
+        .th-sp { animation: thSparkleFloat 1.7s ease-out infinite; }
       `}</style>
 
-      {/* Floating confetti sparkles */}
-      <div className="pointer-events-none relative mx-auto mb-2 flex h-24 w-44 items-center justify-center">
-        <span className="th-sp absolute top-2 left-2 text-2xl">✨</span>
-        <span className="th-sp absolute top-0 right-3 text-2xl" style={{ animationDelay: '0.4s' }}>
-          🪙
-        </span>
-        <span className="th-sp absolute bottom-2 left-8 text-xl" style={{ animationDelay: '0.8s' }}>
-          ⭐
-        </span>
-        <span className="th-sp absolute right-6 bottom-1 text-xl" style={{ animationDelay: '1.1s' }}>
-          💎
-        </span>
-        <div className="th-chest-pop flex h-24 w-24 items-center justify-center rounded-3xl bg-white/95 p-2 shadow-lg ring-4 ring-[#F59E0B]">
-          <img
-            src="/images/tile3d-treasure-hunt.jpg"
-            alt="Opened treasure chest"
-            className="h-full w-full object-contain"
-          />
+      {pickedChest === null ? (
+        <div className="py-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#B45309] px-3 py-1 text-[11px] font-black uppercase tracking-wide text-white">
+            <Trophy className="h-3.5 w-3.5 text-[#FEF08A]" />
+            Pick Your Surprise Chest!
+          </span>
+          <h3 className="mt-2.5 font-display text-2xl font-extrabold text-[#78350F]">
+            Choose 1 of 3 Golden Chests!
+          </h3>
+          <p className="mt-1 text-xs font-bold text-[#92400E]">
+            Tap a shaking chest to reveal your grand chapter surprise!
+          </p>
+
+          <div className="mt-5 grid grid-cols-3 gap-3">
+            {[0, 1, 2].map((i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setPickedChest(i)}
+                className="th-chest-shake flex flex-col items-center gap-1.5 rounded-3xl border-2 border-[#F59E0B] bg-white/95 p-3 shadow-md transition hover:scale-105 hover:bg-[#FFFBEB] active:scale-95"
+                style={{ animationDelay: `${i * 0.18}s` }}
+              >
+                <span className="text-4xl sm:text-5xl">🧰</span>
+                <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-black text-[#92400E]">
+                  Chest {i + 1}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <>
+          {/* Floating confetti sparkles */}
+          <div className="pointer-events-none relative mx-auto mb-2 flex h-24 w-48 items-center justify-center">
+            <span className="th-sp absolute top-2 left-1 text-2xl">🎉</span>
+            <span className="th-sp absolute top-0 right-2 text-2xl" style={{ animationDelay: '0.35s' }}>
+              🪙
+            </span>
+            <span className="th-sp absolute bottom-2 left-8 text-xl" style={{ animationDelay: '0.7s' }}>
+              ⭐
+            </span>
+            <span className="th-sp absolute right-6 bottom-1 text-xl" style={{ animationDelay: '1.05s' }}>
+              💎
+            </span>
+            <div className="th-chest-pop flex h-24 w-24 items-center justify-center rounded-3xl bg-white/95 p-2 shadow-lg ring-4 ring-[#F59E0B]">
+              <img
+                src="/images/tile3d-treasure-hunt.jpg"
+                alt="Opened treasure chest"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          </div>
 
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#B45309] px-3 py-1 text-[11px] font-black uppercase tracking-wide text-white">
-        <Trophy className="h-3.5 w-3.5 text-[#FEF08A]" />
-        Treasure Unlocked!
-      </span>
-      <h3 className="mt-2 font-display text-2xl font-extrabold text-[#78350F]">
-        {chapter.trophyEmoji} {chapter.trophyTitle}
-      </h3>
-      <p className="mt-1 text-xs font-bold text-[#92400E]">
-        {bonusCoins > 0
-          ? `Woohoo! You conquered ${chapter.islandName} and earned +${bonusCoins} Bonus Coins!`
-          : `Awesome replay! Your trophy is already shining on your Treasure Shelf.`}
-      </p>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#B45309] px-3 py-1 text-[11px] font-black uppercase tracking-wide text-white">
+            <Trophy className="h-3.5 w-3.5 text-[#FEF08A]" />
+            Grand Surprise Unlocked!
+          </span>
+          <h3 className="mt-2 font-display text-2xl font-extrabold text-[#78350F]">
+            {chapter.trophyEmoji} {chapter.trophyTitle}
+          </h3>
+          <p className="mx-auto mt-2 max-w-md rounded-2xl bg-white/90 px-4 py-2.5 text-xs font-bold leading-relaxed text-[#78350F] ring-1 ring-[#F59E0B]">
+            {chapter.grandSurpriseEmoji} <strong>{chapter.grandSurpriseTitle}</strong> —{' '}
+            {chapter.grandSurpriseFact}
+          </p>
+          <p className="mt-2 text-xs font-extrabold text-[#92400E]">
+            {bonusCoins > 0
+              ? `Woohoo! Chest ${pickedChest + 1} gave you +${bonusCoins} Bonus Coins!`
+              : `Awesome replay! Your trophy & stickers are shining on your Treasure Shelf.`}
+          </p>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-        <button
-          type="button"
-          onClick={onBackToMap}
-          className="rounded-full bg-[#B45309] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#92400E] active:scale-95"
-        >
-          View Treasure Map
-        </button>
-        <button
-          type="button"
-          onClick={onPlayAgain}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-[#92400E] ring-2 ring-[#F59E0B] hover:bg-[#FEFCE8] active:scale-95"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Replay Hunt
-        </button>
-      </div>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={onBackToMap}
+              className="rounded-full bg-[#B45309] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#92400E] active:scale-95"
+            >
+              View Treasure Map
+            </button>
+            <button
+              type="button"
+              onClick={onPlayAgain}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-[#92400E] ring-2 ring-[#F59E0B] hover:bg-[#FEFCE8] active:scale-95"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Replay Hunt
+            </button>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -797,6 +958,10 @@ export function TreasureHuntView({
   const [toast, setToast] = useState<string | null>(null);
   const [showCelebration, setShowCelebration] = useState(false);
   const [lastBonusCoins, setLastBonusCoins] = useState(0);
+  const [pendingSurprise, setPendingSurprise] = useState<{
+    stop: TreasureStopDef;
+    coinsEarned: number;
+  } | null>(null);
 
   // Local replay session set allows replaying without removing earned trophies/coins
   const [sessionDoneStops, setSessionDoneStops] = useState<string[]>([]);
@@ -813,6 +978,7 @@ export function TreasureHuntView({
     setHearts(3);
     setHintsLeft(2);
     setShowCelebration(false);
+    setPendingSurprise(null);
     setSessionDoneStops([]);
     setToast(null);
   };
@@ -822,6 +988,7 @@ export function TreasureHuntView({
     setHearts(3);
     setHintsLeft(2);
     setShowCelebration(false);
+    setPendingSurprise(null);
     setActiveStop(null);
     setToast('🧭 Fresh adventure started! Replay for fun — coins are already saved.');
     if (selectedChapter) {
@@ -846,17 +1013,15 @@ export function TreasureHuntView({
     if (result.chestUnlockedNow || stop.type === 'boss') {
       setLastBonusCoins(result.bonusEarnedNow);
       setShowCelebration(true);
+      setPendingSurprise(null);
       setToast(
         result.coinsEarnedNow + result.bonusEarnedNow > 0
           ? `🎉 +${result.coinsEarnedNow + result.bonusEarnedNow} Treasure Coins earned!`
           : '🏆 Chest opened again! (Already collected)'
       );
     } else {
-      setToast(
-        result.coinsEarnedNow > 0
-          ? `${stop.lootEmoji} ${stop.lootLabel} found! +${result.coinsEarnedNow} coins earned!`
-          : `${stop.lootEmoji} ${stop.lootLabel} re-earned! (Coins already collected)`
-      );
+      setPendingSurprise({ stop, coinsEarned: result.coinsEarnedNow });
+      setToast(null);
     }
   };
 
@@ -969,13 +1134,19 @@ export function TreasureHuntView({
           </div>
         )}
 
-        {/* Celebration Chest OR Active Mini-Game OR Island Map */}
+        {/* Celebration Chest OR Stop Surprise Gift Box OR Active Mini-Game OR Island Map */}
         {showCelebration ? (
           <ChestCelebration
             chapter={selectedChapter}
             bonusCoins={lastBonusCoins}
             onPlayAgain={handleReplay}
             onBackToMap={() => setShowCelebration(false)}
+          />
+        ) : pendingSurprise ? (
+          <StopSurpriseReveal
+            stop={pendingSurprise.stop}
+            coinsEarned={pendingSurprise.coinsEarned}
+            onContinue={() => setPendingSurprise(null)}
           />
         ) : activeStop ? (
           <StopChallengeModal
@@ -1061,27 +1232,44 @@ export function TreasureHuntView({
         </span>
       </div>
 
-      {/* Trophy Shelf Strip */}
-      <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#FDE68A] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] px-4 py-2.5">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-[#92400E]">
-          <Trophy className="h-4 w-4 text-[#D97706]" />
-          <span>Trophy Shelf:</span>
+      {/* Trophy & Surprise Sticker Shelf Strip */}
+      <div className="mb-3 rounded-2xl border border-[#FDE68A] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-extrabold text-[#92400E]">
+            <Trophy className="h-4 w-4 text-[#D97706]" />
+            <span>Trophy & Sticker Shelf</span>
+          </div>
+          <span className="text-[11px] font-extrabold text-[#A16207]">
+            {earnedTrophies.length} 🏆 · {persistState.stickers.length} 🎁
+          </span>
         </div>
-        <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#78350F]">
-          {earnedTrophies.length === 0 ? (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs font-extrabold text-[#78350F]">
+          {earnedTrophies.length === 0 && persistState.stickers.length === 0 ? (
             <span className="text-[11px] font-semibold text-[#A16207]">
-              Complete an island to win your first trophy!
+              Complete any stop to unwrap your first surprise sticker!
             </span>
           ) : (
-            earnedTrophies.map((t) => (
-              <span
-                key={t.chapterId}
-                title={t.title}
-                className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] shadow-xs ring-1 ring-[#FACC15]"
-              >
-                {t.emoji} {t.islandName}
-              </span>
-            ))
+            <>
+              {earnedTrophies.map((t) => (
+                <span
+                  key={t.chapterId}
+                  title={t.title}
+                  className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] shadow-xs ring-1 ring-[#FACC15]"
+                >
+                  {t.emoji} {t.islandName}
+                </span>
+              ))}
+              {persistState.stickers.map((st) => (
+                <span
+                  key={st.stopId}
+                  title={st.title}
+                  style={{ borderColor: st.color }}
+                  className="inline-flex items-center gap-1 rounded-full border bg-white px-2 py-0.5 text-[10.5px] shadow-xs"
+                >
+                  {st.emoji} {st.title}
+                </span>
+              ))}
+            </>
           )}
         </div>
       </div>

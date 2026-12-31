@@ -34,6 +34,13 @@ export interface TreasureStopDef {
   y: number;
   accentColor: string;
   bgColor: string;
+  /** Fun surprise sticker/fact revealed inside a tappable gift box on completion */
+  surprise?: {
+    title: string;
+    emoji: string;
+    fact: string;
+    color: string;
+  };
   /** For 'riddle' and 'boss' */
   mcq?: TreasureMcqStep;
   /** For 'gate' (2 quick True/False locks) */
@@ -62,6 +69,10 @@ export interface TreasureHuntMapChapter {
   emoji: string;
   trophyTitle: string;
   trophyEmoji: string;
+  /** Secret bonus surprise unlocked when opening the final treasure chest */
+  grandSurpriseFact: string;
+  grandSurpriseTitle: string;
+  grandSurpriseEmoji: string;
   chestBonusCoins: number;
   bgColor: string;
   accentColor: string;
@@ -97,6 +108,10 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
     emoji: '💾',
     trophyTitle: 'Digital Explorer Trophy',
     trophyEmoji: '🏆',
+    grandSurpriseTitle: 'Golden 1 TB Secret!',
+    grandSurpriseEmoji: '🦄',
+    grandSurpriseFact:
+      'Secret Fact Unlocked: Kingston Technology Corporation launched a tiny 1 TB USB flash drive in 2013!',
     chestBonusCoins: 40,
     bgColor: '#E6F4FF',
     accentColor: '#0F6EA8',
@@ -114,6 +129,12 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
         y: 368,
         accentColor: '#B45309',
         bgColor: '#FEF3C7',
+        surprise: {
+          title: 'Memory Spark Sticker',
+          emoji: '🧠',
+          fact: 'ROM remembers startup instructions even when the power is turned OFF!',
+          color: '#F59E0B',
+        },
         mcq: {
           prompt: qA1.prompt,
           options: qA1.options,
@@ -135,6 +156,12 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
         y: 312,
         accentColor: '#4338CA',
         bgColor: '#E0E7FF',
+        surprise: {
+          title: 'Zero-One Power Gem',
+          emoji: '⚡',
+          fact: 'Computers speak using only two digits — 0 and 1 (called binary digits)!',
+          color: '#6366F1',
+        },
         gateQuestions: [
           {
             prompt: qC1.prompt,
@@ -165,6 +192,12 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
         y: 236,
         accentColor: '#0F766E',
         bgColor: '#CCFBF1',
+        surprise: {
+          title: 'Time-Travel Floppy Sticker',
+          emoji: '💾',
+          fact: 'A floppy disk could hold just 1.44 MB — a modern hard disk holds up to 3 TB!',
+          color: '#14B8A6',
+        },
         matchPairs: samplePairs,
       },
       {
@@ -180,6 +213,12 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
         y: 162,
         accentColor: '#7E22CE',
         bgColor: '#F3E8FF',
+        surprise: {
+          title: 'Code Breaker Crown',
+          emoji: '👑',
+          fact: '8 bits make 1 byte — enough to store a single letter or number!',
+          color: '#9333EA',
+        },
         wordLock: {
           prompt: `${qA2.prompt} (spell the 6-letter word!)`,
           answer: 'BINARY',
@@ -201,6 +240,12 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
         y: 78,
         accentColor: '#B45309',
         bgColor: '#FEF08A',
+        surprise: {
+          title: 'Laser Star Disc',
+          emoji: '🌟',
+          fact: 'A Blu-ray disc uses a blue-violet laser to hold up to 25 GB of data!',
+          color: '#EAB308',
+        },
         mcq: {
           prompt: qA5.prompt,
           options: qA5.options,
