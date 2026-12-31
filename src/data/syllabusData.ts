@@ -5445,6 +5445,115 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     funFact:
       'Kingston Technology Corporation launched a tiny USB flash drive with a huge 1 TB storage capacity back in 2013!',
   },
+  {
+    id: 'comp-c4-ch2-customizing-windows',
+    subjectId: 'computer',
+    classLevel: 4,
+    chapterNumber: 2,
+    kind: 'chapter',
+    title: 'Customizing Windows',
+    subtitle: 'Computer · Ch 2 · CUI/GUI, Desktop, Taskbar, Control Panel & Shortcuts',
+    durationMin: 11,
+    xpReward: 60,
+    illustrationEmoji: '🪟',
+    storyIntro:
+      'Learn how an operating system works (CUI vs GUI), explore the Windows desktop and taskbar, adjust sound and date/time, customize settings in Control Panel, and master handy keyboard shortcuts!',
+    narrationText: 'Computer, Chapter 2: Customizing Windows.',
+    storyContent: {
+      imageUrl: '/images/comp-ch2-desktop.jpg',
+      imageAlt: 'Windows 7 desktop showing Desktop icons, Start button, and Taskbar',
+      paragraphs: [
+        'OPERATING SYSTEM: An operating system is the interface between a user and a computer. It manages and controls the working of different parts of a computer. The two types are Character User Interface (CUI) and Graphical User Interface (GUI).',
+        'CUI (Character User Interface): Instructions are given by typing text commands — you cannot do anything without knowing the commands. Examples: DOS (for Windows) and Bash shell (note: textbook lists Linux and iOS).',
+        'GUI (Graphical User Interface): Uses icons, buttons, windows, and menus in place of text commands. Instructions are given using a keyboard and mouse. Examples: Microsoft Windows and Mac OS.',
+        'WINDOWS DESKTOP: The desktop is the first window that appears when a Windows-based computer is switched on. It displays a background image, icons, and a taskbar at the bottom.',
+        'ICONS: The small pictures on the desktop that represent a file, folder, or software — e.g., Computer and Recycle Bin.',
+      ],
+    },
+    extraPages: [
+      {
+        imageUrl: '/images/comp-ch2-taskbar.jpg',
+        imageAlt: 'Windows Taskbar showing Start button, Quick Launch Bar, open apps, Notification Area, Clock, and Show Desktop button',
+        paragraphs: [
+          'TASKBAR: The long bar displayed at the bottom of the desktop. It shows icons of open programs and contains the Start button, Quick Launch Bar, Notification Area, Clock, and Show Desktop button.',
+          'START BUTTON: Located at the bottom-left corner of the taskbar. Clicking it opens the Start Menu, showing the software and programs installed on the computer.',
+          'QUICK LAUNCH BAR: Right next to the Start button. Holds icons of frequently used programs — hovering over an icon previews its open window.',
+          'NOTIFICATION AREA: Shows icons of applications or devices running in the background. Click the white up-arrow (Show hidden icons) to view more icons.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch2-startmenu.jpg',
+        imageAlt: 'Windows Start Menu showing installed software and programs',
+        paragraphs: [
+          'SETTING THE SPEAKER VOLUME: Click the speaker icon in the Notification Area to open the slider. Move the slider up to increase volume or down to decrease it. A red cross and grey slider mean the speaker is muted. Click the speaker icon to mute or unmute.',
+          'CLOCK: Appears on the bottom-right corner of the desktop on the taskbar. It keeps track of the date and time even when the computer is switched off.',
+          'SHOW DESKTOP BUTTON: Located on the extreme right of the notification area. Clicking it minimizes all open windows so you can view the desktop screen.',
+          'JUMP LISTS: A pop-up list of tasks or recently opened documents that appears when you right-click any program icon on the taskbar. First introduced in Windows 7.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch2-clock.jpg',
+        imageAlt: 'Calendar and clock popup window',
+        paragraphs: [
+          'SETTING THE DATE AND TIME: (1) Click the clock on the taskbar to open the calendar and clock window. (2) Click “Change date and time settings…”. (3) Click the “Change date and time…” button. (4) Use the arrows under Date to pick the month and day, and the up/down arrows below the clock to change the time. (5) Click OK.',
+          'CHANGING THE TIME ZONE (Lab Activity): Click the clock → “Change date and time settings…” → in the Date and Time tab click “Change time zone…” → pick your time zone from the drop-down list → click OK.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch2-controlpanel.jpg',
+        imageAlt: 'Windows Control Panel showing all 8 categories',
+        paragraphs: [
+          'CUSTOMIZING WINDOWS (CONTROL PANEL): Customizing means changing Windows’ appearance and behaviour using the Control Panel. You can add/remove hardware or software, change wallpaper and screen saver, set date and time, and more.',
+          'HOW TO OPEN: Click Start button → click Control Panel. By default, it displays in Category view with eight categories.',
+          'System and Security: Sets overall operations and security of Windows.',
+          'Network and Internet: Sets interaction between connected computers.',
+          'Hardware and Sound: Adjusts settings for hardware (keyboard, printer, mouse) and sound.',
+          'Programs: Used to install or uninstall programs on the computer.',
+          'User Accounts: Manages various users and stores their preferred settings.',
+          'Appearance: Adjusts visual effects such as how the Start menu or desktop looks.',
+          'Clock, Language, and Region: Changes date, time, language, and region settings.',
+          'Ease of Access: Built-in helper features (like text-to-speech) for differently-abled users.',
+        ],
+      },
+      {
+        imageUrl: '/images/comp-ch2-shortcutmenu.jpg',
+        imageAlt: 'Windows right-click Shortcut Menu showing Open, Cut, Copy, Create shortcut, Delete, Rename, Properties',
+        paragraphs: [
+          'SHORTCUT MENU: A list of options that appears when you right-click the desktop, a file, or a folder. Also called a context menu or pop-up menu. Provides quick commands like Cut, Copy, Paste, Open, Delete, Rename, and Properties.',
+          'KEYBOARD SHORTCUTS: A combination of keys pressed from the keyboard to perform a task without using the mouse.',
+          'Shift + F10: Display the shortcut menu for the selected item.',
+          'Ctrl + Esc: Open the Start menu.',
+          'Ctrl + Mouse scroll wheel: Change the size of icons on the desktop.',
+          'Alt + Windows logo key + number: Open the jump list for the taskbar program at that position.',
+          'Windows logo key + (+) or (−): Zoom in or out.',
+          'Alt + Spacebar: Open the shortcut menu for the active window.',
+          'FLASHBACK: Operating systems are CUI or GUI. GUI uses keyboard and mouse. Start Menu shows installed programs. Jump List pops up on right-clicking a taskbar icon. Control Panel has 8 categories. Shortcut menu appears on right-clicking the desktop, a file, or a folder.',
+        ],
+      },
+    ],
+    wordMeanings: [
+      { term: 'Operating System', meaning: 'Interface between a user and a computer that manages its parts' },
+      { term: 'CUI', meaning: 'Character User Interface — works by typing text commands' },
+      { term: 'GUI', meaning: 'Graphical User Interface — uses icons, buttons, windows, and menus' },
+      { term: 'Icons', meaning: 'Small pictures on the desktop representing files, folders, or software' },
+      { term: 'Taskbar', meaning: 'Long bar at the bottom of the Windows desktop' },
+      { term: 'Jump List', meaning: 'Pop-up list of tasks or recent documents on right-clicking a taskbar icon' },
+      { term: 'Control Panel', meaning: 'Windows tool with 8 categories used to change system settings' },
+      { term: 'Shortcut Menu', meaning: 'Context/pop-up menu with quick actions on right-click' },
+    ],
+    keyPoints: [
+      'CUI examples: DOS, Bash shell · GUI examples: Microsoft Windows, Mac OS',
+      'Taskbar parts: Start button, Quick Launch Bar, Notification Area, Clock, Show Desktop button',
+      'Control Panel has 8 categories (default view: Category view)',
+    ],
+    examples: [
+      { title: 'Start Menu', detail: 'Press Ctrl + Esc or click the bottom-left Start button.', visualEmoji: '🪟' },
+      { title: 'Resize Icons', detail: 'Hold Ctrl + roll the mouse scroll wheel.', visualEmoji: '🖱️' },
+      { title: 'Mute Speaker', detail: 'A red cross and grey slider mean the speaker is muted.', visualEmoji: '🔇' },
+    ],
+    funFact:
+      'Jump Lists were first introduced in Windows 7 — right-click any pinned taskbar icon to jump straight to recent files!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

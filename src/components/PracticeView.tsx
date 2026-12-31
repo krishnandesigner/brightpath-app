@@ -89,6 +89,10 @@ import {
   COMP_CH1_MATCH_PAIRS,
   COMP_CH1_QUESTIONS,
 } from '../data/computerChapter1Activities';
+import {
+  COMP_CH2_QUESTIONS,
+  COMP_CH2_SHORTCUT_PAIRS,
+} from '../data/computerChapter2Activities';
 import { GRANNY_LAPTOP_QUESTIONS } from '../data/grannyLaptopActivities';
 import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
@@ -711,7 +715,9 @@ export function PracticeView({
                                         ? ML_CH15_MATCH_PAIRS
                                         : activeActivity.id === 'comp1-g-timeline'
                                           ? COMP_CH1_MATCH_PAIRS
-                                          : HAND_MATCH_PAIRS;
+                                          : activeActivity.id === 'comp2-f-shortcuts'
+                                            ? COMP_CH2_SHORTCUT_PAIRS
+                                            : HAND_MATCH_PAIRS;
     return (
       <MatchPairsRunner
         title={activeActivity.title}
@@ -939,6 +945,7 @@ function McqRunner({
       C1T3C2_QUESTIONS[activity.id] ??
       C1T3C3_QUESTIONS[activity.id] ??
       COMP_CH1_QUESTIONS[activity.id] ??
+      COMP_CH2_QUESTIONS[activity.id] ??
       GRANNY_LAPTOP_QUESTIONS[activity.id] ??
       HINDI_CH1_QUESTIONS[activity.id] ??
       HINDI_CH2_QUESTIONS[activity.id] ??
