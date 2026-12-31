@@ -131,16 +131,10 @@ export function DashboardHome({
                 animationDelay: `${index * 45}ms`,
               }}
               aria-label={tile.title}
-              className="group relative flex aspect-square flex-col items-center justify-center gap-2 overflow-hidden rounded-[30px] border-2 p-4 text-center shadow-[0_8px_20px_rgba(31,34,66,0.06)] transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(92,66,214,0.14)] active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:rounded-[32px] sm:p-5 animate-fade-up"
+              className="group relative flex aspect-square flex-col items-center justify-center gap-2.5 overflow-hidden rounded-[30px] border-2 p-4 text-center shadow-[0_8px_20px_rgba(31,34,66,0.06)] transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_14px_28px_rgba(92,66,214,0.14)] active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:rounded-[32px] sm:p-5 animate-fade-up"
             >
-              {/* Soft white glow circle behind artwork */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 h-[66%] w-[66%] -translate-x-1/2 -translate-y-[58%] rounded-full bg-white/55 blur-[1px]"
-              />
-
-              {/* Centered storybook artwork */}
-              <div className="relative flex h-[56%] w-[56%] items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-2">
+              {/* Crisp soft white circle tightly around the icon only */}
+              <div className="relative flex h-[52%] w-[52%] aspect-square items-center justify-center rounded-full bg-white/70 p-2.5 shadow-[0_4px_14px_rgba(255,255,255,0.65)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-2">
                 <img
                   src={tile.artwork}
                   alt=""
