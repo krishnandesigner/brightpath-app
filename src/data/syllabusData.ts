@@ -5245,10 +5245,16 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
         'DATA AND INFORMATION: The collected facts and figures is known as data. When the data is presented in an organized form, it answers certain questions. Similarly, the answers you get from the collected data is known as information.',
         'A computer processes data, which is a collection of facts, concepts or instructions given by the user. Data is the input you give to a computer. The computer works on the input data and gives output. The output we get from the computer is known as information.',
         'Some examples of data and information: (1) A departmental store worker keeps the data of all its products including its quantity and price. If the data is organized in a proper manner, he can directly search for the price and the number of available quantity of a particular product. (2) At the time of your admission in school, your parents must have filled a form. The form had data as your name, mother\'s name, father\'s name and so on. When that data was used to print your identity card, then it becomes an information. (3) Your marksheet has data of marks obtained in various subjects. When this data is used to calculate your final grade then it becomes an information.',
-        'MEMORY: Computer memory is the hardware of a computer that stores data and information. There are two types of memory—primary memory and secondary memory.',
       ],
     },
     extraPages: [
+      {
+        visualBlock: 'computer-memory-tree',
+        paragraphs: [
+          'MEMORY: Computer memory is the hardware of a computer that stores data and information. There are two types of memory—primary memory and secondary memory.',
+          'Computer Memory has two types: Primary Memory — Read-Only Memory (ROM) and Random Access Memory (RAM). Secondary Memory — Hard Disk, Compact Disc, Digital Versatile Disc, Blu-ray Disc, USB Flash Drive, Memory Card, and Cloud Storage.',
+        ],
+      },
       {
         visualBlock: 'primary-rom',
         paragraphs: [

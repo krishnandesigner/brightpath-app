@@ -130,87 +130,135 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           ))}
         </section>
 
-        {/* 3. MEMORY — Exact text paired directly with the Computer Memory chart */}
-        <section className="rounded-[26px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_8px_24px_rgba(92,66,214,0.08)]">
-          <h3 className="font-display text-sm font-extrabold uppercase tracking-wide text-[#2E7D4F]">
-            MEMORY
-          </h3>
-          <p className="mt-1.5 text-[15px] leading-[1.7] text-[#2D3748]">
-            Computer memory is the hardware of a computer that stores data and information. There
-            are two types of memory—primary memory and secondary memory.
-          </p>
+      </div>
+    );
+  }
 
-          <div className="mt-4 flex justify-center">
-            <div className="rounded-2xl bg-[#E85B7B] px-5 py-2 font-display text-sm font-extrabold text-white shadow-sm">
+  if (kind === 'computer-memory-tree') {
+    const secondaryDevices = [
+      { img: '/images/comp1-vec-harddisk.svg', label: 'Hard Disk', ring: '#CFC2FF' },
+      { img: '/images/comp1-vec-cd.svg', label: 'Compact Disc', ring: '#A8E0D8' },
+      { img: '/images/comp1-vec-dvd.svg', label: 'Digital Versatile Disc', ring: '#FFCFA3' },
+      { img: '/images/comp1-vec-bluray.svg', label: 'Blu-ray Disc', ring: '#B5CEFA' },
+      { img: '/images/comp1-vec-pendrive.jpg', label: 'USB Flash Drive', ring: '#F8BEB6' },
+      { img: '/images/comp1-vec-memorycard.svg', label: 'Memory Card', ring: '#A3E4C2' },
+    ];
+
+    return (
+      <div className="mt-4 space-y-4">
+        {/* Exact textbook MEMORY definition card */}
+        <section className="rounded-[26px] border-[3px] border-[#F6B4C4] bg-gradient-to-r from-[#FFF0F4] via-white to-[#F2EEFF] p-4 shadow-[0_8px_22px_rgba(232,91,123,0.10)] sm:p-5">
+          <span className="inline-block rounded-full bg-[#E85B7B] px-3.5 py-0.5 font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
+            MEMORY
+          </span>
+          <p className="mt-2 text-[15.5px] leading-[1.7] text-[#2D3748]">
+            Computer memory is the{' '}
+            <strong className="rounded bg-[#FFE3EB] px-1.5 py-0.5 text-[#B4274A]">
+              hardware of a computer
+            </strong>{' '}
+            that stores data and information. There are two types of memory—
+            <strong className="rounded bg-[#E4F8EC] px-1.5 py-0.5 text-[#1A6E3C]">
+              primary memory
+            </strong>{' '}
+            and{' '}
+            <strong className="rounded bg-[#E6F2FF] px-1.5 py-0.5 text-[#1A4E8A]">
+              secondary memory
+            </strong>
+            .
+          </p>
+        </section>
+
+        {/* Full-page Animated Computer Memory Hierarchy Showcase */}
+        <section className="rounded-[28px] border-[3px] border-[#E0D6FF] bg-gradient-to-b from-white via-[#FAF8FF] to-[#F4F8FF] p-4 shadow-[0_12px_30px_rgba(92,66,214,0.10)] sm:p-5">
+          {/* Root Hub */}
+          <div className="flex justify-center">
+            <div className="bp-anim-pulse-pill rounded-2xl bg-gradient-to-r from-[#E85B7B] to-[#F06C8A] px-7 py-2.5 font-display text-base font-extrabold text-white shadow-lg sm:text-lg">
               Computer Memory
             </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {/* Primary */}
-            <div className="rounded-2xl bg-[#E7F8EE] p-3.5 ring-2 ring-[#94DCAA]">
-              <p className="text-center font-display text-xs font-extrabold uppercase tracking-wide text-[#1A6E3C]">
+          {/* Animated SVG branching tracks with flowing dots */}
+          <img
+            src="/images/comp1-mem-branch.svg"
+            alt=""
+            aria-hidden="true"
+            className="mx-auto h-auto w-full max-w-[440px]"
+          />
+
+          {/* Balanced Two Main Branches */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+            {/* PRIMARY MEMORY — balanced stacked hero tiles (no empty gap!) */}
+            <div className="flex flex-col rounded-[26px] border-[3px] border-[#7FD69D] bg-gradient-to-b from-[#E6F9ED] to-[#F3FCF6] p-4 shadow-sm md:col-span-5">
+              <div className="mb-3 rounded-xl bg-[#1E824C] px-3 py-2 text-center font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
                 Primary Memory
-              </p>
-              <div className="mt-2.5 grid grid-cols-2 gap-2">
-                <div className="rounded-xl bg-white p-2.5 text-center shadow-xs">
-                  <img
-                    src="/images/comp1-vec-rom.jpg"
-                    alt="Read-Only Memory (ROM)"
-                    className="bp-anim-bob mx-auto h-14 w-14 rounded-lg object-cover"
-                  />
-                  <p className="mt-1.5 font-display text-[11px] font-extrabold leading-tight text-[#1E7A45]">
+              </div>
+              <div className="grid flex-1 grid-cols-2 gap-3 md:grid-cols-1">
+                <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3 text-center shadow-md ring-2 ring-[#BFE8CD] md:flex-row md:gap-3.5 md:text-left">
+                  <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-[#EFFAF3] shadow-xs md:w-28">
+                    <img
+                      src="/images/comp1-vec-rom.jpg"
+                      alt="Read-Only Memory (ROM)"
+                      className="bp-anim-bob h-full w-full object-cover"
+                    />
+                  </div>
+                  <p className="mt-2 font-display text-xs font-extrabold leading-snug text-[#125429] md:mt-0 md:text-sm">
                     Read-Only Memory (ROM)
                   </p>
                 </div>
-                <div className="rounded-xl bg-white p-2.5 text-center shadow-xs">
-                  <img
-                    src="/images/comp1-vec-ram.svg"
-                    alt="Random Access Memory (RAM)"
-                    className="mx-auto h-14 w-14 rounded-lg object-contain"
-                  />
-                  <p className="mt-1.5 font-display text-[11px] font-extrabold leading-tight text-[#0E78A8]">
+
+                <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3 text-center shadow-md ring-2 ring-[#B3DCF8] md:flex-row md:gap-3.5 md:text-left">
+                  <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-[#EEF7FF] shadow-xs md:w-28">
+                    <img
+                      src="/images/comp1-vec-ram.svg"
+                      alt="Random Access Memory (RAM)"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <p className="mt-2 font-display text-xs font-extrabold leading-snug text-[#0B4A75] md:mt-0 md:text-sm">
                     Random Access Memory (RAM)
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Secondary */}
-            <div className="rounded-2xl bg-[#E8F2FF] p-3.5 ring-2 ring-[#9BD3F3]">
-              <p className="text-center font-display text-xs font-extrabold uppercase tracking-wide text-[#1A4E8A]">
+            {/* SECONDARY MEMORY — balanced big animated grid */}
+            <div className="flex flex-col rounded-[26px] border-[3px] border-[#88C6F4] bg-gradient-to-b from-[#E5F2FF] to-[#F4F9FF] p-4 shadow-sm md:col-span-7">
+              <div className="mb-3 rounded-xl bg-[#1E6DA8] px-3 py-2 text-center font-display text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
                 Secondary Memory
-              </p>
-              <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
-                {[
-                  { img: '/images/comp1-vec-harddisk.svg', label: 'Hard Disk' },
-                  { img: '/images/comp1-vec-cd.svg', label: 'Compact Disc' },
-                  { img: '/images/comp1-vec-dvd.svg', label: 'Digital Versatile Disc' },
-                  { img: '/images/comp1-vec-bluray.svg', label: 'Blu-ray Disc' },
-                  { img: '/images/comp1-vec-pendrive.jpg', label: 'USB Flash Drive' },
-                  { img: '/images/comp1-vec-memorycard.svg', label: 'Memory Card' },
-                ].map((d) => (
-                  <div key={d.label} className="rounded-xl bg-white p-1.5 shadow-xs">
-                    <img
-                      src={d.img}
-                      alt={d.label}
-                      className="mx-auto h-9 w-9 rounded-md object-contain"
-                    />
-                    <p className="mt-0.5 text-[9.5px] font-extrabold leading-tight text-[#1F2242]">
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {secondaryDevices.map((d) => (
+                  <div
+                    key={d.label}
+                    style={{ borderColor: d.ring }}
+                    className="flex flex-col items-center rounded-2xl border-2 bg-white p-2.5 text-center shadow-sm"
+                  >
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F8FAFF]">
+                      <img
+                        src={d.img}
+                        alt={d.label}
+                        className={`${d.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-full w-full object-cover`}
+                      />
+                    </div>
+                    <p className="mt-1.5 font-display text-[11.5px] font-extrabold leading-tight text-[#1F2242]">
                       {d.label}
                     </p>
                   </div>
                 ))}
               </div>
-              <div className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-1.5 shadow-xs">
-                <img
-                  src="/images/comp1-vec-cloud.svg"
-                  alt="Cloud Storage"
-                  className="h-7 w-7 object-contain"
-                />
-                <span className="text-[11px] font-extrabold text-[#1E6DA8]">
+
+              {/* Wide Cloud Storage hero tile */}
+              <div className="mt-2.5 flex items-center justify-center gap-3.5 rounded-2xl border-2 border-[#B2DAF7] bg-white px-4 py-2.5 shadow-sm">
+                <div className="aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-xl bg-[#EAF6FF]">
+                  <img
+                    src="/images/comp1-vec-cloud.svg"
+                    alt="Cloud Storage"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <p className="font-display text-sm font-extrabold text-[#1E6DA8]">
                   Cloud Storage
-                </span>
+                </p>
               </div>
             </div>
           </div>
