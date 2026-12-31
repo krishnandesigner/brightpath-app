@@ -458,7 +458,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
             .
           </p>
           <img
-            src="/images/comp1-info-cache.svg"
+            src="/images/comp1-info-cache.svg?v=2"
             alt="Animated diagram showing Cache Memory located between CPU and Main Memory"
             className="mt-3.5 h-auto w-full rounded-2xl bg-white shadow-sm ring-1 ring-[#E2DCFF]"
           />
