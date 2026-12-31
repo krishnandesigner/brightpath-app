@@ -672,13 +672,13 @@ export function ComputerCh2VisualBlock({
           Lab Activity
         </p>
         <h3 className="font-display text-sm font-extrabold text-[#134B8A]">
-          A. Use the Control Panel to find out the following information about your system: Windows
+          Use the Control Panel to find out the following information about your system: Windows
           edition, Processor and Installed memory (RAM)
         </h3>
         <img
-          src="/images/comp2-systeminfo.svg"
-          alt="Animated 3-step process: Control Panel, System and Security then System, note Windows edition, Processor and Installed memory (RAM)"
-          className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#D4EAFF]"
+          src="/images/comp2-systeminfo.svg?v=2"
+          alt="Animated monitor showing Start button, Control Panel, System and Security, System, and Windows edition, Processor, Installed memory (RAM)"
+          className="mt-3 h-auto w-full rounded-2xl bg-white shadow-sm ring-1 ring-[#D4EAFF]"
         />
         <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
           {labASteps.map((step, i) => (
@@ -695,7 +695,7 @@ export function ComputerCh2VisualBlock({
       {/* Lab Activity B */}
       <section ref={refFn('p-2')} className={`rounded-[24px] border-2 border-[#86EFAC] bg-[#EFFCF4] p-4 shadow-sm ${hl('p-2')}`}>
         <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
-          B. Changing the time zone
+          Changing the time zone
         </h3>
         <p className="mt-1 text-[14.5px] font-semibold text-[#125429]">
           Follow these steps to change the time zone of your computer.
