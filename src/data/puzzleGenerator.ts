@@ -109,12 +109,15 @@ import { ML_CH13_QUESTIONS } from './malayalamChapter13Activities';
 import { ML_CH14_QUESTIONS } from './malayalamChapter14Activities';
 import { ML_CH15_MATCH_PAIRS, ML_CH15_QUESTIONS } from './malayalamChapter15Activities';
 import {
+  IMAGE_PUZZLES,
   LETTER_PUZZLES,
+  type ImagePuzzleItem,
   type LetterPuzzleItem,
   type LetterPuzzleWord,
   type PuzzleChapter,
   type PuzzleSubject,
 } from './puzzleData';
+import { LESSON_CHAPTERS } from './syllabusData';
 import {
   SILENT_SNAKE_QUESTIONS,
   SNAKE_MOVEMENT_PAIRS,
@@ -559,6 +562,81 @@ const PUZZLE_SET_TITLES = [
   'Clue Challenge · Set 3',
   'Speed Revision · Set 4',
 ];
+
+/* ─── Chapter Image Puzzle Lookup (1 per chapter across all 68 chapters) ─── */
+const FALLBACK_COMPUTER_PUZZLE_IMAGES: Record<string, string> = {
+  'comp-c4-ch2-customizing-windows': '/images/comp2-desktop.svg',
+  'comp-c4-ch3-editing-ms-word': '/images/comp3-copypaste.svg',
+  'comp-c4-ch4-formatting-ms-word': '/images/comp4-biu-color.svg',
+  'comp-c4-ch5-browsing-internet': '/images/comp5-network.svg',
+  'comp-c4-ch6-presentation-software': '/images/comp6-window.svg',
+  'comp-c4-ch7-stepwise-thinking': '/images/comp7-dog-origami.svg',
+};
+
+function findChapterIllustrationUrl(chapterId: string): string | null {
+  if (FALLBACK_COMPUTER_PUZZLE_IMAGES[chapterId]) {
+    return FALLBACK_COMPUTER_PUZZLE_IMAGES[chapterId];
+  }
+  const lesson = LESSON_CHAPTERS.find((l) => l.id === chapterId);
+  if (!lesson) return null;
+
+  const candidates: (string | undefined)[] = [
+    lesson.storyContent?.imageUrl,
+    lesson.poemContent?.imageUrl,
+    lesson.storyContent?.panels?.[0]?.imageUrl,
+    lesson.extraPages?.find((p) => p.imageUrl)?.imageUrl,
+    lesson.getSetGo?.imageUrl,
+    lesson.poemContent?.secondaryImageUrl,
+  ];
+  for (const url of candidates) {
+    if (url && url.startsWith('/images/')) return url;
+  }
+  return null;
+}
+
+const imagePuzzleCache = new Map<string, ImagePuzzleItem[]>();
+
+export function getImagePuzzlesForChapter(chapter: PuzzleChapter): ImagePuzzleItem[] {
+  const cached = imagePuzzleCache.get(chapter.id);
+  if (cached) return cached;
+
+  // Prefer custom dedicated jigsaw art if registered in IMAGE_PUZZLES
+  const custom = IMAGE_PUZZLES.filter((p) => p.chapterId === chapter.id);
+  if (custom.length > 0) {
+    imagePuzzleCache.set(chapter.id, custom);
+    return custom;
+  }
+
+  const imageUrl = findChapterIllustrationUrl(chapter.id);
+  if (!imageUrl) {
+    imagePuzzleCache.set(chapter.id, []);
+    return [];
+  }
+
+  const tag =
+    chapter.chapterNumber > 0
+      ? `${chapter.subjectLabel} · Ch ${chapter.chapterNumber}`
+      : chapter.subjectLabel;
+
+  const generated: ImagePuzzleItem[] = [
+    {
+      id: `auto-img-${chapter.id}`,
+      chapterId: chapter.id,
+      subject: chapter.subject,
+      term: chapter.term,
+      classLevel: chapter.classLevel,
+      subjectLabel: tag,
+      title: `${chapter.title} Jigsaw`,
+      subtitle: 'Piece together the story illustration with curved jigsaw pieces!',
+      imageUrl,
+      defaultSize: 3,
+      accentColor: chapter.accentColor,
+      bgColor: chapter.bgColor,
+    },
+  ];
+  imagePuzzleCache.set(chapter.id, generated);
+  return generated;
+}
 
 export function getLetterPuzzlesForChapter(chapter: PuzzleChapter): LetterPuzzleItem[] {
   const cached = chapterPuzzleCache.get(chapter.id);

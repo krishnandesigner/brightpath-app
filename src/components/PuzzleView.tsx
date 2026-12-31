@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import {
-  IMAGE_PUZZLES,
   type ImagePuzzleItem,
   type LetterPuzzleItem,
   type PuzzleChapter,
@@ -23,6 +22,7 @@ import {
 } from '../data/puzzleData';
 import {
   getAllPuzzleChapters,
+  getImagePuzzlesForChapter,
   getLetterPuzzlesForChapter,
   splitGraphemes,
 } from '../data/puzzleGenerator';
@@ -930,9 +930,10 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
     return ch.subject === selectedSubject;
   });
 
-  const chapterImagePuzzles = selectedChapter
-    ? IMAGE_PUZZLES.filter((p) => p.chapterId === selectedChapter.id)
-    : [];
+  const chapterImagePuzzles = useMemo(
+    () => (selectedChapter ? getImagePuzzlesForChapter(selectedChapter) : []),
+    [selectedChapter]
+  );
   const chapterLetterPuzzles = useMemo(
     () => (selectedChapter ? getLetterPuzzlesForChapter(selectedChapter) : []),
     [selectedChapter]
@@ -1039,7 +1040,7 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
             </div>
           ) : (
             visibleChapters.map((chapter) => {
-              const imgCount = IMAGE_PUZZLES.filter((p) => p.chapterId === chapter.id).length;
+              const imgCount = getImagePuzzlesForChapter(chapter).length;
               const letCount = getLetterPuzzlesForChapter(chapter).length;
               const totalCount = imgCount + letCount;
               const chapterTag =
