@@ -349,7 +349,7 @@ export function PracticeView({
           </button>
           <div>
             <h1 className="font-display text-xl font-extrabold text-[#1F2937]">
-              Practice · Class {studentClassLevel} ICSE
+              Activities · Class {studentClassLevel} ICSE
             </h1>
             <p className="text-xs font-medium text-[#6B7280]">
               Choose a subject and chapter to start its activities

@@ -23,7 +23,7 @@ export const DASHBOARD_TILES: DashboardTile[] = [
   {
     id: 'practice',
     number: '02',
-    title: 'Practice',
+    title: 'Activities',
     description: 'Solve, play and grow every day',
     shortTag: 'Quizzes & Tests',
     artwork: '/images/tile3d-practice.jpg',
