@@ -5250,8 +5250,7 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     },
     extraPages: [
       {
-        imageUrl: '/images/comp1-vec-rom.jpg',
-        imageAlt: 'ROM memory chip with a golden padlock symbolizing permanent memory',
+        visualBlock: 'primary-rom',
         paragraphs: [
           'PRIMARY MEMORY: Primary memory stores programs and instructions that can be directly read by the CPU. It is also called main or internal memory (built-in memory). It is of two types: Read-Only Memory (ROM) and Random Access Memory (RAM).',
           'Read-Only Memory (ROM): Located on the motherboard, ROM contains programs and instructions that a computer needs to operate. The data stored in ROM can only be read — it cannot be changed. ROM retains its contents even after the computer is turned off, so it is called permanent or non-volatile memory.',
@@ -5259,8 +5258,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
         ],
       },
       {
-        imageUrl: '/images/comp1-vec-ram.svg',
-        imageAlt: 'RAM memory sticks with golden speed lightning sparks',
         visualBlock: 'ram-vs-rom',
         paragraphs: [
           'Random Access Memory (RAM): Keeps programs and data currently in use. It lets the CPU access data randomly and quickly. Data is stored temporarily in RAM and requires power to stay accessible. If the computer is switched off, all data in RAM is lost — so it is called temporary or volatile memory.',

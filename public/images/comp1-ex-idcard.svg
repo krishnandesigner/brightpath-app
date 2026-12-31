@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <linearGradient id="bgId" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EEEAFF"/>
+      <stop offset="100%" stop-color="#D6E9FF"/>
+    </linearGradient>
+    <linearGradient id="cardHead" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6F52F5"/>
+      <stop offset="100%" stop-color="#2B7FFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" rx="22" fill="url(#bgId)"/>
+  <!-- Admission Form -->
+  <rect x="20" y="28" width="68" height="100" rx="10" fill="#FFFFFF" stroke="#9C94F5" stroke-width="3"/>
+  <rect x="30" y="42" width="48" height="7" rx="3.5" fill="#9C94F5"/>
+  <rect x="30" y="58" width="40" height="5" rx="2.5" fill="#D4D9F0"/>
+  <rect x="30" y="70" width="46" height="5" rx="2.5" fill="#D4D9F0"/>
+  <rect x="30" y="82" width="34" height="5" rx="2.5" fill="#D4D9F0"/>
+  <rect x="30" y="94" width="44" height="5" rx="2.5" fill="#D4D9F0"/>
+  <rect x="30" y="106" width="28" height="5" rx="2.5" fill="#D4D9F0"/>
+  <!-- Cute Pencil -->
+  <g transform="rotate(-32 76 108)">
+    <rect x="68" y="86" width="12" height="34" rx="3" fill="#FFCA28"/>
+    <rect x="68" y="82" width="12" height="7" rx="2" fill="#F06292"/>
+    <polygon points="68,120 80,120 74,132" fill="#F3D2B3"/>
+    <polygon points="72,128 76,128 74,132" fill="#2D3748"/>
+  </g>
+  <!-- Arrow -->
+  <path d="M98 80 H116" stroke="#2B7FFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M111 70 L123 80 L111 90" fill="none" stroke="#2B7FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Student ID Card -->
+  <rect x="130" y="38" width="90" height="86" rx="12" fill="#FFFFFF" stroke="#2B7FFF" stroke-width="3.5"/>
+  <path d="M130 50 Q130 38 142 38 H208 Q220 38 220 50 V60 H130 Z" fill="url(#cardHead)"/>
+  <!-- Lanyard clip -->
+  <rect x="167" y="28" width="16" height="14" rx="4" fill="#FFCA28"/>
+  <!-- Avatar frame -->
+  <rect x="140" y="70" width="28" height="36" rx="6" fill="#E6F4FF"/>
+  <circle cx="154" cy="83" r="6.5" fill="#6F52F5"/>
+  <path d="M144 102 Q154 90 164 102" fill="#6F52F5"/>
+  <!-- Card info bars -->
+  <rect x="176" y="73" width="34" height="6" rx="3" fill="#2B7FFF"/>
+  <rect x="176" y="85" width="28" height="5" rx="2.5" fill="#C9D6FF"/>
+  <rect x="176" y="96" width="32" height="5" rx="2.5" fill="#C9D6FF"/>
+  <!-- Verified badge -->
+  <circle cx="206" cy="112" r="8" fill="#249456"/>
+  <path d="M202 112 L205 115 L210 109" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

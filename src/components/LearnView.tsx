@@ -1046,7 +1046,7 @@ export function LearnView({
                   </div>
                 </div>
               </div>
-            ) : activeStoryPage.paragraphs.length > 0 && (
+            ) : !activeStoryPage.visualBlock && activeStoryPage.paragraphs.length > 0 && (
               <div className="mt-5 space-y-3.5 text-[15.5px] leading-[1.75] text-[#2D3748]">
                 {activeStoryPage.paragraphs.map((para, idx) => {
                   const colonIdx = para.indexOf(': “');

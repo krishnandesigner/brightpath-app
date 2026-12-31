@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120">
+  <defs>
+    <linearGradient id="bgBin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1ECFF"/>
+      <stop offset="100%" stop-color="#E6F4FF"/>
+    </linearGradient>
+    <linearGradient id="bulbOn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF07C"/>
+      <stop offset="100%" stop-color="#F5B400"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="120" rx="20" fill="url(#bgBin)"/>
+  <!-- OFF card (0) -->
+  <rect x="18" y="16" width="90" height="88" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <circle cx="63" cy="50" r="18" fill="#E2E8F0"/>
+  <rect x="55" y="68" width="16" height="10" rx="3" fill="#94A3B8"/>
+  <text x="63" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#475569">0</text>
+  <rect x="40" y="84" width="46" height="14" rx="7" fill="#E2E8F0"/>
+  <circle cx="48" cy="91" r="4.5" fill="#94A3B8"/>
+  <!-- ON card (1) -->
+  <rect x="132" y="16" width="90" height="88" rx="16" fill="#FFFFFF" stroke="#249456" stroke-width="3"/>
+  <circle cx="177" cy="50" r="22" fill="#FFE166" fill-opacity="0.35"/>
+  <circle cx="177" cy="50" r="18" fill="url(#bulbOn)"/>
+  <rect x="169" y="68" width="16" height="10" rx="3" fill="#475569"/>
+  <text x="177" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#5D3A00">1</text>
+  <rect x="154" y="84" width="46" height="14" rx="7" fill="#249456"/>
+  <circle cx="192" cy="91" r="4.5" fill="#FFFFFF"/>
+</svg>

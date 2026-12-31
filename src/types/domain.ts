@@ -73,6 +73,7 @@ export interface TimelineEntry {
 
 export type VisualBlockKey =
   | 'data-info-memory-tree'
+  | 'primary-rom'
   | 'ram-vs-rom'
   | 'storage-units-ladder'
   | 'storage-devices-part1'
