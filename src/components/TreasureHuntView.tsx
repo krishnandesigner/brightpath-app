@@ -585,7 +585,7 @@ function ChestCelebration({
             </span>
             <div className="th-chest-pop overflow-hidden rounded-[28px] border-4 border-[#F59E0B] bg-white shadow-[0_14px_30px_rgba(217,119,6,0.35)]">
               <img
-                src={chapter.grandRewardImageUrl || '/images/tile3d-treasure-hunt.jpg'}
+                src={chapter.grandRewardImageUrl || '/images/tile3d-treasure-hunt.png'}
                 alt={`${chapter.islandName} Grand Treasure Gift`}
                 className="aspect-square h-auto w-full object-cover"
               />

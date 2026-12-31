@@ -150,7 +150,9 @@ export function DashboardHome({
                   <img
                     src={tile.artwork}
                     alt=""
-                    className="h-full w-full scale-115 object-contain tile-3d-icon select-none"
+                    className={`h-full w-full object-contain select-none ${
+                      tile.artwork.endsWith('.png') ? 'scale-105' : 'scale-115 tile-3d-icon'
+                    }`}
                   />
                 </div>
 
