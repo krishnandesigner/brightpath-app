@@ -31,6 +31,7 @@ import type { ClassLevel } from '../config/appConfig';
 interface PuzzleViewProps {
   studentClassLevel: ClassLevel;
   onBack: () => void;
+  onPuzzleComplete?: (chapterId: string, puzzleId: string) => void;
 }
 
 type ActivePuzzle =
@@ -563,9 +564,11 @@ function ImagePuzzleBoard({
 function LetterPuzzleBoard({
   item,
   onFindWord,
+  onAllFound,
 }: {
   item: LetterPuzzleItem;
   onFindWord: () => void;
+  onAllFound?: () => void;
 }) {
   const [foundWords, setFoundWords] = useState<string[]>([]);
   const [startCell, setStartCell] = useState<[number, number] | null>(null);
@@ -608,10 +611,12 @@ function LetterPuzzleBoard({
       (w) => !foundWords.includes(w.word) && (w.word === fwd || w.word === rev)
     );
     if (hit) {
-      setFoundWords((prev) => [...prev, hit.word]);
+      const next = [...foundWords, hit.word];
+      setFoundWords(next);
       setActiveHint(null);
       setMessage(`🎉 Correct! You found ${hit.word}! (+10 ★)`);
       onFindWord();
+      if (next.length === item.words.length) onAllFound?.();
     } else {
       setMessage(`"${fwd}" isn't an answer to the questions below — try again!`);
     }
@@ -620,9 +625,11 @@ function LetterPuzzleBoard({
 
   const revealWord = (word: string) => {
     if (foundWords.includes(word)) return;
-    setFoundWords((prev) => [...prev, word]);
+    const next = [...foundWords, word];
+    setFoundWords(next);
     setActiveHint(null);
     setMessage(`💡 Answer revealed: ${word}!`);
+    if (next.length === item.words.length) onAllFound?.();
   };
 
   const allFound = foundWords.length === item.words.length;
@@ -896,7 +903,7 @@ const SUBJECT_META: {
   },
 ];
 
-export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
+export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: PuzzleViewProps) {
   const [selectedSubject, setSelectedSubject] = useState<PuzzleSubject>('english');
   const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
   const [selectedChapter, setSelectedChapter] = useState<PuzzleChapter | null>(null);
@@ -1219,11 +1226,21 @@ export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
       )}
 
       {active.type === 'image' && (
-        <ImagePuzzleBoard item={active.item} onWin={() => setStars((s) => s + 20)} />
+        <ImagePuzzleBoard
+          item={active.item}
+          onWin={() => {
+            setStars((s) => s + 20);
+            onPuzzleComplete?.(active.item.chapterId, active.item.id);
+          }}
+        />
       )}
 
       {active.type === 'letter' && (
-        <LetterPuzzleBoard item={active.item} onFindWord={() => setStars((s) => s + 10)} />
+        <LetterPuzzleBoard
+          item={active.item}
+          onFindWord={() => setStars((s) => s + 10)}
+          onAllFound={() => onPuzzleComplete?.(active.item.chapterId, active.item.id)}
+        />
       )}
     </div>
   );
