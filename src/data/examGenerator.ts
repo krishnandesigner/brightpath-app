@@ -5,11 +5,35 @@ import {
   type TermLabel,
 } from './chapter1Activities';
 import { ALL_ACTIVITY_QUESTION_MAPS } from './challengeQuestionPool';
+import { COMP_CH1_QUESTIONS } from './computerChapter1Activities';
+import { COMP_CH2_QUESTIONS } from './computerChapter2Activities';
+import { COMP_CH3_QUESTIONS } from './computerChapter3Activities';
+import { COMP_CH4_QUESTIONS } from './computerChapter4Activities';
+import { COMP_CH5_QUESTIONS } from './computerChapter5Activities';
+import { COMP_CH6_QUESTIONS } from './computerChapter6Activities';
+import { COMP_CH7_QUESTIONS } from './computerChapter7Activities';
+import { COMP_CH8_QUESTIONS } from './computerChapter8Activities';
+import { COMP_EXTRAS_QUESTIONS } from './computerExtrasActivities';
+import { COMP_TEST_PAPERS_QUESTIONS } from './computerTestPapersActivities';
 import type { ExamQuestionBlock, ExamSection, UnifiedExamPaper } from './examPapers';
 import { LESSON_CHAPTERS } from './syllabusData';
 import type { LessonChapter, WordMeaning } from '../types/domain';
 
-export type ExamBuilderSubject = 'English' | 'Hindi' | 'Malayalam' | 'EVS';
+export type ExamBuilderSubject = 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer';
+
+const EXAM_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
+  ...ALL_ACTIVITY_QUESTION_MAPS,
+  ...COMP_CH1_QUESTIONS,
+  ...COMP_CH2_QUESTIONS,
+  ...COMP_CH3_QUESTIONS,
+  ...COMP_CH4_QUESTIONS,
+  ...COMP_CH5_QUESTIONS,
+  ...COMP_CH6_QUESTIONS,
+  ...COMP_CH7_QUESTIONS,
+  ...COMP_CH8_QUESTIONS,
+  ...COMP_EXTRAS_QUESTIONS,
+  ...COMP_TEST_PAPERS_QUESTIONS,
+};
 
 export interface SelectableChapter {
   id: string;
@@ -243,6 +267,31 @@ export function getSelectableChapters(
   subject: ExamBuilderSubject,
   classLevel?: number
 ): SelectableChapter[] {
+  if (subject === 'Computer') {
+    const compPractice = PRACTICE_CHAPTERS.filter(
+      (p) =>
+        p.subjectLabel.startsWith('Computer') &&
+        (classLevel === undefined || Number(p.classLevel ?? 4) === Number(classLevel))
+    );
+    return compPractice.map((pch) => {
+      let qCount = 0;
+      for (const act of pch.activities) {
+        if (act.type === 'mcq') {
+          qCount += (EXAM_QUESTION_MAPS[act.id] ?? []).length;
+        }
+      }
+      return {
+        id: pch.id,
+        subject: 'Computer',
+        chapterNumber: pch.chapterNumber,
+        kind: 'chapter',
+        title: pch.title,
+        emoji: pch.emoji,
+        questionCount: qCount,
+        meaningCount: 0,
+      };
+    });
+  }
   const targetSubId = subject.toLowerCase();
   const lessons = LESSON_CHAPTERS.filter(
     (c) =>
@@ -255,7 +304,7 @@ export function getSelectableChapters(
     if (practice) {
       for (const act of practice.activities) {
         if (act.type === 'mcq') {
-          qCount += (ALL_ACTIVITY_QUESTION_MAPS[act.id] ?? []).length;
+          qCount += (EXAM_QUESTION_MAPS[act.id] ?? []).length;
         }
       }
     }
@@ -351,7 +400,7 @@ function generateHindiSampleExam(chapterIds: string[]): UnifiedExamPaper {
       for (const act of pch.activities) {
         if (act.type !== 'mcq') continue;
         if (!matcher(act.title, act.subtitle)) continue;
-        const qs = ALL_ACTIVITY_QUESTION_MAPS[act.id] ?? [];
+        const qs = EXAM_QUESTION_MAPS[act.id] ?? [];
         for (const q of qs) {
           out.push({ ...q, id: `${pch.id}:${q.id}`, sourceTag: pch.title });
         }
@@ -767,12 +816,197 @@ function generateHindiSampleExam(chapterIds: string[]): UnifiedExamPaper {
   };
 }
 
+function generateComputerPracticeExam(chapterIds: string[]): UnifiedExamPaper {
+  const seen = loadSeenIds();
+  const usedNow = new Set<string>();
+  const labels = ['a.', 'b.', 'c.', 'd.', 'e.', 'f.', 'g.', 'h.', 'i.', 'j.'];
+
+  const selectedPractice = PRACTICE_CHAPTERS.filter((p) => chapterIds.includes(p.id));
+  const mcqPool: (ActivityQuestion & { sourceTag: string })[] = [];
+  const tfPool: (ActivityQuestion & { sourceTag: string })[] = [];
+  const blankPool: (ActivityQuestion & { sourceTag: string })[] = [];
+  const qaPool: (ActivityQuestion & { sourceTag: string })[] = [];
+
+  for (const pch of selectedPractice) {
+    for (const act of pch.activities) {
+      if (act.type !== 'mcq') continue;
+      const qs = EXAM_QUESTION_MAPS[act.id] ?? [];
+      const titleLower = act.title.toLowerCase();
+      for (const q of qs) {
+        const entry = { ...q, id: `${pch.id}:${q.id}`, sourceTag: pch.title };
+        if (isTrueFalseQuestion(q)) {
+          tfPool.push(entry);
+        } else if (titleLower.includes('blank') || q.prompt.includes('___')) {
+          blankPool.push(entry);
+        } else if (titleLower.includes('answer the question') || act.id.endsWith('-qa')) {
+          qaPool.push(entry);
+        } else {
+          mcqPool.push(entry);
+        }
+      }
+    }
+  }
+
+  const allNonTf = [...mcqPool, ...blankPool, ...qaPool];
+  const sections: ExamSection[] = [];
+  let qNum = 1;
+  let totalMarks = 0;
+
+  // SECTION A: Tick the Correct Answer (up to 8 MCQs, 1 mark each)
+  const secAChosen = pickFresh(mcqPool.length > 0 ? mcqPool : allNonTf, Math.min(8, (mcqPool.length || allNonTf.length)), seen, usedNow);
+  if (secAChosen.length > 0) {
+    sections.push({
+      id: 'A',
+      heading: 'SECTION A',
+      subheading: 'Tick (✓) the Correct Answer',
+      blocks: [
+        {
+          kind: 'mcq-group',
+          id: 'gen-comp-secA-mcq',
+          numberLabel: `${qNum}.`,
+          prompt: 'Choose the correct option for each question.',
+          marks: secAChosen.length,
+          marksLabel: '[1 mark each]',
+          items: secAChosen.map((q, idx) => ({
+            id: q.id,
+            label: labels[idx] ?? `${idx + 1}.`,
+            prompt: q.prompt,
+            options: q.options,
+            correctIndex: q.correctIndex,
+            explanation: q.explanation,
+            imageUrl: q.imageUrl,
+            sourceTag: q.sourceTag,
+          })),
+        },
+      ],
+    });
+    totalMarks += secAChosen.length;
+    qNum += 1;
+  }
+
+  // SECTION B: Fill in the Blanks & True / False
+  const secBBlocks: ExamQuestionBlock[] = [];
+  const blankChosen = pickFresh(blankPool.length > 0 ? blankPool : allNonTf, Math.min(5, (blankPool.length || allNonTf.length)), seen, usedNow);
+  if (blankChosen.length > 0) {
+    secBBlocks.push({
+      kind: 'mcq-group',
+      id: 'gen-comp-secB-blanks',
+      numberLabel: `${qNum}.`,
+      prompt: 'Fill in the blanks by choosing the right option.',
+      marks: blankChosen.length,
+      marksLabel: '[1 mark each]',
+      items: blankChosen.map((q, idx) => ({
+        id: q.id,
+        label: labels[idx] ?? `${idx + 1}.`,
+        prompt: q.prompt,
+        options: q.options,
+        correctIndex: q.correctIndex,
+        explanation: q.explanation,
+        imageUrl: q.imageUrl,
+        sourceTag: q.sourceTag,
+      })),
+    });
+    totalMarks += blankChosen.length;
+    qNum += 1;
+  }
+  const tfChosen = pickFresh(tfPool, Math.min(5, tfPool.length), seen, usedNow);
+  if (tfChosen.length > 0) {
+    secBBlocks.push({
+      kind: 'true-false',
+      id: 'gen-comp-secB-tf',
+      numberLabel: `${qNum}.`,
+      prompt: 'State True or False.',
+      marks: tfChosen.length,
+      marksLabel: '[1 mark each]',
+      items: tfChosen.map((q, idx) => ({
+        id: q.id,
+        label: labels[idx] ?? `${idx + 1}.`,
+        statement: q.prompt,
+        answer: getTrueFalseAnswer(q),
+        explanation: q.explanation,
+        sourceTag: q.sourceTag,
+      })),
+    });
+    totalMarks += tfChosen.length;
+    qNum += 1;
+  }
+  if (secBBlocks.length > 0) {
+    sections.push({
+      id: 'B',
+      heading: 'SECTION B',
+      subheading: 'Fill in the Blanks & True / False',
+      blocks: secBBlocks,
+    });
+  }
+
+  // SECTION C: Short Answer Questions (2 marks each)
+  const qaSource = qaPool.length >= 2 ? qaPool : allNonTf;
+  const qaChosen = pickFresh(qaSource, Math.min(3, Math.max(0, qaSource.length)), seen, usedNow);
+  if (qaChosen.length > 0) {
+    sections.push({
+      id: 'C',
+      heading: 'SECTION C',
+      subheading: 'Answer the Following Questions',
+      blocks: qaChosen.map((q) => {
+        const block: ExamQuestionBlock = {
+          kind: 'written',
+          id: `gen-comp-w-${q.id}`,
+          numberLabel: `${qNum}.`,
+          prompt: q.prompt,
+          marks: 2,
+          marksLabel: '[2]',
+          modelAnswer: `${q.options[q.correctIndex]}. ${q.explanation}`,
+          placeholder: 'Write your answer here...',
+          sourceTag: q.sourceTag,
+        };
+        totalMarks += 2;
+        qNum += 1;
+        return block;
+      }),
+    });
+  }
+
+  saveSeenIds(seen);
+
+  const chapterSummary =
+    selectedPractice.length <= 2
+      ? selectedPractice.map((c) => c.title).join(', ')
+      : `${selectedPractice.length} chapters selected (${selectedPractice
+          .slice(0, 2)
+          .map((c) => c.title)
+          .join(', ')} +${selectedPractice.length - 2} more)`;
+
+  return {
+    id: `gen-computer-${Date.now()}`,
+    source: 'generated',
+    schoolName: 'BRIGHTPATH COMPUTER EXAMINATION',
+    title: 'Computer Practice Exam',
+    subject: 'Computer',
+    subjectColor: '#0284C7',
+    subjectBg: '#E6F4FF',
+    classLabel: 'Class : IV',
+    totalMarks: Math.max(1, totalMarks),
+    durationMinutes: Math.max(20, Math.round((totalMarks / 25) * 45)),
+    instructions: [
+      'Questions are generated strictly from your selected Computer chapters.',
+      'Objective and True/False questions are auto-graded on submission.',
+      'Short answer questions can be checked against the Model Answer Key.',
+      'Tap "New Paper" after finishing to generate a fresh set of questions.',
+    ],
+    chapterSummary,
+    sections,
+  };
+}
+
 export function generatePracticeExam(
   subject: ExamBuilderSubject,
   chapterIds: string[]
 ): UnifiedExamPaper {
   if (subject === 'Hindi') {
     return generateHindiSampleExam(chapterIds);
+  }
+  if (subject === 'Computer') {
+    return generateComputerPracticeExam(chapterIds);
   }
   const seen = loadSeenIds();
   const usedNow = new Set<string>();
@@ -788,7 +1022,7 @@ export function generatePracticeExam(
       const isMeaningAct =
         act.title.toLowerCase().includes('meaning') || act.title.includes('शब्दार्थ');
       if (isMeaningAct) continue; // Handled separately in Meaning section
-      const qs = ALL_ACTIVITY_QUESTION_MAPS[act.id] ?? [];
+      const qs = EXAM_QUESTION_MAPS[act.id] ?? [];
       for (const q of qs) {
         allQs.push({
           ...q,

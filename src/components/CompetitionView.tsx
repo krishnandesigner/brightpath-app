@@ -37,7 +37,7 @@ interface CompetitionViewProps {
   onBack: () => void;
   onToggleJoin: (competitionId: string) => void;
   onFinishExam?: (
-    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs',
+    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer',
     sourceId: string,
     score: number,
     total: number,
@@ -69,7 +69,7 @@ export function CompetitionView({
 }: CompetitionViewProps) {
   const [tab, setTab] = useState<'school' | 'create'>('school');
   const [selectedSchoolSubject, setSelectedSchoolSubject] = useState<
-    'All' | 'English' | 'Hindi' | 'Malayalam' | 'EVS'
+    'All' | 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer'
   >('All');
   const [selectedSchoolTerm, setSelectedSchoolTerm] = useState<ExamTerm>('Term 1');
 
@@ -290,8 +290,18 @@ export function CompetitionView({
         schoolName: 'BrightPath Practice Exam',
         title: `${builderSubject} Practice Examination`,
         subject: builderSubject,
-        subjectColor: builderSubject === 'EVS' ? '#4E8A6E' : '#3B7FA6',
-        subjectBg: builderSubject === 'EVS' ? '#EEF6EC' : '#E9F3FA',
+        subjectColor:
+          builderSubject === 'EVS'
+            ? '#4E8A6E'
+            : builderSubject === 'Computer'
+              ? '#0284C7'
+              : '#3B7FA6',
+        subjectBg:
+          builderSubject === 'EVS'
+            ? '#EEF6EC'
+            : builderSubject === 'Computer'
+              ? '#E6F4FF'
+              : '#E9F3FA',
         classLabel: `Class ${dbSelected[0].classLevel}`,
         totalMarks: Math.max(1, totalMarks),
         durationMinutes: 45,
@@ -454,12 +464,18 @@ export function CompetitionView({
                   value={selectedSchoolSubject}
                   onChange={(e) =>
                     setSelectedSchoolSubject(
-                      e.target.value as 'All' | 'English' | 'Hindi' | 'Malayalam' | 'EVS'
+                      e.target.value as
+                        | 'All'
+                        | 'English'
+                        | 'Hindi'
+                        | 'Malayalam'
+                        | 'EVS'
+                        | 'Computer'
                     )
                   }
                   className="w-full appearance-none rounded-2xl border border-[#DCE3EC] bg-[#FAFBFD] px-4 py-3 pr-10 font-display text-sm font-extrabold text-[#1F2937] focus:border-[#3B7FA6] focus:outline-none"
                 >
-                  {(['All', 'English', 'Hindi', 'Malayalam', 'EVS'] as const).map((subj) => {
+                  {(['All', 'English', 'Hindi', 'Malayalam', 'EVS', 'Computer'] as const).map((subj) => {
                     const count = allSchoolPapers.filter((p) =>
                       matchesSchoolSubject(p.subject, subj)
                     ).length;
@@ -612,7 +628,7 @@ export function CompetitionView({
               1. Select Subject
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
-              {(['English', 'Hindi', 'Malayalam', 'EVS'] as ExamBuilderSubject[]).map((subj) => {
+              {(['English', 'Hindi', 'Malayalam', 'EVS', 'Computer'] as ExamBuilderSubject[]).map((subj) => {
                 const active = builderSubject === subj;
                 return (
                   <button
@@ -629,7 +645,9 @@ export function CompetitionView({
                           ? 'bg-[#C46A2C] text-white shadow-sm'
                           : subj === 'Malayalam'
                             ? 'bg-[#7A739C] text-white shadow-sm'
-                            : 'bg-[#4E8A6E] text-white shadow-sm'
+                            : subj === 'Computer'
+                              ? 'bg-[#0284C7] text-white shadow-sm'
+                              : 'bg-[#4E8A6E] text-white shadow-sm'
                         : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
                     }`}
                   >
@@ -640,7 +658,9 @@ export function CompetitionView({
                           ? '🪔'
                           : subj === 'Malayalam'
                             ? '🌺'
-                            : '🌱'}
+                            : subj === 'Computer'
+                              ? '💻'
+                              : '🌱'}
                     </span>
                     {subj}
                   </button>
@@ -825,7 +845,7 @@ function UnifiedExamRunner({
   onBack: () => void;
   onRegenerate?: () => void;
   onFinishExam?: (
-    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs',
+    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer',
     sourceId: string,
     score: number,
     total: number,
@@ -985,13 +1005,15 @@ function UnifiedExamRunner({
   const handleSubmit = () => {
     if (!submitted && initialMode === 'take' && onFinishExam) {
       const subLower = paper.subject.toLowerCase();
-      const subId: 'english' | 'hindi' | 'malayalam' | 'evs' = subLower.includes('hindi')
+      const subId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' = subLower.includes('hindi')
         ? 'hindi'
         : subLower.includes('malayalam')
           ? 'malayalam'
           : subLower.includes('evs')
             ? 'evs'
-            : 'english';
+            : subLower.includes('computer')
+              ? 'computer'
+              : 'english';
       const scoreVal = isSelfCheckOnlySubject
         ? evaluation.combinedCorrect
         : evaluation.autoCorrect;
