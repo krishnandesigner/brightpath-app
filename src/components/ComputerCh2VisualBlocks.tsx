@@ -675,6 +675,11 @@ export function ComputerCh2VisualBlock({
           A. Use the Control Panel to find out the following information about your system: Windows
           edition, Processor and Installed memory (RAM)
         </h3>
+        <img
+          src="/images/comp2-systeminfo.svg"
+          alt="Animated 3-step process: Control Panel, System and Security then System, note Windows edition, Processor and Installed memory (RAM)"
+          className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#D4EAFF]"
+        />
         <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
           {labASteps.map((step, i) => (
             <li key={step} className="flex items-start gap-2.5">
@@ -695,6 +700,11 @@ export function ComputerCh2VisualBlock({
         <p className="mt-1 text-[14.5px] font-semibold text-[#125429]">
           Follow these steps to change the time zone of your computer.
         </p>
+        <img
+          src="/images/comp2-timezone.svg"
+          alt="Animated 5-step process to change the time zone: Clock, Change settings, Change time zone, UTC+05:30 drop-down, OK"
+          className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#C9F0DA]"
+        />
         <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
           {labBSteps.map((step, i) => (
             <li key={step} className="flex items-start gap-2.5">
