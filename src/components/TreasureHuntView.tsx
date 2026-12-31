@@ -1,24 +1,30 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
   ChevronRight,
   Compass,
-  Gift,
+  Heart,
+  Lightbulb,
   Lock,
+  RotateCcw,
   Sparkles,
   Trophy,
 } from 'lucide-react';
 import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import {
-  TREASURE_HUNT_CHAPTERS,
-  type TreasureHuntChapter,
+  getMapTotalCoins,
+  TREASURE_HUNT_MAPS,
+  type TreasureHuntMapChapter,
+  type TreasureStopDef,
   type TreasureSubject,
 } from '../data/treasureHuntData';
 import type { ModuleKey, StudentState } from '../types/domain';
 import {
-  evaluateAndSyncChapterTreasure,
-  type ChapterTreasureStatus,
+  completeTreasureStop,
+  loadTreasureMapState,
+  type TreasureMapPersistState,
 } from '../utils/treasureHuntStore';
 
 interface TreasureHuntViewProps {
@@ -76,332 +82,956 @@ const SUBJECT_META: {
   },
 ];
 
+/* ─── Animated SVG Island Map ─────────────────────────────────────── */
+function IslandTreasureMap({
+  chapter,
+  completedStops,
+  onSelectStop,
+}: {
+  chapter: TreasureHuntMapChapter;
+  completedStops: Set<string>;
+  onSelectStop: (stop: TreasureStopDef) => void;
+}) {
+  const firstPendingIdx = chapter.stops.findIndex((s) => !completedStops.has(s.id));
+  const activeIdx = firstPendingIdx === -1 ? chapter.stops.length - 1 : firstPendingIdx;
+  const activeStop = chapter.stops[activeIdx];
+  const allDone = completedStops.size === chapter.stops.length;
+
+  return (
+    <div className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[32px] border-4 border-[#FDE68A] bg-[#38BDF8] shadow-[0_14px_34px_rgba(14,116,144,0.28)]">
+      <svg
+        viewBox="0 0 360 440"
+        className="block h-auto w-full select-none"
+        role="group"
+        aria-label={`${chapter.islandName} treasure map`}
+      >
+        <defs>
+          <linearGradient id="th-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="55%" stopColor="#0EA5E9" />
+            <stop offset="100%" stopColor="#0284C7" />
+          </linearGradient>
+          <linearGradient id="th-sand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FEF3C7" />
+            <stop offset="100%" stopColor="#FCD34D" />
+          </linearGradient>
+          <linearGradient id="th-grass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#86EFAC" />
+            <stop offset="100%" stopColor="#34D399" />
+          </linearGradient>
+          <filter id="th-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#0F172A" floodOpacity="0.28" />
+          </filter>
+          <style>{`
+            @keyframes thBob {
+              0%, 100% { transform: translateY(0px); }
+              50% { transform: translateY(-6px); }
+            }
+            @keyframes thPulse {
+              0%, 100% { transform: scale(1); opacity: 0.75; }
+              50% { transform: scale(1.22); opacity: 0.25; }
+            }
+            @keyframes thWave {
+              0%, 100% { transform: translateX(0px); }
+              50% { transform: translateX(8px); }
+            }
+            .th-bob { animation: thBob 1.7s ease-in-out infinite; }
+            .th-pulse { animation: thPulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+            .th-wave { animation: thWave 4s ease-in-out infinite; }
+          `}</style>
+        </defs>
+
+        {/* Ocean Background */}
+        <rect x="0" y="0" width="360" height="440" fill="url(#th-sea)" />
+
+        {/* Gentle ocean wave ripples */}
+        <g className="th-wave" stroke="#BAE6FD" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.55">
+          <path d="M 18 46 Q 32 38 46 46 T 74 46" />
+          <path d="M 284 72 Q 298 64 312 72 T 340 72" />
+          <path d="M 24 176 Q 38 168 52 176" />
+          <path d="M 294 244 Q 308 236 322 244 T 344 244" />
+          <path d="M 24 398 Q 38 390 52 398 T 80 398" />
+          <path d="M 258 408 Q 272 400 286 408" />
+        </g>
+
+        {/* Sandy island shore */}
+        <path
+          d="M 42 365 C 24 322, 46 266, 62 218 C 72 180, 74 128, 114 82 C 154 34, 212 30, 254 68 C 296 106, 326 168, 316 238 C 306 300, 320 348, 286 382 C 248 418, 166 408, 118 406 C 72 404, 52 392, 42 365 Z"
+          fill="url(#th-sand)"
+          stroke="#F59E0B"
+          strokeWidth="3"
+          opacity="0.96"
+        />
+
+        {/* Lush green inner island hills */}
+        <path
+          d="M 66 346 C 56 308, 74 260, 86 218 C 96 184, 98 136, 130 98 C 162 60, 206 58, 240 88 C 276 118, 298 174, 292 234 C 286 286, 292 332, 266 360 C 236 388, 170 382, 128 380 C 92 378, 72 368, 66 346 Z"
+          fill="url(#th-grass)"
+        />
+
+        {/* Decorative island landmarks (trees, mountains, digital sparks) */}
+        <g opacity="0.92">
+          {/* Palm trees */}
+          <g transform="translate(88,128)">
+            <path d="M 0 24 Q 4 10 0 0" stroke="#92400E" strokeWidth="4" fill="none" strokeLinecap="round" />
+            <path d="M 0 0 Q -14 -4 -18 8" stroke="#15803D" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <path d="M 0 0 Q 14 -6 18 6" stroke="#16A34A" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <path d="M 0 0 Q -6 -14 8 -14" stroke="#22C55E" strokeWidth="4" fill="none" strokeLinecap="round" />
+          </g>
+          <g transform="translate(270,224) scale(0.9)">
+            <path d="M 0 24 Q -4 10 0 0" stroke="#92400E" strokeWidth="4" fill="none" strokeLinecap="round" />
+            <path d="M 0 0 Q -14 -4 -18 8" stroke="#15803D" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <path d="M 0 0 Q 14 -6 18 6" stroke="#16A34A" strokeWidth="5" fill="none" strokeLinecap="round" />
+          </g>
+          {/* Cute mountains */}
+          <polygon points="154,196 182,150 210,196" fill="#0D9488" opacity="0.45" />
+          <polygon points="170,170 182,150 194,170" fill="#CCFBF1" opacity="0.85" />
+          {/* Little flower tufts */}
+          <circle cx="196" cy="348" r="3.5" fill="#FEF08A" />
+          <circle cx="204" cy="354" r="2.8" fill="#FDE047" />
+          <circle cx="148" cy="296" r="3.2" fill="#FBCFE8" />
+          <circle cx="222" cy="252" r="3" fill="#FEF08A" />
+          <circle cx="122" cy="144" r="3" fill="#BFDBFE" />
+        </g>
+
+        {/* Compass rose watermark in ocean corner */}
+        <g transform="translate(46, 86)" opacity="0.55">
+          <circle r="22" fill="#FFFFFF" fillOpacity="0.22" stroke="#FFFFFF" strokeWidth="1.5" />
+          <polygon points="0,-16 4,0 0,16 -4,0" fill="#FFFFFF" />
+          <polygon points="-16,0 0,-4 16,0 0,4" fill="#FEF08A" />
+          <text y="-24" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="900">N</text>
+        </g>
+
+        {/* Winding Dotted Treasure Trail between stops */}
+        {chapter.stops.slice(0, -1).map((st, idx) => {
+          const next = chapter.stops[idx + 1];
+          const done = completedStops.has(st.id);
+          const midX = (st.x + next.x) / 2 + (idx % 2 === 0 ? 18 : -18);
+          const midY = (st.y + next.y) / 2;
+          return (
+            <path
+              key={st.id}
+              d={`M ${st.x} ${st.y} Q ${midX} ${midY} ${next.x} ${next.y}`}
+              fill="none"
+              stroke={done ? '#F59E0B' : '#DC2626'}
+              strokeWidth={done ? 6 : 5}
+              strokeDasharray="10 9"
+              strokeLinecap="round"
+              opacity={done ? 0.95 : 0.72}
+            />
+          );
+        })}
+
+        {/* Stop Nodes */}
+        {chapter.stops.map((stop, idx) => {
+          const isDone = completedStops.has(stop.id);
+          const prevDone = idx === 0 || completedStops.has(chapter.stops[idx - 1].id);
+          const isUnlocked = isDone || prevDone;
+          const isCurrent = !allDone && idx === activeIdx;
+
+          return (
+            <g
+              key={stop.id}
+              transform={`translate(${stop.x}, ${stop.y})`}
+              onClick={() => isUnlocked && onSelectStop(stop)}
+              style={{ cursor: isUnlocked ? 'pointer' : 'not-allowed' }}
+              role="button"
+              tabIndex={isUnlocked ? 0 : -1}
+              aria-label={`Stop ${stop.order}: ${stop.title}`}
+              onKeyDown={(e) => {
+                if (isUnlocked && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  onSelectStop(stop);
+                }
+              }}
+            >
+              {/* Soft cloud hiding locked future stops */}
+              {!isUnlocked && (
+                <g opacity="0.88" pointerEvents="none">
+                  <circle cx="-18" cy="4" r="18" fill="#FFFFFF" />
+                  <circle cx="18" cy="4" r="17" fill="#FFFFFF" />
+                  <circle cx="0" cy="-6" r="21" fill="#F8FAFC" />
+                </g>
+              )}
+
+              {/* Current stop pulsing halo */}
+              {isCurrent && (
+                <circle
+                  r="34"
+                  fill="#FEF08A"
+                  stroke="#F59E0B"
+                  strokeWidth="3"
+                  className="th-pulse"
+                />
+              )}
+
+              {/* Main node circle */}
+              <circle
+                r={stop.type === 'boss' ? 32 : 26}
+                fill={
+                  isDone
+                    ? '#22C55E'
+                    : isUnlocked
+                      ? stop.bgColor
+                      : '#CBD5E1'
+                }
+                stroke={
+                  isDone
+                    ? '#FFFFFF'
+                    : isCurrent
+                      ? '#F59E0B'
+                      : isUnlocked
+                        ? stop.accentColor
+                        : '#94A3B8'
+                }
+                strokeWidth="4"
+                filter="url(#th-shadow)"
+              />
+
+              {/* Red X behind Stop 5 (X marks the spot!) */}
+              {stop.type === 'boss' && !isDone && (
+                <g stroke="#DC2626" strokeWidth="4.5" strokeLinecap="round" opacity="0.85">
+                  <line x1="-11" y1="-11" x2="11" y2="11" />
+                  <line x1="11" y1="-11" x2="-11" y2="11" />
+                </g>
+              )}
+
+              {/* Stop icon */}
+              <text
+                y={stop.type === 'boss' ? 7 : 6}
+                textAnchor="middle"
+                fontSize={stop.type === 'boss' ? '22' : '19'}
+              >
+                {isDone ? '✓' : !isUnlocked ? '🔒' : stop.type === 'boss' ? '🎁' : stop.lootEmoji}
+              </text>
+
+              {/* Pill label underneath */}
+              <rect
+                x="-46"
+                y={stop.type === 'boss' ? 36 : 30}
+                width="92"
+                height="20"
+                rx="10"
+                fill={isDone ? '#166534' : isCurrent ? '#B45309' : '#FFFFFF'}
+                fillOpacity="0.95"
+                stroke={isDone || isCurrent ? '#FFFFFF' : '#CBD5E1'}
+                strokeWidth="1.5"
+              />
+              <text
+                y={stop.type === 'boss' ? 49 : 43}
+                textAnchor="middle"
+                fontSize="9.5"
+                fontWeight="800"
+                fill={isDone || isCurrent ? '#FFFFFF' : '#1E293B'}
+              >
+                {stop.order}. {stop.shortLabel}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Bouncing Explorer Pin floating above the current active stop */}
+        {activeStop && !allDone && (
+          <g transform={`translate(${activeStop.x}, ${activeStop.y - 46})`} pointerEvents="none">
+            <g className="th-bob">
+              <circle r="15" fill="#7C5CFC" stroke="#FFFFFF" strokeWidth="3" filter="url(#th-shadow)" />
+              <text y="5" textAnchor="middle" fontSize="14">🧭</text>
+              <polygon points="-5,14 5,14 0,22" fill="#7C5CFC" />
+            </g>
+          </g>
+        )}
+
+        {/* Island Name Banner */}
+        <g transform="translate(180, 26)">
+          <rect
+            x="-110"
+            y="-14"
+            width="220"
+            height="28"
+            rx="14"
+            fill="#0F172A"
+            fillOpacity="0.72"
+            stroke="#FDE68A"
+            strokeWidth="2"
+          />
+          <text y="4" textAnchor="middle" fill="#FEF08A" fontSize="11.5" fontWeight="900">
+            🏝️ {chapter.islandName}
+          </text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/* ─── Animated Treasure Chest Celebration Modal / Card ────────────── */
+function ChestCelebration({
+  chapter,
+  bonusCoins,
+  onPlayAgain,
+  onBackToMap,
+}: {
+  chapter: TreasureHuntMapChapter;
+  bonusCoins: number;
+  onPlayAgain: () => void;
+  onBackToMap: () => void;
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-[32px] border-4 border-[#FACC15] bg-gradient-to-br from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] p-6 text-center shadow-[0_18px_40px_rgba(217,119,6,0.3)]">
+      <style>{`
+        @keyframes thChestPop {
+          0% { transform: scale(0.75) rotate(-8deg); }
+          35% { transform: scale(1.12) rotate(6deg); }
+          65% { transform: scale(0.98) rotate(-3deg); }
+          100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes thSparkleFloat {
+          0% { transform: translateY(0) scale(0.8); opacity: 1; }
+          100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+        }
+        .th-chest-pop { animation: thChestPop 0.7s ease-out both; }
+        .th-sp { animation: thSparkleFloat 1.8s ease-out infinite; }
+      `}</style>
+
+      {/* Floating confetti sparkles */}
+      <div className="pointer-events-none relative mx-auto mb-2 flex h-24 w-44 items-center justify-center">
+        <span className="th-sp absolute top-2 left-2 text-2xl">✨</span>
+        <span className="th-sp absolute top-0 right-3 text-2xl" style={{ animationDelay: '0.4s' }}>
+          🪙
+        </span>
+        <span className="th-sp absolute bottom-2 left-8 text-xl" style={{ animationDelay: '0.8s' }}>
+          ⭐
+        </span>
+        <span className="th-sp absolute right-6 bottom-1 text-xl" style={{ animationDelay: '1.1s' }}>
+          💎
+        </span>
+        <div className="th-chest-pop flex h-24 w-24 items-center justify-center rounded-3xl bg-white/95 p-2 shadow-lg ring-4 ring-[#F59E0B]">
+          <img
+            src="/images/tile3d-treasure-hunt.jpg"
+            alt="Opened treasure chest"
+            className="h-full w-full object-contain"
+          />
+        </div>
+      </div>
+
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#B45309] px-3 py-1 text-[11px] font-black uppercase tracking-wide text-white">
+        <Trophy className="h-3.5 w-3.5 text-[#FEF08A]" />
+        Treasure Unlocked!
+      </span>
+      <h3 className="mt-2 font-display text-2xl font-extrabold text-[#78350F]">
+        {chapter.trophyEmoji} {chapter.trophyTitle}
+      </h3>
+      <p className="mt-1 text-xs font-bold text-[#92400E]">
+        {bonusCoins > 0
+          ? `Woohoo! You conquered ${chapter.islandName} and earned +${bonusCoins} Bonus Coins!`
+          : `Awesome replay! Your trophy is already shining on your Treasure Shelf.`}
+      </p>
+
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onClick={onBackToMap}
+          className="rounded-full bg-[#B45309] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#92400E] active:scale-95"
+        >
+          View Treasure Map
+        </button>
+        <button
+          type="button"
+          onClick={onPlayAgain}
+          className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-[#92400E] ring-2 ring-[#F59E0B] hover:bg-[#FEFCE8] active:scale-95"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Replay Hunt
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Playable Stop Mini-Game Runner ──────────────────────────────── */
+function StopChallengeModal({
+  stop,
+  chapter,
+  hintsLeft,
+  onUseHint,
+  onLoseHeart,
+  onComplete,
+  onClose,
+  onReadChapter,
+}: {
+  stop: TreasureStopDef;
+  chapter: TreasureHuntMapChapter;
+  hintsLeft: number;
+  onUseHint: () => void;
+  onLoseHeart: () => void;
+  onComplete: () => void;
+  onClose: () => void;
+  onReadChapter: () => void;
+}) {
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [showHint, setShowHint] = useState(false);
+
+  // Gate (2 True/False questions)
+  const [gateIdx, setGateIdx] = useState(0);
+
+  // Match (3 pairs)
+  const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
+  const [matchedIds, setMatchedIds] = useState<string[]>([]);
+  const shuffledRight = useMemo(() => {
+    const arr = [...(stop.matchPairs ?? [])];
+    return arr.reverse();
+  }, [stop.matchPairs]);
+
+  // Word Lock (scrambled tiles)
+  const [pickedIndices, setPickedIndices] = useState<number[]>([]);
+
+  const triggerHint = () => {
+    if (!showHint && hintsLeft > 0) {
+      onUseHint();
+      setShowHint(true);
+    }
+  };
+
+  const currentMcq =
+    stop.type === 'gate'
+      ? stop.gateQuestions?.[gateIdx]
+      : stop.type === 'riddle' || stop.type === 'boss'
+        ? stop.mcq
+        : undefined;
+
+  const handleMcqPick = (idx: number) => {
+    if (!currentMcq) return;
+    if (idx === currentMcq.correctIndex) {
+      if (stop.type === 'gate' && stop.gateQuestions && gateIdx + 1 < stop.gateQuestions.length) {
+        setFeedback({ ok: true, text: '✅ Lock 1 opened! One more gate lock left!' });
+        setShowHint(false);
+        window.setTimeout(() => {
+          setGateIdx((g) => g + 1);
+          setFeedback(null);
+        }, 700);
+      } else {
+        setFeedback({ ok: true, text: `🎉 Awesome! You earned ${stop.lootEmoji} ${stop.lootLabel}!` });
+        window.setTimeout(onComplete, 750);
+      }
+    } else {
+      onLoseHeart();
+      setFeedback({ ok: false, text: `Not quite! Tip: ${currentMcq.hint}` });
+    }
+  };
+
+  const handleMatchRight = (pairId: string) => {
+    if (!selectedLeft || matchedIds.includes(pairId)) return;
+    if (selectedLeft === pairId) {
+      const next = [...matchedIds, pairId];
+      setMatchedIds(next);
+      setSelectedLeft(null);
+      setFeedback({ ok: true, text: '✨ Map pieces snapped together!' });
+      if (stop.matchPairs && next.length === stop.matchPairs.length) {
+        setFeedback({ ok: true, text: `🎉 Full map piece earned! ${stop.lootEmoji}` });
+        window.setTimeout(onComplete, 750);
+      }
+    } else {
+      onLoseHeart();
+      setSelectedLeft(null);
+      setFeedback({ ok: false, text: 'Those two scraps do not match — try again!' });
+    }
+  };
+
+  const handleWordTileTap = (tileIdx: number) => {
+    if (!stop.wordLock) return;
+    if (pickedIndices.includes(tileIdx)) return;
+    const next = [...pickedIndices, tileIdx];
+    setPickedIndices(next);
+    setFeedback(null);
+    if (next.length === stop.wordLock.answer.length) {
+      const guess = next.map((i) => stop.wordLock!.scrambled[i]).join('');
+      if (guess === stop.wordLock.answer) {
+        setFeedback({ ok: true, text: `🔓 Padlock clicked open! "${guess}" is right!` });
+        window.setTimeout(onComplete, 800);
+      } else {
+        onLoseHeart();
+        setFeedback({ ok: false, text: `"${guess}" didn't unlock it! ${stop.wordLock.hint}` });
+        window.setTimeout(() => setPickedIndices([]), 650);
+      }
+    }
+  };
+
+  return (
+    <div className="mt-4 rounded-[30px] border-2 border-[#14B8A6] bg-white p-5 shadow-[0_14px_34px_rgba(15,118,110,0.18)] animate-fade-up">
+      {/* Stop Header */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div
+            style={{ backgroundColor: stop.bgColor }}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl shadow-inner"
+          >
+            {stop.lootEmoji}
+          </div>
+          <div>
+            <span className="rounded-full bg-[#CCFBF1] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#0F766E]">
+              Stop {stop.order} · {stop.lootLabel} (+{stop.coins} 🪙)
+            </span>
+            <h3 className="mt-0.5 font-display text-lg font-extrabold text-[#1F2242]">
+              {stop.title}
+            </h3>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded-full bg-[#F1F5F9] px-3 py-1 text-xs font-extrabold text-[#475569] hover:bg-[#E2E8F0]"
+        >
+          Map
+        </button>
+      </div>
+
+      {/* Helper Actions (Compass Hint + Optional Chapter Link) */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {(currentMcq || stop.wordLock) && (
+          <button
+            type="button"
+            disabled={!showHint && hintsLeft <= 0}
+            onClick={triggerHint}
+            className="inline-flex items-center gap-1 rounded-full bg-[#FEF9C3] px-3 py-1 text-[11px] font-extrabold text-[#854D0E] transition hover:bg-[#FEF08A] disabled:opacity-50"
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            {showHint ? 'Hint shown' : `Compass Hint (${hintsLeft})`}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onReadChapter}
+          className="inline-flex items-center gap-1 rounded-full bg-[#EDE9FE] px-3 py-1 text-[11px] font-extrabold text-[#5B21B6] transition hover:bg-[#DDD6FE]"
+        >
+          <BookOpen className="h-3.5 w-3.5" />
+          Peek Ch {chapter.chapterNumber}
+        </button>
+      </div>
+
+      {/* Hint Reveal */}
+      {showHint && (currentMcq?.hint || stop.wordLock?.hint) && (
+        <div className="mt-3 rounded-2xl bg-[#FEFCE8] px-3.5 py-2.5 text-xs font-bold text-[#854D0E] ring-1 ring-[#FDE047]">
+          🧭 Hint: {currentMcq?.hint || stop.wordLock?.hint}
+        </div>
+      )}
+
+      {/* 1. Riddle / Gate / Boss MCQ */}
+      {currentMcq && (
+        <div className="mt-4">
+          {stop.type === 'gate' && (
+            <p className="mb-1.5 text-[11px] font-black uppercase tracking-wide text-[#4338CA]">
+              Gate Lock {gateIdx + 1} of {stop.gateQuestions?.length ?? 2}
+            </p>
+          )}
+          <p className="rounded-2xl bg-[#F8FAFC] p-3.5 font-display text-sm font-extrabold leading-snug text-[#1F2242] ring-1 ring-[#E2E8F0]">
+            {currentMcq.emoji} {currentMcq.prompt}
+          </p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {currentMcq.options.map((opt, idx) => (
+              <button
+                key={opt}
+                type="button"
+                onClick={() => handleMcqPick(idx)}
+                className="rounded-2xl border-2 border-[#E2E8F0] bg-white px-4 py-3 text-left text-xs font-extrabold text-[#1E293B] shadow-xs transition hover:border-[#14B8A6] hover:bg-[#F0FDFA] active:scale-[0.98]"
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 2. Torn Map Match (3 quick pairs) */}
+      {stop.type === 'match' && stop.matchPairs && (
+        <div className="mt-4">
+          <p className="mb-2 text-xs font-bold text-[#475569]">
+            Tap a storage device on the left, then match its inventor on the right! ({matchedIds.length}/{stop.matchPairs.length})
+          </p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="space-y-2">
+              {stop.matchPairs.map((p) => {
+                const done = matchedIds.includes(p.id);
+                const selected = selectedLeft === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    disabled={done}
+                    onClick={() => setSelectedLeft(p.id)}
+                    className={`w-full rounded-2xl border-2 px-3 py-2.5 text-left text-[11.5px] font-extrabold transition ${
+                      done
+                        ? 'border-[#86EFAC] bg-[#ECFDF5] text-[#166534]'
+                        : selected
+                          ? 'border-[#7C5CFC] bg-[#EDE9FE] text-[#4C1D95] ring-2 ring-[#7C5CFC]/30'
+                          : 'border-[#CBD5E1] bg-white text-[#1E293B] hover:border-[#14B8A6]'
+                    }`}
+                  >
+                    {done ? '✓ ' : ''}
+                    {p.left}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="space-y-2">
+              {shuffledRight.map((p) => {
+                const done = matchedIds.includes(p.id);
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    disabled={done || !selectedLeft}
+                    onClick={() => handleMatchRight(p.id)}
+                    className={`w-full rounded-2xl border-2 px-3 py-2.5 text-left text-[11.5px] font-extrabold transition ${
+                      done
+                        ? 'border-[#86EFAC] bg-[#ECFDF5] text-[#166534]'
+                        : selectedLeft
+                          ? 'border-[#F59E0B] bg-[#FFFBEB] text-[#78350F] hover:bg-[#FEF3C7]'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]'
+                    }`}
+                  >
+                    {done ? '✓ ' : ''}
+                    {p.right}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 3. Secret Word Lock (Unscramble letter tiles!) */}
+      {stop.type === 'wordlock' && stop.wordLock && (
+        <div className="mt-4">
+          <p className="rounded-2xl bg-[#FAF5FF] p-3.5 text-center font-display text-sm font-extrabold leading-snug text-[#581C87] ring-1 ring-[#E9D5FF]">
+            {stop.wordLock.emoji} {stop.wordLock.prompt}
+          </p>
+
+          {/* Answer padlock slots */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {stop.wordLock.answer.split('').map((_, slotIdx) => {
+              const tileIdx = pickedIndices[slotIdx];
+              const letter = tileIdx !== undefined ? stop.wordLock!.scrambled[tileIdx] : '';
+              return (
+                <button
+                  key={slotIdx}
+                  type="button"
+                  onClick={() => {
+                    if (tileIdx !== undefined) {
+                      setPickedIndices((prev) => prev.filter((_, i) => i !== slotIdx));
+                    }
+                  }}
+                  className={`flex h-12 w-11 items-center justify-center rounded-2xl border-2 font-display text-lg font-black transition ${
+                    letter
+                      ? 'border-[#7C5CFC] bg-[#EDE9FE] text-[#4C1D95] shadow-xs'
+                      : 'border-dashed border-[#94A3B8] bg-[#F8FAFC] text-[#94A3B8]'
+                  }`}
+                >
+                  {letter || '_'}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Scrambled letter tile tray */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {stop.wordLock.scrambled.map((ch, idx) => {
+              const used = pickedIndices.includes(idx);
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={used}
+                  onClick={() => handleWordTileTap(idx)}
+                  className={`flex h-12 w-12 items-center justify-center rounded-2xl border-2 font-display text-lg font-black shadow-sm transition active:scale-90 ${
+                    used
+                      ? 'border-[#E2E8F0] bg-[#F1F5F9] text-[#CBD5E1]'
+                      : 'border-[#F59E0B] bg-[#FEF3C7] text-[#78350F] hover:-translate-y-0.5 hover:bg-[#FDE68A]'
+                  }`}
+                >
+                  {ch}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Feedback Banner */}
+      {feedback && (
+        <div
+          className={`mt-4 rounded-2xl px-4 py-2.5 text-center text-xs font-extrabold ${
+            feedback.ok
+              ? 'bg-[#ECFDF5] text-[#166534] ring-1 ring-[#86EFAC]'
+              : 'bg-[#FFF1F2] text-[#9F1239] ring-1 ring-[#FDA4AF]'
+          }`}
+        >
+          {feedback.text}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ─── Main Treasure Hunt View ─────────────────────────────────────── */
 export function TreasureHuntView({
   student,
   userId,
   onOpenModule,
   onBack,
 }: TreasureHuntViewProps) {
-  const classChapters = useMemo(
-    () => TREASURE_HUNT_CHAPTERS.filter((c) => c.classLevel === student.classLevel),
+  const classMaps = useMemo(
+    () => TREASURE_HUNT_MAPS.filter((c) => c.classLevel === student.classLevel),
     [student.classLevel]
   );
 
+  const [persistState, setPersistState] = useState<TreasureMapPersistState>(() =>
+    loadTreasureMapState(userId)
+  );
   const [selectedSubject, setSelectedSubject] = useState<TreasureSubject>(
-    () => classChapters[0]?.subject ?? 'computer'
+    () => classMaps[0]?.subject ?? 'computer'
   );
   const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
-  const [selectedChapter, setSelectedChapter] = useState<TreasureHuntChapter | null>(null);
-  const [rewardBanner, setRewardBanner] = useState<string | null>(null);
+  const [selectedChapter, setSelectedChapter] = useState<TreasureHuntMapChapter | null>(null);
+  const [activeStop, setActiveStop] = useState<TreasureStopDef | null>(null);
+  const [hearts, setHearts] = useState(3);
+  const [hintsLeft, setHintsLeft] = useState(2);
+  const [toast, setToast] = useState<string | null>(null);
+  const [showCelebration, setShowCelebration] = useState(false);
+  const [lastBonusCoins, setLastBonusCoins] = useState(0);
 
-  // Evaluate & sync one-time automatic awards whenever real completion state updates
-  const statusesByChapter = useMemo(() => {
-    const map: Record<string, ChapterTreasureStatus> = {};
-    for (const ch of classChapters) {
-      const result = evaluateAndSyncChapterTreasure(userId, ch, student);
-      map[ch.id] = result.status;
+  // Local replay session set allows replaying without removing earned trophies/coins
+  const [sessionDoneStops, setSessionDoneStops] = useState<string[]>([]);
+
+  const activeCompletedSet = useMemo(() => {
+    if (!selectedChapter) return new Set<string>();
+    if (sessionDoneStops.length > 0) return new Set(sessionDoneStops);
+    return new Set(persistState.completedStopsByChapter[selectedChapter.id] ?? []);
+  }, [persistState.completedStopsByChapter, selectedChapter, sessionDoneStops]);
+
+  const handleOpenChapter = (ch: TreasureHuntMapChapter) => {
+    setSelectedChapter(ch);
+    setActiveStop(null);
+    setHearts(3);
+    setHintsLeft(2);
+    setShowCelebration(false);
+    setSessionDoneStops([]);
+    setToast(null);
+  };
+
+  const handleReplay = () => {
+    setSessionDoneStops([]);
+    setHearts(3);
+    setHintsLeft(2);
+    setShowCelebration(false);
+    setActiveStop(null);
+    setToast('🧭 Fresh adventure started! Replay for fun — coins are already saved.');
+    if (selectedChapter) {
+      // Clear visual progress for replay while keeping trophies & awardedCoinKeys intact
+      setPersistState((prev) => ({
+        ...prev,
+        completedStopsByChapter: {
+          ...prev.completedStopsByChapter,
+          [selectedChapter.id]: [],
+        },
+      }));
     }
-    return map;
-  }, [classChapters, student, userId]);
+  };
 
-  useEffect(() => {
+  const handleFinishStop = (stop: TreasureStopDef) => {
     if (!selectedChapter) return;
-    const result = evaluateAndSyncChapterTreasure(userId, selectedChapter, student);
-    if (result.newlyAwardedPoints > 0) {
-      const parts = [
-        result.newlyCompletedTitles.length > 0
-          ? `Completed: ${result.newlyCompletedTitles.join(', ')}`
-          : '',
-        result.bonusJustUnlocked ? 'Final Treasure Chest Unlocked!' : '',
-      ]
-        .filter(Boolean)
-        .join(' · ');
-      setRewardBanner(`🎉 +${result.newlyAwardedPoints} Treasure Points earned! ${parts}`);
-    }
-  }, [selectedChapter, student, userId]);
+    const result = completeTreasureStop(userId, selectedChapter, stop.id, stop.coins);
+    setPersistState(result.nextState);
+    setSessionDoneStops((prev) => (prev.includes(stop.id) ? prev : [...prev, stop.id]));
+    setActiveStop(null);
 
-  const totalEarnedPoints = Object.values(statusesByChapter).reduce(
-    (sum, s) => sum + s.earnedPoints,
-    0
-  );
+    if (result.chestUnlockedNow || stop.type === 'boss') {
+      setLastBonusCoins(result.bonusEarnedNow);
+      setShowCelebration(true);
+      setToast(
+        result.coinsEarnedNow + result.bonusEarnedNow > 0
+          ? `🎉 +${result.coinsEarnedNow + result.bonusEarnedNow} Treasure Coins earned!`
+          : '🏆 Chest opened again! (Already collected)'
+      );
+    } else {
+      setToast(
+        result.coinsEarnedNow > 0
+          ? `${stop.lootEmoji} ${stop.lootLabel} found! +${result.coinsEarnedNow} coins earned!`
+          : `${stop.lootEmoji} ${stop.lootLabel} re-earned! (Coins already collected)`
+      );
+    }
+  };
+
+  const handleLoseHeart = () => {
+    setHearts((h) => {
+      if (h <= 1) {
+        setToast('💖 Hearts refilled! Check the hint or Peek the chapter anytime.');
+        return 3;
+      }
+      return h - 1;
+    });
+  };
 
   const availableEnglishTerms = RIBBON_TERMS.filter((t) =>
-    classChapters.some((ch) => ch.subject === 'english' && ch.term === t)
+    classMaps.some((ch) => ch.subject === 'english' && ch.term === t)
   );
   const effectiveTerm: TermLabel =
     availableEnglishTerms.length > 0 && !availableEnglishTerms.includes(selectedTerm)
       ? availableEnglishTerms[0]
       : selectedTerm;
 
-  const visibleChapters = classChapters.filter((ch) => {
+  const visibleChapters = classMaps.filter((ch) => {
     if (selectedSubject === 'english') {
       return ch.subject === 'english' && (!ch.term || ch.term === effectiveTerm);
     }
     return ch.subject === selectedSubject;
   });
 
-  // ── Step 2: Chapter Treasure Hunt 5-Stage Map ──────────────────────────────
-  if (selectedChapter) {
-    const status = statusesByChapter[selectedChapter.id];
-    const pct = status
-      ? Math.round((status.completedStageCount / Math.max(1, status.totalStageCount)) * 100)
-      : 0;
+  const earnedTrophies = Object.values(persistState.trophies);
 
+  // ── Step 2: Interactive Island Treasure Map ────────────────────────────────
+  if (selectedChapter) {
     return (
       <div className="mx-auto w-full max-w-3xl px-5 pt-4 pb-32 sm:px-6 animate-fade-up">
         {/* Top Bar */}
-        <div className="mb-4 flex items-center justify-between gap-2">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => {
               setSelectedChapter(null);
-              setRewardBanner(null);
+              setActiveStop(null);
+              setShowCelebration(false);
             }}
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-extrabold text-[#1F2242] shadow-sm ring-1 ring-[#EAE4FF] transition hover:bg-[#F4F0FF]"
           >
             <ArrowLeft className="h-4 w-4 text-[#7C5CFC]" />
-            Chapters
+            Islands
           </button>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] px-3.5 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
-            <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
-            {status?.earnedPoints ?? 0} / {status?.totalPoints ?? 0} pts
-          </span>
-        </div>
-
-        {/* Hero Banner */}
-        <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#14B8A6] via-[#0D9488] to-[#2DD4BF] p-5 text-white shadow-[0_12px_28px_rgba(15,118,110,0.28)] sm:p-6">
-          <span className="pointer-events-none absolute -top-8 -right-8 h-32 w-32 rounded-full bg-white/15" />
-          <div className="relative flex items-center justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/25 px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide">
-                <Compass className="h-3 w-3 text-[#FFE45E]" />
-                {selectedChapter.subjectLabel} · Ch {selectedChapter.chapterNumber}
-              </span>
-              <h2 className="mt-1.5 font-display text-2xl font-extrabold leading-tight">
-                {selectedChapter.title}
-              </h2>
-              <p className="mt-0.5 text-[12.5px] font-semibold text-white/90">
-                {status?.allCompleted
-                  ? '🏆 Treasure Completed! Every stage unlocked!'
-                  : `${status?.completedStageCount ?? 0} of ${
-                      status?.totalStageCount ?? 5
-                    } stages done · ${
-                      (status?.totalStageCount ?? 5) - (status?.completedStageCount ?? 0)
-                    } remaining`}
-              </p>
-
-              {/* Progress bar */}
-              <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-white/25">
-                <div
-                  style={{ width: `${pct}%` }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#FFE45E] to-[#FACC15] transition-all duration-500"
+          <div className="flex items-center gap-2">
+            {/* Hearts */}
+            <span
+              className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF1F2] px-2.5 py-1.5 text-xs font-extrabold text-[#BE123C] ring-1 ring-[#FECDD3]"
+              aria-label={`${hearts} hearts left`}
+            >
+              {[0, 1, 2].map((i) => (
+                <Heart
+                  key={i}
+                  className={`h-3.5 w-3.5 ${
+                    i < hearts ? 'fill-[#E11D48] text-[#E11D48]' : 'text-[#FDA4AF]'
+                  }`}
                 />
-              </div>
-            </div>
+              ))}
+            </span>
 
-            <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[22px] bg-white/95 p-1.5 shadow-md sm:h-24 sm:w-24">
-              <img
-                src="/images/tile3d-treasure-hunt.jpg"
-                alt="Treasure chest"
-                className="h-full w-full object-contain"
-              />
-            </div>
+            {/* Total Coins */}
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] ring-1 ring-[#FDE68A]">
+              🪙 {persistState.totalCoins}
+            </span>
           </div>
         </div>
 
-        {/* Newly Awarded One-Time Points Toast */}
-        {rewardBanner && (
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border-2 border-[#FACC15] bg-[#FEFCE8] px-4 py-3 text-xs font-extrabold text-[#854D0E] shadow-sm">
-            <span>{rewardBanner}</span>
+        {/* Loot Bag Bar */}
+        <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl bg-white p-2.5 shadow-sm ring-1 ring-[#EAE4FF]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {selectedChapter.stops.map((st) => {
+              const got = activeCompletedSet.has(st.id);
+              return (
+                <span
+                  key={st.id}
+                  title={st.lootLabel}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-extrabold transition ${
+                    got
+                      ? 'bg-[#DCFCE7] text-[#166534] ring-1 ring-[#86EFAC]'
+                      : 'bg-[#F1F5F9] text-[#94A3B8]'
+                  }`}
+                >
+                  <span className={got ? '' : 'grayscale opacity-50'}>{st.lootEmoji}</span>
+                  <span className="hidden sm:inline">{st.lootLabel}</span>
+                </span>
+              );
+            })}
+          </div>
+          <span className="shrink-0 text-[11px] font-black text-[#0F766E]">
+            {activeCompletedSet.size}/{selectedChapter.stops.length}
+          </span>
+        </div>
+
+        {/* Toast Banner */}
+        {toast && (
+          <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border-2 border-[#FDE047] bg-[#FEFCE8] px-4 py-2.5 text-xs font-extrabold text-[#854D0E]">
+            <span>{toast}</span>
             <button
               type="button"
-              onClick={() => setRewardBanner(null)}
-              className="rounded-full bg-[#FEF08A] px-2.5 py-0.5 text-[10px] font-black text-[#713F12]"
+              onClick={() => setToast(null)}
+              className="rounded-full bg-[#FEF08A] px-2 py-0.5 text-[10px]"
             >
               OK
             </button>
           </div>
         )}
 
-        {/* 5 Sequential Stage Map */}
-        <div className="mt-5 space-y-3">
-          {selectedChapter.stages
-            .slice()
-            .sort((a, b) => a.order - b.order)
-            .map((stage, idx) => {
-              const evalInfo = status?.stages.find((s) => s.stageId === stage.id);
-              const isDone = Boolean(evalInfo?.completed);
-              const isUnlocked = Boolean(evalInfo?.unlocked);
-              const stagePct =
-                evalInfo && evalInfo.totalCount > 0
-                  ? Math.round((evalInfo.doneCount / evalInfo.totalCount) * 100)
-                  : 0;
-
-              return (
-                <div key={stage.id} className="relative">
-                  {/* Dashed connector line between stages */}
-                  {idx > 0 && (
-                    <div
-                      aria-hidden="true"
-                      className={`mx-auto -mt-3 mb-0 h-3 w-0 border-l-[3px] border-dashed ${
-                        isUnlocked || isDone ? 'border-[#14B8A6]' : 'border-[#CBD5E1]'
-                      }`}
-                    />
-                  )}
-
-                  <div
-                    className={`rounded-[26px] border-2 p-4 shadow-sm transition ${
-                      isDone
-                        ? 'border-[#86EFAC] bg-[#F0FDF4]'
-                        : isUnlocked
-                          ? 'border-[#14B8A6] bg-white shadow-[0_8px_22px_rgba(20,184,166,0.16)]'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] opacity-75'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3.5">
-                      {/* Stage Number / Icon Bubble */}
-                      <div
-                        style={{
-                          backgroundColor: isDone
-                            ? '#22C55E'
-                            : isUnlocked
-                              ? stage.bgColor
-                              : '#E2E8F0',
-                        }}
-                        className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl shadow-inner"
-                      >
-                        {isDone ? (
-                          <CheckCircle2 className="h-7 w-7 text-white" strokeWidth={2.6} />
-                        ) : isUnlocked ? (
-                          <span>{stage.emoji}</span>
-                        ) : (
-                          <Lock className="h-6 w-6 text-[#64748B]" />
-                        )}
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide ${
-                                isDone
-                                  ? 'bg-[#DCFCE7] text-[#166534]'
-                                  : isUnlocked
-                                    ? 'bg-[#CCFBF1] text-[#0F766E]'
-                                    : 'bg-[#E2E8F0] text-[#475569]'
-                              }`}
-                            >
-                              Stage {stage.order}
-                            </span>
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                                isDone
-                                  ? 'bg-[#FEF9C3] text-[#854D0E]'
-                                  : 'bg-[#F1F5F9] text-[#475569]'
-                              }`}
-                            >
-                              {isDone ? `✓ +${stage.points} pts earned` : `+${stage.points} pts`}
-                            </span>
-                          </div>
-
-                          <span className="text-[10.5px] font-extrabold text-[#64748B]">
-                            {isDone ? 'Completed' : isUnlocked ? 'Unlocked' : 'Locked'}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-1 font-display text-base font-extrabold text-[#1F2242]">
-                          {stage.title}
-                        </h3>
-                        <p className="mt-0.5 text-xs font-semibold text-[#475569]">
-                          {evalInfo?.detailLabel ?? stage.subtitle}
-                        </p>
-
-                        {/* Sub-progress bar for multi-activity stages (Practice / Puzzle) */}
-                        {evalInfo && evalInfo.totalCount > 1 && (
-                          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
-                            <div
-                              style={{ width: `${stagePct}%` }}
-                              className={`h-full rounded-full transition-all duration-300 ${
-                                isDone ? 'bg-[#22C55E]' : 'bg-[#14B8A6]'
-                              }`}
-                            />
-                          </div>
-                        )}
-
-                        <div className="mt-3 flex flex-wrap items-center gap-2">
-                          {isUnlocked ? (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                onOpenModule(
-                                  stage.targetModule,
-                                  stage.openChapterInTarget ? selectedChapter.id : undefined
-                                )
-                              }
-                              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold shadow-xs transition active:scale-95 ${
-                                isDone
-                                  ? 'bg-white text-[#166534] ring-1 ring-[#86EFAC] hover:bg-[#DCFCE7]'
-                                  : 'bg-[#0D9488] text-white hover:bg-[#0F766E]'
-                              }`}
-                            >
-                              {isDone ? `Revisit ${stage.title}` : stage.actionLabel}
-                              <ChevronRight className="h-3.5 w-3.5" />
-                            </button>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#64748B]">
-                              <Lock className="h-3.5 w-3.5" />
-                              Complete Stage {stage.order - 1} to unlock
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-
-          {/* Final Treasure Chest Reward */}
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className={`mx-auto -mt-3 mb-0 h-3 w-0 border-l-[3px] border-dashed ${
-                status?.allCompleted ? 'border-[#F59E0B]' : 'border-[#CBD5E1]'
-              }`}
+        {/* Celebration Chest OR Active Mini-Game OR Island Map */}
+        {showCelebration ? (
+          <ChestCelebration
+            chapter={selectedChapter}
+            bonusCoins={lastBonusCoins}
+            onPlayAgain={handleReplay}
+            onBackToMap={() => setShowCelebration(false)}
+          />
+        ) : activeStop ? (
+          <StopChallengeModal
+            stop={activeStop}
+            chapter={selectedChapter}
+            hintsLeft={hintsLeft}
+            onUseHint={() => setHintsLeft((h) => Math.max(0, h - 1))}
+            onLoseHeart={handleLoseHeart}
+            onComplete={() => handleFinishStop(activeStop)}
+            onClose={() => setActiveStop(null)}
+            onReadChapter={() => onOpenModule('learn', selectedChapter.id)}
+          />
+        ) : (
+          <>
+            <IslandTreasureMap
+              chapter={selectedChapter}
+              completedStops={activeCompletedSet}
+              onSelectStop={(stop) => setActiveStop(stop)}
             />
-            <div
-              className={`rounded-[28px] border-2 p-5 text-center transition ${
-                status?.allCompleted
-                  ? 'border-[#FACC15] bg-gradient-to-br from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] shadow-[0_12px_28px_rgba(234,179,8,0.28)]'
-                  : 'border-dashed border-[#CBD5E1] bg-[#F8FAFC]'
-              }`}
-            >
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/90 shadow-sm">
-                {status?.allCompleted ? (
-                  <Trophy className="h-9 w-9 text-[#D97706]" />
-                ) : (
-                  <Gift className="h-8 w-8 text-[#94A3B8]" />
-                )}
-              </div>
-              <h3 className="mt-3 font-display text-lg font-extrabold text-[#1F2242]">
-                {status?.allCompleted
-                  ? '🎉 Treasure Completed!'
-                  : 'Final Treasure Chest'}
-              </h3>
-              <p className="mt-1 text-xs font-semibold text-[#475569]">
-                {status?.allCompleted
-                  ? `You unlocked the chest and earned +${selectedChapter.completionBonusPoints} bonus points! Total: ${status.earnedPoints} pts.`
-                  : `Complete all ${selectedChapter.stages.length} stages to claim +${selectedChapter.completionBonusPoints} bonus points!`}
-              </p>
+
+            {/* Quick Tap Hint + Next Stop Button */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              {activeCompletedSet.size < selectedChapter.stops.length ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = selectedChapter.stops.find((s) => !activeCompletedSet.has(s.id));
+                    if (next) setActiveStop(next);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-6 py-3 font-display text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(13,148,136,0.3)] transition hover:-translate-y-0.5 active:scale-95"
+                >
+                  <Compass className="h-4 w-4" />
+                  Play Next Stop
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleReplay}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#B45309] px-6 py-3 font-display text-sm font-extrabold text-white shadow-md hover:bg-[#92400E] active:scale-95"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Replay Treasure Hunt
+                </button>
+              )}
             </div>
-          </div>
-        </div>
+            <p className="mt-2 text-center text-[11px] font-semibold text-[#64748B]">
+              Tap any glowing stop on the island to solve its clue & unlock the Treasure Chest!
+            </p>
+          </>
+        )}
       </div>
     );
   }
 
-  // ── Step 1: Subject Pills + Ribbon Term Tabs → Chapters (matches PracticeView!) ──
+  // ── Step 1: Subject Pills + Ribbon Term Tabs + Trophy Shelf ────────────────
   const activeSubjectMeta = SUBJECT_META.find((s) => s.id === selectedSubject);
 
   return (
@@ -421,19 +1051,43 @@ export function TreasureHuntView({
               Treasure Hunt · Class {student.classLevel} ICSE
             </h1>
             <p className="text-xs font-medium text-[#6B7280]">
-              Complete Reading, Practice, Challenge, Exam & Puzzle to unlock treasure!
+              Explore chapter islands, solve clues & unlock golden chests!
             </p>
           </div>
         </div>
 
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
-          <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
-          {totalEarnedPoints} pts
+          🪙 {persistState.totalCoins}
         </span>
       </div>
 
+      {/* Trophy Shelf Strip */}
+      <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[#FDE68A] bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-[#92400E]">
+          <Trophy className="h-4 w-4 text-[#D97706]" />
+          <span>Trophy Shelf:</span>
+        </div>
+        <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#78350F]">
+          {earnedTrophies.length === 0 ? (
+            <span className="text-[11px] font-semibold text-[#A16207]">
+              Complete an island to win your first trophy!
+            </span>
+          ) : (
+            earnedTrophies.map((t) => (
+              <span
+                key={t.chapterId}
+                title={t.title}
+                className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] shadow-xs ring-1 ring-[#FACC15]"
+              >
+                {t.emoji} {t.islandName}
+              </span>
+            ))
+          )}
+        </div>
+      </div>
+
       {/* Subject Pills */}
-      <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+      <div className="mt-1 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
         {SUBJECT_META.map((subj) => (
           <button
             key={subj.id}
@@ -448,7 +1102,7 @@ export function TreasureHuntView({
         ))}
       </div>
 
-      {/* Ribbon Term Tabs (English only — matches PracticeView!) */}
+      {/* Ribbon Term Tabs (English only) */}
       {selectedSubject === 'english' && (
         <div className="mt-1.5 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
           {RIBBON_TERMS.map((term) => (
@@ -468,52 +1122,47 @@ export function TreasureHuntView({
         </div>
       )}
 
-      {/* Chapters List */}
+      {/* Island Chapters List */}
       <div className="mt-3 space-y-3">
         {visibleChapters.length === 0 ? (
           <div className="rounded-[24px] border border-dashed border-[#99F6E4] bg-[#F0FDFA] px-5 py-8 text-center">
-            <p className="text-3xl" aria-hidden="true">
-              🗺️
-            </p>
+            <p className="text-3xl" aria-hidden="true">🏝️</p>
             <p className="mt-2 font-display text-sm font-bold text-[#0A3B38]">
               {selectedSubject === 'english'
-                ? `${effectiveTerm} Treasure Hunts coming soon`
-                : `${activeSubjectMeta?.label ?? 'Subject'} Treasure Hunts coming soon`}
+                ? `${effectiveTerm} islands coming soon`
+                : `${activeSubjectMeta?.label ?? 'Subject'} islands coming soon`}
             </p>
             <p className="mt-1 text-xs font-medium text-[#475569]">
-              Try our live sample chapter in Computer · Chapter 1!
+              Try our live interactive sample island in Computer · Chapter 1!
             </p>
-            {classChapters[0] && (
+            {classMaps[0] && (
               <button
                 type="button"
-                onClick={() => setSelectedSubject(classChapters[0].subject)}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-4 py-2 text-xs font-extrabold text-white shadow-xs transition hover:bg-[#0F766E]"
+                onClick={() => setSelectedSubject(classMaps[0].subject)}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-4 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#0F766E]"
               >
-                Open Sample Hunt
+                Explore Sample Island
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
         ) : (
           visibleChapters.map((chapter) => {
-            const st = statusesByChapter[chapter.id];
-            const pct = st
-              ? Math.round((st.completedStageCount / Math.max(1, st.totalStageCount)) * 100)
-              : 0;
+            const doneCount = (persistState.completedStopsByChapter[chapter.id] ?? []).length;
+            const hasTrophy = Boolean(persistState.trophies[chapter.id]);
+            const maxCoins = getMapTotalCoins(chapter);
+            const pct = Math.round((doneCount / chapter.stops.length) * 100);
 
             return (
               <button
                 key={chapter.id}
                 type="button"
-                onClick={() => setSelectedChapter(chapter)}
-                style={{ borderColor: st?.allCompleted ? '#FACC15' : `${chapter.accentColor}30` }}
-                className="group flex w-full items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_6px_20px_rgba(15,118,110,0.08)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(15,118,110,0.14)] active:scale-[0.99] sm:p-5"
+                onClick={() => handleOpenChapter(chapter)}
+                style={{ borderColor: hasTrophy ? '#FACC15' : '#5EEAD4' }}
+                className="group flex w-full items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_8px_22px_rgba(15,118,110,0.1)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(15,118,110,0.16)] active:scale-[0.99] sm:p-5"
               >
-                <div
-                  style={{ backgroundColor: chapter.bgColor }}
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-inner transition-transform group-hover:scale-110 group-hover:-rotate-3"
-                >
-                  {st?.allCompleted ? '🏆' : chapter.emoji}
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#CCFBF1] to-[#FEF3C7] text-3xl shadow-inner transition-transform group-hover:scale-110 group-hover:-rotate-3">
+                  {hasTrophy ? chapter.trophyEmoji : '🏝️'}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -523,23 +1172,27 @@ export function TreasureHuntView({
                     >
                       {chapter.subjectLabel} · Ch {chapter.chapterNumber}
                     </span>
-                    <span className="rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-extrabold text-[#854D0E]">
-                      {st?.earnedPoints ?? 0} / {st?.totalPoints ?? 0} pts
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[10px] font-extrabold text-[#854D0E]">
+                      <Sparkles className="h-3 w-3 text-[#F59E0B]" />
+                      {maxCoins} coins
                     </span>
+                    {hasTrophy && (
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-extrabold text-[#166534]">
+                        <CheckCircle2 className="h-3 w-3" /> Completed
+                      </span>
+                    )}
                   </div>
                   <h3 className="mt-1 font-display text-base font-extrabold text-[#1F2242]">
-                    {chapter.title}
+                    {chapter.islandName}
                   </h3>
                   <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
-                    {st?.allCompleted
-                      ? 'Treasure Completed!'
-                      : `${st?.completedStageCount ?? 0} / ${st?.totalStageCount ?? 5} stages completed`}
+                    {chapter.title} · {doneCount}/{chapter.stops.length} stops cleared
                   </p>
                   <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                     <div
                       style={{ width: `${pct}%` }}
                       className={`h-full rounded-full transition-all duration-300 ${
-                        st?.allCompleted ? 'bg-[#F59E0B]' : 'bg-[#14B8A6]'
+                        hasTrophy ? 'bg-[#F59E0B]' : 'bg-[#14B8A6]'
                       }`}
                     />
                   </div>
@@ -549,6 +1202,17 @@ export function TreasureHuntView({
             );
           })
         )}
+      </div>
+
+      {/* Tiny Legend Note */}
+      <div className="mt-5 flex items-center justify-center gap-4 text-[11px] font-bold text-[#64748B]">
+        <span className="inline-flex items-center gap-1">
+          <Lock className="h-3 w-3" /> 5 fun clue stops
+        </span>
+        <span>•</span>
+        <span>🗝️ Keys, Match & Word Lock</span>
+        <span>•</span>
+        <span>🏆 Chapter Trophy</span>
       </div>
     </div>
   );

@@ -1,57 +1,56 @@
-import type { StudentState } from '../types/domain';
-import type { TreasureHuntChapter, TreasureStageId } from '../data/treasureHuntData';
+import type { TreasureHuntMapChapter } from '../data/treasureHuntData';
 
-interface TreasurePersistState {
-  /** chapterId -> unique completed puzzle IDs */
-  completedPuzzlesByChapter: Record<string, string[]>;
-  /** One-time reward ledger keys: `${chapterId}:${stageId}` or `${chapterId}:bonus` */
-  awardedKeys: string[];
-}
-
-export interface StageEvaluation {
-  stageId: TreasureStageId;
-  completed: boolean;
-  unlocked: boolean;
-  detailLabel: string;
-  doneCount: number;
-  totalCount: number;
-  points: number;
-  awarded: boolean;
-}
-
-export interface ChapterTreasureStatus {
+export interface EarnedTrophy {
   chapterId: string;
-  stages: StageEvaluation[];
-  completedStageCount: number;
-  totalStageCount: number;
-  allCompleted: boolean;
-  earnedPoints: number;
-  totalPoints: number;
-  bonusAwarded: boolean;
+  title: string;
+  emoji: string;
+  islandName: string;
+  earnedAt: string;
+}
+
+export interface TreasureMapPersistState {
+  completedStopsByChapter: Record<string, string[]>;
+  awardedCoinKeys: string[];
+  trophies: Record<string, EarnedTrophy>;
+  totalCoins: number;
 }
 
 function storageKey(userId: string): string {
-  return `brightpath_treasure_v1_${userId || 'guest'}`;
+  return `brightpath_treasure_map_v1_${userId || 'guest'}`;
 }
 
-export function loadTreasureState(userId: string): TreasurePersistState {
+export function loadTreasureMapState(userId: string): TreasureMapPersistState {
   try {
     const raw = window.localStorage.getItem(storageKey(userId));
-    if (!raw) return { completedPuzzlesByChapter: {}, awardedKeys: [] };
-    const parsed = JSON.parse(raw) as Partial<TreasurePersistState>;
+    if (!raw) {
+      return {
+        completedStopsByChapter: {},
+        awardedCoinKeys: [],
+        trophies: {},
+        totalCoins: 0,
+      };
+    }
+    const parsed = JSON.parse(raw) as Partial<TreasureMapPersistState>;
     return {
-      completedPuzzlesByChapter:
-        parsed.completedPuzzlesByChapter && typeof parsed.completedPuzzlesByChapter === 'object'
-          ? parsed.completedPuzzlesByChapter
+      completedStopsByChapter:
+        parsed.completedStopsByChapter && typeof parsed.completedStopsByChapter === 'object'
+          ? parsed.completedStopsByChapter
           : {},
-      awardedKeys: Array.isArray(parsed.awardedKeys) ? parsed.awardedKeys : [],
+      awardedCoinKeys: Array.isArray(parsed.awardedCoinKeys) ? parsed.awardedCoinKeys : [],
+      trophies: parsed.trophies && typeof parsed.trophies === 'object' ? parsed.trophies : {},
+      totalCoins: typeof parsed.totalCoins === 'number' ? parsed.totalCoins : 0,
     };
   } catch {
-    return { completedPuzzlesByChapter: {}, awardedKeys: [] };
+    return {
+      completedStopsByChapter: {},
+      awardedCoinKeys: [],
+      trophies: {},
+      totalCoins: 0,
+    };
   }
 }
 
-function saveTreasureState(userId: string, state: TreasurePersistState): void {
+function saveTreasureMapState(userId: string, state: TreasureMapPersistState): void {
   try {
     window.localStorage.setItem(storageKey(userId), JSON.stringify(state));
   } catch {
@@ -59,198 +58,61 @@ function saveTreasureState(userId: string, state: TreasurePersistState): void {
   }
 }
 
-/** Records a completed puzzle for a chapter (idempotent — never duplicates). */
-export function recordPuzzleCompletion(
-  userId: string,
-  chapterId: string,
-  puzzleId: string
-): void {
-  if (!chapterId || !puzzleId) return;
-  const state = loadTreasureState(userId);
-  const existing = state.completedPuzzlesByChapter[chapterId] ?? [];
-  if (existing.includes(puzzleId)) return;
-  state.completedPuzzlesByChapter[chapterId] = [...existing, puzzleId];
-  saveTreasureState(userId, state);
-}
-
-function checkStageLiveCompletion(
-  stageId: TreasureStageId,
-  chapter: TreasureHuntChapter,
-  student: StudentState,
-  persisted: TreasurePersistState
-): { completed: boolean; doneCount: number; totalCount: number; detailLabel: string } {
-  if (stageId === 'reading') {
-    const done = student.completedChapterIds.includes(chapter.id);
-    return {
-      completed: done,
-      doneCount: done ? 1 : 0,
-      totalCount: 1,
-      detailLabel: done ? 'Chapter read!' : 'Finish reading & tap Mark Complete',
-    };
-  }
-
-  if (stageId === 'practice') {
-    const doneSet = new Set<string>();
-    for (const q of student.quizHistory) {
-      if (q.resultType && q.resultType !== 'quiz') continue;
-      const actId = q.details?.activityId || q.sourceId || '';
-      if (chapter.practiceActivityIds.includes(actId)) {
-        doneSet.add(actId);
-      }
-    }
-    const total = Math.max(1, chapter.practiceActivityIds.length);
-    const count = doneSet.size;
-    return {
-      completed: count >= total,
-      doneCount: count,
-      totalCount: total,
-      detailLabel:
-        count >= total
-          ? `All ${total} practice activities done!`
-          : `${count} / ${total} practice activities completed`,
-    };
-  }
-
-  if (stageId === 'challenge') {
-    const matched = student.quizHistory.some(
-      (q) =>
-        q.resultType === 'challenge' &&
-        (q.details?.chapterId === chapter.id ||
-          q.sourceId === chapter.id ||
-          q.subjectId === chapter.subjectId ||
-          q.sourceId === 'subject-challenge-duel')
-    );
-    return {
-      completed: matched || student.challengesWon > 0,
-      doneCount: matched || student.challengesWon > 0 ? 1 : 0,
-      totalCount: 1,
-      detailLabel:
-        matched || student.challengesWon > 0
-          ? 'Challenge duel completed!'
-          : 'Win or finish a Challenge duel',
-    };
-  }
-
-  if (stageId === 'exam') {
-    const matched = student.quizHistory.some((q) => {
-      if (q.resultType !== 'exam') return false;
-      if (q.details?.chapterId === chapter.id || q.sourceId === chapter.id) return true;
-      if (q.subjectId === chapter.subjectId) return true;
-      const haystack = `${q.details?.chapterTitle ?? ''} ${q.details?.chapterContext ?? ''}`.toLowerCase();
-      return chapter.examKeywords.some((kw) => haystack.includes(kw.toLowerCase()));
-    });
-    return {
-      completed: matched,
-      doneCount: matched ? 1 : 0,
-      totalCount: 1,
-      detailLabel: matched ? 'Exam completed!' : 'Finish a matching Exam paper',
-    };
-  }
-
-  // stageId === 'puzzle'
-  const completedPuzzles = persisted.completedPuzzlesByChapter[chapter.id] ?? [];
-  const required = chapter.requiredPuzzleIds;
-  const matchedCount = required.filter((id) => completedPuzzles.includes(id)).length;
-  const total = Math.max(1, required.length);
-  return {
-    completed: matchedCount >= total,
-    doneCount: matchedCount,
-    totalCount: total,
-    detailLabel:
-      matchedCount >= total
-        ? 'Image & Letter puzzles solved!'
-        : `${matchedCount} / ${total} chapter puzzles solved`,
-  };
-}
-
 /**
- * Evaluates live completion for a chapter and automatically awards one-time points
- * for any newly completed stage (or final chest bonus). Never awards twice.
+ * Records completion of a single map stop and awards coins strictly ONCE.
+ * If this completes all stops in the chapter, also unlocks the chapter trophy + chest bonus once.
  */
-export function evaluateAndSyncChapterTreasure(
+export function completeTreasureStop(
   userId: string,
-  chapter: TreasureHuntChapter,
-  student: StudentState
+  chapter: TreasureHuntMapChapter,
+  stopId: string,
+  stopCoins: number
 ): {
-  status: ChapterTreasureStatus;
-  newlyAwardedPoints: number;
-  newlyCompletedTitles: string[];
-  bonusJustUnlocked: boolean;
+  nextState: TreasureMapPersistState;
+  coinsEarnedNow: number;
+  bonusEarnedNow: number;
+  chestUnlockedNow: boolean;
 } {
-  const persisted = loadTreasureState(userId);
-  const awardedSet = new Set(persisted.awardedKeys);
-  let newlyAwardedPoints = 0;
-  const newlyCompletedTitles: string[] = [];
-  let bonusJustUnlocked = false;
-  let dirty = false;
+  const state = loadTreasureMapState(userId);
+  const doneList = new Set(state.completedStopsByChapter[chapter.id] ?? []);
+  doneList.add(stopId);
+  state.completedStopsByChapter[chapter.id] = Array.from(doneList);
 
-  const sortedStages = [...chapter.stages].sort((a, b) => a.order - b.order);
-  const stageEvals: StageEvaluation[] = [];
+  const awardedSet = new Set(state.awardedCoinKeys);
+  let coinsEarnedNow = 0;
+  let bonusEarnedNow = 0;
+  let chestUnlockedNow = false;
 
-  for (let i = 0; i < sortedStages.length; i += 1) {
-    const st = sortedStages[i];
-    const live = checkStageLiveCompletion(st.id, chapter, student, persisted);
-    const prevAllDone = stageEvals.every((prev) => prev.completed);
-    const unlocked = i === 0 || prevAllDone || live.completed;
-
-    const rewardKey = `${chapter.id}:${st.id}`;
-    if (live.completed && !awardedSet.has(rewardKey)) {
-      awardedSet.add(rewardKey);
-      newlyAwardedPoints += st.points;
-      newlyCompletedTitles.push(st.title);
-      dirty = true;
-    }
-
-    stageEvals.push({
-      stageId: st.id,
-      completed: live.completed,
-      unlocked,
-      detailLabel: live.detailLabel,
-      doneCount: live.doneCount,
-      totalCount: live.totalCount,
-      points: st.points,
-      awarded: awardedSet.has(rewardKey),
-    });
+  const stopKey = `${chapter.id}:${stopId}`;
+  if (!awardedSet.has(stopKey)) {
+    awardedSet.add(stopKey);
+    state.totalCoins += stopCoins;
+    coinsEarnedNow = stopCoins;
   }
 
-  const completedStageCount = stageEvals.filter((s) => s.completed).length;
-  const allCompleted = completedStageCount === sortedStages.length;
-  const bonusKey = `${chapter.id}:bonus`;
-
-  if (allCompleted && !awardedSet.has(bonusKey)) {
+  const allDone = chapter.stops.every((st) => doneList.has(st.id));
+  const bonusKey = `${chapter.id}:chest-bonus`;
+  if (allDone && !awardedSet.has(bonusKey)) {
     awardedSet.add(bonusKey);
-    newlyAwardedPoints += chapter.completionBonusPoints;
-    bonusJustUnlocked = true;
-    dirty = true;
+    state.totalCoins += chapter.chestBonusCoins;
+    bonusEarnedNow = chapter.chestBonusCoins;
+    chestUnlockedNow = true;
+    state.trophies[chapter.id] = {
+      chapterId: chapter.id,
+      title: chapter.trophyTitle,
+      emoji: chapter.trophyEmoji,
+      islandName: chapter.islandName,
+      earnedAt: new Date().toISOString(),
+    };
   }
 
-  if (dirty) {
-    saveTreasureState(userId, {
-      completedPuzzlesByChapter: persisted.completedPuzzlesByChapter,
-      awardedKeys: Array.from(awardedSet),
-    });
-  }
-
-  const earnedPoints =
-    stageEvals.reduce((sum, s) => sum + (s.awarded ? s.points : 0), 0) +
-    (awardedSet.has(bonusKey) ? chapter.completionBonusPoints : 0);
-
-  const totalPoints =
-    sortedStages.reduce((sum, s) => sum + s.points, 0) + chapter.completionBonusPoints;
+  state.awardedCoinKeys = Array.from(awardedSet);
+  saveTreasureMapState(userId, state);
 
   return {
-    status: {
-      chapterId: chapter.id,
-      stages: stageEvals,
-      completedStageCount,
-      totalStageCount: sortedStages.length,
-      allCompleted,
-      earnedPoints,
-      totalPoints,
-      bonusAwarded: awardedSet.has(bonusKey),
-    },
-    newlyAwardedPoints,
-    newlyCompletedTitles,
-    bonusJustUnlocked,
+    nextState: state,
+    coinsEarnedNow,
+    bonusEarnedNow,
+    chestUnlockedNow,
   };
 }

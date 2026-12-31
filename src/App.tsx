@@ -15,9 +15,6 @@ import { SplashScreen } from './components/SplashScreen';
 import { TreasureHuntView } from './components/TreasureHuntView';
 import type { ClassLevel } from './config/appConfig';
 import {
-  recordPuzzleCompletion,
-} from './utils/treasureHuntStore';
-import {
   addNoteInDb,
   cleanupLegacyLocalStorage,
   completeChapterInDb,
@@ -618,9 +615,6 @@ export function App() {
           <PuzzleView
             studentClassLevel={student.classLevel}
             onBack={() => handleOpenModule('home')}
-            onPuzzleComplete={(chapterId, puzzleId) =>
-              recordPuzzleCompletion(currentUser.id, chapterId, puzzleId)
-            }
           />
         )}
 

@@ -1,152 +1,218 @@
 import type { ClassLevel } from '../config/appConfig';
-import type { ModuleKey, SubjectId, TermLabel } from '../types/domain';
-
-export type TreasureStageId = 'reading' | 'practice' | 'challenge' | 'exam' | 'puzzle';
+import type { TermLabel } from '../types/domain';
+import { COMP_CH1_MATCH_PAIRS, COMP_CH1_QUESTIONS } from './computerChapter1Activities';
 
 export type TreasureSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer';
 
-export interface TreasureStageDef {
-  id: TreasureStageId;
-  order: number;
-  title: string;
-  subtitle: string;
-  actionLabel: string;
+export type TreasureStopType = 'riddle' | 'gate' | 'match' | 'wordlock' | 'boss';
+
+export interface TreasureMcqStep {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  hint: string;
   emoji: string;
-  points: number;
-  targetModule: ModuleKey;
-  /** Opens Learn directly on this chapter when supported */
-  openChapterInTarget?: boolean;
-  bgColor: string;
-  accentColor: string;
 }
 
-export interface TreasureHuntChapter {
+export interface TreasureMatchPair {
+  id: string;
+  left: string;
+  right: string;
+}
+
+export interface TreasureStopDef {
+  id: string;
+  order: number;
+  type: TreasureStopType;
+  title: string;
+  shortLabel: string;
+  lootLabel: string;
+  lootEmoji: string;
+  coins: number;
+  /** Position on SVG island map (viewBox 0 0 360 440) */
+  x: number;
+  y: number;
+  accentColor: string;
+  bgColor: string;
+  /** For 'riddle' and 'boss' */
+  mcq?: TreasureMcqStep;
+  /** For 'gate' (2 quick True/False locks) */
+  gateQuestions?: TreasureMcqStep[];
+  /** For 'match' (3 quick pairs) */
+  matchPairs?: TreasureMatchPair[];
+  /** For 'wordlock' (tap-to-spell scrambled word) */
+  wordLock?: {
+    prompt: string;
+    answer: string;
+    scrambled: string[];
+    hint: string;
+    emoji: string;
+  };
+}
+
+export interface TreasureHuntMapChapter {
   id: string;
   subject: TreasureSubject;
-  subjectId: SubjectId;
   term?: TermLabel;
   classLevel: ClassLevel;
   chapterNumber: number;
   subjectLabel: string;
   title: string;
-  subtitle: string;
+  islandName: string;
   emoji: string;
+  trophyTitle: string;
+  trophyEmoji: string;
+  chestBonusCoins: number;
   bgColor: string;
   accentColor: string;
-  /** Bonus points awarded once when all stages are completed */
-  completionBonusPoints: number;
-  /** Actual activity IDs from the chapter's Practice module */
-  practiceActivityIds: string[];
-  /** Keywords to link real completed Exam papers for this chapter/subject */
-  examKeywords: string[];
-  /** Puzzle IDs that count toward completing the chapter's Puzzle stage */
-  requiredPuzzleIds: string[];
-  /** Flexible stage list — more stages/rewards can be added in the future */
-  stages: TreasureStageDef[];
+  stops: TreasureStopDef[];
 }
 
-export const DEFAULT_TREASURE_STAGES: TreasureStageDef[] = [
-  {
-    id: 'reading',
-    order: 1,
-    title: 'Chapter Reading',
-    subtitle: 'Finish reading all pages of the chapter in Learn',
-    actionLabel: 'Read Chapter',
-    emoji: '📖',
-    points: 25,
-    targetModule: 'learn',
-    openChapterInTarget: true,
-    bgColor: '#EDE9FE',
-    accentColor: '#5B21B6',
-  },
-  {
-    id: 'practice',
-    order: 2,
-    title: 'Practice',
-    subtitle: 'Complete the chapter practice activities',
-    actionLabel: 'Open Practice',
-    emoji: '✅',
-    points: 30,
-    targetModule: 'practice',
-    bgColor: '#DCFCE7',
-    accentColor: '#166534',
-  },
-  {
-    id: 'challenge',
-    order: 3,
-    title: 'Challenge',
-    subtitle: 'Complete a fun duel in Challenge',
-    actionLabel: 'Play Challenge',
-    emoji: '⚔️',
-    points: 35,
-    targetModule: 'challenge',
-    bgColor: '#FFE4E6',
-    accentColor: '#9F1239',
-  },
-  {
-    id: 'exam',
-    order: 4,
-    title: 'Exam',
-    subtitle: 'Complete the matching exam paper',
-    actionLabel: 'Open Exam',
-    emoji: '🏆',
-    points: 40,
-    targetModule: 'competition',
-    bgColor: '#FEF3C7',
-    accentColor: '#92400E',
-  },
-  {
-    id: 'puzzle',
-    order: 5,
-    title: 'Puzzle',
-    subtitle: 'Solve the chapter Image Puzzle & Letter Puzzle',
-    actionLabel: 'Play Puzzle',
-    emoji: '🧩',
-    points: 30,
-    targetModule: 'puzzle',
-    bgColor: '#DBEAFE',
-    accentColor: '#1E40AF',
-  },
+/* Pull verbatim Chapter 1 questions & pairs (read-only — zero outside data!) */
+const qA1 = COMP_CH1_QUESTIONS['comp1-a-mcq'][0]; // ROM
+const qA2 = COMP_CH1_QUESTIONS['comp1-a-mcq'][1]; // binary digits
+const qA5 = COMP_CH1_QUESTIONS['comp1-a-mcq'][4]; // Blu-ray disc
+const qC1 = COMP_CH1_QUESTIONS['comp1-c-tf'][0]; // Secondary temporary = False
+const qC2 = COMP_CH1_QUESTIONS['comp1-c-tf'][1]; // 0 and 1 = True
+
+const samplePairs: TreasureMatchPair[] = [
+  COMP_CH1_MATCH_PAIRS[0], // Magnetic tape (1920s) -> Fritz Pfleumer (1928)
+  COMP_CH1_MATCH_PAIRS[1], // Hard disk drive (1950s) -> IBM (1956)
+  COMP_CH1_MATCH_PAIRS[3], // Floppy disk (1970s) -> Alan Shugart (IBM)
 ];
 
 /**
- * Extensible Treasure Hunt chapters registry.
- * Sample launch: Computer · Chapter 1 (Memory and Storage Devices),
- * linked to all 5 real app modules using only existing chapter data.
+ * Playable 5-stop interactive Treasure Hunt Map prototype.
+ * Sample: Computer · Chapter 1 (Memory and Storage Devices)
  */
-export const TREASURE_HUNT_CHAPTERS: TreasureHuntChapter[] = [
+export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
   {
     id: 'comp-c4-ch1-memory-storage',
     subject: 'computer',
-    subjectId: 'computer',
     classLevel: 4,
     chapterNumber: 1,
     subjectLabel: 'Computer',
     title: 'Memory and Storage Devices',
-    subtitle: 'Complete all 5 stages to unlock the golden chest!',
+    islandName: 'Digital Memory Island',
     emoji: '💾',
+    trophyTitle: 'Digital Explorer Trophy',
+    trophyEmoji: '🏆',
+    chestBonusCoins: 40,
     bgColor: '#E6F4FF',
     accentColor: '#0F6EA8',
-    completionBonusPoints: 50,
-    practiceActivityIds: [
-      'comp1-a-mcq',
-      'comp1-b-blanks',
-      'comp1-c-tf',
-      'comp1-d-review',
-      'comp1-e-units',
-      'comp1-f-identify',
-      'comp1-g-timeline',
-      'comp1-h-qa',
+    stops: [
+      {
+        id: 'stop-1-riddle',
+        order: 1,
+        type: 'riddle',
+        title: 'Riddle Signpost',
+        shortLabel: 'Riddle',
+        lootLabel: 'Bronze Key',
+        lootEmoji: '🗝️',
+        coins: 25,
+        x: 78,
+        y: 368,
+        accentColor: '#B45309',
+        bgColor: '#FEF3C7',
+        mcq: {
+          prompt: qA1.prompt,
+          options: qA1.options,
+          correctIndex: qA1.correctIndex,
+          hint: qA1.explanation,
+          emoji: '🪧',
+        },
+      },
+      {
+        id: 'stop-2-gate',
+        order: 2,
+        type: 'gate',
+        title: 'Locked Memory Gate',
+        shortLabel: 'Gate',
+        lootLabel: 'Silver Key',
+        lootEmoji: '🔑',
+        coins: 25,
+        x: 266,
+        y: 312,
+        accentColor: '#4338CA',
+        bgColor: '#E0E7FF',
+        gateQuestions: [
+          {
+            prompt: qC1.prompt,
+            options: qC1.options,
+            correctIndex: qC1.correctIndex,
+            hint: qC1.explanation,
+            emoji: '🚪',
+          },
+          {
+            prompt: qC2.prompt,
+            options: qC2.options,
+            correctIndex: qC2.correctIndex,
+            hint: qC2.explanation,
+            emoji: '🔢',
+          },
+        ],
+      },
+      {
+        id: 'stop-3-match',
+        order: 3,
+        type: 'match',
+        title: 'Torn Map Match',
+        shortLabel: 'Map Match',
+        lootLabel: 'Map Piece',
+        lootEmoji: '🗺️',
+        coins: 30,
+        x: 102,
+        y: 236,
+        accentColor: '#0F766E',
+        bgColor: '#CCFBF1',
+        matchPairs: samplePairs,
+      },
+      {
+        id: 'stop-4-lock',
+        order: 4,
+        type: 'wordlock',
+        title: 'Secret Word Lock',
+        shortLabel: 'Word Lock',
+        lootLabel: 'Chest Code',
+        lootEmoji: '🔓',
+        coins: 30,
+        x: 264,
+        y: 162,
+        accentColor: '#7E22CE',
+        bgColor: '#F3E8FF',
+        wordLock: {
+          prompt: `${qA2.prompt} (spell the 6-letter word!)`,
+          answer: 'BINARY',
+          scrambled: ['N', 'B', 'R', 'A', 'I', 'Y'],
+          hint: qA2.explanation,
+          emoji: '🔐',
+        },
+      },
+      {
+        id: 'stop-5-boss',
+        order: 5,
+        type: 'boss',
+        title: 'X Marks the Spot',
+        shortLabel: 'Chest!',
+        lootLabel: 'Treasure Chest',
+        lootEmoji: '💎',
+        coins: 40,
+        x: 178,
+        y: 78,
+        accentColor: '#B45309',
+        bgColor: '#FEF08A',
+        mcq: {
+          prompt: qA5.prompt,
+          options: qA5.options,
+          correctIndex: qA5.correctIndex,
+          hint: qA5.explanation,
+          emoji: '💎',
+        },
+      },
     ],
-    examKeywords: ['computer', 'memory', 'storage', 'test paper 1'],
-    requiredPuzzleIds: ['img-comp-ch1-storage', 'let-comp-ch1-memory'],
-    stages: DEFAULT_TREASURE_STAGES,
   },
 ];
 
-export function getTreasureTotalPoints(chapter: TreasureHuntChapter): number {
-  return (
-    chapter.stages.reduce((sum, st) => sum + st.points, 0) +
-    chapter.completionBonusPoints
-  );
+export function getMapTotalCoins(chapter: TreasureHuntMapChapter): number {
+  return chapter.stops.reduce((sum, s) => sum + s.coins, 0) + chapter.chestBonusCoins;
 }
