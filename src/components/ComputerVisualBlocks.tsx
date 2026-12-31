@@ -828,20 +828,55 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         </div>
       ))}
       {isPart1 ? (
-        <section className="rounded-[22px] border-2 border-[#B3DCF8] bg-[#EEF7FF] px-4 py-3">
-          <p className="font-display text-xs font-extrabold text-[#1E6DA8]">Ava&apos;s Cool Tip</p>
-          <p className="mt-1 text-[14px] leading-[1.6] text-[#2D3748]">
-            There is also a double-sided DVD available in the market. It can store up to 9.4 GB of
-            data.
-          </p>
+        <section className="flex flex-col gap-3 rounded-[24px] border-[3px] border-[#6BB8FF] bg-gradient-to-r from-[#EBF5FF] via-white to-[#EEF7FF] p-4 shadow-[0_8px_20px_rgba(36,99,184,0.10)] sm:flex-row sm:items-center">
+          <img
+            src="/images/comp1-vec-dvd.svg"
+            alt="Double-sided DVD"
+            className="h-20 w-24 shrink-0 self-center rounded-2xl bg-white object-cover shadow-xs ring-2 ring-[#CFE4FF]"
+          />
+          <div className="min-w-0 flex-1">
+            <span className="inline-block rounded-full bg-[#1E6DA8] px-3 py-0.5 font-display text-xs font-extrabold text-white">
+              Ava&apos;s Cool Tip
+            </span>
+            <p className="mt-1.5 text-[14.5px] font-semibold leading-[1.6] text-[#1D3557]">
+              There is also a{' '}
+              <strong className="rounded bg-[#DCEEFF] px-1.5 py-0.5 text-[#13528A]">
+                double-sided DVD
+              </strong>{' '}
+              available in the market. It can store up to{' '}
+              <strong className="bp-anim-pulse-pill inline-block rounded-full bg-[#C45B1A] px-2.5 py-0.5 text-xs font-extrabold text-white">
+                9.4 GB
+              </strong>{' '}
+              of data.
+            </p>
+          </div>
         </section>
       ) : (
-        <section className="rounded-[22px] border-2 border-[#FFE19A] bg-[#FFF8E6] px-4 py-3">
-          <p className="font-display text-xs font-extrabold text-[#9A6700]">Info Box</p>
-          <p className="mt-1 text-[14px] leading-[1.6] text-[#2D3748]">
-            Kingston Technology Corporation, a leading manufacturer of pen drives, launched a USB
-            flash drive with a capacity of 1 TB in 2013.
-          </p>
+        <section className="flex flex-col gap-3.5 rounded-[26px] border-[3px] border-[#F5B400] bg-gradient-to-r from-[#FFF6D1] via-[#FFFBF0] to-[#FFECC2] p-4 shadow-[0_10px_24px_rgba(197,138,0,0.16)] sm:flex-row sm:items-center">
+          <img
+            src="/images/comp1-info-kingston.svg"
+            alt="1 TB USB flash drive illustration"
+            className="h-24 w-full shrink-0 rounded-2xl bg-white object-contain shadow-md ring-2 ring-[#FFE28A] sm:h-24 sm:w-36"
+          />
+          <div className="min-w-0 flex-1">
+            <span className="inline-block rounded-full bg-[#C47C00] px-3 py-0.5 font-display text-xs font-extrabold text-white shadow-xs">
+              Info Box
+            </span>
+            <p className="mt-2 text-[15px] font-semibold leading-[1.65] text-[#3B2600]">
+              <strong className="rounded bg-[#FFE396] px-1.5 py-0.5 text-[#8A4600]">
+                Kingston Technology Corporation
+              </strong>
+              , a leading manufacturer of pen drives, launched a USB flash drive with a capacity of{' '}
+              <strong className="bp-anim-pulse-pill inline-block rounded-full bg-[#C9413D] px-2.5 py-0.5 text-xs font-extrabold text-white">
+                1 TB
+              </strong>{' '}
+              in{' '}
+              <strong className="bp-anim-pulse-pill inline-block rounded-full bg-[#6F52F5] px-2.5 py-0.5 text-xs font-extrabold text-white">
+                2013
+              </strong>
+              .
+            </p>
+          </div>
         </section>
       )}
     </div>
