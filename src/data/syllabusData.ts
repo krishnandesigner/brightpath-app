@@ -12,8 +12,8 @@ export const DASHBOARD_TILES: DashboardTile[] = [
   {
     id: 'learn',
     number: '01',
-    title: 'Learn',
-    description: 'Build your super reading skills',
+    title: 'Learn Chapters',
+    description: 'Read lessons, stories & poems',
     shortTag: 'Chapters & Audio',
     artwork: '/images/tile3d-learn.jpg',
     bgColor: '#a09bf0',
