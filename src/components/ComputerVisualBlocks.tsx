@@ -208,7 +208,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                     <img
                       src="/images/comp1-vec-rom.jpg"
                       alt="Read-Only Memory (ROM)"
-                      className="bp-anim-bob h-full w-full object-cover"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                   <p className="mt-2.5 font-display text-xs font-extrabold leading-snug text-[#125429] md:text-sm">
@@ -247,7 +247,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                       <img
                         src={d.img}
                         alt={d.label}
-                        className={`${d.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-full w-full object-cover`}
+                        className="h-full w-full object-cover"
                       />
                     </div>
                     <p className="mt-1.5 font-display text-[11.5px] font-extrabold leading-tight text-[#1F2242]">
@@ -327,7 +327,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           <img
             src="/images/comp1-vec-rom.jpg"
             alt="Read-Only Memory (ROM)"
-            className="bp-anim-bob h-36 w-full shrink-0 rounded-2xl object-cover shadow-xs sm:h-32 sm:w-40"
+            className="h-36 w-full shrink-0 rounded-2xl object-cover shadow-xs sm:h-32 sm:w-40"
           />
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-sm font-extrabold text-[#125429]">
@@ -744,7 +744,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                   <img
                     src={item.img}
                     alt={item.name}
-                    className={`${item.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-full w-full object-cover`}
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="min-w-0 flex-1 sm:w-full">
@@ -862,7 +862,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           <img
             src={d.img}
             alt={d.name}
-            className={`${d.img.endsWith('.jpg') ? 'bp-anim-bob ' : ''}h-28 w-28 shrink-0 self-center rounded-2xl bg-white object-contain p-1.5 shadow-xs sm:h-24 sm:w-24`}
+            className="h-28 w-28 shrink-0 self-center rounded-2xl bg-white object-contain p-1.5 shadow-xs sm:h-24 sm:w-24"
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">

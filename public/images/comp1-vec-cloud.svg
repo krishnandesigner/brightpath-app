@@ -31,16 +31,12 @@
     <circle cx="29" cy="27" r="5" fill="#FF6B8B"/>
   </g>
 
-  <!-- Fluffy cloud gently floating -->
+  <!-- Fluffy cloud (steady) with rising upload arrow -->
   <g filter="url(#sh)">
-    <g>
-      <path d="M114 232 H288 C320 232 342 209 342 181 C342 156 324 135 299 131 C294 94 261 68 222 68 C189 68 160 88 150 118 C117 118 88 142 88 176 C88 208 99 232 114 232 Z" fill="url(#cloud)"/>
-      <!-- Upload arrow gently rising inside cloud -->
-      <path d="M200 144 L224 170 H210 V202 H190 V170 H176 Z" fill="#2B8DFF">
-        <animateTransform attributeName="transform" type="translate" values="0 4;0 -6;0 4" dur="1.6s" repeatCount="indefinite"/>
-      </path>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" repeatCount="indefinite"/>
-    </g>
+    <path d="M114 232 H288 C320 232 342 209 342 181 C342 156 324 135 299 131 C294 94 261 68 222 68 C189 68 160 88 150 118 C117 118 88 142 88 176 C88 208 99 232 114 232 Z" fill="url(#cloud)"/>
+    <path d="M200 144 L224 170 H210 V202 H190 V170 H176 Z" fill="#2B8DFF">
+      <animateTransform attributeName="transform" type="translate" values="0 5;0 -7;0 5" dur="1.6s" repeatCount="indefinite"/>
+    </path>
   </g>
   <path d="M74 114 L78 124 L88 128 L78 132 L74 142 L70 132 L60 128 L70 124 Z" fill="#FFBE3B">
     <animate attributeName="opacity" values="0.3;1;0.3" dur="1.7s" repeatCount="indefinite"/>

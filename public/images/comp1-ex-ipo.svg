@@ -23,7 +23,6 @@
     <rect x="26" y="94" width="58" height="22" rx="7" fill="#FFFFFF" stroke="#9C94F5" stroke-width="2.5"/>
     <circle cx="40" cy="105" r="4.5" fill="#E85B7B"/>
     <rect x="50" y="102" width="24" height="6" rx="3" fill="#CBD5E1"/>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.2s" repeatCount="indefinite"/>
   </g>
 
   <!-- Flowing data dots: Left -> Laptop -->
@@ -71,15 +70,12 @@
 
   <!-- Right: Organized Information Card -->
   <g transform="translate(328,24)">
-    <g>
-      <rect width="70" height="92" rx="12" fill="#FFFFFF" stroke="#249456" stroke-width="3"/>
-      <rect x="10" y="14" width="50" height="10" rx="5" fill="#249456"/>
-      <rect x="10" y="34" width="44" height="7" rx="3.5" fill="#94DCAA"/>
-      <rect x="10" y="48" width="38" height="7" rx="3.5" fill="#9BD3F3"/>
-      <rect x="10" y="62" width="48" height="7" rx="3.5" fill="#FFE17D"/>
-      <circle cx="58" cy="80" r="9" fill="#249456"/>
-      <path d="M54 80 L57 83 L63 77" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
-    </g>
+    <rect width="70" height="92" rx="12" fill="#FFFFFF" stroke="#249456" stroke-width="3"/>
+    <rect x="10" y="14" width="50" height="10" rx="5" fill="#249456"/>
+    <rect x="10" y="34" width="44" height="7" rx="3.5" fill="#94DCAA"/>
+    <rect x="10" y="48" width="38" height="7" rx="3.5" fill="#9BD3F3"/>
+    <rect x="10" y="62" width="48" height="7" rx="3.5" fill="#FFE17D"/>
+    <circle cx="58" cy="80" r="9" fill="#249456"/>
+    <path d="M54 80 L57 83 L63 77" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

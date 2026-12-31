@@ -19,24 +19,37 @@
   <rect width="400" height="300" rx="28" fill="url(#bg)"/>
   <ellipse cx="200" cy="252" rx="78" ry="12" fill="#114C44" opacity="0.14"/>
   <g transform="translate(124,42)" filter="url(#sh)">
-    <g>
-      <path d="M22 0 H130 C142 0 152 10 152 22 V190 C152 202 142 212 130 212 H22 C10 212 0 202 0 190 V42 L36 0 Z" fill="url(#card)"/>
-      <!-- Gold contacts -->
-      <g fill="url(#gold)">
-        <rect x="44" y="16" width="12" height="28" rx="3"/>
-        <rect x="62" y="16" width="12" height="28" rx="3"/>
-        <rect x="80" y="16" width="12" height="28" rx="3"/>
-        <rect x="98" y="16" width="12" height="28" rx="3"/>
-        <rect x="116" y="16" width="12" height="28" rx="3"/>
-      </g>
-      <!-- Lock notch -->
-      <rect x="-4" y="72" width="12" height="24" rx="4" fill="#FFE675"/>
-      <!-- Blank label panel -->
-      <rect x="22" y="84" width="108" height="96" rx="14" fill="#FFFFFF" opacity="0.9"/>
-      <rect x="36" y="102" width="80" height="14" rx="7" fill="#94DCAA"/>
-      <rect x="36" y="126" width="54" height="12" rx="6" fill="#D5EFE3"/>
-      <rect x="36" y="148" width="66" height="12" rx="6" fill="#D5EFE3"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.6s" repeatCount="indefinite"/>
+    <path d="M22 0 H130 C142 0 152 10 152 22 V190 C152 202 142 212 130 212 H22 C10 212 0 202 0 190 V42 L36 0 Z" fill="url(#card)"/>
+    <!-- Gold contacts with sequential read/write glow -->
+    <g fill="url(#gold)">
+      <rect x="44" y="16" width="12" height="28" rx="3">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" begin="0s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="62" y="16" width="12" height="28" rx="3">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" begin="0.2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="80" y="16" width="12" height="28" rx="3">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" begin="0.4s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="98" y="16" width="12" height="28" rx="3">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" begin="0.6s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="116" y="16" width="12" height="28" rx="3">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
     </g>
+    <!-- Lock notch -->
+    <rect x="-4" y="72" width="12" height="24" rx="4" fill="#FFE675"/>
+    <!-- Blank label panel with data-saving progress bars -->
+    <rect x="22" y="84" width="108" height="96" rx="14" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="36" y="102" width="80" height="14" rx="7" fill="#94DCAA">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="36" y="126" width="54" height="12" rx="6" fill="#94DCAA">
+      <animate attributeName="opacity" values="0.35;0.95;0.35" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="36" y="148" width="66" height="12" rx="6" fill="#94DCAA">
+      <animate attributeName="opacity" values="0.35;0.95;0.35" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
   </g>
 </svg>
