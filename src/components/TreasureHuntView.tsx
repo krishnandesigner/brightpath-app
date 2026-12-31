@@ -87,10 +87,12 @@ function IslandTreasureMap({
   chapter,
   completedStops,
   onSelectStop,
+  onLockedTap,
 }: {
   chapter: TreasureHuntMapChapter;
   completedStops: Set<string>;
   onSelectStop: (stop: TreasureStopDef) => void;
+  onLockedTap: (stop: TreasureStopDef, requiredStop: TreasureStopDef) => void;
 }) {
   const firstPendingIdx = chapter.stops.findIndex((s) => !completedStops.has(s.id));
   const activeIdx = firstPendingIdx === -1 ? chapter.stops.length - 1 : firstPendingIdx;
@@ -225,23 +227,34 @@ function IslandTreasureMap({
         {/* Stop Nodes */}
         {chapter.stops.map((stop, idx) => {
           const isDone = completedStops.has(stop.id);
-          const prevDone = idx === 0 || completedStops.has(chapter.stops[idx - 1].id);
-          const isUnlocked = isDone || prevDone;
+          // STRICT sequential locking: EVERY previous stop must be completed before opening the next lock
+          const firstMissingPrev = chapter.stops
+            .slice(0, idx)
+            .find((prev) => !completedStops.has(prev.id));
+          const isUnlocked = !firstMissingPrev;
           const isCurrent = !allDone && idx === activeIdx;
+
+          const activateStop = () => {
+            if (!isUnlocked && firstMissingPrev) {
+              onLockedTap(stop, firstMissingPrev);
+              return;
+            }
+            onSelectStop(stop);
+          };
 
           return (
             <g
               key={stop.id}
               transform={`translate(${stop.x}, ${stop.y})`}
-              onClick={() => isUnlocked && onSelectStop(stop)}
+              onClick={activateStop}
               style={{ cursor: isUnlocked ? 'pointer' : 'not-allowed' }}
               role="button"
-              tabIndex={isUnlocked ? 0 : -1}
-              aria-label={`Stop ${stop.order}: ${stop.title}`}
+              tabIndex={0}
+              aria-label={`Stop ${stop.order}: ${stop.title}${!isUnlocked ? ' (locked)' : ''}`}
               onKeyDown={(e) => {
-                if (isUnlocked && (e.key === 'Enter' || e.key === ' ')) {
+                if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  onSelectStop(stop);
+                  activateStop();
                 }
               }}
             >
@@ -547,23 +560,32 @@ function ChestCelebration({
         </div>
       ) : (
         <>
-          {/* Floating confetti sparkles */}
-          <div className="pointer-events-none relative mx-auto mb-2 flex h-24 w-48 items-center justify-center">
-            <span className="th-sp absolute top-2 left-1 text-2xl">🎉</span>
-            <span className="th-sp absolute top-0 right-2 text-2xl" style={{ animationDelay: '0.35s' }}>
+          {/* Full-size collectible Grand Treasure Gift Poster */}
+          <div className="relative mx-auto mb-3 max-w-[290px]">
+            <span className="th-sp pointer-events-none absolute -top-3 -left-3 z-10 text-2xl">🎉</span>
+            <span
+              className="th-sp pointer-events-none absolute -top-3 -right-3 z-10 text-2xl"
+              style={{ animationDelay: '0.35s' }}
+            >
+              ✨
+            </span>
+            <span
+              className="th-sp pointer-events-none absolute -bottom-2 -left-2 z-10 text-xl"
+              style={{ animationDelay: '0.7s' }}
+            >
               🪙
             </span>
-            <span className="th-sp absolute bottom-2 left-8 text-xl" style={{ animationDelay: '0.7s' }}>
-              ⭐
-            </span>
-            <span className="th-sp absolute right-6 bottom-1 text-xl" style={{ animationDelay: '1.05s' }}>
+            <span
+              className="th-sp pointer-events-none absolute -right-2 -bottom-2 z-10 text-xl"
+              style={{ animationDelay: '1.05s' }}
+            >
               💎
             </span>
-            <div className="th-chest-pop flex h-24 w-24 items-center justify-center rounded-3xl bg-white/95 p-2 shadow-lg ring-4 ring-[#F59E0B]">
+            <div className="th-chest-pop overflow-hidden rounded-[28px] border-4 border-[#F59E0B] bg-white shadow-[0_14px_30px_rgba(217,119,6,0.35)]">
               <img
-                src="/images/tile3d-treasure-hunt.jpg"
-                alt="Opened treasure chest"
-                className="h-full w-full object-contain"
+                src={chapter.grandRewardImageUrl || '/images/tile3d-treasure-hunt.jpg'}
+                alt={`${chapter.islandName} Grand Treasure Gift`}
+                className="aspect-square h-auto w-full object-cover"
               />
             </div>
           </div>
@@ -963,14 +985,15 @@ export function TreasureHuntView({
     coinsEarned: number;
   } | null>(null);
 
-  // Local replay session set allows replaying without removing earned trophies/coins
+  // Local replay session tracks strict sequential progress without deleting earned trophies/coins
+  const [isReplaying, setIsReplaying] = useState(false);
   const [sessionDoneStops, setSessionDoneStops] = useState<string[]>([]);
 
   const activeCompletedSet = useMemo(() => {
     if (!selectedChapter) return new Set<string>();
-    if (sessionDoneStops.length > 0) return new Set(sessionDoneStops);
+    if (isReplaying) return new Set(sessionDoneStops);
     return new Set(persistState.completedStopsByChapter[selectedChapter.id] ?? []);
-  }, [persistState.completedStopsByChapter, selectedChapter, sessionDoneStops]);
+  }, [isReplaying, persistState.completedStopsByChapter, selectedChapter, sessionDoneStops]);
 
   const handleOpenChapter = (ch: TreasureHuntMapChapter) => {
     setSelectedChapter(ch);
@@ -979,28 +1002,42 @@ export function TreasureHuntView({
     setHintsLeft(2);
     setShowCelebration(false);
     setPendingSurprise(null);
+    setIsReplaying(false);
     setSessionDoneStops([]);
     setToast(null);
   };
 
   const handleReplay = () => {
+    setIsReplaying(true);
     setSessionDoneStops([]);
     setHearts(3);
     setHintsLeft(2);
     setShowCelebration(false);
     setPendingSurprise(null);
     setActiveStop(null);
-    setToast('🧭 Fresh adventure started! Replay for fun — coins are already saved.');
-    if (selectedChapter) {
-      // Clear visual progress for replay while keeping trophies & awardedCoinKeys intact
-      setPersistState((prev) => ({
-        ...prev,
-        completedStopsByChapter: {
-          ...prev.completedStopsByChapter,
-          [selectedChapter.id]: [],
-        },
-      }));
+    setToast('🔒 Fresh adventure started! Open Stop 1 first to unlock Stop 2.');
+  };
+
+  const handleSelectMapStop = (stop: TreasureStopDef) => {
+    if (!selectedChapter) return;
+    const stopIdx = selectedChapter.stops.findIndex((s) => s.id === stop.id);
+    const missingPrev = selectedChapter.stops
+      .slice(0, Math.max(0, stopIdx))
+      .find((prev) => !activeCompletedSet.has(prev.id));
+    if (missingPrev) {
+      setToast(`🔒 Complete Stop ${missingPrev.order} (${missingPrev.title}) first!`);
+      return;
     }
+    // If all 5 stops are already complete and kid taps the final Chest, open their Grand Gift!
+    if (
+      stop.type === 'boss' &&
+      activeCompletedSet.size === selectedChapter.stops.length
+    ) {
+      setLastBonusCoins(0);
+      setShowCelebration(true);
+      return;
+    }
+    setActiveStop(stop);
   };
 
   const handleFinishStop = (stop: TreasureStopDef) => {
@@ -1164,17 +1201,22 @@ export function TreasureHuntView({
             <IslandTreasureMap
               chapter={selectedChapter}
               completedStops={activeCompletedSet}
-              onSelectStop={(stop) => setActiveStop(stop)}
+              onSelectStop={handleSelectMapStop}
+              onLockedTap={(stop, req) =>
+                setToast(
+                  `🔒 Stop ${stop.order} is locked! Complete Stop ${req.order} (${req.title}) first.`
+                )
+              }
             />
 
-            {/* Quick Tap Hint + Next Stop Button */}
+            {/* Quick Tap Hint + Next Stop / Open Grand Gift Buttons */}
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
               {activeCompletedSet.size < selectedChapter.stops.length ? (
                 <button
                   type="button"
                   onClick={() => {
                     const next = selectedChapter.stops.find((s) => !activeCompletedSet.has(s.id));
-                    if (next) setActiveStop(next);
+                    if (next) handleSelectMapStop(next);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0D9488] to-[#14B8A6] px-6 py-3 font-display text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(13,148,136,0.3)] transition hover:-translate-y-0.5 active:scale-95"
                 >
@@ -1183,14 +1225,26 @@ export function TreasureHuntView({
                   <ChevronRight className="h-4 w-4" />
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={handleReplay}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#B45309] px-6 py-3 font-display text-sm font-extrabold text-white shadow-md hover:bg-[#92400E] active:scale-95"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                  Replay Treasure Hunt
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLastBonusCoins(0);
+                      setShowCelebration(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#D97706] px-6 py-3 font-display text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(217,119,6,0.35)] transition hover:-translate-y-0.5 active:scale-95"
+                  >
+                    🎁 Open My Grand Gift!
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReplay}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 font-display text-sm font-extrabold text-[#92400E] ring-2 ring-[#F59E0B] hover:bg-[#FEFCE8] active:scale-95"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                    Replay Hunt
+                  </button>
+                </>
               )}
             </div>
             <p className="mt-2 text-center text-[11px] font-semibold text-[#64748B]">

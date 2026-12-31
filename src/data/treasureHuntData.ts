@@ -73,6 +73,8 @@ export interface TreasureHuntMapChapter {
   grandSurpriseFact: string;
   grandSurpriseTitle: string;
   grandSurpriseEmoji: string;
+  /** Full-size collectible gift poster image shown once all 5 stops are completed */
+  grandRewardImageUrl?: string;
   chestBonusCoins: number;
   bgColor: string;
   accentColor: string;
@@ -112,6 +114,7 @@ export const TREASURE_HUNT_MAPS: TreasureHuntMapChapter[] = [
     grandSurpriseEmoji: '🦄',
     grandSurpriseFact:
       'Secret Fact Unlocked: Kingston Technology Corporation launched a tiny 1 TB USB flash drive in 2013!',
+    grandRewardImageUrl: '/images/treasure-reward-ch1.jpg',
     chestBonusCoins: 40,
     bgColor: '#E6F4FF',
     accentColor: '#0F6EA8',
