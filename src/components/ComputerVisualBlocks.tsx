@@ -193,28 +193,28 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
                 Primary Memory
               </div>
               <div className="grid flex-1 grid-cols-2 gap-3 md:grid-cols-1">
-                <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3 text-center shadow-md ring-2 ring-[#BFE8CD] md:flex-row md:gap-3.5 md:text-left">
-                  <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-[#EFFAF3] shadow-xs md:w-28">
+                <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3.5 text-center shadow-md ring-2 ring-[#BFE8CD]">
+                  <div className="aspect-[4/3] w-full max-w-[160px] overflow-hidden rounded-xl bg-[#EFFAF3] shadow-xs">
                     <img
                       src="/images/comp1-vec-rom.jpg"
                       alt="Read-Only Memory (ROM)"
                       className="bp-anim-bob h-full w-full object-cover"
                     />
                   </div>
-                  <p className="mt-2 font-display text-xs font-extrabold leading-snug text-[#125429] md:mt-0 md:text-sm">
+                  <p className="mt-2.5 font-display text-xs font-extrabold leading-snug text-[#125429] md:text-sm">
                     Read-Only Memory (ROM)
                   </p>
                 </div>
 
-                <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3 text-center shadow-md ring-2 ring-[#B3DCF8] md:flex-row md:gap-3.5 md:text-left">
-                  <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-[#EEF7FF] shadow-xs md:w-28">
+                <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-3.5 text-center shadow-md ring-2 ring-[#B3DCF8]">
+                  <div className="aspect-[4/3] w-full max-w-[160px] overflow-hidden rounded-xl bg-[#EEF7FF] shadow-xs">
                     <img
                       src="/images/comp1-vec-ram.svg"
                       alt="Random Access Memory (RAM)"
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <p className="mt-2 font-display text-xs font-extrabold leading-snug text-[#0B4A75] md:mt-0 md:text-sm">
+                  <p className="mt-2.5 font-display text-xs font-extrabold leading-snug text-[#0B4A75] md:text-sm">
                     Random Access Memory (RAM)
                   </p>
                 </div>
