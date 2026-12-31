@@ -1,9 +1,28 @@
 import type { ClassLevel } from '../config/appConfig';
+import type { TermLabel } from './chapter1Activities';
+
+export type PuzzleSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer';
+
+export interface PuzzleChapter {
+  id: string;
+  subject: PuzzleSubject;
+  term?: TermLabel;
+  classLevel: ClassLevel;
+  chapterNumber: number;
+  subjectLabel: string;
+  title: string;
+  subtitle: string;
+  emoji: string;
+  bgColor: string;
+  accentColor: string;
+}
 
 export interface ImagePuzzleItem {
   id: string;
-  chapterId?: string;
-  classLevel?: ClassLevel;
+  chapterId: string;
+  subject: PuzzleSubject;
+  term?: TermLabel;
+  classLevel: ClassLevel;
   subjectLabel: string;
   title: string;
   subtitle: string;
@@ -23,6 +42,8 @@ export interface LetterPuzzleWord {
 export interface LetterPuzzleItem {
   id: string;
   chapterId: string;
+  subject: PuzzleSubject;
+  term?: TermLabel;
   classLevel: ClassLevel;
   subjectLabel: string;
   chapterLabel: string;
@@ -35,13 +56,32 @@ export interface LetterPuzzleItem {
 }
 
 /**
- * Extensible Image Puzzles registry.
- * Not every chapter needs an Image Puzzle — add suitable illustrated scenes here.
+ * Chapter list for the Puzzle Zone (same Subject + Ribbon Term structure as Practice).
+ * Each chapter can hold 1 Image Puzzle and 3–4 Letter Puzzles.
+ */
+export const PUZZLE_CHAPTERS: PuzzleChapter[] = [
+  {
+    id: 'comp-c4-ch1-memory-storage',
+    subject: 'computer',
+    classLevel: 4,
+    chapterNumber: 1,
+    subjectLabel: 'Computer',
+    title: 'Memory and Storage Devices',
+    subtitle: 'Jigsaw scene + chapter question word search',
+    emoji: '💾',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+  },
+];
+
+/**
+ * Extensible Image Puzzles registry (1 per suitable chapter).
  */
 export const IMAGE_PUZZLES: ImagePuzzleItem[] = [
   {
     id: 'img-comp-ch1-storage',
     chapterId: 'comp-c4-ch1-memory-storage',
+    subject: 'computer',
     classLevel: 4,
     subjectLabel: 'Computer · Ch 1',
     title: 'Memory & Storage Lab',
@@ -54,13 +94,14 @@ export const IMAGE_PUZZLES: ImagePuzzleItem[] = [
 ];
 
 /**
- * Extensible Chapter-Based Letter Puzzles registry.
+ * Extensible Chapter-Based Letter Puzzles registry (aim for 3–4 per chapter).
  * Every word & clue is sourced directly from the chapter's activities and questions.
  */
 export const LETTER_PUZZLES: LetterPuzzleItem[] = [
   {
     id: 'let-comp-ch1-memory',
     chapterId: 'comp-c4-ch1-memory-storage',
+    subject: 'computer',
     classLevel: 4,
     subjectLabel: 'Computer',
     chapterLabel: 'Ch 1 · Memory & Storage Devices',

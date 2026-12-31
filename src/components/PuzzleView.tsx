@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
+  ChevronRight,
   Eye,
   EyeOff,
   Image as ImageIcon,
@@ -12,11 +13,15 @@ import {
   Trophy,
   Type,
 } from 'lucide-react';
+import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import {
   IMAGE_PUZZLES,
   LETTER_PUZZLES,
+  PUZZLE_CHAPTERS,
   type ImagePuzzleItem,
   type LetterPuzzleItem,
+  type PuzzleChapter,
+  type PuzzleSubject,
 } from '../data/puzzleData';
 import type { ClassLevel } from '../config/appConfig';
 
@@ -820,23 +825,259 @@ function LetterPuzzleBoard({
   );
 }
 
-/* ─── Main Puzzle View ───────────────────────────────────────────── */
-export function PuzzleView({ studentClassLevel: _studentClassLevel, onBack }: PuzzleViewProps) {
+/* ─── Main Puzzle View (Same Subject + Ribbon Term flow as Practice) ─ */
+const SUBJECT_META: {
+  id: PuzzleSubject;
+  label: string;
+  emoji: string;
+  activeClass: string;
+  inactiveClass: string;
+}[] = [
+  {
+    id: 'english',
+    label: 'English',
+    emoji: '📖',
+    activeClass: 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.3)]',
+    inactiveClass: 'border border-[#E5DCFF] bg-white text-[#53587A] hover:bg-[#F3EEFF]',
+  },
+  {
+    id: 'hindi',
+    label: 'Hindi',
+    emoji: '🪔',
+    activeClass:
+      'bg-gradient-to-r from-[#FF8C42] to-[#F26419] text-white shadow-[0_6px_14px_rgba(242,100,25,0.3)]',
+    inactiveClass: 'border border-[#FFE0C4] bg-white text-[#53587A] hover:bg-[#FFF4EA]',
+  },
+  {
+    id: 'malayalam',
+    label: 'Malayalam',
+    emoji: '🌺',
+    activeClass:
+      'bg-gradient-to-r from-[#EC4899] to-[#D946EF] text-white shadow-[0_6px_14px_rgba(236,72,153,0.3)]',
+    inactiveClass: 'border border-[#FFD0E6] bg-white text-[#53587A] hover:bg-[#FFF0F7]',
+  },
+  {
+    id: 'evs',
+    label: 'EVS',
+    emoji: '🌱',
+    activeClass:
+      'bg-gradient-to-r from-[#34C77B] to-[#1FA463] text-white shadow-[0_6px_14px_rgba(31,164,99,0.3)]',
+    inactiveClass: 'border border-[#C9EEDB] bg-white text-[#53587A] hover:bg-[#ECFAF2]',
+  },
+  {
+    id: 'computer',
+    label: 'Computer',
+    emoji: '💻',
+    activeClass:
+      'bg-gradient-to-r from-[#38BDF8] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.3)]',
+    inactiveClass: 'border border-[#BFE6FF] bg-white text-[#53587A] hover:bg-[#EFF8FF]',
+  },
+];
+
+export function PuzzleView({ studentClassLevel, onBack }: PuzzleViewProps) {
+  const [selectedSubject, setSelectedSubject] = useState<PuzzleSubject>(() => {
+    const classChapters = PUZZLE_CHAPTERS.filter((c) => c.classLevel === studentClassLevel);
+    return classChapters[0]?.subject ?? 'english';
+  });
+  const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
+  const [selectedChapter, setSelectedChapter] = useState<PuzzleChapter | null>(null);
   const [active, setActive] = useState<ActivePuzzle>({ type: 'menu' });
-  const [activeTab, setActiveTab] = useState<'image' | 'letter'>('image');
   const [stars, setStars] = useState(0);
 
+  const classChapters = useMemo(
+    () => PUZZLE_CHAPTERS.filter((c) => c.classLevel === studentClassLevel),
+    [studentClassLevel]
+  );
+
+  const availableEnglishTerms = RIBBON_TERMS.filter((t) =>
+    classChapters.some((ch) => ch.subject === 'english' && ch.term === t)
+  );
+  const effectiveTerm: TermLabel =
+    availableEnglishTerms.length > 0 && !availableEnglishTerms.includes(selectedTerm)
+      ? availableEnglishTerms[0]
+      : selectedTerm;
+
+  const visibleChapters = classChapters.filter((ch) => {
+    if (selectedSubject === 'english') {
+      return ch.subject === 'english' && (!ch.term || ch.term === effectiveTerm);
+    }
+    return ch.subject === selectedSubject;
+  });
+
+  const chapterImagePuzzles = selectedChapter
+    ? IMAGE_PUZZLES.filter((p) => p.chapterId === selectedChapter.id)
+    : [];
+  const chapterLetterPuzzles = selectedChapter
+    ? LETTER_PUZZLES.filter((p) => p.chapterId === selectedChapter.id)
+    : [];
+
+  const handleBack = () => {
+    if (active.type !== 'menu') {
+      setActive({ type: 'menu' });
+      return;
+    }
+    if (selectedChapter) {
+      setSelectedChapter(null);
+      return;
+    }
+    onBack();
+  };
+
+  const backLabel =
+    active.type !== 'menu'
+      ? `Ch ${selectedChapter?.chapterNumber ?? ''} Puzzles`
+      : selectedChapter
+        ? 'Chapters'
+        : 'Home';
+
+  // Step 1: Subject & Ribbon Term → Choose Chapter (matches PracticeView!)
+  if (!selectedChapter && active.type === 'menu') {
+    const activeSubjectMeta = SUBJECT_META.find((s) => s.id === selectedSubject);
+    return (
+      <div className="mx-auto w-full max-w-3xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
+        <div className="flex items-center justify-between gap-3 py-3">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to dashboard"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151] transition hover:bg-[#E8EEF5]"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <div>
+              <h1 className="font-display text-xl font-extrabold text-[#1F2937]">
+                Puzzle Zone · Class {studentClassLevel} ICSE
+              </h1>
+              <p className="text-xs font-medium text-[#6B7280]">
+                Choose a subject and chapter to play its puzzles
+              </p>
+            </div>
+          </div>
+
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
+            <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+            {stars} ★
+          </span>
+        </div>
+
+        {/* Subject Pills (exact match with PracticeView) */}
+        <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+          {SUBJECT_META.map((subj) => (
+            <button
+              key={subj.id}
+              type="button"
+              onClick={() => setSelectedSubject(subj.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                selectedSubject === subj.id ? subj.activeClass : subj.inactiveClass
+              }`}
+            >
+              <span>{subj.emoji}</span> {subj.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Ribbon Term Tabs (English only — exact match with PracticeView) */}
+        {selectedSubject === 'english' && (
+          <div className="mt-1.5 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+            {RIBBON_TERMS.map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => setSelectedTerm(term)}
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition ${
+                  effectiveTerm === term
+                    ? 'bg-[#4E8A6E] text-white shadow-sm'
+                    : 'bg-[#EEF6F1] text-[#4E8A6E] hover:bg-[#E0EFE6]'
+                }`}
+              >
+                {term}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Chapter List */}
+        <div className="mt-3 space-y-3">
+          {visibleChapters.length === 0 ? (
+            <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] px-5 py-8 text-center">
+              <p className="font-display text-sm font-bold text-[#374151]">
+                {selectedSubject === 'english'
+                  ? `${effectiveTerm} puzzles coming soon`
+                  : `${activeSubjectMeta?.label ?? 'Subject'} puzzles coming soon`}
+              </p>
+              <p className="mt-1 text-xs text-[#8B98A9]">
+                Each chapter will include 1 Image Puzzle and 3–4 Letter Puzzles.
+              </p>
+            </div>
+          ) : (
+            visibleChapters.map((chapter) => {
+              const imgCount = IMAGE_PUZZLES.filter((p) => p.chapterId === chapter.id).length;
+              const letCount = LETTER_PUZZLES.filter((p) => p.chapterId === chapter.id).length;
+              const totalCount = imgCount + letCount;
+              return (
+                <button
+                  key={chapter.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedChapter(chapter);
+                    setActive({ type: 'menu' });
+                  }}
+                  style={{ borderColor: `${chapter.accentColor}28` }}
+                  className="group flex w-full items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_6px_20px_rgba(92,66,214,0.07)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(92,66,214,0.14)] active:scale-[0.99] sm:p-5"
+                >
+                  <div
+                    style={{ backgroundColor: chapter.bgColor }}
+                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-inner transition-transform group-hover:scale-110 group-hover:-rotate-3"
+                  >
+                    {chapter.emoji}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        style={{
+                          backgroundColor: chapter.bgColor,
+                          color: chapter.accentColor,
+                        }}
+                        className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide"
+                      >
+                        {chapter.subjectLabel} · Ch {chapter.chapterNumber}
+                      </span>
+                      <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-[10px] font-extrabold text-[#C2410C]">
+                        {totalCount} {totalCount === 1 ? 'Puzzle' : 'Puzzles'}
+                      </span>
+                    </div>
+                    <h3 className="mt-1 font-display text-base font-extrabold text-[#1F2242]">
+                      {chapter.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
+                      {imgCount > 0 ? `${imgCount} Image` : ''}
+                      {imgCount > 0 && letCount > 0 ? ' · ' : ''}
+                      {letCount > 0 ? `${letCount} Letter` : ''}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#7C5CFC]" />
+                </button>
+              );
+            })
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // Step 2 & 3: Chapter's Puzzles (1 Image + 3–4 Letter) or Active Puzzle Game
   return (
     <div className="mx-auto w-full max-w-4xl px-5 pt-4 pb-32 sm:px-6">
       {/* Top Bar */}
       <div className="mb-4 flex items-center justify-between gap-2">
         <button
           type="button"
-          onClick={() => (active.type === 'menu' ? onBack() : setActive({ type: 'menu' }))}
+          onClick={handleBack}
           className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-extrabold text-[#1F2242] shadow-sm ring-1 ring-[#EAE4FF] transition hover:bg-[#F4F0FF]"
         >
           <ArrowLeft className="h-4 w-4 text-[#7C5CFC]" />
-          {active.type === 'menu' ? 'Home' : 'All Puzzles'}
+          {backLabel}
         </button>
 
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] px-3.5 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
@@ -853,18 +1094,16 @@ export function PuzzleView({ studentClassLevel: _studentClassLevel, onBack }: Pu
             <span className="inline-flex items-center gap-1 rounded-full bg-white/25 px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide">
               <Trophy className="h-3 w-3 text-[#FFE45E]" />
               {active.type === 'menu'
-                ? 'Brain Game Arcade'
+                ? `${selectedChapter?.subjectLabel} · Chapter ${selectedChapter?.chapterNumber}`
                 : active.type === 'image'
                   ? `Image Puzzle · ${active.item.subjectLabel}`
                   : `Letter Puzzle · ${active.item.chapterLabel}`}
             </span>
             <h2 className="mt-1.5 font-display text-2xl font-extrabold leading-tight">
-              {active.type === 'menu' ? 'Puzzle Zone' : active.item.title}
+              {active.type === 'menu' ? selectedChapter?.title : active.item.title}
             </h2>
             <p className="mt-0.5 text-[13px] font-semibold text-white/90">
-              {active.type === 'menu'
-                ? 'Choose Image Puzzle or Chapter Letter Puzzle!'
-                : active.item.subtitle}
+              {active.type === 'menu' ? selectedChapter?.subtitle : active.item.subtitle}
             </p>
           </div>
           <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[22px] bg-white/90 p-1.5 shadow-md">
@@ -877,143 +1116,68 @@ export function PuzzleView({ studentClassLevel: _studentClassLevel, onBack }: Pu
         </div>
       </div>
 
-      {/* MENU: 2 Tabs (Image Puzzle / Letter Puzzle) */}
-      {active.type === 'menu' && (
-        <div className="mt-5">
-          {/* Tab Switcher */}
-          <div
-            role="tablist"
-            aria-label="Puzzle types"
-            className="grid grid-cols-2 gap-2 rounded-full bg-white p-1.5 shadow-sm ring-1 ring-[#EAE4FF]"
-          >
+      {/* Chapter's Puzzle Cards (All Image + Letter Puzzles in one clean list) */}
+      {active.type === 'menu' && selectedChapter && (
+        <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+          {chapterImagePuzzles.map((item) => (
             <button
+              key={item.id}
               type="button"
-              role="tab"
-              aria-selected={activeTab === 'image'}
-              onClick={() => setActiveTab('image')}
-              className={`flex items-center justify-center gap-2 rounded-full px-3 py-2.5 font-display text-sm font-extrabold transition ${
-                activeTab === 'image'
-                  ? 'bg-[#2563EB] text-white shadow-sm'
-                  : 'text-[#475569] hover:bg-[#EFF6FF] hover:text-[#1D4ED8]'
-              }`}
+              onClick={() => setActive({ type: 'image', item })}
+              style={{ backgroundColor: item.bgColor }}
+              className="group flex items-center gap-4 rounded-[26px] border-2 border-[#BFDBFE] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]"
             >
-              <ImageIcon className="h-4 w-4 shrink-0" />
-              <span>Image Puzzle</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
-                  activeTab === 'image'
-                    ? 'bg-white/25 text-white'
-                    : 'bg-[#DBEAFE] text-[#1D4ED8]'
-                }`}
-              >
-                {IMAGE_PUZZLES.length}
-              </span>
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white shadow-xs ring-2 ring-white">
+                <img
+                  src={item.imageUrl}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#0F6EA8]">
+                  <ImageIcon className="h-3 w-3" /> Image Puzzle
+                </span>
+                <h4 className="mt-1 font-display text-base font-extrabold text-[#0A2F4A]">
+                  {item.title}
+                </h4>
+                <p className="mt-0.5 text-xs font-semibold text-[#334155]">
+                  {item.subtitle}
+                </p>
+                <span className="mt-2 inline-block text-xs font-extrabold text-[#1D4ED8]">
+                  Play 3×3 / 4×4 →
+                </span>
+              </div>
             </button>
+          ))}
 
+          {chapterLetterPuzzles.map((item) => (
             <button
+              key={item.id}
               type="button"
-              role="tab"
-              aria-selected={activeTab === 'letter'}
-              onClick={() => setActiveTab('letter')}
-              className={`flex items-center justify-center gap-2 rounded-full px-3 py-2.5 font-display text-sm font-extrabold transition ${
-                activeTab === 'letter'
-                  ? 'bg-[#059669] text-white shadow-sm'
-                  : 'text-[#475569] hover:bg-[#ECFDF5] hover:text-[#047857]'
-              }`}
+              onClick={() => setActive({ type: 'letter', item })}
+              style={{ backgroundColor: item.bgColor }}
+              className="group flex items-center gap-4 rounded-[26px] border-2 border-[#6EE7B7] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]"
             >
-              <Type className="h-4 w-4 shrink-0" />
-              <span>Letter Puzzle</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
-                  activeTab === 'letter'
-                    ? 'bg-white/25 text-white'
-                    : 'bg-[#D1FAE5] text-[#047857]'
-                }`}
-              >
-                {LETTER_PUZZLES.length}
-              </span>
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-xs ring-2 ring-white transition-transform duration-300 group-hover:scale-105">
+                🔤
+              </div>
+              <div className="min-w-0 flex-1">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#047857]">
+                  <Type className="h-3 w-3" /> Letter Puzzle
+                </span>
+                <h4 className="mt-1 font-display text-base font-extrabold text-[#064E3B]">
+                  {item.title}
+                </h4>
+                <p className="mt-0.5 text-xs font-semibold text-[#334155]">
+                  {item.subtitle}
+                </p>
+                <span className="mt-2 inline-block text-xs font-extrabold text-[#059669]">
+                  Solve {item.words.length} questions →
+                </span>
+              </div>
             </button>
-          </div>
-
-          {/* Tab Panel: Image Puzzles */}
-          {activeTab === 'image' && (
-            <section role="tabpanel" className="mt-5">
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                {IMAGE_PUZZLES.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveTab('image');
-                      setActive({ type: 'image', item });
-                    }}
-                    style={{ backgroundColor: item.bgColor }}
-                    className="group flex items-center gap-4 rounded-[26px] border-2 border-[#BFDBFE] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]"
-                  >
-                    <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white shadow-xs ring-2 ring-white">
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#0F6EA8]">
-                        {item.subjectLabel}
-                      </span>
-                      <h4 className="mt-1 font-display text-base font-extrabold text-[#0A2F4A]">
-                        {item.title}
-                      </h4>
-                      <p className="mt-0.5 text-xs font-semibold text-[#334155]">
-                        {item.subtitle}
-                      </p>
-                      <span className="mt-2 inline-block text-xs font-extrabold text-[#1D4ED8]">
-                        Play 3×3 / 4×4 →
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Tab Panel: Letter Puzzles (Chapter-Based) */}
-          {activeTab === 'letter' && (
-            <section role="tabpanel" className="mt-5">
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                {LETTER_PUZZLES.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveTab('letter');
-                      setActive({ type: 'letter', item });
-                    }}
-                    style={{ backgroundColor: item.bgColor }}
-                    className="group flex items-center gap-4 rounded-[26px] border-2 border-[#6EE7B7] p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]"
-                  >
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-xs ring-2 ring-white transition-transform duration-300 group-hover:scale-105">
-                      🔤
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#047857]">
-                        {item.subjectLabel} · {item.chapterLabel}
-                      </span>
-                      <h4 className="mt-1 font-display text-base font-extrabold text-[#064E3B]">
-                        {item.title}
-                      </h4>
-                      <p className="mt-0.5 text-xs font-semibold text-[#334155]">
-                        {item.subtitle}
-                      </p>
-                      <span className="mt-2 inline-block text-xs font-extrabold text-[#059669]">
-                        Solve {item.words.length} questions →
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
+          ))}
         </div>
       )}
 
