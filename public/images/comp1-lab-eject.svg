@@ -1,29 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 110">
   <defs>
-    <linearGradient id="bgEj" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bgEjW" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#E7FBF1"/>
       <stop offset="100%" stop-color="#C8F2DC"/>
     </linearGradient>
-    <linearGradient id="ejBtn" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="usbEjBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF7F7B"/>
+      <stop offset="100%" stop-color="#D94340"/>
+    </linearGradient>
+    <linearGradient id="cpuEj" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A5475"/>
+      <stop offset="100%" stop-color="#2D344B"/>
+    </linearGradient>
+    <linearGradient id="ejCircle" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#34C77B"/>
       <stop offset="100%" stop-color="#1E824C"/>
     </linearGradient>
   </defs>
-  <rect width="120" height="120" rx="24" fill="url(#bgEj)"/>
-  <!-- Eject circle button -->
-  <circle cx="56" cy="60" r="34" fill="url(#ejBtn)"/>
-  <!-- Eject icon (triangle + bar) -->
-  <g>
-    <polygon points="56,39 39,60 73,60" fill="#FFFFFF"/>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="1.5s" repeatCount="indefinite"/>
-  </g>
-  <rect x="39" y="66" width="34" height="9" rx="3.5" fill="#FFFFFF"/>
-  <!-- Small Safe Checkmark Badge -->
-  <g transform="translate(88,86)">
+  <rect width="320" height="110" rx="20" fill="url(#bgEjW)"/>
+
+  <!-- CPU Tower with USB Port -->
+  <rect x="208" y="14" width="84" height="82" rx="12" fill="url(#cpuEj)"/>
+  <rect x="220" y="24" width="60" height="6" rx="3" fill="#64748B"/>
+  <rect x="220" y="36" width="44" height="6" rx="3" fill="#64748B"/>
+  <!-- Power LED switches off safely after Eject -->
+  <circle cx="274" cy="39" r="5" fill="#34D399">
+    <animate attributeName="fill" values="#34D399;#34D399;#94A3B8;#94A3B8;#34D399" keyTimes="0;0.28;0.38;0.9;1" dur="3.4s" repeatCount="indefinite"/>
+  </circle>
+  <!-- USB Port Slot -->
+  <rect x="202" y="54" width="16" height="26" rx="3" fill="#0F172A" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="208" y="59" width="5" height="16" rx="1" fill="#34D399" opacity="0.5"/>
+
+  <!-- Step 1: Eject Button clicks & pulses BEFORE pen drive slides out -->
+  <g transform="translate(248,66)">
     <g>
-      <circle cx="0" cy="0" r="16" fill="#FFFFFF" stroke="#1E824C" stroke-width="3"/>
-      <path d="M-7 0 L-2 5 L8 -5" fill="none" stroke="#1E824C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      <animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="1.8s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="19" fill="url(#ejCircle)" stroke="#FFFFFF" stroke-width="2.5"/>
+      <polygon points="0,-9 -8,2 8,2" fill="#FFFFFF"/>
+      <rect x="-8" y="5" width="16" height="4" rx="1.8" fill="#FFFFFF"/>
+      <animateTransform attributeName="transform" type="scale" values="1;1.18;0.95;1;1" keyTimes="0;0.14;0.24;0.34;1" dur="3.4s" repeatCount="indefinite"/>
     </g>
+  </g>
+
+  <!-- Step 2: Safe-to-Remove checkmark badge pops up -->
+  <g transform="translate(152,16)">
+    <g>
+      <circle cx="0" cy="0" r="13" fill="#249456" stroke="#FFFFFF" stroke-width="2.5"/>
+      <path d="M-5.5 0 L-1.5 4 L6 -4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.24;0.32;0.88;1" dur="3.4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="0.6;0.6;1.15;1;0.6" keyTimes="0;0.24;0.34;0.44;1" dur="3.4s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Guiding green arrow OUT (left) -->
+  <g>
+    <path d="M124 32 H48" stroke="#249456" stroke-width="6" stroke-linecap="round"/>
+    <path d="M57 22 L43 32 L57 42" fill="none" stroke="#249456" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <animate attributeName="opacity" values="0.2;0.2;1;1;0.2" keyTimes="0;0.3;0.38;0.86;1" dur="3.4s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-18 0;-18 0;0 0" keyTimes="0;0.34;0.74;0.88;1" dur="3.4s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Animated Pen Drive smoothly pulling OUT LEFT after Eject -->
+  <g>
+    <!-- Metal plug -->
+    <rect x="182" y="59" width="28" height="16" rx="2" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+    <rect x="190" y="62" width="7" height="4" fill="#475569"/>
+    <rect x="190" y="68" width="7" height="4" fill="#475569"/>
+    <!-- Body -->
+    <rect x="102" y="51" width="84" height="32" rx="10" fill="url(#usbEjBody)"/>
+    <circle cx="118" cy="67" r="4.5" fill="#FFFFFF"/>
+    <rect x="132" y="62" width="38" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.45"/>
+    <!-- LED glows green -> safely off -->
+    <circle cx="174" cy="67" r="3.5" fill="#4ADE80">
+      <animate attributeName="fill" values="#4ADE80;#4ADE80;#CBD5E1;#CBD5E1;#4ADE80" keyTimes="0;0.28;0.38;0.9;1" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-68 0;-68 0;0 0" keyTimes="0;0.36;0.74;0.88;1" dur="3.4s" repeatCount="indefinite"/>
   </g>
 </svg>

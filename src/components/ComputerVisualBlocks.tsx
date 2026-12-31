@@ -620,21 +620,19 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
 
         {/* Lab Activity — Inserting a pen drive */}
         <section className="rounded-[24px] border-2 border-[#BFE0FF] bg-[#F0F8FF] p-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/comp1-lab-insert.svg"
-              alt="Inserting a pen drive into a USB port"
-              className="h-12 w-12 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-xs"
-            />
-            <div>
-              <p className="font-display text-[11px] font-extrabold uppercase tracking-wide text-[#2B7FFF]">
-                Lab Activity · A. Using a pen drive
-              </p>
-              <h3 className="font-display text-sm font-extrabold text-[#1A4E8A]">
-                Inserting a pen drive
-              </h3>
-            </div>
+          <div>
+            <p className="font-display text-[11px] font-extrabold uppercase tracking-wide text-[#2B7FFF]">
+              Lab Activity · A. Using a pen drive
+            </p>
+            <h3 className="font-display text-sm font-extrabold text-[#1A4E8A]">
+              Inserting a pen drive
+            </h3>
           </div>
+          <img
+            src="/images/comp1-lab-insert.svg"
+            alt="Animated pen drive inserting into the CPU USB port"
+            className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#D4EAFF]"
+          />
           <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
             {insertSteps.map((step, i) => (
               <li key={step} className="flex items-start gap-2">
@@ -649,16 +647,14 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
 
         {/* Removing a pen drive */}
         <section className="rounded-[24px] border-2 border-[#B7E9CC] bg-[#EFFCF4] p-4 shadow-sm">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/comp1-lab-eject.svg"
-              alt="Safely ejecting a pen drive"
-              className="h-12 w-12 shrink-0 rounded-2xl bg-white object-contain p-1 shadow-xs"
-            />
-            <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
-              Removing a pen drive
-            </h3>
-          </div>
+          <h3 className="font-display text-sm font-extrabold text-[#1E7A45]">
+            Removing a pen drive
+          </h3>
+          <img
+            src="/images/comp1-lab-eject.svg"
+            alt="Animated safe eject followed by removing the pen drive from the USB port"
+            className="mt-3 h-auto w-full rounded-2xl bg-white shadow-xs ring-1 ring-[#C9F0DA]"
+          />
           <ol className="mt-3 space-y-1.5 text-[14.5px] leading-[1.6] text-[#2D3748]">
             {ejectSteps.map((step, i) => (
               <li key={step} className="flex items-start gap-2">
