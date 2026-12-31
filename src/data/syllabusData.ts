@@ -26,7 +26,7 @@ export const DASHBOARD_TILES: DashboardTile[] = [
     title: 'Activities',
     description: 'Solve, play and grow every day',
     shortTag: 'Quizzes & Tests',
-    artwork: '/images/tile3d-practice.jpg',
+    artwork: '/images/tile3d-practice.svg',
     bgColor: '#9adaaf',
     accentColor: '#0E3B1E',
     borderColor: '#1D7A40',

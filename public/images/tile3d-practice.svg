@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -10 224 224">
+  <defs>
+    <radialGradient id="ac-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0E3B1E" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#0E3B1E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0E3B1E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Emerald glossy clipboard -->
+    <linearGradient id="ac-board-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="50%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="ac-board-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#166534"/>
+      <stop offset="100%" stop-color="#0B4220"/>
+    </linearGradient>
+
+    <!-- Soft cream-white paper sheet -->
+    <linearGradient id="ac-paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF6F1"/>
+    </linearGradient>
+
+    <!-- Silver clip -->
+    <linearGradient id="ac-clip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+
+    <!-- Glossy yellow pencil -->
+    <linearGradient id="ac-pencil-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="45%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="ac-eraser" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDA4AF"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="ac-wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="ac-gloss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ac-star" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="60%" stop-color="#FFD43B"/>
+      <stop offset="100%" stop-color="#F59F00"/>
+    </linearGradient>
+
+    <filter id="ac-drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0E3B1E" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Soft contact shadow -->
+  <ellipse cx="96" cy="186" rx="68" ry="12" fill="url(#ac-shadow)"/>
+
+  <!-- Slight playful tilt -->
+  <g transform="translate(94 102) rotate(-5) translate(-94 -102)">
+    <!-- 3D extruded board side -->
+    <rect x="28" y="34" width="124" height="146" rx="22" fill="url(#ac-board-side)"/>
+    <!-- Top glossy emerald clipboard face -->
+    <rect x="34" y="28" width="124" height="146" rx="22" fill="url(#ac-board-top)" stroke="#DCFCE7" stroke-width="2.5"/>
+
+    <!-- Inner white paper card -->
+    <rect x="46" y="42" width="100" height="118" rx="13" fill="url(#ac-paper)" stroke="#BBF7D0" stroke-width="1.5"/>
+
+    <!-- Top gloss sheen across board -->
+    <path d="M 52 34 L 140 34 C 148 34 152 38 152 46 L 152 60 C 118 70 72 70 40 60 L 40 46 C 40 38 44 34 52 34 Z" fill="url(#ac-gloss)" opacity="0.55"/>
+
+    <!-- Rounded 3D Silver Top Clip -->
+    <rect x="68" y="16" width="56" height="24" rx="10" fill="url(#ac-clip)" stroke="#FFFFFF" stroke-width="2" filter="url(#ac-drop)"/>
+    <circle cx="96" cy="24" r="4.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/>
+
+    <!-- Checklist row 1 -->
+    <g transform="translate(58, 62)">
+      <rect width="20" height="20" rx="6" fill="#DCFCE7"/>
+      <path d="M 4.5 10.5 L 8.5 14.5 L 16 6" fill="none" stroke="#16A34A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="6" width="46" height="8" rx="4" fill="#CBD5E1"/>
+    </g>
+
+    <!-- Checklist row 2 -->
+    <g transform="translate(58, 94)">
+      <rect width="20" height="20" rx="6" fill="#DCFCE7"/>
+      <path d="M 4.5 10.5 L 8.5 14.5 L 16 6" fill="none" stroke="#16A34A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="6" width="42" height="8" rx="4" fill="#CBD5E1"/>
+    </g>
+
+    <!-- Checklist row 3 -->
+    <g transform="translate(58, 126)">
+      <rect width="20" height="20" rx="6" fill="#DCFCE7"/>
+      <path d="M 4.5 10.5 L 8.5 14.5 L 16 6" fill="none" stroke="#16A34A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="28" y="6" width="32" height="8" rx="4" fill="#CBD5E1"/>
+    </g>
+  </g>
+
+  <!-- Glossy 3D Yellow Pencil resting diagonally across bottom-right -->
+  <g transform="translate(148 118) rotate(36)" filter="url(#ac-drop)">
+    <!-- Eraser -->
+    <rect x="-14" y="-54" width="28" height="20" rx="8" fill="url(#ac-eraser)" stroke="#FFE4E6" stroke-width="1.6"/>
+    <!-- Metal ferrule -->
+    <rect x="-14.5" y="-40" width="29" height="12" rx="3" fill="url(#ac-clip)" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="-13" y1="-34" x2="13" y2="-34" stroke="#64748B" stroke-width="1.4" opacity="0.5"/>
+    <!-- Pencil barrel -->
+    <rect x="-14" y="-28" width="28" height="66" rx="2" fill="url(#ac-pencil-body)" stroke="#FEF9C3" stroke-width="1.4"/>
+    <!-- Highlight stripe -->
+    <rect x="-9" y="-26" width="6" height="62" rx="3" fill="#FFFFFF" opacity="0.45"/>
+    <!-- Sharpened wood cone -->
+    <polygon points="-14,38 14,38 0,68" fill="url(#ac-wood)" stroke="#FEF3C7" stroke-width="1" stroke-linejoin="round"/>
+    <!-- Graphite tip -->
+    <polygon points="-5,57 5,57 0,68" fill="#1E293B"/>
+  </g>
+
+  <!-- Playful golden sparkle -->
+  <g transform="translate(174 36)">
+    <path d="M 0 -13 C 2.2 -4 4 -2.2 13 0 C 4 2.2 2.2 4 0 13 C -2.2 4 -4 2.2 -13 0 C -4 -2.2 -2.2 -4 0 -13 Z"
+      fill="url(#ac-star)" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+</svg>
