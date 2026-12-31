@@ -16,6 +16,7 @@ import {
 import { APP_CONFIG } from '../config/appConfig';
 import { LESSON_CHAPTERS, SUBJECTS } from '../data/syllabusData';
 import type { LessonChapter, StudentState, SubjectId, TermLabel } from '../types/domain';
+import { ComputerVisualBlock } from './ComputerVisualBlocks';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -948,6 +949,10 @@ export function LearnView({
                   className="h-auto w-full object-cover"
                 />
               </div>
+            )}
+
+            {activeStoryPage.visualBlock && (
+              <ComputerVisualBlock kind={activeStoryPage.visualBlock} />
             )}
 
             {activeStoryPage.timeline && activeStoryPage.timeline.length > 0 ? (

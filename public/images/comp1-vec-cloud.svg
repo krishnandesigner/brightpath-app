@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EAF6FF"/>
+      <stop offset="100%" stop-color="#D7EEFF"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B9E3FF"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1E6DA8" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" rx="28" fill="url(#bg)"/>
+  <ellipse cx="200" cy="248" rx="115" ry="14" fill="#1E6DA8" opacity="0.12"/>
+
+  <!-- Peeking colorful items -->
+  <g transform="translate(108,68) rotate(-14)">
+    <rect width="62" height="54" rx="12" fill="#FFBE3B" filter="url(#sh)"/>
+    <rect x="6" y="10" width="50" height="38" rx="8" fill="#FFE17D"/>
+  </g>
+  <g transform="translate(166,46) rotate(4)">
+    <rect width="66" height="62" rx="14" fill="#6F52F5" filter="url(#sh)"/>
+    <circle cx="24" cy="24" r="9" fill="#FFE17D"/>
+    <path d="M12 50 L28 32 L40 44 L48 36 L56 50 Z" fill="#94DCAA"/>
+  </g>
+  <g transform="translate(238,68) rotate(14)">
+    <rect width="58" height="54" rx="14" fill="#FF6B8B" filter="url(#sh)"/>
+    <circle cx="29" cy="27" r="11" fill="#FFFFFF"/>
+    <circle cx="29" cy="27" r="5" fill="#FF6B8B"/>
+  </g>
+
+  <!-- Fluffy cloud -->
+  <g filter="url(#sh)">
+    <path d="M114 232 H288 C320 232 342 209 342 181 C342 156 324 135 299 131 C294 94 261 68 222 68 C189 68 160 88 150 118 C117 118 88 142 88 176 C88 208 99 232 114 232 Z" fill="url(#cloud)"/>
+  </g>
+  <!-- Upload arrow inside cloud -->
+  <path d="M200 144 L224 170 H210 V202 H190 V170 H176 Z" fill="#2B8DFF"/>
+  <path d="M74 114 L78 124 L88 128 L78 132 L74 142 L70 132 L60 128 L70 124 Z" fill="#FFBE3B"/>
+  <path d="M332 108 L335 117 L344 120 L335 123 L332 132 L329 123 L320 120 L329 117 Z" fill="#6F52F5" opacity="0.7"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="100%" stop-color="#FFEBA8"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35C6B8"/>
+      <stop offset="100%" stop-color="#1E8B82"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#966600" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" rx="28" fill="url(#bg)"/>
+  <ellipse cx="200" cy="242" rx="118" ry="14" fill="#966600" opacity="0.14"/>
+  <g transform="translate(68,66) rotate(-4)" filter="url(#sh)">
+    <rect width="264" height="162" rx="22" fill="url(#shell)"/>
+    <!-- Label -->
+    <rect x="20" y="18" width="224" height="92" rx="12" fill="#FFFDF2"/>
+    <rect x="20" y="18" width="224" height="22" rx="10" fill="#FF9E44"/>
+    <!-- Tape window -->
+    <rect x="52" y="52" width="160" height="44" rx="10" fill="#2A324B"/>
+    <circle cx="94" cy="74" r="16" fill="#FFFFFF"/>
+    <circle cx="94" cy="74" r="8" fill="#2A324B"/>
+    <circle cx="170" cy="74" r="16" fill="#FFFFFF"/>
+    <circle cx="170" cy="74" r="8" fill="#2A324B"/>
+    <!-- Bottom trapezoid -->
+    <path d="M52 162 L68 124 H196 L212 162 Z" fill="#176E67"/>
+    <circle cx="92" cy="144" r="7" fill="#FFF7D6"/>
+    <circle cx="172" cy="144" r="7" fill="#FFF7D6"/>
+    <rect x="122" y="138" width="20" height="12" rx="4" fill="#FFF7D6"/>
+  </g>
+</svg>

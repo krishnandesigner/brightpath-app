@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6F4FF"/>
+      <stop offset="100%" stop-color="#D2EBFF"/>
+    </linearGradient>
+    <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2FC474"/>
+      <stop offset="100%" stop-color="#14864A"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E4458"/>
+      <stop offset="100%" stop-color="#202432"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE46B"/>
+      <stop offset="100%" stop-color="#E8A212"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#124E78" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" rx="28" fill="url(#bg)"/>
+  <ellipse cx="200" cy="248" rx="118" ry="16" fill="#0E4B75" opacity="0.12"/>
+
+  <!-- Back RAM stick -->
+  <g transform="translate(56,64) rotate(-6)" filter="url(#sh)">
+    <rect x="0" y="0" width="276" height="84" rx="12" fill="url(#pcb)"/>
+    <rect x="0" y="6" width="276" height="10" rx="5" fill="#63E39A" opacity="0.35"/>
+    <circle cx="0" cy="42" r="9" fill="#DCF0FF"/>
+    <circle cx="276" cy="42" r="9" fill="#DCF0FF"/>
+    <g fill="url(#chip)">
+      <rect x="24" y="18" width="38" height="44" rx="6"/>
+      <rect x="74" y="18" width="38" height="44" rx="6"/>
+      <rect x="124" y="18" width="38" height="44" rx="6"/>
+      <rect x="174" y="18" width="38" height="44" rx="6"/>
+      <rect x="224" y="18" width="34" height="44" rx="6"/>
+    </g>
+    <g fill="url(#gold)">
+      <rect x="22" y="70" width="8" height="14" rx="2"/>
+      <rect x="34" y="70" width="8" height="14" rx="2"/>
+      <rect x="46" y="70" width="8" height="14" rx="2"/>
+      <rect x="58" y="70" width="8" height="14" rx="2"/>
+      <rect x="70" y="70" width="8" height="14" rx="2"/>
+      <rect x="82" y="70" width="8" height="14" rx="2"/>
+      <rect x="94" y="70" width="8" height="14" rx="2"/>
+      <rect x="106" y="70" width="8" height="14" rx="2"/>
+      <rect x="126" y="70" width="8" height="14" rx="2"/>
+      <rect x="138" y="70" width="8" height="14" rx="2"/>
+      <rect x="150" y="70" width="8" height="14" rx="2"/>
+      <rect x="162" y="70" width="8" height="14" rx="2"/>
+      <rect x="174" y="70" width="8" height="14" rx="2"/>
+      <rect x="186" y="70" width="8" height="14" rx="2"/>
+      <rect x="198" y="70" width="8" height="14" rx="2"/>
+      <rect x="210" y="70" width="8" height="14" rx="2"/>
+      <rect x="222" y="70" width="8" height="14" rx="2"/>
+      <rect x="234" y="70" width="8" height="14" rx="2"/>
+      <rect x="246" y="70" width="8" height="14" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Front RAM stick -->
+  <g transform="translate(66,136) rotate(4)" filter="url(#sh)">
+    <rect x="0" y="0" width="276" height="84" rx="12" fill="url(#pcb)"/>
+    <rect x="0" y="6" width="276" height="10" rx="5" fill="#7BF0AE" opacity="0.4"/>
+    <circle cx="0" cy="42" r="9" fill="#DCF0FF"/>
+    <circle cx="276" cy="42" r="9" fill="#DCF0FF"/>
+    <g fill="url(#chip)">
+      <rect x="24" y="18" width="38" height="44" rx="6"/>
+      <rect x="74" y="18" width="38" height="44" rx="6"/>
+      <rect x="124" y="18" width="38" height="44" rx="6"/>
+      <rect x="174" y="18" width="38" height="44" rx="6"/>
+      <rect x="224" y="18" width="34" height="44" rx="6"/>
+    </g>
+    <g fill="#5C6480" opacity="0.45">
+      <rect x="28" y="22" width="14" height="6" rx="3"/>
+      <rect x="78" y="22" width="14" height="6" rx="3"/>
+      <rect x="128" y="22" width="14" height="6" rx="3"/>
+      <rect x="178" y="22" width="14" height="6" rx="3"/>
+      <rect x="228" y="22" width="12" height="6" rx="3"/>
+    </g>
+    <g fill="url(#gold)">
+      <rect x="22" y="70" width="8" height="14" rx="2"/>
+      <rect x="34" y="70" width="8" height="14" rx="2"/>
+      <rect x="46" y="70" width="8" height="14" rx="2"/>
+      <rect x="58" y="70" width="8" height="14" rx="2"/>
+      <rect x="70" y="70" width="8" height="14" rx="2"/>
+      <rect x="82" y="70" width="8" height="14" rx="2"/>
+      <rect x="94" y="70" width="8" height="14" rx="2"/>
+      <rect x="106" y="70" width="8" height="14" rx="2"/>
+      <rect x="126" y="70" width="8" height="14" rx="2"/>
+      <rect x="138" y="70" width="8" height="14" rx="2"/>
+      <rect x="150" y="70" width="8" height="14" rx="2"/>
+      <rect x="162" y="70" width="8" height="14" rx="2"/>
+      <rect x="174" y="70" width="8" height="14" rx="2"/>
+      <rect x="186" y="70" width="8" height="14" rx="2"/>
+      <rect x="198" y="70" width="8" height="14" rx="2"/>
+      <rect x="210" y="70" width="8" height="14" rx="2"/>
+      <rect x="222" y="70" width="8" height="14" rx="2"/>
+      <rect x="234" y="70" width="8" height="14" rx="2"/>
+      <rect x="246" y="70" width="8" height="14" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Golden lightning speed sparks -->
+  <path d="M332 48 L314 82 L329 82 L321 112 L349 72 L333 72 Z" fill="url(#gold)" filter="url(#sh)"/>
+  <path d="M58 205 L46 226 L56 226 L51 244 L69 220 L59 220 Z" fill="url(#gold)"/>
+  <circle cx="96" cy="40" r="5" fill="#7C5CFC" opacity="0.5"/>
+  <circle cx="358" cy="116" r="6" fill="#2FC474" opacity="0.45"/>
+</svg>

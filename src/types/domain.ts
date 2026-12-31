@@ -71,11 +71,20 @@ export interface TimelineEntry {
   accentColor: string;
 }
 
+export type VisualBlockKey =
+  | 'data-info-memory-tree'
+  | 'ram-vs-rom'
+  | 'storage-units-ladder'
+  | 'storage-devices-part1'
+  | 'storage-devices-part2';
+
 export interface StorySection {
   intro?: string;
   imageUrl?: string;
   imageAlt?: string;
   paragraphs: string[];
+  /** Optional rich coded visual memory diagram (sharp text, zero blurry scans) */
+  visualBlock?: VisualBlockKey;
   /** Optional visual vertical timeline cards (e.g. history of storage devices) */
   timeline?: TimelineEntry[];
   /** Optional multi-panel storybook layout (text-free image paired with its readable text) */
