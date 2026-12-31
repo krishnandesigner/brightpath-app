@@ -5286,7 +5286,7 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
           'Hard disk: A hard disk, also known as hard disk drive, is the most important secondary storage device of a computer. In a computer, the hard disk stores the operating system, software applications and all the files and folders. It is usually fixed inside the CPU box. But, it can also be attached externally to a computer to store additional data or to take a backup of the data. Such a hard disk is called an external hard disk. A hard disk has a large data storage capacity. The storage capacity of a hard disk ranges from 250 GB to 3 TB.',
           'Compact disc: A compact disc (CD) is a commonly used storage device. It can store up to 700 MB of data. It can store pictures, sounds and video clips. A CD is mainly of two types: CD-R and CD-RW. CD-R (Compact Disc – Recordable) is a recordable CD. Data can be written to this CD only once. This CD cannot be used for rewriting. CD-RW (Compact Disc – Rewritable) is a rewritable CD. Data can be rewritten to this CD after erasing the stored data.',
           'Digital Versatile Disc: A digital versatile disc (DVD) looks like a CD, but can hold much more data than it. A DVD can store up to 4.7 GB of data. Today, DVDs are widely used for watching movies and storing data.',
-          'Ava\'s Cool Tip: There is also a double-sided DVD available in the market. It can store up to 9.4 GB of data.',
+          'BrightPath Cool Tip: There is also a double-sided DVD available in the market. It can store up to 9.4 GB of data.',
         ],
       },
       {

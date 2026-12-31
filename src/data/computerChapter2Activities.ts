@@ -70,7 +70,7 @@ export const COMP_CH2_ACTIVITIES: ActivityMeta[] = [
   {
     id: 'comp2-g-crossword',
     badge: 'G',
-    title: "Ava's Crossword Clues",
+    title: 'BrightPath Crossword Clues',
     subtitle: 'GUI, Interface, Taskbar, Slider, Icons & Category',
     type: 'mcq',
     bgColor: '#FFEAF4',

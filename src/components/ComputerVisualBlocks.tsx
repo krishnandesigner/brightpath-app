@@ -836,7 +836,7 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           />
           <div className="min-w-0 flex-1">
             <span className="inline-block rounded-full bg-[#1E6DA8] px-3 py-0.5 font-display text-xs font-extrabold text-white">
-              Ava&apos;s Cool Tip
+              BrightPath Cool Tip
             </span>
             <p className="mt-1.5 text-[14.5px] font-semibold leading-[1.6] text-[#1D3557]">
               There is also a{' '}
