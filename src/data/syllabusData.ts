@@ -12,7 +12,7 @@ export const DASHBOARD_TILES: DashboardTile[] = [
   {
     id: 'learn',
     number: '01',
-    title: 'Learn Chapters',
+    title: 'Chapters',
     description: 'Read lessons, stories & poems',
     shortTag: 'Chapters & Audio',
     artwork: '/images/tile3d-learn.jpg',
