@@ -75,6 +75,17 @@ export const DASHBOARD_TILES: DashboardTile[] = [
     accentColor: '#3F0F2D',
     borderColor: '#B82B7F',
   },
+  {
+    id: 'puzzle',
+    number: '07',
+    title: 'Puzzle',
+    description: 'Play word scramble, memory match & maze games',
+    shortTag: 'Brain Games & Fun',
+    artwork: '/images/tile3d-puzzle.jpg',
+    bgColor: '#FFD1A9',
+    accentColor: '#5C2600',
+    borderColor: '#D96218',
+  },
 ];
 
 export const SUBJECTS: SubjectInfo[] = [

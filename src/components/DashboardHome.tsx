@@ -132,10 +132,20 @@ export function DashboardHome({
                   animationDelay: `${index * 45}ms`,
                 }}
                 aria-label={tile.title}
-                className="group relative flex min-h-[158px] flex-col justify-between overflow-hidden rounded-[26px] p-4 text-left shadow-[0_8px_20px_rgba(31,34,66,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(31,34,66,0.14)] active:scale-[0.97] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:min-h-[172px] sm:rounded-[28px] sm:p-5 animate-fade-up"
+                className={`group relative flex ${
+                  tile.id === 'puzzle'
+                    ? 'col-span-2 min-h-[126px] flex-row items-center gap-4 md:col-span-3'
+                    : 'min-h-[158px] flex-col justify-between sm:min-h-[172px]'
+                } overflow-hidden rounded-[26px] p-4 text-left shadow-[0_8px_20px_rgba(31,34,66,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(31,34,66,0.14)] active:scale-[0.97] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:rounded-[28px] sm:p-5 animate-fade-up`}
               >
                 {/* Top-left glossy 3D icon */}
-                <div className="relative h-14 w-14 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 sm:h-16 sm:w-16">
+                <div
+                  className={`relative shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
+                    tile.id === 'puzzle'
+                      ? 'h-16 w-16 sm:h-20 sm:w-20'
+                      : 'h-14 w-14 sm:h-16 sm:w-16'
+                  }`}
+                >
                   <img
                     src={tile.artwork}
                     alt=""
@@ -144,7 +154,11 @@ export function DashboardHome({
                 </div>
 
                 {/* Bottom row: title + subtitle on left, white circular arrow on right */}
-                <div className="mt-3 flex items-end justify-between gap-2">
+                <div
+                  className={`flex items-end justify-between gap-2 ${
+                    tile.id === 'puzzle' ? 'min-w-0 flex-1 items-center' : 'mt-3'
+                  }`}
+                >
                   <div className="min-w-0 flex-1">
                     <h2
                       style={{ color: tile.accentColor }}

@@ -8,6 +8,7 @@ export type ModuleKey =
   | 'competition'
   | 'ai-tutor'
   | 'progress'
+  | 'puzzle'
   | 'admin';
 
 export type SubjectId =

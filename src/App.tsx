@@ -10,6 +10,7 @@ import { DashboardHome } from './components/DashboardHome';
 import { LearnView } from './components/LearnView';
 import { PracticeView } from './components/PracticeView';
 import { ProgressView } from './components/ProgressView';
+import { PuzzleView } from './components/PuzzleView';
 import { SplashScreen } from './components/SplashScreen';
 import type { ClassLevel } from './config/appConfig';
 import {
@@ -606,6 +607,13 @@ export function App() {
             onBack={() => handleOpenModule('home')}
             onReplaySplash={() => setShowSplash(true)}
             onLogout={handleLogout}
+          />
+        )}
+
+        {activeView === 'puzzle' && (
+          <PuzzleView
+            studentClassLevel={student.classLevel}
+            onBack={() => handleOpenModule('home')}
           />
         )}
       </main>
