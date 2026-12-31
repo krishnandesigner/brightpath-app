@@ -24,7 +24,12 @@ import {
   speakSegments,
   stopSpeaking,
   type SpeechSegment,
+  type WordProgress,
 } from '../utils/speech';
+import {
+  clearReadingHighlight,
+  highlightSpokenPhrase,
+} from '../utils/readingHighlight';
 
 const RIBBON_TERMS: TermLabel[] = [
   'Ribbon Term 1',
@@ -131,13 +136,30 @@ export function LearnView({
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const ttsAbortRef = useRef<number>(0);
+  const highlightCursorRef = useRef<number>(0);
+
+  const onWordProgress = (info: WordProgress) => {
+    const root =
+      sectionRefs.current[info.segmentId] ??
+      sectionRefs.current.storyContent ??
+      null;
+    highlightCursorRef.current = highlightSpokenPhrase({
+      root,
+      chunk: info.chunk,
+      progress: info.progress,
+      charIndex: info.charIndex,
+      searchFrom: info.segmentId === 'header' ? 0 : highlightCursorRef.current,
+    });
+  };
 
   useEffect(() => {
     return () => {
       if (audioElRef.current) {
+        audioElRef.current.ontimeupdate = null;
         audioElRef.current.pause();
         audioElRef.current = null;
       }
+      clearReadingHighlight();
       stopSpeaking();
     };
   }, []);
@@ -331,10 +353,13 @@ export function LearnView({
   const stopAudio = () => {
     ttsAbortRef.current += 1;
     if (audioElRef.current) {
+      audioElRef.current.ontimeupdate = null;
       audioElRef.current.pause();
       audioElRef.current.currentTime = 0;
       audioElRef.current = null;
     }
+    clearReadingHighlight();
+    highlightCursorRef.current = 0;
     stopSpeaking();
     setIsSpeaking(false);
     setReadingSectionId(null);
@@ -349,33 +374,42 @@ export function LearnView({
     const apiRoot = APP_CONFIG.apiBaseUrl.replace(/\/+$/, '');
     const base = APP_CONFIG.ttsApiUrl || (apiRoot ? `${apiRoot}/api/tts` : '/api/tts');
     const token = ++ttsAbortRef.current;
+    highlightCursorRef.current = 0;
     setIsSpeaking(true);
 
     const playAt = (idx: number) => {
       if (token !== ttsAbortRef.current) return;
       if (idx >= items.length) {
         audioElRef.current = null;
+        clearReadingHighlight();
+        highlightCursorRef.current = 0;
         setIsSpeaking(false);
         setReadingSectionId(null);
         return;
       }
       const currentItem = items[idx];
       setReadingSectionId(currentItem.segmentId);
-      if (currentItem.segmentId && currentItem.segmentId !== 'header') {
-        sectionRefs.current[currentItem.segmentId]?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-        });
-      }
       const url = `${base}?lang=${langCode}&text=${encodeURIComponent(currentItem.text)}`;
       const audio = new Audio(url);
       audioElRef.current = audio;
+      audio.ontimeupdate = () => {
+        if (token !== ttsAbortRef.current) return;
+        if (audio.duration && Number.isFinite(audio.duration) && audio.duration > 0) {
+          onWordProgress({
+            segmentId: currentItem.segmentId,
+            chunk: currentItem.text,
+            progress: audio.currentTime / audio.duration,
+          });
+        }
+      };
       audio.onended = () => {
         if (token !== ttsAbortRef.current) return;
+        audio.ontimeupdate = null;
         playAt(idx + 1);
       };
       audio.onerror = () => {
         if (token !== ttsAbortRef.current) return;
+        audio.ontimeupdate = null;
         // If /api/tts is unavailable (e.g. static Netlify Drop), fall back cleanly to Web Speech API
         if (idx === 0) {
           audioElRef.current = null;
@@ -383,41 +417,39 @@ export function LearnView({
             buildPageSegments(chapter, pageIndex),
             (segmentId) => {
               setReadingSectionId(segmentId);
-              if (segmentId && segmentId !== 'header') {
-                sectionRefs.current[segmentId]?.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'center',
-                });
-              }
             },
             () => {
+              clearReadingHighlight();
               setIsSpeaking(false);
               setReadingSectionId(null);
-            }
+            },
+            onWordProgress
           );
           return;
         }
         playAt(idx + 1);
       };
+      onWordProgress({
+        segmentId: currentItem.segmentId,
+        chunk: currentItem.text,
+        progress: 0,
+      });
       audio.play().catch(() => {
         if (token !== ttsAbortRef.current) return;
+        audio.ontimeupdate = null;
         if (idx === 0) {
           audioElRef.current = null;
           speakSegments(
             buildPageSegments(chapter, pageIndex),
             (segmentId) => {
               setReadingSectionId(segmentId);
-              if (segmentId && segmentId !== 'header') {
-                sectionRefs.current[segmentId]?.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'center',
-                });
-              }
             },
             () => {
+              clearReadingHighlight();
               setIsSpeaking(false);
               setReadingSectionId(null);
-            }
+            },
+            onWordProgress
           );
         }
       });
@@ -527,22 +559,24 @@ export function LearnView({
       return;
     }
 
+    highlightCursorRef.current = 0;
     setIsSpeaking(true);
     playNaturalSegments(
       buildPageSegments(chapter, pageIndex),
       (segmentId) => {
         setReadingSectionId(segmentId);
-        if (segmentId && segmentId !== 'header') {
-          sectionRefs.current[segmentId]?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center',
-          });
+        if (!segmentId) {
+          clearReadingHighlight();
+          highlightCursorRef.current = 0;
         }
       },
       () => {
+        clearReadingHighlight();
+        highlightCursorRef.current = 0;
         setIsSpeaking(false);
         setReadingSectionId(null);
-      }
+      },
+      onWordProgress
     );
   };
 
@@ -1140,19 +1174,12 @@ export function LearnView({
                   const headingBody = headingLabel ? (headingMatch?.[2] ?? '') : '';
                   const isSectionHeading = Boolean(headingLabel);
 
-                  const isParaActive = readingSectionId === `p-${idx}`;
-
                   return (
                     <div
                       key={idx}
                       ref={(el) => {
                         sectionRefs.current[`p-${idx}`] = el;
                       }}
-                      className={`rounded-2xl transition-all duration-200 ${
-                        isParaActive
-                          ? 'bg-[#FFF7D6] px-3.5 py-2.5 ring-[3px] ring-[#F5B400] shadow-[0_6px_18px_rgba(245,180,0,0.22)]'
-                          : ''
-                      }`}
                     >
                       {isDialogue && speaker && dialogueText ? (
                         <div className="rounded-2xl bg-[#F5F8FB] px-4 py-2.5 text-[15px] leading-relaxed text-[#1F2937]">

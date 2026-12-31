@@ -329,13 +329,13 @@
   animation: bp-packet-move 1.8s ease-in-out infinite;
 }
 
+::highlight(bp-reading) {
+  background-color: #CBD7EB;
+  color: #1A2338;
+}
+
 .bp-reading-active {
-  position: relative;
-  outline: 3.5px solid #F5B400;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 6px rgba(245, 180, 0, 0.22), 0 12px 26px rgba(245, 180, 0, 0.22) !important;
-  background-image: linear-gradient(rgba(255, 246, 204, 0.35), rgba(255, 246, 204, 0.35));
-  transition: outline-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {

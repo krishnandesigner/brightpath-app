@@ -356,6 +356,13 @@ export function speakText(text: string, onEnd?: () => void, lang?: string): void
   window.speechSynthesis.speak(utterance);
 }
 
+export interface WordProgress {
+  segmentId: string;
+  chunk: string;
+  progress: number;
+  charIndex?: number;
+}
+
 /**
  * Reads an ordered list of page sections sequentially, notifying which section
  * is currently being spoken so the UI can highlight and follow along.
@@ -363,7 +370,8 @@ export function speakText(text: string, onEnd?: () => void, lang?: string): void
 export function speakSegments(
   segments: SpeechSegment[],
   onSegmentChange: (segmentId: string | null) => void,
-  onComplete?: () => void
+  onComplete?: () => void,
+  onWordProgress?: (info: WordProgress) => void
 ): void {
   if (!isSpeechSynthesisSupported() || segments.length === 0) {
     onSegmentChange(null);
@@ -418,6 +426,17 @@ export function speakSegments(
     const utterance = new SpeechSynthesisUtterance(normalizeBlanksForSpeech(spokenText));
     if (chosenVoice) utterance.voice = chosenVoice;
     utterance.lang = chosenVoice?.lang ?? chosenLang;
+    utterance.onboundary = (ev) => {
+      if (token !== activeQueueToken) return;
+      if (typeof ev.charIndex === 'number' && spokenText.length > 0) {
+        onWordProgress?.({
+          segmentId: seg.id,
+          chunk: spokenText,
+          progress: ev.charIndex / Math.max(1, spokenText.length),
+          charIndex: ev.charIndex,
+        });
+      }
+    };
     utterance.rate = chosenLang.startsWith('en') ? 0.90 : 0.86;
     utterance.pitch = 1.02;
     utterance.onend = () => {
@@ -447,6 +466,7 @@ function stopSharedAudio(): void {
   try {
     sharedAudioEl.onended = null;
     sharedAudioEl.onerror = null;
+    sharedAudioEl.ontimeupdate = null;
     sharedAudioEl.pause();
     sharedAudioEl.removeAttribute('src');
   } catch {
@@ -504,7 +524,8 @@ function playSingleGoogleChunk(
   chunk: string,
   targetLang: string,
   token: number,
-  onDone: () => void
+  onDone: () => void,
+  onProgress?: (progress: number, charIndex?: number) => void
 ): void {
   const apiRoot = APP_CONFIG.apiBaseUrl.replace(/\/+$/, '');
   const base = APP_CONFIG.ttsApiUrl || (apiRoot ? `${apiRoot}/api/tts` : '/api/tts');
@@ -530,6 +551,12 @@ function playSingleGoogleChunk(
     utterance.lang = voice?.lang ?? targetLang;
     utterance.rate = targetLang.startsWith('en') ? 0.92 : 0.86;
     utterance.pitch = 1.02;
+    utterance.onboundary = (ev) => {
+      if (token !== activeQueueToken) return;
+      if (typeof ev.charIndex === 'number' && chunk.length > 0) {
+        onProgress?.(ev.charIndex / Math.max(1, chunk.length), ev.charIndex);
+      }
+    };
     utterance.onend = () => {
       if (token !== activeQueueToken) return;
       onDone();
@@ -541,14 +568,25 @@ function playSingleGoogleChunk(
     window.speechSynthesis.speak(utterance);
   };
 
+  audio.ontimeupdate = () => {
+    if (token !== activeQueueToken) return;
+    if (audio.duration && Number.isFinite(audio.duration) && audio.duration > 0) {
+      onProgress?.(audio.currentTime / audio.duration);
+    }
+  };
   audio.onended = () => {
     if (token !== activeQueueToken) return;
+    audio.ontimeupdate = null;
     audio.onended = null;
     audio.onerror = null;
     onDone();
   };
-  audio.onerror = fallback;
+  audio.onerror = () => {
+    audio.ontimeupdate = null;
+    fallback();
+  };
   audio.src = url;
+  onProgress?.(0);
   audio.play().catch(fallback);
 }
 
@@ -602,7 +640,8 @@ export function playNaturalSpeech(
 export function playNaturalSegments(
   segments: SpeechSegment[],
   onSegmentChange: (segmentId: string | null) => void,
-  onComplete?: () => void
+  onComplete?: () => void,
+  onWordProgress?: (info: WordProgress) => void
 ): void {
   if (typeof window === 'undefined' || segments.length === 0) {
     onSegmentChange(null);
@@ -645,7 +684,20 @@ export function playNaturalSegments(
       activeSegId = item.segmentId;
       onSegmentChange(item.segmentId);
     }
-    playSingleGoogleChunk(item.chunk, item.lang, token, () => readAt(idx + 1));
+    playSingleGoogleChunk(
+      item.chunk,
+      item.lang,
+      token,
+      () => readAt(idx + 1),
+      (progress, charIndex) => {
+        onWordProgress?.({
+          segmentId: item.segmentId,
+          chunk: item.chunk,
+          progress,
+          charIndex,
+        });
+      }
+    );
   };
 
   readAt(0);
