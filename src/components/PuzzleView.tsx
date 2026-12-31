@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -42,6 +42,97 @@ function makeShuffledOrder(count: number): number[] {
     if (misplaced >= Math.max(4, count - 2)) break;
   }
   return arr;
+}
+
+/**
+ * Deterministic edge polarity map for interlocking jigsaw pieces.
+ * - hEdges[r][c]: horizontal edge between row r and row r+1 (+1 = tab down, -1 = tab up)
+ * - vEdges[r][c]: vertical edge between col c and col c+1 (+1 = tab right, -1 = tab left)
+ */
+function buildEdgePolarities(size: number, seedKey: string) {
+  let seed = 0;
+  for (let i = 0; i < seedKey.length; i += 1) {
+    seed = (seed * 31 + seedKey.charCodeAt(i)) >>> 0;
+  }
+  const nextRand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const hEdges: number[][] = Array.from({ length: Math.max(0, size - 1) }, () =>
+    Array.from({ length: size }, () => (nextRand() > 0.5 ? 1 : -1)),
+  );
+  const vEdges: number[][] = Array.from({ length: size }, () =>
+    Array.from({ length: Math.max(0, size - 1) }, () => (nextRand() > 0.5 ? 1 : -1)),
+  );
+  for (let r = 0; r < hEdges.length; r += 1) {
+    for (let c = 0; c < size; c += 1) {
+      if (c > 0 && r > 0 && hEdges[r][c] === hEdges[r][c - 1] && hEdges[r][c] === hEdges[r - 1][c]) {
+        hEdges[r][c] *= -1;
+      }
+    }
+  }
+  return { hEdges, vEdges };
+}
+
+/**
+ * Symmetric cubic Bézier jigsaw edge (4 C1-smooth segments mirrored around t=0.5).
+ * Because it is symmetric, traversing B→A with -dir traces the exact same curve as A→B with +dir,
+ * guaranteeing seamless zero-gap interlocking when pieces meet.
+ */
+function appendJigsawEdge(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  outDir: number,
+): string {
+  if (outDir === 0) {
+    return ` L ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  // Outward normal for clockwise traversal in SVG (+x right, +y down) is (dy, -dx)
+  const nx = dy * outDir;
+  const ny = -dx * outDir;
+  const pt = (t: number, n: number) =>
+    `${(x1 + dx * t + nx * n).toFixed(2)} ${(y1 + dy * t + ny * n).toFixed(2)}`;
+
+  // Classic narrow-neck rounded knob silhouette
+  return (
+    ` C ${pt(0.22, 0)}, ${pt(0.46, -0.04)}, ${pt(0.4, 0.05)}` +
+    ` C ${pt(0.34, 0.14)}, ${pt(0.37, 0.23)}, ${pt(0.5, 0.23)}` +
+    ` C ${pt(0.63, 0.23)}, ${pt(0.66, 0.14)}, ${pt(0.6, 0.05)}` +
+    ` C ${pt(0.54, -0.04)}, ${pt(0.78, 0)}, ${pt(1, 0)}`
+  );
+}
+
+/** Builds a piece's SVG path in its original board coordinates [0..size*cell]. */
+function buildJigsawPiecePath(
+  row: number,
+  col: number,
+  size: number,
+  cell: number,
+  hEdges: number[][],
+  vEdges: number[][],
+): string {
+  const x0 = col * cell;
+  const y0 = row * cell;
+  const x1 = x0 + cell;
+  const y1 = y0 + cell;
+
+  const topDir = row === 0 ? 0 : -hEdges[row - 1][col];
+  const rightDir = col === size - 1 ? 0 : vEdges[row][col];
+  const bottomDir = row === size - 1 ? 0 : hEdges[row][col];
+  const leftDir = col === 0 ? 0 : -vEdges[row][col - 1];
+
+  return (
+    `M ${x0.toFixed(2)} ${y0.toFixed(2)}` +
+    appendJigsawEdge(x0, y0, x1, y0, topDir) +
+    appendJigsawEdge(x1, y0, x1, y1, rightDir) +
+    appendJigsawEdge(x1, y1, x0, y1, bottomDir) +
+    appendJigsawEdge(x0, y1, x0, y0, leftDir) +
+    ' Z'
+  );
 }
 
 /* ─── Letter Puzzle helpers ──────────────────────────────────────── */
@@ -130,6 +221,20 @@ function ImagePuzzleBoard({
   const [showPreview, setShowPreview] = useState(false);
   const [won, setWon] = useState(false);
 
+  const svgUid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const boardSize = 400;
+  const cell = boardSize / size;
+  const pad = won ? 6 : Math.ceil(cell * 0.32);
+
+  const piecePaths = useMemo(() => {
+    const { hEdges, vEdges } = buildEdgePolarities(size, `${item.id}-${size}`);
+    return Array.from({ length: size * size }, (_, pieceId) => {
+      const srcRow = Math.floor(pieceId / size);
+      const srcCol = pieceId % size;
+      return buildJigsawPiecePath(srcRow, srcCol, size, cell, hEdges, vEdges);
+    });
+  }, [item.id, size, cell]);
+
   const resetBoard = (nextSize: 3 | 4 = size) => {
     setSize(nextSize);
     setTiles(makeShuffledOrder(nextSize ** 2));
@@ -162,6 +267,19 @@ function ImagePuzzleBoard({
   };
 
   const correctCount = tiles.filter((val, i) => val === i).length;
+
+  // Render non-selected pieces first, then right-spot? Keep right-spot underneath selected
+  // and render the currently selected piece LAST so its glow & lift sit cleanly on top.
+  const drawOrder = tiles
+    .map((pieceId, slotIdx) => ({ pieceId, slotIdx }))
+    .sort((a, b) => {
+      const rank = (slotIdx: number) => {
+        if (selectedIdx === slotIdx) return 2;
+        if (tiles[slotIdx] === slotIdx) return 1;
+        return 0;
+      };
+      return rank(a.slotIdx) - rank(b.slotIdx);
+    });
 
   return (
     <div className="mt-5 rounded-[28px] border-2 border-[#BFDBFE] bg-white p-4 shadow-sm sm:p-5">
@@ -210,7 +328,7 @@ function ImagePuzzleBoard({
       <p className="mb-3 rounded-xl bg-[#EFF6FF] px-3 py-2 text-center text-xs font-bold text-[#1E40AF]">
         {won
           ? '🎉 You completed the picture!'
-          : `Tap two pieces to swap them · ${correctCount}/${size * size} pieces in the right spot`}
+          : `Tap two jigsaw pieces to swap them · ${correctCount}/${size * size} pieces in the right spot`}
       </p>
 
       {/* Optional Reference Peek */}
@@ -220,50 +338,191 @@ function ImagePuzzleBoard({
         </div>
       )}
 
-      {/* Puzzle Grid */}
+      {/* Interlocking Curved Jigsaw SVG Board */}
       <div
-        className={`mx-auto grid aspect-square w-full max-w-[400px] overflow-hidden rounded-2xl border-[3px] border-[#93C5FD] bg-[#E2E8F0] shadow-md ${
-          won ? 'gap-0 border-[#22C55E]' : 'gap-1 p-1'
+        className={`mx-auto w-full max-w-[430px] touch-manipulation select-none overflow-hidden rounded-3xl border-[3px] p-1 shadow-md transition-colors ${
+          won
+            ? 'border-[#22C55E] bg-[#ECFDF5]'
+            : 'border-[#93C5FD] bg-gradient-to-br from-[#DBEAFE] via-[#EFF6FF] to-[#E0E7FF]'
         }`}
-        style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}
       >
-        {tiles.map((pieceId, slotIdx) => {
-          const srcRow = Math.floor(pieceId / size);
-          const srcCol = pieceId % size;
-          const posX = size > 1 ? (srcCol / (size - 1)) * 100 : 0;
-          const posY = size > 1 ? (srcRow / (size - 1)) * 100 : 0;
-          const isSelected = selectedIdx === slotIdx;
-          const isRightSpot = pieceId === slotIdx;
+        <svg
+          viewBox={`${-pad} ${-pad} ${boardSize + pad * 2} ${boardSize + pad * 2}`}
+          className="block h-auto w-full overflow-visible"
+          role="group"
+          aria-label={`${item.title} jigsaw puzzle board`}
+        >
+          <defs>
+            <filter id={`${svgUid}-shadow`} x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#0F172A" floodOpacity="0.28" />
+            </filter>
+            <filter id={`${svgUid}-shadow-lift`} x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor="#4C1D95" floodOpacity="0.45" />
+            </filter>
+            {piecePaths.map((d, pieceId) => (
+              <clipPath key={pieceId} id={`${svgUid}-clip-${pieceId}`}>
+                <path d={d} />
+              </clipPath>
+            ))}
+          </defs>
 
-          return (
-            <button
-              key={slotIdx}
-              type="button"
-              onClick={() => handleTileTap(slotIdx)}
-              aria-label={`Puzzle slot ${slotIdx + 1}`}
-              style={{
-                backgroundImage: `url(${item.imageUrl})`,
-                backgroundSize: `${size * 100}% ${size * 100}%`,
-                backgroundPosition: `${posX}% ${posY}%`,
-              }}
-              className={`relative aspect-square w-full transition-transform duration-150 ${
-                won ? 'rounded-none' : 'rounded-lg'
-              } ${
-                isSelected
-                  ? 'z-10 scale-95 ring-4 ring-[#7C5CFC] shadow-lg'
-                  : isRightSpot && !won
-                    ? 'ring-2 ring-[#22C55E]/80'
-                    : 'hover:brightness-105'
-              }`}
-            >
-              {isRightSpot && !won && (
-                <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#22C55E] text-[9px] font-black text-white shadow-xs">
-                  ✓
-                </span>
-              )}
-            </button>
-          );
-        })}
+          {/* Subtle board tray behind pieces */}
+          <rect
+            x={0}
+            y={0}
+            width={boardSize}
+            height={boardSize}
+            rx={won ? 10 : 12}
+            fill={won ? '#FFFFFF' : 'rgba(255,255,255,0.65)'}
+            stroke={won ? '#22C55E' : 'rgba(148,163,184,0.45)'}
+            strokeWidth={won ? 3 : 2}
+          />
+
+          {/* Faint slot guide grid while unsolved */}
+          {!won &&
+            Array.from({ length: size - 1 }, (_, i) => {
+              const pos = (i + 1) * cell;
+              return (
+                <g key={i} stroke="rgba(100,116,139,0.22)" strokeWidth={1.2} strokeDasharray="5 5">
+                  <line x1={pos} y1={4} x2={pos} y2={boardSize - 4} />
+                  <line x1={4} y1={pos} x2={boardSize - 4} y2={pos} />
+                </g>
+              );
+            })}
+
+          {/* Jigsaw Pieces */}
+          {drawOrder.map(({ pieceId, slotIdx }) => {
+            const srcRow = Math.floor(pieceId / size);
+            const srcCol = pieceId % size;
+            const slotRow = Math.floor(slotIdx / size);
+            const slotCol = slotIdx % size;
+            const isSelected = selectedIdx === slotIdx;
+            const isRightSpot = pieceId === slotIdx;
+            const d = piecePaths[pieceId];
+            const clipId = `${svgUid}-clip-${pieceId}`;
+
+            const slotCx = (slotCol + 0.5) * cell;
+            const slotCy = (slotRow + 0.5) * cell;
+            const srcCx = (srcCol + 0.5) * cell;
+            const srcCy = (srcRow + 0.5) * cell;
+
+            const transform = isSelected
+              ? `translate(${slotCx} ${slotCy}) scale(1.045) translate(${-srcCx} ${-srcCy})`
+              : `translate(${(slotCol - srcCol) * cell} ${(slotRow - srcRow) * cell})`;
+
+            const strokeColor = isSelected
+              ? '#7C5CFC'
+              : isRightSpot && !won
+                ? '#16A34A'
+                : 'rgba(15,23,42,0.48)';
+            const strokeWidth = isSelected
+              ? cell * 0.042
+              : isRightSpot && !won
+                ? cell * 0.024
+                : cell * 0.015;
+
+            return (
+              <g
+                key={pieceId}
+                transform={transform}
+                onClick={() => handleTileTap(slotIdx)}
+                role="button"
+                tabIndex={0}
+                aria-label={`Puzzle piece at row ${slotRow + 1}, column ${slotCol + 1}${
+                  isRightSpot && !won ? ', correct spot' : ''
+                }`}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleTileTap(slotIdx);
+                  }
+                }}
+                filter={
+                  won
+                    ? undefined
+                    : isSelected
+                      ? `url(#${svgUid}-shadow-lift)`
+                      : `url(#${svgUid}-shadow)`
+                }
+                style={{
+                  cursor: won ? 'default' : 'pointer',
+                  transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              >
+                {/* Hit area + base fill */}
+                <path d={d} fill="#E2E8F0" />
+
+                {/* Cropped artwork slice matching this piece's curved jigsaw silhouette */}
+                <image
+                  href={item.imageUrl}
+                  x={0}
+                  y={0}
+                  width={boardSize}
+                  height={boardSize}
+                  preserveAspectRatio="xMidYMid slice"
+                  clipPath={`url(#${clipId})`}
+                  pointerEvents="none"
+                />
+
+                {/* 3D glossy inner white bevel highlight */}
+                {!won && (
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke="rgba(255,255,255,0.62)"
+                    strokeWidth={cell * 0.046}
+                    strokeLinejoin="round"
+                    clipPath={`url(#${clipId})`}
+                    pointerEvents="none"
+                  />
+                )}
+
+                {/* Crisp outer silhouette outline */}
+                {!won && (
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={strokeColor}
+                    strokeWidth={strokeWidth}
+                    strokeLinejoin="round"
+                    pointerEvents="none"
+                  />
+                )}
+
+                {/* Subtle right-spot emerald badge strictly inside the safe corner */}
+                {isRightSpot && !won && (
+                  <g pointerEvents="none">
+                    <circle
+                      cx={srcCol * cell + cell * 0.78}
+                      cy={srcRow * cell + cell * 0.22}
+                      r={cell * 0.085}
+                      fill="#22C55E"
+                      stroke="#FFFFFF"
+                      strokeWidth={cell * 0.018}
+                    />
+                    <path
+                      d={`M ${(srcCol * cell + cell * 0.742).toFixed(2)} ${(
+                        srcRow * cell +
+                        cell * 0.22
+                      ).toFixed(2)} L ${(srcCol * cell + cell * 0.772).toFixed(2)} ${(
+                        srcRow * cell +
+                        cell * 0.25
+                      ).toFixed(2)} L ${(srcCol * cell + cell * 0.822).toFixed(2)} ${(
+                        srcRow * cell +
+                        cell * 0.19
+                      ).toFixed(2)}`}
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth={cell * 0.022}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+                )}
+              </g>
+            );
+          })}
+        </svg>
       </div>
 
       {won && (
