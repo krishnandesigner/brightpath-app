@@ -246,29 +246,6 @@ export function ComputerCh6VisualBlock({ kind }: ComputerCh6VisualBlockProps) {
             <code>Supercomputer.pptx</code>.
           </p>
         </section>
-
-        <section className="rounded-[26px] border-[3px] border-[#A7F3D0] bg-[#ECFDF5] p-4 shadow-sm">
-          <h3 className="font-display text-sm font-extrabold text-[#065F46]">
-            Let&apos;s Review — State True (T) or False (F).
-          </h3>
-          <ol className="mt-2 space-y-1.5 text-[14px] text-[#1E293B]">
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>1.</strong> PowerPoint 2013 opens a new presentation with name
-              &lsquo;Presentation1&rsquo;. — <strong>True</strong>
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>2.</strong> All PowerPoint presentations are saved with the extension .ptx. —{' '}
-              <strong>False</strong> (<code>.pptx</code>)
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>3.</strong> The Slide pane is the main working area. — <strong>True</strong>
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>4.</strong> You can add text to a slide by just clicking inside a placeholder
-              and start typing. — <strong>True</strong>
-            </li>
-          </ol>
-        </section>
       </div>
     );
   }

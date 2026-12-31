@@ -118,11 +118,6 @@ export function ComputerCh4VisualBlock({ kind }: ComputerCh4VisualBlockProps) {
   }
 
   if (kind === 'ch4-color-biu') {
-    const iconItems = [
-      { sym: 'A', sub: 'red bar', ans: 'Font color', bg: '#FEE2E2', color: '#991B1B' },
-      { sym: 'A▼', sub: 'small arrow', ans: 'Decrease font size', bg: '#DBEAFE', color: '#1E40AF' },
-      { sym: 'I', sub: 'slanted', ans: 'Italic', bg: '#EDE9FE', color: '#5B21B6' },
-    ];
     return (
       <div className="mt-4 space-y-4">
         <section className="rounded-[26px] border-[3px] border-[#FCA5A5] bg-[#FFF5F5] p-4 shadow-sm">
@@ -208,31 +203,6 @@ export function ComputerCh4VisualBlock({ kind }: ComputerCh4VisualBlockProps) {
             You can click on the <strong>Text Effects and Typography</strong> drop-down arrow in
             the Font group of the Home tab to apply various text effects in the document.
           </p>
-        </section>
-
-        <section className="rounded-[26px] border-[3px] border-[#A7F3D0] bg-[#ECFDF5] p-4 shadow-sm">
-          <h3 className="font-display text-sm font-extrabold text-[#065F46]">
-            Let&apos;s Review — Write the function of the following icons of the Font group.
-          </h3>
-          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
-            {iconItems.map((it, idx) => (
-              <div
-                key={it.ans}
-                className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-xs ring-1 ring-[#BBF7D0]"
-              >
-                <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-display text-lg font-extrabold"
-                  style={{ backgroundColor: it.bg, color: it.color }}
-                >
-                  {it.sym}
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-[#64748B]">Icon {idx + 1}</p>
-                  <p className="text-[14px] font-extrabold text-[#1E293B]">{it.ans}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </section>
       </div>
     );
@@ -323,13 +293,6 @@ export function ComputerCh4VisualBlock({ kind }: ComputerCh4VisualBlockProps) {
   }
 
   if (kind === 'ch4-lists') {
-    const blanks = [
-      'The Font group is found on the Home tab.',
-      'Each letter, number or symbol used in a text document is called a character.',
-      'Click on the Underline option to draw a line under the selected text.',
-      'There are 4 alignment options by which you can align text.',
-      'The Justify alignment option distributes the text equally between the margins.',
-    ];
     return (
       <div className="mt-4 space-y-4">
         <section className="rounded-[26px] border-[3px] border-[#C4B5FD] bg-[#F5F3FF] p-4 shadow-sm">
@@ -400,19 +363,6 @@ export function ComputerCh4VisualBlock({ kind }: ComputerCh4VisualBlockProps) {
             When the ordering of the items is important, you must use{' '}
             <strong>numbered list</strong>, else you can use <strong>bulleted list</strong>.
           </p>
-        </section>
-
-        <section className="rounded-[26px] border-[3px] border-[#A7F3D0] bg-[#ECFDF5] p-4 shadow-sm">
-          <h3 className="font-display text-sm font-extrabold text-[#065F46]">
-            Let&apos;s Review — Fill in the blanks.
-          </h3>
-          <ol className="mt-2.5 space-y-1.5 text-[14px] leading-[1.6] text-[#1E293B]">
-            {blanks.map((b, i) => (
-              <li key={b} className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-                <strong>{i + 1}.</strong> {b}
-              </li>
-            ))}
-          </ol>
         </section>
       </div>
     );

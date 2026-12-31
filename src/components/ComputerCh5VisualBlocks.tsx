@@ -134,25 +134,6 @@ export function ComputerCh5VisualBlock({ kind }: ComputerCh5VisualBlockProps) {
             the Internet.
           </p>
         </section>
-
-        <section className="rounded-[26px] border-[3px] border-[#A7F3D0] bg-[#ECFDF5] p-4 shadow-sm">
-          <h3 className="font-display text-sm font-extrabold text-[#065F46]">
-            Let&apos;s Review — Fill in the blanks.
-          </h3>
-          <ol className="mt-2 space-y-1.5 text-[14px] text-[#1E293B]">
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>1.</strong> A <strong>network</strong> connects different computers with each
-              other.
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>2.</strong> The word <strong>Internet</strong> stands for Interconnected
-              Network.
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>3.</strong> The full form of modem is <strong>Modulator-Demodulator</strong>.
-            </li>
-          </ol>
-        </section>
       </div>
     );
   }
@@ -455,26 +436,6 @@ export function ComputerCh5VisualBlock({ kind }: ComputerCh5VisualBlockProps) {
             The first search engine was named <strong>Archie</strong>. Veronica and Jughead are
             search tools. Archie, Veronica and Jughead are well-known comic characters.
           </p>
-        </section>
-
-        <section className="rounded-[26px] border-[3px] border-[#A7F3D0] bg-[#ECFDF5] p-4 shadow-sm">
-          <h3 className="font-display text-sm font-extrabold text-[#065F46]">
-            Let&apos;s Review — State True (T) or False (F).
-          </h3>
-          <ol className="mt-2 space-y-1.5 text-[14px] text-[#1E293B]">
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>1.</strong> The address of a website is also called the Uniform Reverse
-              Locator. — <strong>False</strong>
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>2.</strong> The Favorites button deletes your favorite web pages. —{' '}
-              <strong>False</strong>
-            </li>
-            <li className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#BBF7D0]">
-              <strong>3.</strong> Tabs are used to open multiple websites at the same time. —{' '}
-              <strong>True</strong>
-            </li>
-          </ol>
         </section>
       </div>
     );

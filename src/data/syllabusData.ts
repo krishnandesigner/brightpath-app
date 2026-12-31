@@ -5704,7 +5704,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
           'BrightPath Cool Tip: To remove any formatting applied to the text, click on the Clear All Formatting option in the Font group of the Home tab.',
           'MAKING TEXT BOLD, ITALIC OR UNDERLINED: Text can be made to draw attention by making it bold, italic or underlined (Fig. 4.5). Bold text appears darker than normal text. Italicized text appears slanted. Underlined text has a line below it. To make text bold, italic or underlined, follow these steps (Fig. 4.6). 1. Select the text. 2. In the Font group of the HOME tab, Click on the Bold B option to make the text bold. Click on the Italic I option to make the text italic. Click on the Underline U option to make the text underlined.',
           'Info Box: You can click on the Text Effects and Typography drop-down arrow in the Font group of the Home tab to apply various text effects in the document.',
-          'Let’s Review — Write the function of the following icons of the Font group. 1. Font color. 2. Decrease font size. 3. Italic.',
         ],
       },
       {
@@ -5723,7 +5722,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
           'Creating a numbered list: 1. Select the list. 2. Click on the drop-down arrow of the Numbering option in the Paragraph group of the HOME tab. 3. Choose a style from the Numbering Library.',
           'Creating a bulleted list: 1. Select the list. 2. Click on the drop-down arrow of the Bullets option in the Paragraph group of the HOME tab. 3. Choose a style from the Bullet Library',
           'BrightPath Cool Tip: When the ordering of the items is important, you must use numbered list, else you can use bulleted list.',
-          'Let’s Review — Fill in the blanks. 1. The Font group is found on the Home tab. 2. Each letter, number or symbol used in a text document is called a character. 3. Click on the Underline option to draw a line under the selected text. 4. There are 4 alignment options by which you can align text. 5. The Justify alignment option distributes the text equally between the margins.',
         ],
       },
       {
@@ -5806,7 +5804,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
         'Telephone Line: A telephone line connects the computer to an Internet Service Provider. It is a wired medium. These days, wireless medium is also used to transfer data. So, a telephone line is not always required for an Internet connection.',
         'Web browser: The word ‘browse’ means to go through the contents of something. Web browser is a type of software that allows you to access the contents of a website on the Internet. Some popular web browsers are Internet Explorer, Google Chrome, Opera and Mozilla Firefox (Fig. 5.4).',
         'Info Box: A web browser only displays websites that are stored on the Internet, it is not itself the Internet.',
-        'Let’s Review — Fill in the blanks. 1. A network connects different computers with each other. 2. The word Internet stands for Interconnected Network. 3. The full form of modem is Modulator-Demodulator.',
       ],
     },
     extraPages: [
@@ -5848,7 +5845,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
           'SEARCH ENGINE: Suppose your teacher has given you an assignment on ‘The seventh largest country in the world’. To collect information on this, you would need to go to the school library to read books. But with the help of the Internet, you can search for information on any topic (Fig. 5.10). For this, you use a software called search engine.',
           'Websites that provide the facility of searching for information on various topics are known as search engines. A search engine has a search box in which you can type the word or phrase related to the information you want (Fig 5.10) Some popular search engines and their addresses are as follows: Google (www.google.com), Bing (www.bing.com), Ask (www.ask.com), Yahoo Search (www.search.yahoo.com), AOL Search (www.aol.com), MSN search (www.msn.com).',
           'Info Box: The first search engine was named Archie. Veronica and Jughead are search tools. Archie, Veronica and Jughead are well-known comic characters.',
-          'Let’s Review — State True (T) or False (F). 1. The address of a website is also called the Uniform Reverse Locator. False. 2. The Favorites button deletes your favorite web pages. False. 3. Tabs are used to open multiple websites at the same time. True.',
         ],
       },
       {
@@ -5949,7 +5945,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
         paragraphs: [
           'SAVING A PRESENTATION: 1. Click on the FILE tab. 2. Click on Save. 3. Select Computer and click Browse. 4. Save As dialog box appears. 5. Type a file name in the File name box. 6. Click Save.',
           'All PowerPoint presentations are saved with the extension .pptx. If you name your presentation as Supercomputer, then PowerPoint will save it as Supercomputer.pptx.',
-          'Let’s Review — State True (T) or False (F). 1. PowerPoint 2013 opens a new presentation with name Presentation1. True. 2. All PowerPoint presentations are saved with the extension .ptx. False. 3. The Slide pane is the main working area. True. 4. You can add text to a slide by just clicking inside a placeholder and start typing. True.',
         ],
       },
       {
