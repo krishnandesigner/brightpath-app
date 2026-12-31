@@ -675,8 +675,8 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
         <section className="rounded-[28px] border-2 border-[#94DCAA] bg-gradient-to-br from-[#F3FCF6] via-white to-[#EEF5FF] p-4 shadow-[0_10px_28px_rgba(36,148,86,0.12)] sm:p-5">
           <div className="mb-4 rounded-2xl bg-gradient-to-r from-[#1E824C] to-[#249456] px-4 py-3 text-white shadow-sm">
             <h3 className="font-display text-sm font-extrabold leading-snug sm:text-[15px]">
-              B. Identify the following storage devices and state their maximum storage capacity in
-              the space provided.
+              Identify the following storage devices and state their maximum storage capacity in the
+              space provided.
             </h3>
           </div>
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
