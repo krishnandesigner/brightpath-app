@@ -436,34 +436,32 @@ export function ComputerVisualBlock({ kind }: ComputerVisualBlockProps) {
           </div>
         </section>
 
-        {/* Info Box — Cache memory exact text */}
-        <section className="rounded-[24px] border-2 border-[#DDD1FF] bg-[#F3EEFF] p-4">
-          <h3 className="font-display text-sm font-extrabold text-[#5D3FE0]">Info Box</h3>
-          <p className="mt-1 text-[14.5px] leading-[1.65] text-[#2D3748]">
-            There is a third type of memory known as <strong>cache memory</strong>. Cache memory is
-            a temporary memory used to store data that is likely to be used again. It is located
-            between the CPU and the main memory. It can be accessed very quickly due to its high
-            speed.
+        {/* Info Box — Cache memory exact text with animated chip bridge */}
+        <section className="rounded-[26px] border-[3px] border-[#B4A0FF] bg-gradient-to-br from-[#F4F0FF] via-white to-[#EEF7FF] p-4 shadow-[0_10px_24px_rgba(93,63,224,0.12)]">
+          <span className="inline-block rounded-full bg-[#5D3FE0] px-3 py-0.5 font-display text-xs font-extrabold text-white shadow-xs">
+            Info Box
+          </span>
+          <p className="mt-2 text-[15px] leading-[1.65] text-[#2D3748]">
+            There is a third type of memory known as{' '}
+            <strong className="rounded bg-[#EDE8FF] px-1.5 py-0.5 text-[#4D34C7]">
+              cache memory
+            </strong>
+            . Cache memory is a{' '}
+            <strong className="rounded bg-[#E0F2FF] px-1.5 py-0.5 text-[#0B4A75]">
+              temporary memory
+            </strong>{' '}
+            used to store data that is likely to be used again. It is located between the CPU and
+            the main memory. It can be accessed very quickly due to its{' '}
+            <strong className="rounded bg-[#FFF2CC] px-1.5 py-0.5 text-[#8A5A00]">
+              high speed
+            </strong>
+            .
           </p>
-          <div className="relative mt-3 overflow-hidden rounded-2xl bg-white/70 px-3 py-3">
-            <div
-              aria-hidden="true"
-              className="bp-anim-packet pointer-events-none absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#6F52F5] shadow-[0_0_10px_#6F52F5]"
-            />
-            <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
-              <span className="rounded-xl bg-white px-3.5 py-2 text-[#1F2242] shadow-xs ring-1 ring-[#E2DCFF]">
-                CPU
-              </span>
-              <span className="bp-anim-arrow text-[#6F52F5]">↔</span>
-              <span className="bp-anim-pulse-pill rounded-xl bg-[#6F52F5] px-3.5 py-2 text-white shadow-sm">
-                Cache Memory
-              </span>
-              <span className="bp-anim-arrow text-[#6F52F5]">↔</span>
-              <span className="rounded-xl bg-white px-3.5 py-2 text-[#1F2242] shadow-xs ring-1 ring-[#E2DCFF]">
-                Main Memory
-              </span>
-            </div>
-          </div>
+          <img
+            src="/images/comp1-info-cache.svg"
+            alt="Animated diagram showing Cache Memory located between CPU and Main Memory"
+            className="mt-3.5 h-auto w-full rounded-2xl bg-white shadow-sm ring-1 ring-[#E2DCFF]"
+          />
         </section>
       </div>
     );
