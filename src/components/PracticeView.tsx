@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Lightbulb,
   RotateCcw,
-  Trophy,
   Volume2,
   XCircle,
 } from 'lucide-react';
@@ -344,10 +343,10 @@ export function PracticeView({
           <button
             type="button"
             onClick={() => setSelectedSubject('english')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
               selectedSubject === 'english'
-                ? 'bg-[#4E8A6E] text-white shadow-sm'
-                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                ? 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.3)]'
+                : 'border border-[#E5DCFF] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
             }`}
           >
             <span>📖</span> English
@@ -355,10 +354,10 @@ export function PracticeView({
           <button
             type="button"
             onClick={() => setSelectedSubject('hindi')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
               selectedSubject === 'hindi'
-                ? 'bg-[#C46A2C] text-white shadow-sm'
-                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                ? 'bg-gradient-to-r from-[#FF8C42] to-[#F26419] text-white shadow-[0_6px_14px_rgba(242,100,25,0.3)]'
+                : 'border border-[#FFE0C4] bg-white text-[#53587A] hover:bg-[#FFF4EA]'
             }`}
           >
             <span>🪔</span> Hindi
@@ -366,10 +365,10 @@ export function PracticeView({
           <button
             type="button"
             onClick={() => setSelectedSubject('malayalam')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
               selectedSubject === 'malayalam'
-                ? 'bg-[#7A739C] text-white shadow-sm'
-                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                ? 'bg-gradient-to-r from-[#EC4899] to-[#D946EF] text-white shadow-[0_6px_14px_rgba(236,72,153,0.3)]'
+                : 'border border-[#FFD0E6] bg-white text-[#53587A] hover:bg-[#FFF0F7]'
             }`}
           >
             <span>🌺</span> Malayalam
@@ -377,10 +376,10 @@ export function PracticeView({
           <button
             type="button"
             onClick={() => setSelectedSubject('evs')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
               selectedSubject === 'evs'
-                ? 'bg-[#4E8A6E] text-white shadow-sm'
-                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                ? 'bg-gradient-to-r from-[#34C77B] to-[#1FA463] text-white shadow-[0_6px_14px_rgba(31,164,99,0.3)]'
+                : 'border border-[#C9EEDB] bg-white text-[#53587A] hover:bg-[#ECFAF2]'
             }`}
           >
             <span>🌱</span> EVS
@@ -431,11 +430,12 @@ export function PracticeView({
                 key={chapter.id}
                 type="button"
                 onClick={() => setSelectedChapter(chapter)}
-                className="group flex w-full items-center gap-4 rounded-[26px] border border-[#EEF2F6] bg-white p-4 text-left shadow-[0_3px_14px_rgba(31,41,55,0.03)] transition hover:-translate-y-0.5 hover:border-[#D3E3F0] hover:shadow-[0_10px_24px_rgba(31,41,55,0.06)] active:scale-[0.99] sm:p-5"
+                style={{ borderColor: `${chapter.accentColor}28` }}
+                className="group flex w-full items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_6px_20px_rgba(92,66,214,0.07)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(92,66,214,0.14)] active:scale-[0.99] sm:p-5"
               >
                 <div
                   style={{ backgroundColor: chapter.bgColor }}
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl transition-transform group-hover:scale-105"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-inner transition-transform group-hover:scale-110 group-hover:-rotate-3"
                 >
                   {chapter.emoji}
                 </div>
@@ -1202,16 +1202,9 @@ function McqRunner({
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
-      {contextLabel && (
-        <div className="mb-1 flex justify-center pt-2">
-          <span className="rounded-full bg-[#EEF6F1] px-3 py-1 text-[11px] font-extrabold text-[#4E8A6E]">
-            {contextLabel}
-          </span>
-        </div>
-      )}
-      {/* Top Progress */}
-      <div className="flex items-center gap-3 py-3">
+    <div className="mx-auto w-full max-w-xl px-4 pt-safe pb-32 sm:px-6 md:pt-6 animate-fade-up">
+      {/* Top Bar with back + context + star badge */}
+      <div className="flex items-center justify-between gap-2 py-2.5">
         <button
           type="button"
           onClick={() => {
@@ -1219,63 +1212,87 @@ function McqRunner({
             onBack();
           }}
           aria-label="Back to activities"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F7FA] text-[#374151] hover:bg-[#E8EEF5]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#53587A] shadow-[0_4px_12px_rgba(92,66,214,0.12)] ring-1 ring-[#EAE4FF] transition hover:bg-[#F3EEFF] active:scale-95"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4.5 w-4.5" />
         </button>
 
-        <div className="flex flex-1 items-center gap-1">
-          {questions.map((_, i) => (
-            <div
-              key={i}
-              className={`h-2 flex-1 rounded-full transition-colors ${
-                i < currentIndex
-                  ? 'bg-[#73A557]'
-                  : i === currentIndex
-                    ? 'bg-[#3B7FA6]'
-                    : 'bg-[#E9EEF4]'
-              }`}
-            />
-          ))}
-        </div>
+        {contextLabel ? (
+          <span className="truncate rounded-full bg-[#EDE6FF] px-3.5 py-1 text-[11px] font-extrabold text-[#5D3FE0]">
+            {contextLabel}
+          </span>
+        ) : (
+          <span />
+        )}
 
-        <span className="text-xs font-extrabold text-[#6B7280]">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFF6D6] px-3 py-1.5 text-xs font-extrabold text-[#A36D00] ring-1 ring-[#FFE394] shadow-sm">
+          <span>⭐</span>
           {currentIndex + 1}/{questions.length}
         </span>
       </div>
 
-      {/* Prompt */}
-      <div className="mt-4 text-center">
-        <p className="text-[11px] font-extrabold tracking-wider text-[#3B7FA6] uppercase">
+      {/* Playful Mascot + Ribbon Banner (inspired by Image 2 Right Screen) */}
+      <div className="relative mt-1 flex flex-col items-center">
+        <div className="relative h-24 w-24 overflow-hidden rounded-full bg-[#F3EEFF] shadow-[0_8px_22px_rgba(111,82,245,0.18)] ring-4 ring-white animate-float-gentle sm:h-28 sm:w-28">
+          <img
+            src="/images/mascot-practice-buddy.jpg"
+            alt="Friendly practice buddy"
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <span className="bp-ribbon-banner relative -mt-3 rounded-full px-5 py-1 font-display text-xs font-extrabold tracking-wide text-white">
+          Let&apos;s Practice!
+        </span>
+        <p className="mt-2 text-[11px] font-extrabold tracking-wider text-[#6F52F5] uppercase">
           {currentQ.sectionLabel}
         </p>
-        <div className="mt-2 flex items-start justify-center gap-2">
-          <h1
-            className={`font-display text-xl font-extrabold leading-snug text-[#1F2937] sm:text-[22px] ${
-              speakingId === 'prompt' ? 'text-[#28668A]' : ''
+      </div>
+
+      {/* Connected Progress Dots */}
+      <div className="mx-auto mt-2.5 flex max-w-sm items-center gap-1.5 px-2">
+        {questions.map((_, i) => (
+          <div
+            key={i}
+            className={`h-2.5 flex-1 rounded-full transition-all duration-300 ${
+              i < currentIndex
+                ? 'bg-gradient-to-r from-[#34C77B] to-[#26A65B]'
+                : i === currentIndex
+                  ? 'bg-gradient-to-r from-[#7C5CFC] to-[#5B6CF9] scale-y-110'
+                  : 'bg-[#E7E2F7]'
             }`}
-          >
-            {currentQ.prompt}
-          </h1>
+          />
+        ))}
+      </div>
+
+      {/* Elevated Crisp White Question Card */}
+      <div className="mt-4 rounded-[30px] border-2 border-[#ECE6FF] bg-white p-5 shadow-[0_14px_34px_rgba(92,66,214,0.1)] sm:p-6">
+        <div className="flex items-start justify-center gap-3">
           {canSpeak && (
             <button
               type="button"
               onClick={handleReadQuestionAndOptions}
               aria-label={isPlayingAudio ? 'Stop audio' : 'Read question and options'}
               title={isPlayingAudio ? 'Stop audio' : 'Read question and options'}
-              className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition active:scale-95 ${
+              className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition active:scale-95 ${
                 isPlayingAudio
-                  ? 'bg-[#3B7FA6] text-white shadow-sm animate-pulse'
-                  : 'bg-[#EAF3F8] text-[#3B7FA6] hover:bg-[#D7E9F4]'
+                  ? 'bg-[#EC4899] shadow-[0_4px_14px_rgba(236,72,153,0.4)] animate-pulse'
+                  : 'bp-hero-gradient shadow-[0_4px_14px_rgba(111,82,245,0.35)] hover:scale-105'
               }`}
             >
-              <Volume2 className="h-4.5 w-4.5" />
+              <Volume2 className="h-5 w-5" />
             </button>
           )}
+          <h1
+            className={`flex-1 font-display text-lg font-extrabold leading-snug text-[#1F2242] sm:text-[21px] ${
+              speakingId === 'prompt' ? 'text-[#5D3FE0]' : ''
+            }`}
+          >
+            {currentQ.prompt}
+          </h1>
         </div>
 
         {currentQ.imageUrl ? (
-          <div className="mx-auto my-5 flex max-w-full justify-center overflow-hidden rounded-[22px] bg-[#FAF6F0] p-2 shadow-sm sm:max-w-[420px]">
+          <div className="mx-auto my-5 flex max-w-full justify-center overflow-hidden rounded-[22px] bg-[#F8F5FF] p-2 shadow-inner sm:max-w-[420px]">
             <img
               src={currentQ.imageUrl}
               alt={currentQ.prompt}
@@ -1284,84 +1301,86 @@ function McqRunner({
           </div>
         ) : (
           currentQ.visualEmoji && (
-            <div className="mx-auto my-5 flex h-24 w-24 items-center justify-center rounded-[28px] bg-[#FAF6F0] text-5xl">
+            <div className="mx-auto my-5 flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-[#FFF6D6] to-[#FFE8CC] text-5xl shadow-[0_6px_16px_rgba(245,180,0,0.18)] ring-4 ring-white">
               {currentQ.visualEmoji}
             </div>
           )
         )}
 
         {!answered && currentQ.ruleHint && (
-          <button
-            type="button"
-            onClick={() => setShowHint((h) => !h)}
-            className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-[#FDF7E3] px-3 py-1 text-xs font-bold text-[#9A6E14]"
-          >
-            <Lightbulb className="h-3.5 w-3.5" />
-            {showHint ? currentQ.ruleHint : 'Show rule / hint'}
-          </button>
-        )}
-      </div>
-
-      {/* Options */}
-      <div
-        className={`grid gap-3 ${
-          currentQ.options.length === 2 || currentQ.options.length === 4
-            ? 'grid-cols-2'
-            : 'grid-cols-1'
-        }`}
-      >
-        {currentQ.options.map((opt, idx) => {
-          let cls =
-            'bg-[#3B7FA6] text-white hover:bg-[#326E91] shadow-[0_4px_0_rgba(40,94,125,0.2)]';
-
-          if (answered) {
-            if (idx === currentQ.correctIndex) {
-              cls = 'bg-[#73A557] text-white shadow-[0_4px_0_rgba(78,120,55,0.25)]';
-            } else if (idx === selectedOption) {
-              cls = 'bg-[#D44F47] text-white shadow-[0_4px_0_rgba(165,54,47,0.25)]';
-            } else {
-              cls = 'bg-[#E5EBF1] text-[#8B98A9]';
-            }
-          }
-
-          const isOptSpeaking = speakingId === `opt-${idx}`;
-
-          return (
+          <div className="mb-4 flex justify-center">
             <button
-              key={opt}
               type="button"
-              disabled={answered}
-              onClick={() => handleChoose(idx)}
-              className={`min-h-[58px] rounded-2xl px-4 py-3 font-display text-[15px] font-extrabold transition-all active:scale-[0.97] ${cls} ${
-                isOptSpeaking ? 'ring-4 ring-[#F59E0B]/70 scale-[1.01]' : ''
-              }`}
+              onClick={() => setShowHint((h) => !h)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF6D6] px-3.5 py-1.5 text-xs font-extrabold text-[#9A6800] ring-1 ring-[#FFE08A] transition hover:bg-[#FFEFBA]"
             >
-              {opt}
+              <Lightbulb className="h-3.5 w-3.5" />
+              {showHint ? currentQ.ruleHint : 'Show rule / hint'}
             </button>
-          );
-        })}
-      </div>
+          </div>
+        )}
 
-      {/* Feedback Banner */}
-      {answered && (
+        {/* Options inside crisp card */}
         <div
-          className={`mt-5 rounded-2xl p-4 animate-fade-up ${
-            isCorrect
-              ? 'bg-[#EEF5EC] text-[#3F6B28]'
-              : 'bg-[#FCECEB] text-[#9E352F]'
+          className={`grid gap-3 ${
+            currentQ.options.length === 2 || currentQ.options.length === 4
+              ? 'grid-cols-2'
+              : 'grid-cols-1'
           }`}
         >
-          <div className="flex items-start gap-2.5">
-            {isCorrect ? (
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5B8E44]" />
-            ) : (
-              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#D44F47]" />
-            )}
-            <div>
-              <p className="font-display text-sm font-extrabold">
+          {currentQ.options.map((opt, idx) => {
+            let cls =
+              'border-2 border-[#E5DCFF] bg-[#FAF8FF] text-[#2A2D4F] hover:border-[#7C5CFC] hover:bg-[#F2ECFF] shadow-[0_4px_0_#DDD2FF]';
+
+            if (answered) {
+              if (idx === currentQ.correctIndex) {
+                cls =
+                  'bp-btn-3d-green border-2 border-[#269E56] text-white';
+              } else if (idx === selectedOption) {
+                cls =
+                  'border-2 border-[#E04352] bg-gradient-to-b from-[#FF6B78] to-[#E04352] text-white shadow-[0_4px_0_#B32937]';
+              } else {
+                cls = 'border-2 border-[#ECEAF4] bg-[#F5F4FA] text-[#A2A6BD]';
+              }
+            }
+
+            const isOptSpeaking = speakingId === `opt-${idx}`;
+
+            return (
+              <button
+                key={opt}
+                type="button"
+                disabled={answered}
+                onClick={() => handleChoose(idx)}
+                className={`min-h-[58px] rounded-2xl px-4 py-3 font-display text-[15px] font-extrabold transition-all active:translate-y-[2px] ${cls} ${
+                  isOptSpeaking ? 'ring-4 ring-[#F5B400]/70 scale-[1.02]' : ''
+                }`}
+              >
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Celebratory Feedback Banner (inspired by Image 2 Right Screen) */}
+      {answered && (
+        <div
+          className={`mt-5 rounded-[26px] border-2 p-4 shadow-[0_8px_22px_rgba(31,34,66,0.08)] animate-pop-in ${
+            isCorrect
+              ? 'border-[#B6EBC8] bg-gradient-to-r from-[#E4F9EC] via-[#F2FCEE] to-[#E4F9EC] text-[#1D6B3E]'
+              : 'border-[#FFC8CE] bg-gradient-to-r from-[#FFF0F2] to-[#FFE6EA] text-[#9E2A36]'
+          }`}
+        >
+          <div className="flex items-start gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm">
+              {isCorrect ? '🤩' : '💡'}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-base font-extrabold">
                 {isCorrect ? 'Amazing! You are correct!' : 'Good try!'}
               </p>
-              <p className="mt-0.5 text-xs font-medium leading-relaxed opacity-90">
+              <p className="mt-0.5 text-xs font-semibold leading-relaxed opacity-90">
                 {currentQ.explanation}
               </p>
             </div>
@@ -1370,13 +1389,11 @@ function McqRunner({
           <button
             type="button"
             onClick={handleNext}
-            className={`mt-3.5 w-full rounded-xl py-3 font-display text-sm font-extrabold text-white transition active:scale-[0.98] ${
-              isCorrect
-                ? 'bg-[#73A557] hover:bg-[#629048]'
-                : 'bg-[#D44F47] hover:bg-[#BE443D]'
+            className={`mt-4 w-full rounded-2xl py-3.5 font-display text-[15px] font-extrabold text-white transition ${
+              isCorrect ? 'bp-btn-3d-purple' : 'bp-btn-3d-orange'
             }`}
           >
-            {currentIndex + 1 >= questions.length ? 'See Results' : 'Next'}
+            {currentIndex + 1 >= questions.length ? 'See My Stars →' : 'Next Question →'}
           </button>
         </div>
       )}
@@ -1943,72 +1960,117 @@ function QuizResultCard({
   onBack: () => void;
 }) {
   const pct = Math.round((score / total) * 100);
+  const starsEarned = pct >= 80 ? 3 : pct >= 50 ? 2 : 1;
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col items-center px-6 pt-safe pb-28 text-center md:pt-12 animate-pop-in">
-      {contextLabel && (
-        <span className="mt-2 rounded-full bg-[#EEF6F1] px-3.5 py-1 text-[11px] font-extrabold text-[#4E8A6E]">
-          {contextLabel}
-        </span>
-      )}
-      <div className="mt-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#FDF7E3] text-[#C59227] ring-8 ring-[#FDF7E3]/50">
-        <Trophy className="h-12 w-12" />
-      </div>
-      <h1 className="mt-5 font-display text-2xl font-extrabold text-[#1F2937]">
-        {pct >= 80 ? 'Superstar Effort!' : pct >= 50 ? 'Well Done!' : 'Great Practice!'}
-      </h1>
-      <p className="mt-1 text-sm text-[#6B7280]">
-        You scored {score} out of {total}.
-      </p>
+    <div className="mx-auto w-full max-w-lg px-4 pt-safe pb-32 md:pt-8 animate-pop-in">
+      {/* Celebratory Teal Sunburst Card (inspired by Image 1) */}
+      <div className="bp-celebrate-bg relative overflow-hidden rounded-[34px] px-6 pt-6 pb-7 text-center text-white shadow-[0_18px_40px_rgba(55,141,134,0.34)]">
+        {contextLabel && (
+          <span className="inline-block rounded-full bg-white/20 px-3.5 py-1 text-[11px] font-extrabold text-white backdrop-blur-sm">
+            {contextLabel}
+          </span>
+        )}
 
-      <div className="mt-6 grid w-full grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-[#EEF5EC] p-4">
-          <p className="text-[11px] font-bold text-[#5B8E44] uppercase">Accuracy</p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-[#2F4F20]">
-            {pct}%
-          </p>
+        <div className="relative mx-auto mt-4 h-44 w-44 overflow-hidden rounded-[32px] shadow-[0_12px_28px_rgba(20,75,70,0.32)] ring-4 ring-white/20 animate-float-gentle">
+          <img
+            src="/images/mascot-trophy-stars.jpg"
+            alt="Golden trophy with glowing stars"
+            className="h-full w-full object-cover"
+          />
         </div>
-        <div className="rounded-2xl bg-[#E9F3FA] p-4">
-          <p className="text-[11px] font-bold text-[#3B7FA6] uppercase">XP Earned</p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-[#204C66]">
-            +{xp}
-          </p>
+
+        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight drop-shadow-sm">
+          {pct >= 80 ? 'Awesome Job! 🎉' : pct >= 50 ? 'Well Done! 🌟' : 'Great Practice!'}
+        </h1>
+        <p className="mt-1 text-sm font-semibold text-white/90">
+          You finished and earned {starsEarned} shiny {starsEarned === 1 ? 'star' : 'stars'}!
+        </p>
+
+        {/* Crisp White Floating Stats Bar */}
+        <div className="mt-5 grid grid-cols-3 divide-x divide-[#ECE9F6] rounded-[24px] bg-white p-4 text-[#1F2242] shadow-[0_10px_26px_rgba(20,75,70,0.22)]">
+          <div className="px-1">
+            <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-[#FFF4D6] text-base">
+              ⭐
+            </span>
+            <p className="mt-1.5 font-display text-xl font-extrabold text-[#1F2242]">
+              +{xp}
+            </p>
+            <p className="text-[10px] font-bold text-[#7A7E99]">XP earned</p>
+          </div>
+          <div className="px-1">
+            <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-[#E5F7EE] text-base">
+              🎯
+            </span>
+            <p className="mt-1.5 font-display text-xl font-extrabold text-[#1F2242]">
+              {pct}%
+            </p>
+            <p className="text-[10px] font-bold text-[#7A7E99]">Accuracy</p>
+          </div>
+          <div className="px-1">
+            <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-[#F1ECFF] text-base">
+              ✅
+            </span>
+            <p className="mt-1.5 font-display text-xl font-extrabold text-[#1F2242]">
+              {score}/{total}
+            </p>
+            <p className="text-[10px] font-bold text-[#7A7E99]">Score</p>
+          </div>
+        </div>
+
+        {/* Chunky 3D Action Buttons */}
+        <div className="mt-5 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onRetry}
+            aria-label="Play Again"
+            className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full bg-white text-[#378D86] shadow-[0_4px_0_rgba(20,75,70,0.25)] transition hover:scale-105 active:translate-y-[2px]"
+          >
+            <RotateCcw className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={onBack}
+            className="bp-btn-3d-orange flex-1 rounded-full py-3.5 font-display text-[15px] font-extrabold text-white transition"
+          >
+            Continue
+          </button>
         </div>
       </div>
 
       {/* Review Wrong Answers */}
       {mistakes.length > 0 && (
         <div className="mt-6 w-full text-left">
-          <h2 className="mb-2.5 flex items-center gap-2 px-1 font-display text-sm font-extrabold text-[#1F2937]">
-            <XCircle className="h-4 w-4 text-[#D44F47]" />
+          <h2 className="mb-2.5 flex items-center gap-2 px-1 font-display text-sm font-extrabold text-[#1F2242]">
+            <XCircle className="h-4 w-4 text-[#F04F5B]" />
             Review Mistakes ({mistakes.length})
           </h2>
           <div className="space-y-2.5">
             {mistakes.map((m) => (
               <div
                 key={m.id}
-                className="rounded-2xl border border-[#F3D8D6] bg-[#FFF8F7] p-4"
+                className="rounded-2xl border-2 border-[#FFD5DA] bg-white p-4 shadow-sm"
               >
-                <p className="font-display text-sm font-bold leading-snug text-[#1F2937]">
+                <p className="font-display text-sm font-extrabold leading-snug text-[#1F2242]">
                   {m.prompt}
                 </p>
 
-                <div className="mt-2.5 space-y-1.5 text-xs font-semibold">
-                  <p className="flex items-start gap-1.5 text-[#B33933]">
+                <div className="mt-2.5 space-y-1.5 text-xs font-bold">
+                  <p className="flex items-start gap-1.5 text-[#D13344]">
                     <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                     <span>
-                      <span className="font-bold">Your answer:</span> {m.yourAnswer}
+                      <span>Your answer:</span> {m.yourAnswer}
                     </span>
                   </p>
-                  <p className="flex items-start gap-1.5 text-[#3F6B28]">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5B8E44]" />
+                  <p className="flex items-start gap-1.5 text-[#1E7A45]">
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2EAD63]" />
                     <span>
-                      <span className="font-bold">Correct answer:</span> {m.correctAnswer}
+                      <span>Correct answer:</span> {m.correctAnswer}
                     </span>
                   </p>
                 </div>
 
                 {m.explanation && (
-                  <p className="mt-2 border-t border-[#F3E2E0] pt-2 text-[11.5px] leading-relaxed text-[#6B7280]">
+                  <p className="mt-2 border-t border-[#F4ECEF] pt-2 text-[11.5px] leading-relaxed text-[#6E7391]">
                     {m.explanation}
                   </p>
                 )}
@@ -2017,24 +2079,6 @@ function QuizResultCard({
           </div>
         </div>
       )}
-
-      <div className="mt-6 flex w-full flex-col gap-2.5">
-        <button
-          type="button"
-          onClick={onRetry}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#3B7FA6] py-3.5 text-sm font-extrabold text-white transition hover:bg-[#2F6A8C] active:scale-[0.98]"
-        >
-          <RotateCcw className="h-4 w-4" />
-          Play Again
-        </button>
-        <button
-          type="button"
-          onClick={onBack}
-          className="w-full rounded-2xl bg-[#F5F7FA] py-3.5 text-sm font-bold text-[#4B5563] transition hover:bg-[#E8EEF5]"
-        >
-          Back to Activities
-        </button>
-      </div>
     </div>
   );
 }

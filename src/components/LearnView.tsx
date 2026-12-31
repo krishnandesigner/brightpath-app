@@ -1399,10 +1399,10 @@ export function LearnView({
                 ? { backgroundColor: subj.accentColor, color: '#FFFFFF' }
                 : undefined
             }
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
               selectedSubject === subj.id
-                ? 'shadow-sm'
-                : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                ? 'shadow-[0_6px_14px_rgba(92,66,214,0.22)]'
+                : 'border border-[#E8E2FC] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
             }`}
           >
             <span>{subj.emoji}</span>
@@ -1414,10 +1414,10 @@ export function LearnView({
           onClick={() => {
             setSelectedSubject('all');
           }}
-          className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
+          className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
             selectedSubject === 'all'
-              ? 'bg-[#3B7FA6] text-white shadow-sm'
-              : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+              ? 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.28)]'
+              : 'border border-[#E8E2FC] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
           }`}
         >
           All Subjects
@@ -1467,11 +1467,12 @@ export function LearnView({
               key={chapter.id}
               type="button"
               onClick={() => handleSelectChapter(chapter)}
-              className="group flex items-center gap-4 rounded-[22px] border border-[#EEF2F6] bg-white p-4 text-left shadow-[0_3px_14px_rgba(31,41,55,0.03)] transition hover:-translate-y-0.5 hover:border-[#D3E3F0] hover:shadow-[0_10px_24px_rgba(31,41,55,0.06)] active:scale-[0.99]"
+              style={{ borderColor: `${subject?.accentColor ?? '#6F52F5'}28` }}
+              className="group flex items-center gap-4 rounded-[26px] border-2 bg-white p-4 text-left shadow-[0_6px_20px_rgba(92,66,214,0.07)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(92,66,214,0.14)] active:scale-[0.99]"
             >
               <div
                 style={{ backgroundColor: subject?.bgColor ?? '#EEF5EC' }}
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl transition-transform group-hover:scale-105"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-3xl shadow-inner transition-transform group-hover:scale-110 group-hover:-rotate-3"
               >
                 {chapter.illustrationEmoji}
               </div>
