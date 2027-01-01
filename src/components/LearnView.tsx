@@ -1062,7 +1062,14 @@ export function LearnView({
             )}
 
             {activeStoryPage.imageUrl &&
-              (EXAM_STORY_SCENE_URLS.has(activeStoryPage.imageUrl) ? (
+              (STORY_3D_MEDIA_MAP[activeStoryPage.imageUrl] ? (
+                <div className="mt-4">
+                  <StoryHeroMedia
+                    {...STORY_3D_MEDIA_MAP[activeStoryPage.imageUrl]}
+                    alt={activeStoryPage.imageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : EXAM_STORY_SCENE_URLS.has(activeStoryPage.imageUrl) ? (
                 <div className="mt-4">
                   <ExamStoryScene
                     imageUrl={activeStoryPage.imageUrl}
@@ -1073,13 +1080,6 @@ export function LearnView({
                 <div className="mt-4">
                   <WayToSchoolScene
                     imageUrl={activeStoryPage.imageUrl}
-                    alt={activeStoryPage.imageAlt ?? activeChapter.title}
-                  />
-                </div>
-              ) : STORY_3D_MEDIA_MAP[activeStoryPage.imageUrl] ? (
-                <div className="mt-4">
-                  <StoryHeroMedia
-                    {...STORY_3D_MEDIA_MAP[activeStoryPage.imageUrl]}
                     alt={activeStoryPage.imageAlt ?? activeChapter.title}
                   />
                 </div>
@@ -1291,15 +1291,15 @@ export function LearnView({
               <div className="mt-5 space-y-6">
                 {activeStoryPage.panels.map((panel, pIdx) => {
                   const textFirst = activeChapter.subjectId === 'evs';
-                  const imgEl = EXAM_STORY_SCENE_URLS.has(panel.imageUrl) ? (
-                    <ExamStoryScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
-                  ) : WAY_TO_SCHOOL_SCENE_URLS.has(panel.imageUrl) ? (
-                    <WayToSchoolScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
-                  ) : STORY_3D_MEDIA_MAP[panel.imageUrl] ? (
+                  const imgEl = STORY_3D_MEDIA_MAP[panel.imageUrl] ? (
                     <StoryHeroMedia
                       {...STORY_3D_MEDIA_MAP[panel.imageUrl]}
                       alt={panel.imageAlt}
                     />
+                  ) : EXAM_STORY_SCENE_URLS.has(panel.imageUrl) ? (
+                    <ExamStoryScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
+                  ) : WAY_TO_SCHOOL_SCENE_URLS.has(panel.imageUrl) ? (
+                    <WayToSchoolScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
                   ) : (
                     <div className="overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
                       <img

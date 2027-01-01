@@ -63,6 +63,23 @@ export interface Story3DMediaEntry {
  * Original JPGs in public/images remain intact for Activities & Image Puzzles.
  */
 export const STORY_3D_MEDIA_MAP: Record<string, Story3DMediaEntry> = {
+  // Class 4 English · Term 1 · Ch 1: The English Exam (3 live, 9 pending quota reset)
+  '/images/t1-ch1-p2-1.jpg': {
+    src: '/images/exam-3d-p2-1.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'a',
+  },
+  '/images/t1-ch1-p3-1.jpg': {
+    src: '/images/exam-3d-p3-1.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'b',
+  },
+  '/images/t1-ch1-p3-3.jpg': {
+    src: '/images/exam-3d-p3-3.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'c',
+  },
+
   // Class 4 English · Term 1 · Ch 3: Mina's Letter
   '/images/t1-ch3-p1-tv.jpg': {
     src: '/images/ml-3d-tv.jpg',
