@@ -69,7 +69,7 @@ export function DashboardHome({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
         >
-          <span className="absolute -top-8 -right-6 h-32 w-32 rounded-full bg-white/10" />
+          <span className="absolute top-3 -right-8 h-28 w-28 rounded-full bg-white/10" />
           <span className="absolute bottom-3 left-10 h-16 w-16 rounded-full bg-white/10" />
         </div>
 

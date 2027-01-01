@@ -490,6 +490,7 @@ export function App() {
           student={student}
           activeUser={currentUser}
           unreadNotifications={notifications.filter((n) => !n.is_read).length}
+          seamlessBottom={activeView === 'home'}
           onOpenAdmin={canManageAdmin ? () => handleOpenModule('admin') : undefined}
           onLogout={handleLogout}
           onOpenModule={(mod) => handleOpenModule(mod)}

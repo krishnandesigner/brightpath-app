@@ -8,6 +8,7 @@ interface AppHeaderProps {
   student: StudentState;
   activeUser: AuthUser;
   unreadNotifications?: number;
+  seamlessBottom?: boolean;
   onOpenAdmin?: () => void;
   onLogout?: () => void;
   onOpenModule: (module: ModuleKey) => void;
@@ -18,6 +19,7 @@ export function AppHeader({
   student,
   activeUser,
   unreadNotifications = 0,
+  seamlessBottom = false,
   onOpenAdmin,
   onLogout,
   onOpenModule,
@@ -55,7 +57,13 @@ export function AppHeader({
   }, [userPickerOpen, classPickerOpen]);
 
   return (
-    <div className="sticky top-0 z-30 bp-hero-gradient text-white shadow-[0_6px_22px_rgba(103,75,232,0.22)] pt-safe">
+    <div
+      className={`sticky top-0 z-30 bp-hero-gradient text-white pt-safe ${
+        seamlessBottom
+          ? 'shadow-none md:shadow-[0_6px_22px_rgba(103,75,232,0.22)]'
+          : 'shadow-[0_6px_22px_rgba(103,75,232,0.22)]'
+      }`}
+    >
       <header className="relative mx-auto flex w-full max-w-4xl items-center justify-between px-5 py-3 sm:px-6">
         <div ref={headerMenuRef} className="relative min-w-0">
           <button
