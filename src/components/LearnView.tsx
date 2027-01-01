@@ -811,7 +811,15 @@ export function LearnView({
             )}
 
             {activeChapter.poemContent.imageUrl &&
-              activeChapter.poemContent.secondaryImageUrl && (
+              activeChapter.poemContent.secondaryImageUrl &&
+              (STORY_3D_MEDIA_MAP[activeChapter.poemContent.imageUrl] ? (
+                <div className="mb-5">
+                  <StoryHeroMedia
+                    {...STORY_3D_MEDIA_MAP[activeChapter.poemContent.imageUrl]}
+                    alt={activeChapter.poemContent.imageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : (
                 <div className="mb-5 overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
                   <img
                     src={activeChapter.poemContent.imageUrl}
@@ -819,7 +827,7 @@ export function LearnView({
                     className="h-auto w-full object-cover"
                   />
                 </div>
-              )}
+              ))}
 
             <div className="space-y-5 text-[16px] leading-[1.75] text-[#2D3748]">
               {activeChapter.poemContent.stanzas.map((stanza, sIdx) => (
@@ -868,15 +876,32 @@ export function LearnView({
             )}
 
             {activeChapter.poemContent.secondaryImageUrl ? (
-              <div className="mt-5 overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
-                <img
-                  src={activeChapter.poemContent.secondaryImageUrl}
-                  alt={activeChapter.poemContent.secondaryImageAlt ?? activeChapter.title}
-                  className="h-auto w-full object-cover"
-                />
-              </div>
+              STORY_3D_MEDIA_MAP[activeChapter.poemContent.secondaryImageUrl] ? (
+                <div className="mt-5">
+                  <StoryHeroMedia
+                    {...STORY_3D_MEDIA_MAP[activeChapter.poemContent.secondaryImageUrl]}
+                    alt={activeChapter.poemContent.secondaryImageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : (
+                <div className="mt-5 overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
+                  <img
+                    src={activeChapter.poemContent.secondaryImageUrl}
+                    alt={activeChapter.poemContent.secondaryImageAlt ?? activeChapter.title}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              )
             ) : (
-              activeChapter.poemContent.imageUrl && (
+              activeChapter.poemContent.imageUrl &&
+              (STORY_3D_MEDIA_MAP[activeChapter.poemContent.imageUrl] ? (
+                <div className="mt-5">
+                  <StoryHeroMedia
+                    {...STORY_3D_MEDIA_MAP[activeChapter.poemContent.imageUrl]}
+                    alt={activeChapter.poemContent.imageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : (
                 <div className="mt-5 overflow-hidden rounded-2xl bg-[#EEF5EC] shadow-sm">
                   <img
                     src={activeChapter.poemContent.imageUrl}
@@ -884,7 +909,7 @@ export function LearnView({
                     className="h-auto w-full object-cover"
                   />
                 </div>
-              )
+              ))
             )}
 
             {activeChapter.subjectId === 'hindi' &&

@@ -63,21 +63,66 @@ export interface Story3DMediaEntry {
  * Original JPGs in public/images remain intact for Activities & Image Puzzles.
  */
 export const STORY_3D_MEDIA_MAP: Record<string, Story3DMediaEntry> = {
-  // Class 4 English · Term 1 · Ch 1: The English Exam (3 live, 9 pending quota reset)
+  // Class 4 English · Term 1 · Ch 1: The English Exam (12/12 complete; Page 1 SVG playground kept until end)
   '/images/t1-ch1-p2-1.jpg': {
     src: '/images/exam-3d-p2-1.jpg',
     aspectClass: 'aspect-[16/9]',
     motionVariant: 'a',
+  },
+  '/images/t1-ch1-p2-2.jpg': {
+    src: '/images/exam-3d-p2-2.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'b',
+  },
+  '/images/t1-ch1-p2-3.jpg': {
+    src: '/images/exam-3d-p2-3.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'c',
   },
   '/images/t1-ch1-p3-1.jpg': {
     src: '/images/exam-3d-p3-1.jpg',
     aspectClass: 'aspect-[16/9]',
     motionVariant: 'b',
   },
+  '/images/t1-ch1-p3-2.jpg': {
+    src: '/images/exam-3d-p3-2.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'a',
+  },
   '/images/t1-ch1-p3-3.jpg': {
     src: '/images/exam-3d-p3-3.jpg',
     aspectClass: 'aspect-[16/9]',
     motionVariant: 'c',
+  },
+  '/images/t1-ch1-p3-4.jpg': {
+    src: '/images/exam-3d-p3-4.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'b',
+  },
+  '/images/t1-ch1-p3-5.jpg': {
+    src: '/images/exam-3d-p3-5.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'c',
+  },
+  '/images/t1-ch1-p4-1.jpg': {
+    src: '/images/exam-3d-p4-1.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'a',
+  },
+  '/images/t1-ch1-p4-2.jpg': {
+    src: '/images/exam-3d-p4-2.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'b',
+  },
+  '/images/t1-ch1-p4-3.jpg': {
+    src: '/images/exam-3d-p4-3.jpg',
+    aspectClass: 'aspect-[16/9]',
+    motionVariant: 'c',
+  },
+  '/images/t1-ch1-p5.jpg': {
+    src: '/images/exam-3d-p5.jpg',
+    aspectClass: 'aspect-[4/3]',
+    motionVariant: 'a',
   },
 
   // Class 4 English · Term 1 · Ch 3: Mina's Letter
