@@ -13,6 +13,11 @@ import { ProgressView } from './components/ProgressView';
 import { PuzzleView } from './components/PuzzleView';
 import { SplashScreen } from './components/SplashScreen';
 import { TreasureHuntView } from './components/TreasureHuntView';
+import {
+  loadDailyQuestState,
+  markDailyMissionDone,
+  type DailyQuestState,
+} from './utils/dailyQuestStore';
 import type { ClassLevel } from './config/appConfig';
 import {
   addNoteInDb,
@@ -239,6 +244,9 @@ export function App() {
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
   const [activeView, setActiveView] = useState<ModuleKey>('home');
   const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
+  const [dailyQuestState, setDailyQuestState] = useState<DailyQuestState>(() =>
+    loadDailyQuestState('guest')
+  );
   const [approvedStudents, setApprovedStudents] = useState<AuthUser[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [dbChapters, setDbChapters] = useState<PublishedChapterRecord[]>([]);
@@ -260,6 +268,7 @@ export function App() {
   const applyDashboard = useCallback((payload: DashboardPayload) => {
     setCurrentUser(payload.user);
     setStudent(dashboardToStudentState(payload));
+    setDailyQuestState(loadDailyQuestState(payload.user.id));
   }, []);
 
   const refreshStudents = useCallback(async () => {
@@ -313,6 +322,7 @@ export function App() {
     setStudent(createInitialStudentState(user.fullName, user.classLevel));
     const dash = await fetchCurrentDashboard();
     if (dash.data) applyDashboard(dash.data);
+    setDailyQuestState(loadDailyQuestState(user.id));
     await Promise.all([refreshStudents(), refreshNotifications(), refreshPublishedChapters()]);
     setActiveView(
       user.role === 'super_admin' || user.role === 'admin' ? 'admin' : 'home'
@@ -330,6 +340,9 @@ export function App() {
   const handleOpenModule = (module: ModuleKey, searchChapterId?: string) => {
     setSelectedChapterId(searchChapterId ?? null);
     setActiveView(module);
+    if (module === 'learn' && currentUser?.id) {
+      setDailyQuestState(markDailyMissionDone(currentUser.id, 'read'));
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -348,6 +361,9 @@ export function App() {
     subjectId: SubjectId,
     xp: number
   ) => {
+    if (currentUser?.id) {
+      setDailyQuestState(markDailyMissionDone(currentUser.id, 'read'));
+    }
     const res = await completeChapterInDb({ chapterId, subjectId, xpReward: xp });
     if (res.data) applyDashboard(res.data);
   };
@@ -359,6 +375,9 @@ export function App() {
     xp: number,
     details?: Record<string, unknown>
   ) => {
+    if (currentUser?.id) {
+      setDailyQuestState(markDailyMissionDone(currentUser.id, 'activity'));
+    }
     const res = await recordResultInDb({
       resultType: 'quiz',
       sourceId: (details?.activityId as string) || `${subjectId}-practice`,
@@ -481,6 +500,9 @@ export function App() {
         {activeView === 'home' && (
           <DashboardHome
             student={student}
+            userId={currentUser.id}
+            dailyQuestState={dailyQuestState}
+            onDailyQuestChange={setDailyQuestState}
             onOpenModule={handleOpenModule}
           />
         )}
@@ -615,6 +637,11 @@ export function App() {
           <PuzzleView
             studentClassLevel={student.classLevel}
             onBack={() => handleOpenModule('home')}
+            onPuzzleComplete={() => {
+              if (currentUser?.id) {
+                setDailyQuestState(markDailyMissionDone(currentUser.id, 'game'));
+              }
+            }}
           />
         )}
 
@@ -623,6 +650,11 @@ export function App() {
             student={student}
             userId={currentUser.id}
             onOpenModule={(moduleKey, chapterId) => handleOpenModule(moduleKey, chapterId)}
+            onStopCleared={() => {
+              if (currentUser?.id) {
+                setDailyQuestState(markDailyMissionDone(currentUser.id, 'game'));
+              }
+            }}
             onBack={() => handleOpenModule('home')}
           />
         )}

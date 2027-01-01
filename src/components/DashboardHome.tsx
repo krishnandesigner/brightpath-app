@@ -2,14 +2,22 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronRight, Search, Sparkles, Trophy, X } from 'lucide-react';
 import { DASHBOARD_TILES, LESSON_CHAPTERS, QUIZ_QUESTIONS } from '../data/syllabusData';
 import type { ModuleKey, StudentState } from '../types/domain';
+import type { DailyQuestState } from '../utils/dailyQuestStore';
+import { DailyQuestCard } from './DailyQuestCard';
 
 interface DashboardHomeProps {
   student: StudentState;
+  userId: string;
+  dailyQuestState: DailyQuestState;
+  onDailyQuestChange: (next: DailyQuestState) => void;
   onOpenModule: (module: ModuleKey, searchChapterId?: string) => void;
 }
 
 export function DashboardHome({
   student,
+  userId,
+  dailyQuestState,
+  onDailyQuestChange,
   onOpenModule,
 }: DashboardHomeProps) {
   const [query, setQuery] = useState('');
@@ -196,6 +204,16 @@ export function DashboardHome({
             );
           })}
         </div>
+
+        {/* Daily 3-Mission Quest Board + Bonus Spin Wheel */}
+        {!normalizedQuery && (
+          <DailyQuestCard
+            userId={userId}
+            questState={dailyQuestState}
+            onStateChange={onDailyQuestChange}
+            onOpenModule={(mod) => onOpenModule(mod)}
+          />
+        )}
 
         {/* Vibrant Daily Challenge Banner (inspired by Image 2) */}
         {!normalizedQuery && (

@@ -46,6 +46,7 @@ interface TreasureHuntViewProps {
   student: StudentState;
   userId: string;
   onOpenModule: (moduleKey: ModuleKey, chapterId?: string) => void;
+  onStopCleared?: () => void;
   onBack: () => void;
 }
 
@@ -997,6 +998,7 @@ export function TreasureHuntView({
   student,
   userId,
   onOpenModule,
+  onStopCleared,
   onBack,
 }: TreasureHuntViewProps) {
   const classMaps = useMemo(
@@ -1112,6 +1114,7 @@ export function TreasureHuntView({
     setPersistState(result.nextState);
     setSessionDoneStops((prev) => (prev.includes(stop.id) ? prev : [...prev, stop.id]));
     setActiveStop(null);
+    onStopCleared?.();
 
     if (result.chestUnlockedNow || stop.type === 'boss') {
       setLastBonusCoins(result.bonusEarnedNow);
