@@ -7,6 +7,11 @@ export const APP_CONFIG = {
   curriculum: 'ICSE',
   stage: 'Private Prototype',
   /**
+   * Home dashboard search bar is hidden while students navigate quickly by Subject -> Chapter.
+   * Switch to `true` once more classes/chapters are added.
+   */
+  enableHomeSearch: false,
+  /**
    * Login screen is intentionally hidden during the initial prototype stage.
    * Switch to `true` once the NestJS authentication API is connected.
    */

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ChevronRight, Search, Sparkles, Trophy, X } from 'lucide-react';
+import { APP_CONFIG } from '../config/appConfig';
 import { DASHBOARD_TILES, LESSON_CHAPTERS, QUIZ_QUESTIONS } from '../data/syllabusData';
 import type { ModuleKey, StudentState } from '../types/domain';
 import type { DailyQuestState } from '../utils/dailyQuestStore';
@@ -22,7 +23,7 @@ export function DashboardHome({
 }: DashboardHomeProps) {
   const [query, setQuery] = useState('');
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = APP_CONFIG.enableHomeSearch ? query.trim().toLowerCase() : '';
   const firstName = student.name?.trim().split(' ')[0] || 'Friend';
 
   const filteredTiles = useMemo(() => {
@@ -58,7 +59,11 @@ export function DashboardHome({
   return (
     <div className="mx-auto w-full max-w-4xl pb-32">
       {/* Vibrant Purple Hero Welcome Banner (inspired by Image 2) */}
-      <div className="bp-hero-gradient relative overflow-clip rounded-b-[34px] px-5 pt-3 pb-7 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] sm:px-6 md:mx-6 md:mt-4 md:rounded-[34px]">
+      <div
+        className={`bp-hero-gradient relative overflow-clip rounded-b-[34px] px-5 pt-3 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] sm:px-6 md:mx-6 md:mt-4 md:rounded-[34px] ${
+          APP_CONFIG.enableHomeSearch ? 'pb-7' : 'pb-5'
+        }`}
+      >
         {/* Decorative floating bubbles */}
         <div
           aria-hidden="true"
@@ -91,28 +96,30 @@ export function DashboardHome({
           </div>
         </div>
 
-        {/* Playful White Search Pill inside hero */}
-        <div className="relative mt-4">
-          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#7C5CFC]" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search lessons, chapters, quizzes..."
-            aria-label="Search lessons, chapters, or quizzes"
-            className="h-12 w-full rounded-full bg-white pr-10 pl-11 text-sm font-semibold text-[#1F2242] placeholder:text-[#9CA0B8] shadow-[0_8px_20px_rgba(52,32,140,0.18)] transition focus:outline-none focus:ring-4 focus:ring-white/40"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-[#8E92AE] hover:bg-[#F2EEFF] hover:text-[#5D3FE0]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
+        {/* Playful White Search Pill inside hero (toggle via APP_CONFIG.enableHomeSearch) */}
+        {APP_CONFIG.enableHomeSearch && (
+          <div className="relative mt-4">
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#7C5CFC]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search lessons, chapters, quizzes..."
+              aria-label="Search lessons, chapters, or quizzes"
+              className="h-12 w-full rounded-full bg-white pr-10 pl-11 text-sm font-semibold text-[#1F2242] placeholder:text-[#9CA0B8] shadow-[0_8px_20px_rgba(52,32,140,0.18)] transition focus:outline-none focus:ring-4 focus:ring-white/40"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-[#8E92AE] hover:bg-[#F2EEFF] hover:text-[#5D3FE0]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main Explore Section */}
