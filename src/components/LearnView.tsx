@@ -25,6 +25,7 @@ import { ComputerCh6VisualBlock, isCh6VisualBlock } from './ComputerCh6VisualBlo
 import { ComputerCh7VisualBlock, isCh7VisualBlock } from './ComputerCh7VisualBlocks';
 import { ComputerCh8VisualBlock, isCh8VisualBlock } from './ComputerCh8VisualBlocks';
 import { ComputerExtrasVisualBlock, isExtraVisualBlock } from './ComputerExtrasVisualBlocks';
+import { SchoolPlaygroundScene } from './SchoolPlaygroundScene';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -937,14 +938,20 @@ export function LearnView({
               </div>
             )}
 
-            {activeChapter.getSetGo.imageUrl && (
-              <div className="mt-5 overflow-hidden rounded-2xl bg-[#FAF4E1] shadow-sm">
-                <img
-                  src={activeChapter.getSetGo.imageUrl}
-                  alt={activeChapter.getSetGo.imageAlt ?? activeChapter.title}
-                  className="h-auto w-full object-cover"
-                />
+            {activeChapter.id === 'eng-c4-t1-exam' ? (
+              <div className="mt-5">
+                <SchoolPlaygroundScene />
               </div>
+            ) : (
+              activeChapter.getSetGo.imageUrl && (
+                <div className="mt-5 overflow-hidden rounded-2xl bg-[#FAF4E1] shadow-sm">
+                  <img
+                    src={activeChapter.getSetGo.imageUrl}
+                    alt={activeChapter.getSetGo.imageAlt ?? activeChapter.title}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              )
             )}
 
             {activeChapter.getSetGo.tableColumns &&
