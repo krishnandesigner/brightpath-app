@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ChevronRight, Search, Sparkles, Trophy, X } from 'lucide-react';
+import { ArrowRight, ChevronRight, Search, Trophy, X } from 'lucide-react';
 import { APP_CONFIG } from '../config/appConfig';
 import { DASHBOARD_TILES, LESSON_CHAPTERS, QUIZ_QUESTIONS } from '../data/syllabusData';
 import type { ModuleKey, StudentState } from '../types/domain';
@@ -75,11 +75,7 @@ export function DashboardHome({
 
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide text-white backdrop-blur-sm">
-              <Sparkles className="h-3 w-3 text-[#FFE45E]" />
-              Class {student.classLevel} ICSE
-            </span>
-            <h2 className="mt-1.5 font-display text-[25px] font-extrabold leading-tight tracking-tight sm:text-[28px]">
+            <h2 className="font-display text-[25px] font-extrabold leading-tight tracking-tight sm:text-[28px]">
               Hi, {firstName}! 👋
             </h2>
             <p className="mt-0.5 text-[13px] font-semibold text-white/90 sm:text-sm">
