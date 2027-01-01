@@ -28,6 +28,7 @@ import { ComputerExtrasVisualBlock, isExtraVisualBlock } from './ComputerExtrasV
 import { SchoolPlaygroundScene } from './SchoolPlaygroundScene';
 import { EXAM_STORY_SCENE_URLS, ExamStoryScene } from './ExamStoryScenes';
 import { WAY_TO_SCHOOL_SCENE_URLS, WayToSchoolScene } from './WayToSchoolScenes';
+import { STORY_3D_MEDIA_MAP, StoryHeroMedia } from './StoryHeroMedia';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -952,6 +953,14 @@ export function LearnView({
                   alt={activeChapter.getSetGo.imageAlt ?? activeChapter.title}
                 />
               </div>
+            ) : activeChapter.getSetGo.imageUrl &&
+              STORY_3D_MEDIA_MAP[activeChapter.getSetGo.imageUrl] ? (
+              <div className="mt-5">
+                <StoryHeroMedia
+                  {...STORY_3D_MEDIA_MAP[activeChapter.getSetGo.imageUrl]}
+                  alt={activeChapter.getSetGo.imageAlt ?? activeChapter.title}
+                />
+              </div>
             ) : (
               activeChapter.getSetGo.imageUrl && (
                 <div className="mt-5 overflow-hidden rounded-2xl bg-[#FAF4E1] shadow-sm">
@@ -1064,6 +1073,13 @@ export function LearnView({
                 <div className="mt-4">
                   <WayToSchoolScene
                     imageUrl={activeStoryPage.imageUrl}
+                    alt={activeStoryPage.imageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : STORY_3D_MEDIA_MAP[activeStoryPage.imageUrl] ? (
+                <div className="mt-4">
+                  <StoryHeroMedia
+                    {...STORY_3D_MEDIA_MAP[activeStoryPage.imageUrl]}
                     alt={activeStoryPage.imageAlt ?? activeChapter.title}
                   />
                 </div>
@@ -1279,6 +1295,11 @@ export function LearnView({
                     <ExamStoryScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
                   ) : WAY_TO_SCHOOL_SCENE_URLS.has(panel.imageUrl) ? (
                     <WayToSchoolScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
+                  ) : STORY_3D_MEDIA_MAP[panel.imageUrl] ? (
+                    <StoryHeroMedia
+                      {...STORY_3D_MEDIA_MAP[panel.imageUrl]}
+                      alt={panel.imageAlt}
+                    />
                   ) : (
                     <div className="overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
                       <img
