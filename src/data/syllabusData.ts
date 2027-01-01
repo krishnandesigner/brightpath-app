@@ -7908,6 +7908,900 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     ],
     funFact: 'French Fries actually originated in Belgium — and Ice Cream originated in China!',
   },
+  {
+    id: 'gk-c4-ch23-worlds-wonders',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 23,
+    kind: 'chapter',
+    title: 'World’s Wonders',
+    subtitle: 'Ancient & Iconic Masterpieces · Top 10 wonders of the world',
+    durationMin: 8,
+    xpReward: 45,
+    illustrationEmoji: '🏛️',
+    storyIntro:
+      'People in the ancient times had made great masterpieces of skill. They had no machines, yet they created wonders.',
+    narrationText:
+      'Chapter 23: World’s Wonders. Top 10 wonders: The Great Wall of China, Petra in Jordan, Christ the Redeemer, Taj Mahal built by Shah Jahan for Mumtaz Mahal, Hagia Sophia in Turkey, The Temple of Artemis, The Hanging Gardens of Babylon, Victoria Falls on the Zambezi river, The Lighthouse of Alexandria in Egypt, and The Great Pyramid of Giza.',
+    storyContent: {
+      intro:
+        'Explore the top 10 wonders from pages 30–31 of your GK textbook:',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch23-great-wall.jpg',
+          imageAlt: 'The Great Wall of China across misty mountains',
+          paragraphs: [
+            '1. The Great Wall of China — It was constructed in the 7th century BC to protect the empire of China.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-petra.jpg',
+          imageAlt: 'Rock-cut architecture of Petra in Jordan',
+          paragraphs: [
+            '2. Petra — It is an archaeological city of Jordan which is famous for its rock-cut architecture.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-christ.jpg',
+          imageAlt: 'Christ the Redeemer statue',
+          paragraphs: [
+            '3. Christ the Redeemer — It is the 5th largest statue of Jesus in the world.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-taj-mahal.jpg',
+          imageAlt: 'The Taj Mahal in Agra',
+          paragraphs: [
+            '4. Taj Mahal — It was constructed by the famous Mughal ruler, Shah Jahan in the memory of his beloved wife Mumtaz Mahal.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-hagia-sophia.jpg',
+          imageAlt: 'Hagia Sophia in Turkey',
+          paragraphs: [
+            '5. Hagia Sophia — It was a cathedral which was converted into a famous mosque in Turkey by Mehmat II. It became a museum in 1935 and later, in 2020, it was reclassified as a mosque.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-artemis.jpg',
+          imageAlt: 'The Temple of Artemis columns',
+          paragraphs: [
+            '6. The Temple of Artemis — Situated near the present Turkey, it is also known as ‘Temple of Diana’. It was completely rebuilt three times before its final destruction in 401.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-babylon.jpg',
+          imageAlt: 'The Hanging Gardens of Babylon illustration',
+          paragraphs: [
+            '7. The Hanging Gardens of Babylon — It is one of the wonders that may have been purely legendary.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-victoria-falls.jpg',
+          imageAlt: 'Victoria Falls waterfall',
+          paragraphs: [
+            '8. Victoria Falls — It is a waterfall on Zambezi river between the countries of Zambia and Zimbabwe in Southern Africa.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-lighthouse.jpg',
+          imageAlt: 'The Lighthouse of Alexandria',
+          paragraphs: [
+            '9. The Lighthouse of Alexandria — With an estimated height between 393 and 450 ft., it was a tower built between 280 and 247 BC on the island of Pharaohs at Alexandria, Egypt.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch23-giza.jpg',
+          imageAlt: 'The Great Pyramid of Giza in Egypt',
+          paragraphs: [
+            '10. The Great Pyramid of Giza — The only wonder that still exists, stood as the world’s tallest human made structure for nearly 4000 years.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Archaeological', meaning: 'Relating to ancient buildings and remains studied from the past' },
+      { term: 'Legendary', meaning: 'Famous from old stories, though not fully proven to exist' },
+    ],
+    keyPoints: [
+      'Great Wall of China (7th century BC) · Petra (Jordan, rock-cut architecture).',
+      'Christ the Redeemer · Taj Mahal (built by Shah Jahan for Mumtaz Mahal).',
+      'Hagia Sophia (Turkey) · Temple of Artemis (‘Temple of Diana’).',
+      'Hanging Gardens of Babylon (legendary) · Victoria Falls (Zambezi river, Zambia & Zimbabwe).',
+      'Lighthouse of Alexandria (Egypt, 393–450 ft.) · Great Pyramid of Giza (tallest for ~4000 years).',
+    ],
+    examples: [
+      { title: 'India', detail: 'Taj Mahal', visualEmoji: '🕌' },
+      { title: 'Jordan', detail: 'Petra', visualEmoji: '🏜️' },
+      { title: 'Egypt', detail: 'Great Pyramid of Giza', visualEmoji: '🔺' },
+    ],
+    funFact: 'The Great Pyramid of Giza stood as the world’s tallest human made structure for nearly 4000 years!',
+  },
+  {
+    id: 'gk-c4-ch24-countries-capitals',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 24,
+    kind: 'chapter',
+    title: 'Countries with their Capitals',
+    subtitle: 'World Geography · 16 countries and their capital cities',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🌍',
+    storyIntro:
+      'Learn the capital cities of 16 countries from around the world (unscrambled from Chapter 24’s jumble puzzle).',
+    narrationText:
+      'Chapter 24: Countries with their Capitals. Iran: Tehran. Germany: Berlin. Australia: Canberra. Afghanistan: Kabul. Greece: Athens. China: Beijing. France: Paris. Turkey: Ankara. Russia: Moscow. Austria: Vienna. Indonesia: Jakarta. Egypt: Cairo. Ireland: Dublin. Bangladesh: Dhaka. Canada: Ottawa. Japan: Tokyo.',
+    storyContent: {
+      intro: 'Here are all 16 countries and their unjumbled capitals:',
+      paragraphs: [
+        '1. Iran — Tehran (from ARHETN)',
+        '2. Germany — Berlin (from EBRLIN)',
+        '3. Australia — Canberra (from NACBEARR)',
+        '4. Afghanistan — Kabul (from AKBUL)',
+        '5. Greece — Athens (from EATHNS)',
+        '6. China — Beijing (from EIBINGJ)',
+        '7. France — Paris (from APRIS)',
+        '8. Turkey — Ankara (from RANKAA)',
+        '9. Russia — Moscow (from SOMCOW)',
+        '10. Austria — Vienna (from EIVNNA)',
+        '11. Indonesia — Jakarta (from AKJARTA)',
+        '12. Egypt — Cairo (from ARIOC)',
+        '13. Ireland — Dublin (from UBLIND)',
+        '14. Bangladesh — Dhaka (from HADKA)',
+        '15. Canada — Ottawa (from TOTAWA)',
+        '16. Japan — Tokyo (from OKTYO)',
+      ],
+    },
+    wordMeanings: [
+      { term: 'Capital', meaning: 'The main city where a country’s government is located' },
+    ],
+    keyPoints: [
+      'Asia: Iran (Tehran), Afghanistan (Kabul), China (Beijing), Indonesia (Jakarta), Bangladesh (Dhaka), Japan (Tokyo).',
+      'Europe: Germany (Berlin), Greece (Athens), France (Paris), Russia (Moscow), Austria (Vienna), Ireland (Dublin).',
+      'Other regions: Australia (Canberra), Turkey (Ankara), Egypt (Cairo), Canada (Ottawa).',
+    ],
+    examples: [
+      { title: 'Australia', detail: 'Canberra', visualEmoji: '🦘' },
+      { title: 'Japan', detail: 'Tokyo', visualEmoji: '🗼' },
+      { title: 'Canada', detail: 'Ottawa', visualEmoji: '🍁' },
+    ],
+    funFact: 'Try unjumbling all 16 capitals in Activities and Puzzle games!',
+  },
+  {
+    id: 'gk-c4-ch25-parliaments',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 25,
+    kind: 'chapter',
+    title: 'Parliaments of the World',
+    subtitle: 'Law-Making Bodies · 6 countries + India’s two houses',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '⚖️',
+    storyIntro:
+      'Parliament is the place where representatives of the people make laws for the country.',
+    narrationText:
+      'Chapter 25: Parliaments of the World. United States of America: Congress. Norway: Storting. Israel: Knesset. Indonesia: Majlis. Sweden: Riksdag. Japan: National Diet. Infopedia: We have Lok Sabha (Lower House) and Rajya Sabha (Upper House) in our country.',
+    storyContent: {
+      intro: 'Match each country with the name of its Parliament:',
+      paragraphs: [],
+      panels: [
+        { imageUrl: '/images/gk/gk-ch25-usa.jpg', imageAlt: 'United States Capitol building', paragraphs: ['1. United States of America — Congress.'] },
+        { imageUrl: '/images/gk/gk-ch25-norway.jpg', imageAlt: 'Storting parliament building of Norway', paragraphs: ['2. Norway — Storting.'] },
+        { imageUrl: '/images/gk/gk-ch25-israel.jpg', imageAlt: 'Knesset building of Israel', paragraphs: ['3. Israel — Knesset.'] },
+        { imageUrl: '/images/gk/gk-ch25-indonesia.jpg', imageAlt: 'Majlis building of Indonesia', paragraphs: ['4. Indonesia — Majlis.'] },
+        { imageUrl: '/images/gk/gk-ch25-sweden.jpg', imageAlt: 'Riksdag building of Sweden', paragraphs: ['5. Sweden — Riksdag.'] },
+        {
+          imageUrl: '/images/gk/gk-ch25-japan.jpg',
+          imageAlt: 'National Diet building of Japan',
+          paragraphs: [
+            '6. Japan — National Diet.',
+            'Infopedia: We have Lok Sabha (Lower House) and Rajya Sabha (Upper House) in our country.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Parliament', meaning: 'The place where representatives of the people make laws' },
+      { term: 'Representatives', meaning: 'People chosen by citizens to speak and decide for them' },
+    ],
+    keyPoints: [
+      'USA: Congress · Norway: Storting · Israel: Knesset.',
+      'Indonesia: Majlis · Sweden: Riksdag · Japan: National Diet.',
+      'Infopedia: India has Lok Sabha (Lower House) and Rajya Sabha (Upper House).',
+    ],
+    examples: [
+      { title: 'India', detail: 'Lok Sabha & Rajya Sabha', visualEmoji: '🇮🇳' },
+      { title: 'USA', detail: 'Congress', visualEmoji: '🏛️' },
+      { title: 'Japan', detail: 'National Diet', visualEmoji: '🗾' },
+    ],
+    funFact: 'We have Lok Sabha (Lower House) and Rajya Sabha (Upper House) in our country!',
+  },
+  {
+    id: 'gk-c4-ch26-sobriquets',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 26,
+    kind: 'chapter',
+    title: 'Sobriquets',
+    subtitle: 'Famous Place Nicknames · 15 world & Indian sobriquets',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🗺️',
+    storyIntro: 'Nicknames given to persons, places or things are called sobriquets.',
+    narrationText:
+      'Chapter 26: Sobriquets. Learn 15 famous nicknames of places around the world including Island of Pearls, Land of Midnight Sun, Land of Thousand Lakes, Spice Garden of India, and more.',
+    storyContent: {
+      intro: 'Nicknames given to persons, places or things are called sobriquets:',
+      paragraphs: [
+        '1. The Island of Pearls — Bahrain',
+        '2. The Land of Midnight Sun — Norway',
+        '3. The Land of Thousand Lakes — Finland',
+        '4. The City of Seven Hills — Rome',
+        '5. The Sugar Bowl of the World — Cuba',
+        '6. The Lion City — Singapore',
+        '7. The Spice Garden of India — Kerala',
+        '8. The Cockpit of Europe — Belgium',
+        '9. The Land of Kangaroos — Australia',
+        '10. The Gift of the Nile — Egypt',
+        '11. The Land of White Elephants — Thailand',
+        '12. The Land of Rising Sun — Japan',
+        '13. The Land of Thunderbolt — Bhutan',
+        '14. The Holy Land — Israel',
+        '15. The Playground of Europe — Switzerland',
+      ],
+    },
+    wordMeanings: [
+      { term: 'Sobriquet', meaning: 'A special nickname given to a person, place or thing' },
+    ],
+    keyPoints: [
+      'Kerala is called The Spice Garden of India.',
+      'Japan is The Land of Rising Sun · Norway is The Land of Midnight Sun.',
+      'Finland: Thousand Lakes · Egypt: Gift of the Nile · Belgium: Cockpit of Europe.',
+      'Bhutan: Land of Thunderbolt · Switzerland: Playground of Europe.',
+    ],
+    examples: [
+      { title: 'Spice Garden of India', detail: 'Kerala', visualEmoji: '🌴' },
+      { title: 'Land of Rising Sun', detail: 'Japan', visualEmoji: '🌅' },
+      { title: 'Gift of the Nile', detail: 'Egypt', visualEmoji: '🏛️' },
+    ],
+    funFact: 'Notice Chapter 26 is marked IMP in your book — practice all 15 sobriquets!',
+  },
+  {
+    id: 'gk-c4-ch27-sports-personalities',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 27,
+    kind: 'chapter',
+    title: 'Sports Personalities',
+    subtitle: 'Sports and Entertainment · 8 world-famous champions',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🏆',
+    storyIntro: 'Recognise 8 inspiring Indian and international sports champions.',
+    narrationText:
+      'Chapter 27: Sports Personalities. Rohit Sharma, Usain Bolt, Chanu Saikhom Mirabai, Serena Williams, P V Sindhu, Novak Djokovic, Lionel Messi, and Vishwanathan Anand.',
+    storyContent: {
+      intro: 'Identify these 8 famous sports personalities:',
+      paragraphs: [],
+      panels: [
+        { imageUrl: '/images/gk/gk-ch27-rohit.jpg', imageAlt: 'Portrait of Rohit Sharma', paragraphs: ['1. Rohit Sharma.'] },
+        { imageUrl: '/images/gk/gk-ch27-usain.jpg', imageAlt: 'Portrait of Usain Bolt holding medal', paragraphs: ['2. Usain Bolt.'] },
+        { imageUrl: '/images/gk/gk-ch27-mirabai.jpg', imageAlt: 'Chanu Saikhom Mirabai holding Olympic medal', paragraphs: ['3. Chanu Saikhom Mirabai.'] },
+        { imageUrl: '/images/gk/gk-ch27-serena.jpg', imageAlt: 'Serena Williams holding tennis trophy', paragraphs: ['4. Serena Williams.'] },
+        { imageUrl: '/images/gk/gk-ch27-sindhu.jpg', imageAlt: 'P V Sindhu holding Olympic medal', paragraphs: ['5. P V Sindhu.'] },
+        { imageUrl: '/images/gk/gk-ch27-djokovic.jpg', imageAlt: 'Novak Djokovic celebrating', paragraphs: ['6. Novak Djokovic.'] },
+        { imageUrl: '/images/gk/gk-ch27-messi.jpg', imageAlt: 'Lionel Messi in football jersey', paragraphs: ['7. Lionel Messi.'] },
+        { imageUrl: '/images/gk/gk-ch27-anand.jpg', imageAlt: 'Vishwanathan Anand holding chess piece', paragraphs: ['8. Vishwanathan Anand.'] },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Personality', meaning: 'A famous or well-known person in a particular field' },
+    ],
+    keyPoints: [
+      'Indian icons: Rohit Sharma, Chanu Saikhom Mirabai, P V Sindhu, Vishwanathan Anand.',
+      'Global icons: Usain Bolt, Serena Williams, Novak Djokovic, Lionel Messi.',
+    ],
+    examples: [
+      { title: 'Weightlifting & Badminton', detail: 'Mirabai Chanu & P V Sindhu', visualEmoji: '🥇' },
+      { title: 'Chess & Cricket', detail: 'Vishwanathan Anand & Rohit Sharma', visualEmoji: '♟️' },
+      { title: 'Tennis & Football', detail: 'Serena Williams, Djokovic & Messi', visualEmoji: '🎾' },
+    ],
+    funFact: 'Vishwanathan Anand is holding a chess piece in his portrait — India’s legendary chess grandmaster!',
+  },
+  {
+    id: 'gk-c4-ch28-lets-play-hockey',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 28,
+    kind: 'chapter',
+    title: 'Let’s Play Hockey',
+    subtitle: 'Types, Field Diagram, Dhyan Chand & Tokyo 2020 History',
+    durationMin: 7,
+    xpReward: 45,
+    illustrationEmoji: '🏑',
+    storyIntro:
+      'Hockey is a game played on a field by two opposing teams of 11 players each, who try to hit a ball into their opponent’s goal post using long sticks curved at the end.',
+    narrationText:
+      'Chapter 28: Let’s Play Hockey. Types include Ice Hockey, Inline Hockey, Field hockey, Sledge Hockey, Air Hockey, and Underwater Hockey. Hockey wizard: Dhyan Chand. Infopedia: Hockey is one of the popular games of India. Indian Hockey Federation was formed on 7 November 1925 at Gwalior. Indian Hockey team took part in Olympics for the first time in 1928 in Amsterdam. At Tokyo Olympics 2020, India claimed an Olympic medal in men’s hockey after 41 years, defeating Germany 5-4 to win bronze.',
+    storyContent: {
+      intro:
+        'Hockey is a game played on a field by two opposing teams of 11 players each, who try to hit a ball into their opponent’s goal post using long sticks curved at the end. Hockey is of many types:',
+      paragraphs: [],
+      panels: [
+        { imageUrl: '/images/gk/gk-ch28-ice.jpg', imageAlt: 'Ice Hockey match', paragraphs: ['Type 1: Ice Hockey.'] },
+        { imageUrl: '/images/gk/gk-ch28-inline.jpg', imageAlt: 'Inline Hockey players', paragraphs: ['Type 2: Inline Hockey.'] },
+        { imageUrl: '/images/gk/gk-ch28-field.jpg', imageAlt: 'Field hockey players', paragraphs: ['Type 3: Field hockey.'] },
+        { imageUrl: '/images/gk/gk-ch28-sledge.jpg', imageAlt: 'Sledge Hockey players', paragraphs: ['Type 4: Sledge Hockey.'] },
+        { imageUrl: '/images/gk/gk-ch28-air.jpg', imageAlt: 'Air Hockey table', paragraphs: ['Type 5: Air Hockey.'] },
+        { imageUrl: '/images/gk/gk-ch28-underwater.jpg', imageAlt: 'Underwater Hockey players', paragraphs: ['Type 6: Underwater Hockey.'] },
+        {
+          imageUrl: '/images/gk/gk-ch28-dhyan-chand.jpg',
+          imageAlt: 'Hockey wizard Dhyan Chand',
+          paragraphs: ['Can you name this Hockey wizard? — Dhyan Chand.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch28-diagram-left.jpg',
+          imageAlt: 'Hockey field diagram left half',
+          paragraphs: [
+            'Field Markings (Left Half): Goal, Goal line, Striking circle, 25 Yd line, 5.5 Yd line, Sideline, Center line, Coach, Officials, Right wing, Right inside forward, Center forward, Left inside forward, Left wing.',
+            'Infopedia: Hockey is one of the popular games of India.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch28-diagram-right.jpg',
+          imageAlt: 'Hockey field diagram right half',
+          paragraphs: [
+            'Field Markings (Right Half): Right half, Center half, Left half, Right back, Left back, Referee, Goalkeeper, Corner flag.',
+            'Infopedia: Indian Hockey Federation was formed on 7 November 1925 at Gwalior. Indian Hockey team took part in Olympics for the first time in 1928 in Amsterdam.',
+            'Tokyo Olympics 2020: India won an Olympic medal in men’s hockey after 41 years, defeating Germany 5 - 4 to win the bronze medal.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Striking circle', meaning: 'The curved area in front of each goal from where goals are scored' },
+      { term: 'Federation', meaning: 'An official organisation that manages a sport' },
+    ],
+    keyPoints: [
+      'Two opposing teams of 11 players each using curved sticks.',
+      '6 types: Ice, Inline, Field, Sledge, Air & Underwater Hockey.',
+      'Hockey wizard: Dhyan Chand.',
+      'Indian Hockey Federation formed on 7 November 1925 at Gwalior; first Olympics 1928 (Amsterdam).',
+      'Tokyo Olympics 2020: Men’s team won bronze after 41 years, beating Germany 5–4.',
+    ],
+    examples: [
+      { title: 'Players per Team', detail: '11 players each', visualEmoji: '👥' },
+      { title: 'Hockey Wizard', detail: 'Dhyan Chand', visualEmoji: '⭐' },
+      { title: 'Tokyo 2020', detail: 'Bronze vs Germany (5–4)', visualEmoji: '🥉' },
+    ],
+    funFact:
+      'India’s men’s hockey team won an Olympic bronze medal at Tokyo 2020 after 41 years, defeating Germany 5–4!',
+  },
+  {
+    id: 'gk-c4-ch29-aquatic-sports',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 29,
+    kind: 'chapter',
+    title: 'Aquatic Sports',
+    subtitle: 'Fun in Water · 8 thrilling sports played in, on or under water',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🏄',
+    storyIntro:
+      'Aquatic sports can be played in, on or under water. There is never a boring moment with this sport. It is always fun in the water.',
+    narrationText:
+      'Chapter 29: Aquatic Sports. Water Skiing, Parasailing, Jet Skiing, Rafting, Yachting, Boat Racing, Wind Surfing, and Water Polo.',
+    storyContent: {
+      intro: 'Learn all 8 exciting aquatic sports:',
+      paragraphs: [],
+      panels: [
+        { imageUrl: '/images/gk/gk-ch29-water-skiing.jpg', imageAlt: 'Person water skiing behind a boat', paragraphs: ['1. Water Skiing — Gliding on the surface of water, being pulled by a high-speed boat.'] },
+        { imageUrl: '/images/gk/gk-ch29-parasailing.jpg', imageAlt: 'Parasailing parachute behind a power boat', paragraphs: ['2. Parasailing — Hanging on a parachute and being towed by a power boat.'] },
+        { imageUrl: '/images/gk/gk-ch29-jet-skiing.jpg', imageAlt: 'Person riding a jet ski', paragraphs: ['3. Jet Skiing — Racing on a one-man watercraft.'] },
+        { imageUrl: '/images/gk/gk-ch29-rafting.jpg', imageAlt: 'Group white-water rafting', paragraphs: ['4. Rafting — Sailing in an inflated raft on rough water.'] },
+        { imageUrl: '/images/gk/gk-ch29-yachting.jpg', imageAlt: 'White yachts sailing on sea', paragraphs: ['5. Yachting — Sailing on a yacht.'] },
+        { imageUrl: '/images/gk/gk-ch29-boat-racing.jpg', imageAlt: 'Power boat racing on water', paragraphs: ['6. Boat Racing — Using power boat in racing.'] },
+        { imageUrl: '/images/gk/gk-ch29-wind-surfing.jpg', imageAlt: 'Wind surfer sailing across waves', paragraphs: ['7. Wind Surfing — Sailing on water with sails.'] },
+        { imageUrl: '/images/gk/gk-ch29-water-polo.jpg', imageAlt: 'Players playing water polo with a ball', paragraphs: ['8. Water Polo — Playing with a ball in water.'] },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Aquatic', meaning: 'Connected with water or done in/on water' },
+      { term: 'Towed', meaning: 'Pulled along behind a vehicle or boat' },
+    ],
+    keyPoints: [
+      'Water Skiing (pulled by high-speed boat) · Parasailing (parachute towed by power boat).',
+      'Jet Skiing (one-man watercraft) · Rafting (inflated raft on rough water).',
+      'Yachting (yacht) · Boat Racing (power boat) · Wind Surfing (sails) · Water Polo (ball in water).',
+    ],
+    examples: [
+      { title: 'Parachute + Boat', detail: 'Parasailing', visualEmoji: '🪂' },
+      { title: 'Ball in Water', detail: 'Water Polo', visualEmoji: '🤽' },
+      { title: 'Rough Water Raft', detail: 'Rafting', visualEmoji: '🚣' },
+    ],
+    funFact: 'Aquatic sports can be played in, on, or even under water!',
+  },
+  {
+    id: 'gk-c4-ch30-sports-world',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 30,
+    kind: 'chapter',
+    title: 'Sports World',
+    subtitle: 'Popular Games · Football, Badminton, Cricket, Table-tennis & Polo',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '⚽',
+    storyIntro: 'Let us look at the different sports around the world:',
+    narrationText:
+      'Chapter 30: Sports World. Modern football rules were written in 1863. Badminton uses a shuttlecock and racquets upto 68 cm long. Cricket has two teams of 11 players each and a central strip called the pitch. Table-tennis is an indoor game played on a table divided into two equal courts with a net. Polo is one of the oldest games played on horse-back.',
+    storyContent: {
+      intro: 'Read about 5 popular sports around the world:',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch30-football.jpg',
+          imageAlt: 'Football match',
+          paragraphs: [
+            'Football is one of the most popular games in the world. The rules of the modern day football game were written in 1863.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch30-badminton.jpg',
+          imageAlt: 'Badminton doubles players',
+          paragraphs: [
+            'Badminton is a game in which opposing players use racquets to hit a shuttle or shuttlecock back and forth, over a net. The badminton racquet can be upto 68 cm long. People play singles and doubles.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch30-cricket.jpg',
+          imageAlt: 'Cricket batter hitting the ball',
+          paragraphs: [
+            'Cricket is a game played with a bat and a ball by two teams of 11 players each. It is played on a ground or an oval grass field. The action centre on the central strip of the cricket field between the wickets is called the pitch.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch30-table-tennis.jpg',
+          imageAlt: 'Table-tennis indoor match',
+          paragraphs: [
+            'Table-tennis is an indoor game played on a table. The table is divided into two equal courts with a net fixed in the middle. A light weight ball and small racquets are used to play this game.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch30-polo.jpg',
+          imageAlt: 'Polo player riding a horse',
+          paragraphs: [
+            'Polo is one of the oldest games in the world. It was played in Iran in the 18th century A.D. Indian Polo was introduced in the 13th century. Polo is played with a stick and a ball on horse-back.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Pitch', meaning: 'The central strip of the cricket field between the wickets' },
+      { term: 'Singles / Doubles', meaning: 'One player per side (singles) or two players per side (doubles)' },
+    ],
+    keyPoints: [
+      'Football: modern rules written in 1863.',
+      'Badminton: racquet can be upto 68 cm long; singles & doubles.',
+      'Cricket: 2 teams of 11 players each; central strip is the pitch.',
+      'Table-tennis: indoor game, light weight ball & small racquets.',
+      'Polo: played on horse-back; Iran (18th century A.D.) & Indian Polo (13th century).',
+    ],
+    examples: [
+      { title: '1863 Rules', detail: 'Football', visualEmoji: '⚽' },
+      { title: '68 cm Racquet', detail: 'Badminton', visualEmoji: '🏸' },
+      { title: 'On Horse-back', detail: 'Polo', visualEmoji: '🐎' },
+    ],
+    funFact: 'Indian Polo was introduced in the 13th century — one of the oldest games in the world!',
+  },
+  {
+    id: 'gk-c4-ch31-natures-fury',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 31,
+    kind: 'chapter',
+    title: 'Nature’s Fury',
+    subtitle: 'Science and Technology · 6 natural calamities & their causes',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🌋',
+    storyIntro:
+      'Nature has her own laws. Any imbalance in nature causes great calamity. We can call these calamities as nature’s fury. These can be avoided by proper conservation of nature.',
+    narrationText:
+      'Chapter 31: Nature’s Fury. Volcano, Drought, Storm, Flood, Earthquake, and Tsunami.',
+    storyContent: {
+      intro: 'Identify these 6 natural calamities:',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch31-volcano.jpg',
+          imageAlt: 'Erupting volcano with smoke cloud',
+          paragraphs: ['1. Volcano — An opening in the earth’s crust through which lava, magma and ash come out, causing great destruction.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-drought.jpg',
+          imageAlt: 'Cracked dry soil during drought',
+          paragraphs: ['2. Drought — A long period of no rain which makes the soil dry and crack, killing many people and cattle.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-storm-1.jpg',
+          imageAlt: 'Dark lightning storm over landscape',
+          paragraphs: ['3. Storm — Violent wind accompanied by heavy rainfall causing great loss of life and property.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-storm-2.jpg',
+          imageAlt: 'Heavy storm clouds gathering',
+          paragraphs: ['Storm clouds bring violent wind and heavy rainfall.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-flood-1.jpg',
+          imageAlt: 'People being rescued on boat during flood',
+          paragraphs: ['4. Flood — Overflowing of water from the rivers submerging vast areas of land and washing away crops and life.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-flood-2.jpg',
+          imageAlt: 'People wading through flood water',
+          paragraphs: ['Flood waters submerge roads and homes.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-earthquake.jpg',
+          imageAlt: 'Damaged building after an earthquake',
+          paragraphs: ['5. Earthquake — A sudden shaking of the earth which makes many buildings fall down.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch31-tsunami.jpg',
+          imageAlt: 'Huge tsunami sea waves flooding coast',
+          paragraphs: ['6. Tsunami — Huge sea waves caused by an earthquake under the sea.'],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Calamity', meaning: 'A sudden natural disaster causing severe damage' },
+      { term: 'Conservation', meaning: 'Protecting and caring for nature and resources' },
+      { term: 'Submerging', meaning: 'Covering completely with water' },
+    ],
+    keyPoints: [
+      'Volcano: lava, magma & ash · Drought: long period of no rain.',
+      'Storm: violent wind & heavy rainfall · Flood: overflowing rivers.',
+      'Earthquake: sudden shaking of earth · Tsunami: huge sea waves from undersea earthquake.',
+    ],
+    examples: [
+      { title: 'Lava & Ash', detail: 'Volcano', visualEmoji: '🌋' },
+      { title: 'No Rain', detail: 'Drought', visualEmoji: '☀️' },
+      { title: 'Undersea Quake', detail: 'Tsunami', visualEmoji: '🌊' },
+    ],
+    funFact: 'Proper conservation of nature helps prevent imbalance and natural calamities!',
+  },
+  {
+    id: 'gk-c4-ch32-space-probe',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 32,
+    kind: 'chapter',
+    title: 'Space Probe',
+    subtitle: 'Space Missions · Sputnik, Apollo 11, Rakesh Sharma, Chandrayaan & Mars 2020',
+    durationMin: 8,
+    xpReward: 50,
+    illustrationEmoji: '🚀',
+    storyIntro:
+      'Artificial satellites are man-made objects which are sent into space. Scientists use them to study the universe, forecast weather and for many other purposes.',
+    narrationText:
+      'Chapter 32: Space Probe. Sputnik-1 launched October 1957. Laika flew on Sputnik-2 in November 1957. Yuri Gagarin in 1961 and Valentina Tereshkova in 1963. Neil Armstrong walked on the moon on 20 July 1969 with Apollo 11, Michael Collins and Edwin Aldrin. Rakesh Sharma flew in 1984 on Soyuz T-11 to Salyut 7. Chandrayaan-1 launched 22 October 2008 and landed 14 November 2008. Chandrayaan-2 launched 22 July 2019 on GSLV MK III with Orbiter, Lander Vikram and Rover Pragyan. Mars 2020 Perseverance and Ingenuity launched 30 July 2020 and landed in Jezero crater on 18 February 2021.',
+    storyContent: {
+      intro: 'Let us know more about some historic space missions:',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch32-sputnik1.jpg',
+          imageAlt: 'Sputnik-1 artificial satellite',
+          paragraphs: ['The first artificial satellite to go around the earth was the Russian Satellite Sputnik-1, launched in October 1957.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-laika.jpg',
+          imageAlt: 'Laika the Russian space dog',
+          paragraphs: ['Laika, a Russian dog, was the first animal to go into space on the Russian Satellite Sputnik-2 in November, 1957. She died a few hours after the launch due to stress and overheating.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-gagarin.jpg',
+          imageAlt: 'Yuri Gagarin portrait',
+          paragraphs: ['In 1961, Yuri Gagarin became the first human being to go into space.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-tereshkova.jpg',
+          imageAlt: 'Valentina Tereshkova portrait',
+          paragraphs: ['The first woman to travel to space was Valentina Tereshkova, another Russian cosmonaut in 1963.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-apollo11.jpg',
+          imageAlt: 'Apollo 11 crew astronauts',
+          paragraphs: [
+            'On 20 July 1969, Neil Armstrong, an American astronaut, became the first person to step on the moon. He travelled in the spacecraft Apollo 11, along with astronauts Michael Collins and Edwin Aldrin. Armstrong described the first step on the moon as ‘one giant leap for mankind’.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-rakesh-sharma.jpg',
+          imageAlt: 'Rakesh Sharma in spacesuit',
+          paragraphs: [
+            'The first Indian to go into space was Rakesh Sharma. In a joint mission between India and Russia, he was carried by the spacecraft Soyuz T-11 to the Soviet Space Station Salyut 7, in 1984.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-chandrayaan1.jpg',
+          imageAlt: 'Chandrayaan-1 rocket on launch pad',
+          paragraphs: [
+            'On 22 October 2008, the launch of the spacecraft Chandrayaan-1 marked India’s first mission to the moon. The unmanned spacecraft landed on the moon successfully on 14 November 2008 making India the fourth country to place its flag on the moon.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch32-chandrayaan2.jpg',
+          imageAlt: 'Chandrayaan-2 GSLV MK III',
+          paragraphs: [
+            'GSLV MK III was the spacecraft chosen to launch Chandrayaan-2. It was launched on 22 July 2019. The new mission consisted of an Orbiter, a Lander and a Rover. However, the lander crashed when it deviated from its intended trajectory while attempting to land on 6 September 2019.',
+          ],
+        },
+        { imageUrl: '/images/gk/gk-ch32-orbiter.jpg', imageAlt: 'Chandrayaan-2 Orbiter', paragraphs: ['Chandrayaan-2 Part 1: Orbiter.'] },
+        { imageUrl: '/images/gk/gk-ch32-vikram.jpg', imageAlt: 'Chandrayaan-2 Lander Vikram', paragraphs: ['Chandrayaan-2 Part 2: Lander - Vikram.'] },
+        { imageUrl: '/images/gk/gk-ch32-pragyan.jpg', imageAlt: 'Chandrayaan-2 Rover Pragyan', paragraphs: ['Chandrayaan-2 Part 3: Rover - Pragyan.'] },
+        {
+          imageUrl: '/images/gk/gk-ch32-mars2020.jpg',
+          imageAlt: 'Mars 2020 Perseverance rover',
+          paragraphs: [
+            'Infopedia: Mars 2020 is NASA’s Mars Exploration Program. It includes the rover Perseverance and the small robotic, coaxial helicopter Ingenuity. Mars 2020 was launched from Earth on an Atlas V launch vehicle on 30 July 2020, and confirmation of touch down in the Martian crater Jezero was received on 18 February 2021.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Cosmonaut', meaning: 'A Russian astronaut' },
+      { term: 'Trajectory', meaning: 'The curved path followed by a spacecraft' },
+      { term: 'Unmanned', meaning: 'Operating without any humans on board' },
+    ],
+    keyPoints: [
+      '1957: Sputnik-1 (Oct) & Laika on Sputnik-2 (Nov).',
+      '1961: Yuri Gagarin · 1963: Valentina Tereshkova · 1969: Apollo 11 (Neil Armstrong, Michael Collins, Edwin Aldrin).',
+      '1984: Rakesh Sharma (Soyuz T-11 to Salyut 7).',
+      'Chandrayaan-1 (22 Oct 2008 / 14 Nov 2008) · Chandrayaan-2 (22 Jul 2019, GSLV MK III: Orbiter, Vikram, Pragyan).',
+      'Quick Space Quiz: Dennis Tito (2001), ISRO = Indian Space Research Organisation, Kalpana Chawla (Columbia), Alexei Leonov (first spacewalk), Sunita Williams.',
+    ],
+    examples: [
+      { title: 'First Space Tourist', detail: 'Dennis Tito (2001)', visualEmoji: '🧑‍🚀' },
+      { title: 'ISRO', detail: 'Indian Space Research Organisation', visualEmoji: '🇮🇳' },
+      { title: 'Mars 2020', detail: 'Perseverance & Ingenuity', visualEmoji: '🔴' },
+    ],
+    funFact: 'Mars 2020 carried both the rover Perseverance and the small robotic helicopter Ingenuity!',
+  },
+  {
+    id: 'gk-c4-ch33-body-facts',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 33,
+    kind: 'chapter',
+    title: 'Body Facts',
+    subtitle: 'Human Body Systems · Largest, smallest & bone records',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🦴',
+    storyIntro: 'Explore the Skeletal System, Muscular System, and 8 amazing facts about the human body.',
+    narrationText:
+      'Chapter 33: Body Facts. Largest muscle: Gluteus Maximus. Largest organ: Skin. Smallest muscle: Stapedius. Largest gland: Liver. Largest bone: Femur. Bones in adult skeleton: 206. Longest muscle: Sartorius. Shortest bone: Stapes. Infopedia: A newborn baby has 300 bones; 94 fuse together as the baby grows, leaving 206 in an adult. COVID-19 stands for Coronavirus disease 2019.',
+    storyContent: {
+      intro: 'Look at the two body systems and key human body facts:',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch33-skeletal.jpg',
+          imageAlt: 'The Skeletal System diagram',
+          paragraphs: [
+            'The Skeletal System.',
+            'Infopedia: A new born baby has 300 bones, out of which 94 bones fuse together as the baby grows. An adult has only 206 bones.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch33-muscular.jpg',
+          imageAlt: 'The Muscular System diagram',
+          paragraphs: [
+            'The Muscular System.',
+            '1. Largest muscle: Gluteus Maximus · 2. Largest organ: Skin · 3. Smallest muscle: Stapedius · 4. Largest gland: Liver.',
+            '5. Largest bone: Femur · 6. Bones in skeleton: 206 · 7. Longest muscle: Sartorius · 8. Shortest bone: Stapes.',
+            'Infopedia: The full form of COVID-19 is the Coronavirus disease 2019. It was originally identified in China in 2019 and became a pandemic in 2020.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Fuse', meaning: 'To join together into one solid piece' },
+      { term: 'Pandemic', meaning: 'A disease that spreads across many countries worldwide' },
+    ],
+    keyPoints: [
+      'Largest: muscle = Gluteus Maximus, organ = Skin, gland = Liver, bone = Femur.',
+      'Smallest / Shortest: muscle = Stapedius, bone = Stapes · Longest muscle = Sartorius.',
+      'Bones: Newborn = 300 (94 fuse) → Adult = 206.',
+      'COVID-19 = Coronavirus disease 2019 (identified 2019, pandemic 2020).',
+    ],
+    examples: [
+      { title: 'Largest Organ', detail: 'Skin', visualEmoji: '🧍' },
+      { title: 'Largest Bone', detail: 'Femur', visualEmoji: '🦴' },
+      { title: 'Adult Bones', detail: '206 (from 300 in newborn)', visualEmoji: '👶' },
+    ],
+    funFact: 'A new born baby has 300 bones, out of which 94 bones fuse together to leave 206 in an adult!',
+  },
+  {
+    id: 'gk-c4-ch34-computer-quiz',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 34,
+    kind: 'chapter',
+    title: 'Computer Quiz',
+    subtitle: 'Tech Basics · Antivirus, Excel, Intel, GIGO, RAM & CPU',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '💻',
+    storyIntro: 'Test your everyday computer smarts with 10 quick textbook facts.',
+    narrationText:
+      'Chapter 34: Computer Quiz. Antivirus protects your computer. Microsoft Excel is a spreadsheet software. Intel manufactures silicon chips. Google Search is a web search engine. Windows 11 is the latest version of Microsoft Operating System. GIGO stands for Garbage In Garbage Out. RAM stands for Random Access Memory. Tamil is not a computer language. Web Camera is an input device. CPU is the brain of the computer.',
+    storyContent: {
+      intro: 'Review all 10 quick computer quiz facts:',
+      paragraphs: [
+        '1. Protects your computer — Antivirus.',
+        '2. Microsoft Excel is a spreadsheet software.',
+        '3. The Intel company manufactures silicon chips.',
+        '4. Google Search is a web search engine.',
+        '5. Windows 11 is the latest version of Microsoft Operating System.',
+        '6. Full form of GIGO — Garbage In Garbage Out.',
+        '7. RAM stands for Random Access Memory.',
+        '8. Not a computer language — Tamil (JAVA is a computer language).',
+        '9. Web Camera is an input device.',
+        '10. Brain of the computer — CPU.',
+        'Infopedia: A computer is a smart device. It can perform tasks with unthinkable speed and accuracy.',
+      ],
+    },
+    wordMeanings: [
+      { term: 'Antivirus', meaning: 'Software that protects your computer from harmful viruses' },
+      { term: 'GIGO', meaning: 'Garbage In Garbage Out — wrong input gives wrong output' },
+    ],
+    keyPoints: [
+      'Antivirus protects · Excel = spreadsheet · Intel = silicon chips.',
+      'Google Search = web search engine · Windows 11 = latest Microsoft OS.',
+      'GIGO = Garbage In Garbage Out · RAM = Random Access Memory · CPU = brain.',
+    ],
+    examples: [
+      { title: 'GIGO', detail: 'Garbage In Garbage Out', visualEmoji: '♻️' },
+      { title: 'RAM', detail: 'Random Access Memory', visualEmoji: '🧠' },
+      { title: 'Brain', detail: 'CPU', visualEmoji: '⚡' },
+    ],
+    funFact: 'A computer is a smart device. It can perform tasks with unthinkable speed and accuracy!',
+  },
+  {
+    id: 'gk-c4-ch35-environment-conscious',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 35,
+    kind: 'chapter',
+    title: 'Environment Conscious',
+    subtitle: 'Mixed Bag · Good vs bad habits for protecting Earth',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🌱',
+    storyIntro: 'We must stop all those activities which cause harm to our environment.',
+    narrationText:
+      'Chapter 35: Environment Conscious. Decide which everyday actions are good and which are bad for our environment.',
+    storyContent: {
+      intro: 'Read each habit carefully and see whether it helps or harms our environment:',
+      paragraphs: [
+        '1. Ravi switches off the vehicle’s engine at the traffic light. — ✓ Good habit!',
+        '2. Sonam burns crackers to celebrate Diwali. — ✗ Harmful (causes air & noise pollution).',
+        '3. Sweety throws away used batteries which leak toxic elements polluting the soil and water. — ✗ Harmful!',
+        '4. Rohit convinced his mother to use a solar water heater instead of the wood burning stove. — ✓ Good habit!',
+        '5. Rahul plays music softly keeping in mind that he is not disturbing anyone. — ✓ Good habit!',
+        '6. Arpith always carries a cloth shopping bag and refuses unnecessary carry bags. — ✓ Good habit!',
+        '7. Shruti always puts plastic bags, ice cream cups, wrappers of snacks etc. in the compost pit. — ✗ Harmful (plastics don’t decompose!).',
+        '8. Ajeet buys cold drinks sold in glass bottles. — ✗ Marked bad in textbook key (avoid packaged cold drinks, though glass itself is recyclable compared to plastic).',
+      ],
+    },
+    wordMeanings: [
+      { term: 'Toxic', meaning: 'Poisonous and harmful to soil, water or living things' },
+      { term: 'Compost pit', meaning: 'A pit where kitchen & garden waste turns into natural manure' },
+    ],
+    keyPoints: [
+      'Good: turn off engine at signals, solar heater, soft music, cloth shopping bags.',
+      'Bad: crackers, dumping batteries, plastics in compost pits.',
+    ],
+    examples: [
+      { title: 'Save Fuel', detail: 'Switch off engine at traffic light', visualEmoji: '🚦' },
+      { title: 'Clean Energy', detail: 'Use solar water heater', visualEmoji: '☀️' },
+      { title: 'Less Plastic', detail: 'Carry a cloth shopping bag', visualEmoji: '🛍️' },
+    ],
+    funFact: 'Never put plastic bags or wrappers in a compost pit — only biodegradable waste belongs there!',
+  },
+  {
+    id: 'gk-c4-ch36-hobby-hut',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 36,
+    kind: 'chapter',
+    title: 'Hobby Hut',
+    subtitle: 'Leisure Activities · 8 fun hobbies for relaxation & joy',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🎨',
+    storyIntro:
+      'Many people do some activities in their leisure time for recreation, pleasure and relaxation. These leisure time activities are called their hobbies.',
+    narrationText:
+      'Chapter 36: Hobby Hut. Gardening, Stamp Collecting, Dancing, Painting, Cooking, Photography, Coin Collecting, and Singing.',
+    storyContent: {
+      intro: 'Explore 8 popular hobbies:',
+      paragraphs: [],
+      panels: [
+        { imageUrl: '/images/gk/gk-ch36-gardening.jpg', imageAlt: 'Watering flowers in a garden', paragraphs: ['1. Gardening.'] },
+        { imageUrl: '/images/gk/gk-ch36-stamps.jpg', imageAlt: 'Collection of colourful postage stamps', paragraphs: ['2. Stamp Collecting.'] },
+        { imageUrl: '/images/gk/gk-ch36-dancing.jpg', imageAlt: 'Dancers in blue dresses performing', paragraphs: ['3. Dancing.'] },
+        { imageUrl: '/images/gk/gk-ch36-painting.jpg', imageAlt: 'Artist painting a sky canvas', paragraphs: ['4. Painting.'] },
+        { imageUrl: '/images/gk/gk-ch36-cooking.jpg', imageAlt: 'People cooking in a kitchen', paragraphs: ['5. Cooking.'] },
+        { imageUrl: '/images/gk/gk-ch36-photography.jpg', imageAlt: 'Photographer aiming a camera', paragraphs: ['6. Photography.'] },
+        { imageUrl: '/images/gk/gk-ch36-coins.jpg', imageAlt: 'Pile of collectible coins', paragraphs: ['7. Coin Collecting.'] },
+        { imageUrl: '/images/gk/gk-ch36-singing.jpg', imageAlt: 'Singer performing into a microphone', paragraphs: ['8. Singing.'] },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Leisure', meaning: 'Free time when you are not studying or working' },
+      { term: 'Recreation', meaning: 'Activities done for enjoyment and relaxation' },
+    ],
+    keyPoints: [
+      'Creative hobbies: Dancing, Painting, Cooking, Photography, Singing.',
+      'Collecting & nature hobbies: Gardening, Stamp Collecting, Coin Collecting.',
+    ],
+    examples: [
+      { title: 'Nature', detail: 'Gardening', visualEmoji: '🌷' },
+      { title: 'Collecting', detail: 'Stamps & Coins', visualEmoji: '🪙' },
+      { title: 'Art & Music', detail: 'Painting, Dancing & Singing', visualEmoji: '🎵' },
+    ],
+    funFact: 'Hobbies help us relax, learn new skills, and enjoy our free time!',
+  },
+  {
+    id: 'gk-c4-ch37-logic-quest',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 37,
+    kind: 'chapter',
+    title: 'Logic Quest',
+    subtitle: 'Brain Teasers · Spot the odd one out in 7 visual rows',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🧩',
+    storyIntro: 'Spot the odd one out in each row and sharpen your logical thinking!',
+    narrationText:
+      'Chapter 37: Logic Quest. Spot the odd one out in each of the seven rows by comparing lines, arrows, symmetry, shapes, angles, numbers and dots.',
+    storyContent: {
+      intro: 'Study each row carefully and notice which pattern does NOT match the other three:',
+      paragraphs: [],
+      panels: [
+        { imageUrl: '/images/gk/gk-ch37-q1.jpg', imageAlt: 'Logic row 1 dots and lines', paragraphs: ['Row 1: Compare the lines drawn beside the vertical dots.'] },
+        { imageUrl: '/images/gk/gk-ch37-q2.jpg', imageAlt: 'Logic row 2 arrow directions', paragraphs: ['Row 2: Look carefully at which way BOTH arrows point in each box.'] },
+        { imageUrl: '/images/gk/gk-ch37-q3.jpg', imageAlt: 'Logic row 3 letters A B E F with symmetry lines', paragraphs: ['Row 3: Check which letter is NOT symmetrical along the dashed line.'] },
+        { imageUrl: '/images/gk/gk-ch37-q4.jpg', imageAlt: 'Logic row 4 nested geometric shapes', paragraphs: ['Row 4: Compare whether the inner and outer shapes are the same.'] },
+        { imageUrl: '/images/gk/gk-ch37-q5.jpg', imageAlt: 'Logic row 5 angles', paragraphs: ['Row 5: Compare the angle shapes formed by the lines.'] },
+        { imageUrl: '/images/gk/gk-ch37-q6.jpg', imageAlt: 'Logic row 6 numbers 33 34 44 55', paragraphs: ['Row 6: Compare the digits of 33, 34, 44 and 55.'] },
+        { imageUrl: '/images/gk/gk-ch37-q7.jpg', imageAlt: 'Logic row 7 red dot and triangle', paragraphs: ['Row 7: Check whether the red dot faces the pointed vertex or the flat side of the triangle.'] },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Symmetry', meaning: 'When two halves of a shape match exactly like a mirror image' },
+      { term: 'Odd one out', meaning: 'The item that does not follow the rule shared by the others' },
+    ],
+    keyPoints: [
+      'Always check shape, count, direction, symmetry and number patterns.',
+      'Jump to Activities to test all 7 odd-one-out puzzles interactively!',
+    ],
+    examples: [
+      { title: 'Number Rule', detail: '33, 44, 55 have matching digits — 34 does not!', visualEmoji: '🔢' },
+      { title: 'Symmetry Rule', detail: 'A, B, E are symmetrical — F is not!', visualEmoji: '🔤' },
+    ],
+    funFact: 'Solving odd-one-out visual puzzles trains your brain like a superpower!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [

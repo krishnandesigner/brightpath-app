@@ -42,6 +42,21 @@ import { GK_CH19_QUESTIONS } from './gkChapter19Activities';
 import { GK_CH20_QUESTIONS } from './gkChapter20Activities';
 import { GK_CH21_QUESTIONS } from './gkChapter21Activities';
 import { GK_CH22_QUESTIONS } from './gkChapter22Activities';
+import { GK_CH23_QUESTIONS } from './gkChapter23Activities';
+import { GK_CH24_QUESTIONS } from './gkChapter24Activities';
+import { GK_CH25_QUESTIONS } from './gkChapter25Activities';
+import { GK_CH26_QUESTIONS } from './gkChapter26Activities';
+import { GK_CH27_QUESTIONS } from './gkChapter27Activities';
+import { GK_CH28_QUESTIONS } from './gkChapter28Activities';
+import { GK_CH29_QUESTIONS } from './gkChapter29Activities';
+import { GK_CH30_QUESTIONS } from './gkChapter30Activities';
+import { GK_CH31_QUESTIONS } from './gkChapter31Activities';
+import { GK_CH32_QUESTIONS } from './gkChapter32Activities';
+import { GK_CH33_QUESTIONS } from './gkChapter33Activities';
+import { GK_CH34_QUESTIONS } from './gkChapter34Activities';
+import { GK_CH35_QUESTIONS } from './gkChapter35Activities';
+import { GK_CH36_QUESTIONS } from './gkChapter36Activities';
+import { GK_CH37_QUESTIONS } from './gkChapter37Activities';
 import { HINDI_CH1_QUESTIONS } from './hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from './hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from './hindiChapter3Activities';
@@ -126,6 +141,21 @@ export const ALL_ACTIVITY_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
   ...GK_CH20_QUESTIONS,
   ...GK_CH21_QUESTIONS,
   ...GK_CH22_QUESTIONS,
+  ...GK_CH23_QUESTIONS,
+  ...GK_CH24_QUESTIONS,
+  ...GK_CH25_QUESTIONS,
+  ...GK_CH26_QUESTIONS,
+  ...GK_CH27_QUESTIONS,
+  ...GK_CH28_QUESTIONS,
+  ...GK_CH29_QUESTIONS,
+  ...GK_CH30_QUESTIONS,
+  ...GK_CH31_QUESTIONS,
+  ...GK_CH32_QUESTIONS,
+  ...GK_CH33_QUESTIONS,
+  ...GK_CH34_QUESTIONS,
+  ...GK_CH35_QUESTIONS,
+  ...GK_CH36_QUESTIONS,
+  ...GK_CH37_QUESTIONS,
   ...HINDI_CH1_QUESTIONS,
   ...HINDI_CH2_QUESTIONS,
   ...HINDI_CH3_QUESTIONS,
