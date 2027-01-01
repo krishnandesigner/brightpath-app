@@ -443,9 +443,9 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
             <path d="M 618 188 L 696 188 L 700 296 L 606 296 Z" fill={C.shirtBlue} stroke={C.ink} strokeWidth="2" />
             <StripedTie x={656} y={192} w={16} h={68} />
           </g>
-          {/* Slanted wooden desks — leave clean aisle for teacher */}
-          <polygon points="0,334 316,246 322,340 0,340" fill={C.desk} stroke={C.ink} strokeWidth="2.2" />
-          <polygon points="374,340 700,208 700,340" fill={C.desk} stroke={C.ink} strokeWidth="2.2" />
+          {/* Slanted wooden desks */}
+          <polygon points="0,334 388,220 422,258 0,340" fill={C.desk} stroke={C.ink} strokeWidth="2.2" />
+          <polygon points="348,340 700,208 700,340" fill={C.desk} stroke={C.ink} strokeWidth="2.2" />
           <rect x="424" y="250" width="58" height="36" fill="#FFFFFF" stroke={C.ink} strokeWidth="1.6" transform="rotate(-14 453 268)" />
         </Frame>
       );
@@ -480,18 +480,15 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
             <circle cx="238" cy="116" r="6" fill={C.cheek} opacity="0.55" />
             <rect x="196" y="138" width="90" height="72" fill="#FFFFFF" stroke={C.ink} strokeWidth="2" transform="rotate(-12 241 174)" />
           </g>
-            {/* Mid-center Teacher handing papers */}
+          {/* Mid-center Teacher handing papers */}
           <g className="es-bob-sm">
             <path d="M 342 138 L 434 138 L 462 320 L 330 320 Z" fill={C.teacherGreen} stroke={C.ink} strokeWidth="2" />
             <path d="M 340 132 Q 390 176 446 132 L 468 232 Q 438 220 400 182 Z" fill={C.teacherDupatta} stroke={C.ink} strokeWidth="2" />
             <path d="M 340 120 Q 332 46 378 30 Q 426 30 434 114 Z" fill={C.hair} />
             <ellipse cx="384" cy="94" rx="30" ry="36" fill={C.skinWarm} stroke={C.ink} strokeWidth="2" />
-            <path d="M 355 86 Q 372 56 396 62 Q 412 68 414 88 Q 390 68 355 86 Z" fill={C.hair} />
-            <circle cx="372" cy="96" r="2.8" fill={C.ink} />
-            <circle cx="394" cy="96" r="2.8" fill={C.ink} />
-            <circle cx="368" cy="108" r="6" fill={C.cheek} opacity="0.45" />
-            <circle cx="400" cy="108" r="6" fill={C.cheek} opacity="0.45" />
-            <path d="M 374 112 Q 386 120 396 110" fill="none" stroke={C.ink} strokeWidth="2" />
+            <circle cx="372" cy="92" r="2.5" fill={C.ink} />
+            <circle cx="394" cy="92" r="2.5" fill={C.ink} />
+            <path d="M 374 108 Q 386 116 396 106" fill="none" stroke={C.ink} strokeWidth="2" />
             <rect x="318" y="172" width="70" height="78" fill="#FFFFFF" stroke={C.ink} strokeWidth="2" transform="rotate(-10 353 211)" />
           </g>
           {/* Foreground left desks + 2 students */}
@@ -635,7 +632,7 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
             <circle cx="642" cy="72" r="12" fill="none" stroke={C.teacherDupattaDark} strokeWidth="2" />
             {/* Comforting arm extending across to Raghu */}
             <path className="es-pat" d="M 556 146 Q 460 198 352 178" fill="none" stroke={C.skinWarm} strokeWidth="28" strokeLinecap="round" />
-            <circle className="es-pat" cx="344" cy="180" r="20" fill={C.skinWarm} stroke={C.ink} strokeWidth="2.2" />
+            <circle className="es-pat" cx="316" cy="186" r="22" fill={C.skinWarm} stroke={C.ink} strokeWidth="2.2" />
             {/* Corner of Teacher's hair & chin */}
             <path d="M 498 0 Q 492 52 548 56 Q 592 58 636 0 Z" fill={C.hair} />
           </g>
@@ -659,19 +656,14 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
             <SweatDrop x={288} y={102} rot={42} />
             <SweatDrop x={274} y={66} rot={28} delay="0.6s" />
           </g>
-          {/* Teacher profile RIGHT — hair framed neatly behind face */}
+          {/* Teacher profile RIGHT */}
           <g className="es-bob-sm" style={{ animationDelay: '0.4s' }}>
             <path d="M 484 228 L 700 228 L 700 280 L 474 280 Z" fill={C.teacherGreen} stroke={C.ink} strokeWidth="2.4" />
             <path d="M 484 228 Q 572 278 696 228 L 700 264 Q 560 280 472 252 Z" fill={C.teacherDupatta} stroke={C.ink} strokeWidth="2.2" />
-            {/* Back hair mass */}
-            <path d="M 516 14 Q 674 0 688 156 Q 688 228 628 232 L 548 214 Z" fill={C.hair} stroke={C.ink} strokeWidth="2.2" />
-            {/* Face clearly visible */}
-            <ellipse cx="536" cy="134" rx="88" ry="100" fill={C.skinWarm} stroke={C.ink} strokeWidth="2.6" />
-            {/* Side hair framing temple & ear */}
-            <path d="M 454 96 Q 478 24 556 26 Q 626 32 632 140 Q 618 188 594 176 Q 596 98 548 76 Q 504 60 454 96 Z" fill={C.hair} stroke={C.ink} strokeWidth="2" />
-            <circle cx="496" cy="126" r="5" fill={C.ink} />
-            <circle cx="516" cy="158" r="14" fill={C.cheek} opacity="0.45" />
-            <path d="M 476 178 Q 496 168 510 182" fill="#C2513A" stroke={C.ink} strokeWidth="2.4" />
+            <ellipse cx="536" cy="134" rx="92" ry="102" fill={C.skinWarm} stroke={C.ink} strokeWidth="2.6" />
+            <path d="M 468 148 Q 418 14 548 0 Q 674 0 684 156 Q 684 226 626 232 Q 618 146 574 114 Q 518 82 468 148 Z" fill={C.hair} stroke={C.ink} strokeWidth="2.2" />
+            <circle cx="486" cy="118" r="4.8" fill={C.ink} />
+            <path d="M 472 178 Q 492 166 508 182" fill="#C2513A" stroke={C.ink} strokeWidth="2.4" />
           </g>
         </Frame>
       );
@@ -760,121 +752,544 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
         </Frame>
       );
 
-    /* 9. Raghu tossing in bed on yellow floral sheet, pink blanket, plaid shirt, alarm clock, red curtain */
+    /* 9. Raghu tossing in bed — rich storybook recreation matching original book panel */
     case '/images/t1-ch1-p4-1.jpg':
       return (
-        <Frame label={alt} h={340}>
-          <rect width="700" height="340" fill="url(#es-lav-grad)" />
-          {/* Wooden headboard */}
-          <polygon points="0,0 184,0 184,116 0,180" fill={C.desk} stroke={C.ink} strokeWidth="2.4" />
-          <line x1="88" y1="0" x2="88" y2="152" stroke={C.deskDark} strokeWidth="2" />
-          {/* Bedside table + lamp + ringing red alarm clock */}
-          <polygon points="320,94 426,94 456,120 342,148" fill={C.desk} stroke={C.ink} strokeWidth="2" />
-          <rect x="338" y="24" width="10" height="68" fill="#5D514B" stroke={C.ink} strokeWidth="1.6" />
-          <polygon points="318,0 368,0 378,30 308,30" fill="#DF7872" stroke={C.ink} strokeWidth="2" />
-          <g className="es-clock">
-            <circle cx="388" cy="72" r="22" fill="#FFFFFF" stroke="#D94B43" strokeWidth="5" />
-            <line x1="388" y1="72" x2="388" y2="58" stroke={C.ink} strokeWidth="2.6" />
-            <line x1="388" y1="72" x2="399" y2="76" stroke={C.ink} strokeWidth="2.2" />
-          </g>
-          {/* Red dotted curtain + sunny window branch */}
-          <WindowBranch x={476} y={0} w={224} h={134} />
-          <RedDottedCurtain x={442} y={0} w={74} h={150} />
-          {/* Yellow floral bedsheet */}
-          <polygon points="0,178 446,128 700,152 700,340 0,340" fill={C.bedYellow} stroke={C.ink} strokeWidth="2.4" />
-          <BedFlower x={196} y={248} s={1.1} />
-          <BedFlower x={88} y={306} s={1.0} />
-          <BedFlower x={312} y={292} s={0.95} />
-          {/* Pillows */}
-          <rect x="108" y="88" width="106" height="82" rx="14" fill="#F6C84C" stroke={C.ink} strokeWidth="2" transform="rotate(-14 161 129)" />
-          <rect x="4" y="138" width="96" height="72" rx="14" fill="#F6C84C" stroke={C.ink} strokeWidth="2" transform="rotate(-24 52 174)" />
-          {/* Raghu tossing in plaid shirt & blue pyjamas */}
+        <Frame label={alt} h={360}>
+          <defs>
+            <linearGradient id="p41-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#DCD5E8" />
+              <stop offset="100%" stopColor="#ECE7F4" />
+            </linearGradient>
+            <linearGradient id="p41-wood" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#BC7F4F" />
+              <stop offset="100%" stopColor="#8E5931" />
+            </linearGradient>
+            <linearGradient id="p41-sheet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F4CE3B" />
+              <stop offset="45%" stopColor="#FADE56" />
+              <stop offset="100%" stopColor="#EAC02F" />
+            </linearGradient>
+            <linearGradient id="p41-pillow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FDE28A" />
+              <stop offset="65%" stopColor="#F5BD4E" />
+              <stop offset="100%" stopColor="#DD9235" />
+            </linearGradient>
+            <linearGradient id="p41-blanket" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#E17EB0" />
+              <stop offset="45%" stopColor="#CC5E95" />
+              <stop offset="100%" stopColor="#A63F73" />
+            </linearGradient>
+            <radialGradient id="p41-lampglow" cx="50%" cy="15%" r="85%">
+              <stop offset="0%" stopColor="#FFF5B8" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="#FFF5B8" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="p41-skin" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stopColor="#F2BC92" />
+              <stop offset="100%" stopColor="#DCA073" />
+            </linearGradient>
+          </defs>
+
+          {/* Soft lavender bedroom wall */}
+          <rect width="700" height="360" fill="url(#p41-wall)" />
+          {/* Subtle warm lamp glow on wall */}
+          <polygon points="318,22 396,22 442,160 282,160" fill="url(#p41-lampglow)" />
+
+          {/* Wooden panelled headboard */}
           <g>
-            {/* Open book at bottom-left */}
-            <polygon points="22,272 90,236 140,264 70,308" fill="#FFFFFF" stroke={C.ink} strokeWidth="2.2" />
-            <line x1="56" y1="254" x2="104" y2="286" stroke={C.ink} strokeWidth="1.8" />
-            {/* Outstretched arm reaching for book */}
-            <path d="M 218 142 L 106 254" stroke={C.skin} strokeWidth="18" strokeLinecap="round" />
-            {/* Torso plaid shirt */}
-            <path d="M 224 128 Q 318 82 394 128 L 412 198 L 246 218 Z" fill="url(#es-plaid)" stroke={C.ink} strokeWidth="2.4" />
-            {/* Head tossing */}
-            <g className="es-head-shake">
-              <circle cx="256" cy="96" r="52" fill={C.skin} stroke={C.ink} strokeWidth="2.4" />
-              <path d="M 204 102 Q 196 36 258 30 Q 308 32 308 82 Q 266 56 204 102 Z" fill={C.hair} />
-              <circle cx="274" cy="108" r="10" fill={C.cheek} opacity="0.6" />
-              <path d="M 232 94 L 248 92 M 260 88 L 274 86" stroke={C.ink} strokeWidth="3" strokeLinecap="round" />
-              <path d="M 244 114 Q 258 106 268 118 Z" fill="#C2513A" stroke={C.ink} strokeWidth="2" />
+            <polygon points="0,0 198,0 198,128 0,192" fill="url(#p41-wood)" stroke={C.ink} strokeWidth="2.4" strokeLinejoin="round" />
+            <line x1="92" y1="0" x2="92" y2="162" stroke="#6E4120" strokeWidth="2.4" />
+            <line x1="0" y1="88" x2="198" y2="34" stroke="#6E4120" strokeWidth="2" opacity="0.65" />
+            {/* Soft wood highlight along top bevel */}
+            <line x1="2" y1="184" x2="194" y2="124" stroke="#D9A372" strokeWidth="2" opacity="0.45" />
+          </g>
+
+          {/* Bedside table with drawer & shadows */}
+          <g>
+            <polygon points="318,92 430,90 462,118 338,144" fill="#B87A4B" stroke={C.ink} strokeWidth="2" strokeLinejoin="round" />
+            <polygon points="338,144 462,118 462,166 338,176" fill="#8C5630" stroke={C.ink} strokeWidth="2" strokeLinejoin="round" />
+            {/* Small note paper on table */}
+            <polygon points="384,110 426,102 440,114 398,124" fill="#FFFFFF" stroke={C.ink} strokeWidth="1.4" />
+            <line x1="396" y1="114" x2="424" y2="108" stroke="#94A3B8" strokeWidth="1.4" />
+          </g>
+
+          {/* Bedside Lamp */}
+          <g>
+            <ellipse cx="352" cy="96" rx="14" ry="4.5" fill="#4E423E" stroke={C.ink} strokeWidth="1.4" />
+            <rect x="348" y="28" width="8" height="68" fill="#6B5A53" stroke={C.ink} strokeWidth="1.6" />
+            <path d="M 322 30 L 334 0 L 370 0 L 382 30 Q 352 38 322 30 Z" fill="#E37C75" stroke={C.ink} strokeWidth="2" />
+            <path d="M 332 4 L 326 27" stroke="#F6B2AC" strokeWidth="2.5" opacity="0.65" strokeLinecap="round" />
+          </g>
+
+          {/* Cute Twin-Bell Red Alarm Clock */}
+          <g className="es-clock">
+            {/* Feet */}
+            <line x1="382" y1="90" x2="376" y2="99" stroke={C.ink} strokeWidth="3" strokeLinecap="round" />
+            <line x1="410" y1="90" x2="416" y2="99" stroke={C.ink} strokeWidth="3" strokeLinecap="round" />
+            {/* Bells & hammer */}
+            <path d="M 374 58 A 10 10 0 0 1 390 48 Z" fill="#D94B43" stroke={C.ink} strokeWidth="1.8" />
+            <path d="M 402 48 A 10 10 0 0 1 418 58 Z" fill="#D94B43" stroke={C.ink} strokeWidth="1.8" />
+            <line x1="396" y1="44" x2="396" y2="52" stroke={C.ink} strokeWidth="2.5" />
+            {/* Teal side casing */}
+            <ellipse cx="404" cy="72" rx="18" ry="20" fill="#4B9B8E" stroke={C.ink} strokeWidth="1.8" />
+            {/* Main red rim & white face */}
+            <circle cx="396" cy="72" r="21" fill="#FFFFFF" stroke="#D94B43" strokeWidth="5.5" />
+            <circle cx="396" cy="72" r="23.5" fill="none" stroke={C.ink} strokeWidth="1.8" />
+            <circle cx="396" cy="72" r="15.5" fill="none" stroke="#64748B" strokeWidth="1.2" strokeDasharray="1.5 6.6" />
+            <line x1="396" y1="72" x2="396" y2="59" stroke={C.ink} strokeWidth="2.4" strokeLinecap="round" />
+            <line x1="396" y1="72" x2="406" y2="75" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
+            <circle cx="396" cy="72" r="2.2" fill="#D94B43" />
+          </g>
+
+          {/* Sunny Bedroom Window with organic tree branch */}
+          <g>
+            <rect x="498" y="0" width="202" height="148" fill="url(#es-sky-win)" stroke={C.pinFrame} strokeWidth="6" />
+            {/* Soft warm morning horizon glow */}
+            <rect x="501" y="96" width="196" height="49" fill="#FEF3C7" opacity="0.55" />
+            <ellipse cx="564" cy="90" rx="34" ry="13" fill="#FFFFFF" opacity="0.86" />
+            <ellipse cx="642" cy="58" rx="28" ry="12" fill="#FFFFFF" opacity="0.82" />
+            {/* Organic tapering tree branch */}
+            <g className="es-branch">
+              <path d="M 702 18 Q 642 42 574 96 Q 544 120 512 132" fill="none" stroke="#785130" strokeWidth="9" strokeLinecap="round" />
+              <path d="M 702 18 Q 642 42 574 96" fill="none" stroke="#9D7249" strokeWidth="2.5" opacity="0.6" strokeLinecap="round" />
+              <path d="M 624 58 Q 608 38 592 28" fill="none" stroke="#785130" strokeWidth="4.5" strokeLinecap="round" />
+              <path d="M 578 92 Q 558 68 544 58" fill="none" stroke="#785130" strokeWidth="3.5" strokeLinecap="round" />
+              {[
+                [592, 26, -32, 14, 7, '#7BB043'],
+                [610, 34, 18, 13, 6.5, '#669B33'],
+                [622, 46, 48, 12, 6, '#89BC4F'],
+                [544, 56, -42, 13, 6.5, '#7BB043'],
+                [560, 68, 14, 12, 6, '#669B33'],
+                [654, 48, 30, 14, 6.5, '#7BB043'],
+              ].map(([lx, ly, rot, rx, ry, col], i) => (
+                <g key={i} transform={`translate(${lx}, ${ly}) rotate(${rot})`}>
+                  <ellipse rx={Number(rx)} ry={Number(ry)} fill={String(col)} stroke={C.ink} strokeWidth="1.4" />
+                  <line x1={-Number(rx) + 2} y1="0" x2={Number(rx) - 2} y2="0" stroke="#4D7A22" strokeWidth="1" opacity="0.6" />
+                </g>
+              ))}
             </g>
-            {/* Kicking blue pyjama legs sticking out */}
+          </g>
+
+          {/* Soft pleated red dotted curtain on rod */}
+          <g>
+            <line x1="448" y1="3" x2="546" y2="3" stroke="#5C4438" strokeWidth="5" />
+            <g className="es-curtain">
+              <path
+                d="M 454 3 L 520 3 Q 512 72 508 144 Q 496 138 486 146 Q 474 139 462 146 Q 452 78 454 3 Z"
+                fill={C.curtainRed}
+                stroke={C.ink}
+                strokeWidth="2"
+              />
+              {/* Soft folds */}
+              <path d="M 476 4 Q 472 78 474 142" fill="none" stroke="#A13E4E" strokeWidth="2.5" opacity="0.55" />
+              <path d="M 498 4 Q 494 78 492 142" fill="none" stroke="#A13E4E" strokeWidth="2.5" opacity="0.55" />
+              <path d="M 466 8 Q 463 72 464 132" fill="none" stroke="#F0A1AB" strokeWidth="3" opacity="0.45" />
+              {[
+                [466, 26], [490, 22], [508, 34],
+                [472, 62], [496, 66], [464, 96],
+                [488, 102], [504, 118], [474, 128],
+              ].map(([dx, dy], i) => (
+                <circle key={i} cx={dx} cy={dy} r="6" fill="none" stroke="#8C3141" strokeWidth="1.5" opacity="0.72" />
+              ))}
+            </g>
+          </g>
+
+          {/* Yellow floral bedsheet */}
+          <polygon points="0,186 456,130 700,152 700,360 0,360" fill="url(#p41-sheet)" stroke={C.ink} strokeWidth="2.4" strokeLinejoin="round" />
+          {/* Soft fabric crease lines across bedsheet */}
+          <path d="M 60 226 Q 150 218 220 238" fill="none" stroke="#D19D1E" strokeWidth="2" opacity="0.45" />
+          <path d="M 150 326 Q 210 302 276 312" fill="none" stroke="#D19D1E" strokeWidth="2" opacity="0.45" />
+          <path d="M 526 296 Q 608 282 688 300" fill="none" stroke="#D19D1E" strokeWidth="2" opacity="0.4" />
+          {/* Maroon floral bedsheet prints */}
+          <BedFlower x={198} y={248} s={1.15} />
+          <BedFlower x={144} y={328} s={1.08} />
+          <BedFlower x={36} y={292} s={0.95} />
+          <BedFlower x={274} y={310} s={0.85} />
+          <BedFlower x={650} y={288} s={0.9} />
+
+          {/* Stacked soft fluffy pillows */}
+          <g>
+            {/* Leftmost small pillow */}
+            <path d="M 0 156 Q 36 124 88 122 Q 108 148 102 184 Q 46 198 0 198 Z" fill="url(#p41-pillow)" stroke={C.ink} strokeWidth="2" />
+            <path d="M 10 176 Q 48 172 90 176" fill="none" stroke="#B67628" strokeWidth="1.5" opacity="0.5" />
+            {/* Back center pillow */}
+            <path d="M 92 108 Q 140 82 198 86 Q 216 116 206 154 Q 148 168 96 164 Z" fill="url(#p41-pillow)" stroke={C.ink} strokeWidth="2" />
+            <path d="M 108 112 Q 152 106 190 116" fill="none" stroke="#FFFFFF" strokeWidth="2.5" opacity="0.4" />
+            {/* Front tilted pillow Raghu rests on */}
+            <path d="M 118 148 Q 178 106 254 102 Q 268 142 252 178 Q 186 194 128 184 Z" fill="url(#p41-pillow)" stroke={C.ink} strokeWidth="2.2" />
+            {/* Striped seam along pillow edge */}
+            <path d="M 134 152 L 164 176 M 156 140 L 186 166" stroke="#8C4F28" strokeWidth="2" opacity="0.4" />
+            {/* Soft contact shadow under Raghu's head */}
+            <ellipse cx="238" cy="144" rx="44" ry="18" fill="#A86522" opacity="0.28" />
+          </g>
+
+          {/* Open textbook Raghu is reaching for (bottom-left) */}
+          <g transform="translate(22, 232) rotate(-18)">
+            {/* Blue book cover edge */}
+            <polygon points="-4,26 52,0 110,22 54,54" fill="#4E6CA8" stroke={C.ink} strokeWidth="2" />
+            {/* Left curved page */}
+            <path d="M 0 24 Q 26 4 52 2 L 54 48 Q 26 44 2 50 Z" fill="#FFFFFF" stroke={C.ink} strokeWidth="1.8" />
+            {/* Right curved page */}
+            <path d="M 52 2 Q 78 6 104 20 L 106 46 Q 80 42 54 48 Z" fill="#F8F9FC" stroke={C.ink} strokeWidth="1.8" />
+            {/* Fine text lines */}
+            {[16, 24, 32].map((ly) => (
+              <g key={ly}>
+                <line x1="12" y1={ly + 4} x2="44" y2={ly - 4} stroke="#64748B" strokeWidth="1.5" opacity="0.7" />
+                <line x1="62" y1={ly - 2} x2="94" y2={ly + 4} stroke="#64748B" strokeWidth="1.5" opacity="0.7" />
+              </g>
+            ))}
+          </g>
+
+          {/* ── RAGHU TOSSING IN BED ── */}
+          {/* Outstretched right arm reaching to open book (with ink outline + sleeve + 5-finger hand!) */}
+          <g>
+            <path d="M 224 146 L 178 190 Q 140 222 108 244" fill="none" stroke={C.ink} strokeWidth="21" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 224 146 L 178 190 Q 140 222 108 244" fill="none" stroke="url(#p41-skin)" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Outstretched palm & fingers resting on book */}
+            <g transform="translate(102, 244) rotate(148)">
+              <ellipse cx="4" cy="0" rx="10.5" ry="8" fill="url(#p41-skin)" stroke={C.ink} strokeWidth="1.9" />
+              <line x1="11" y1="-5" x2="21" y2="-9" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+              <line x1="11" y1="-5" x2="21" y2="-9" stroke="url(#p41-skin)" strokeWidth="4.2" strokeLinecap="round" />
+              <line x1="12" y1="-1" x2="24" y2="-2" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+              <line x1="12" y1="-1" x2="24" y2="-2" stroke="url(#p41-skin)" strokeWidth="4.2" strokeLinecap="round" />
+              <line x1="12" y1="3" x2="23" y2="5" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+              <line x1="12" y1="3" x2="23" y2="5" stroke="url(#p41-skin)" strokeWidth="4.2" strokeLinecap="round" />
+              <line x1="10" y1="6" x2="18" y2="10" stroke={C.ink} strokeWidth="6.2" strokeLinecap="round" />
+              <line x1="10" y1="6" x2="18" y2="10" stroke="url(#p41-skin)" strokeWidth="3.8" strokeLinecap="round" />
+              <line x1="2" y1="-7" x2="8" y2="-14" stroke={C.ink} strokeWidth="6.6" strokeLinecap="round" />
+              <line x1="2" y1="-7" x2="8" y2="-14" stroke="url(#p41-skin)" strokeWidth="4.2" strokeLinecap="round" />
+            </g>
+            {/* Short blue plaid sleeve */}
+            <path d="M 230 116 L 266 138 L 222 178 L 196 154 Z" fill="url(#es-plaid)" stroke={C.ink} strokeWidth="2.1" strokeLinejoin="round" />
+          </g>
+
+          {/* Torso in blue plaid pyjama shirt */}
+          <g>
+            <path
+              d="M 250 114 Q 312 88 378 122 Q 408 140 416 178 L 328 228 L 240 184 Z"
+              fill="url(#es-plaid)"
+              stroke={C.ink}
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            {/* Shirt collar & button line */}
+            <path d="M 272 108 Q 290 124 304 106" fill="none" stroke={C.ink} strokeWidth="2" />
+            <line x1="292" y1="120" x2="326" y2="196" stroke="#2D3A68" strokeWidth="1.8" opacity="0.6" />
+            <circle cx="300" cy="138" r="2.2" fill="#FFFFFF" opacity="0.7" />
+            <circle cx="309" cy="158" r="2.2" fill="#FFFFFF" opacity="0.7" />
+            {/* Second arm bent across chest/tummy */}
+            <path d="M 326 128 Q 306 164 294 186" fill="none" stroke={C.ink} strokeWidth="19" strokeLinecap="round" />
+            <path d="M 326 128 Q 306 164 294 186" fill="none" stroke="url(#p41-skin)" strokeWidth="15" strokeLinecap="round" />
+            {/* Relaxed left hand fingers */}
+            <g transform="translate(290, 188) rotate(118)">
+              <ellipse cx="4" cy="0" rx="9" ry="7" fill="url(#p41-skin)" stroke={C.ink} strokeWidth="1.6" />
+              <line x1="10" y1="-4" x2="18" y2="-7" stroke="url(#p41-skin)" strokeWidth="3.6" strokeLinecap="round" />
+              <line x1="11" y1="0" x2="20" y2="0" stroke="url(#p41-skin)" strokeWidth="3.6" strokeLinecap="round" />
+              <line x1="10" y1="4" x2="17" y2="6" stroke="url(#p41-skin)" strokeWidth="3.4" strokeLinecap="round" />
+            </g>
+            {/* Short left sleeve */}
+            <path d="M 304 106 L 352 122 L 336 156 L 298 140 Z" fill="url(#es-plaid)" stroke={C.ink} strokeWidth="2" strokeLinejoin="round" />
+          </g>
+
+          {/* Expressive Head tossing/muttering */}
+          <g className="es-head-shake">
+            {/* Neck */}
+            <rect x="260" y="96" width="24" height="24" rx="8" fill="url(#p41-skin)" stroke={C.ink} strokeWidth="1.8" transform="rotate(-24 272 108)" />
+            {/* Ear */}
+            <circle cx="298" cy="64" r="9.5" fill="url(#p41-skin)" stroke={C.ink} strokeWidth="1.9" />
+            <path d="M 296 60 Q 302 64 297 69" fill="none" stroke="#B6764E" strokeWidth="1.6" strokeLinecap="round" />
+            {/* Face contour slightly tilted */}
+            <ellipse cx="256" cy="88" rx="43" ry="47" fill="url(#p41-skin)" stroke={C.ink} strokeWidth="2.3" transform="rotate(-24 256 88)" />
+            {/* Natural tousled dark hair with soft tufts */}
+            <path
+              d="M 218 112 Q 202 88 214 58 Q 222 36 244 36 Q 248 24 260 32 Q 272 22 280 34 Q 298 32 302 58 Q 286 50 278 60 Q 268 48 256 58 Q 244 48 232 68 Q 222 80 220 96 Z"
+              fill={C.hair}
+              stroke={C.ink}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            {/* Soft rosy blush cheek */}
+            <ellipse cx="272" cy="96" rx="10" ry="7.5" fill={C.cheek} opacity="0.58" transform="rotate(-18 272 96)" />
+            {/* Worried knitted eyebrows */}
+            <path d="M 232 80 Q 240 73 248 76" fill="none" stroke={C.ink} strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M 258 68 Q 266 64 274 68" fill="none" stroke={C.ink} strokeWidth="2.2" strokeLinecap="round" />
+            {/* Pinched closed sleepy eyes */}
+            <path d="M 235 89 Q 242 93 248 87" fill="none" stroke={C.ink} strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M 260 79 Q 267 82 273 76" fill="none" stroke={C.ink} strokeWidth="2.4" strokeLinecap="round" />
+            {/* Little cute curved nose */}
+            <path d="M 254 89 Q 262 94 256 99" fill="none" stroke="#9B623C" strokeWidth="2" strokeLinecap="round" />
+            {/* Muttering slightly open mouth */}
+            <path d="M 250 112 Q 260 104 270 108 Q 264 118 250 112 Z" fill="#C45646" stroke={C.ink} strokeWidth="2" strokeLinejoin="round" />
+          </g>
+
+          {/* Subtle floating mutter Z / whisper lines near mouth */}
+          <g className="es-sweat" opacity="0.7" fill="#6D4C9E" fontFamily="Nunito, system-ui, sans-serif" fontWeight="900">
+            <text x="196" y="102" fontSize="13">mutter...</text>
+          </g>
+
+          {/* Natural bent blue pyjama legs + contoured bare foot */}
+          <g>
+            {/* Bottom straight leg */}
+            <path d="M 480 226 L 626 232 L 626 258 L 478 254 Z" fill={C.pyjamaBlue} stroke={C.ink} strokeWidth="2.1" strokeLinejoin="round" />
+            {/* Cuff seam & ankle/foot peaking off right edge */}
+            <line x1="616" y1="232" x2="616" y2="258" stroke="#315E87" strokeWidth="2" />
+            <path d="M 626 236 L 696 244 Q 700 256 692 260 L 626 254 Z" fill="url(#p41-skin)" stroke={C.ink} strokeWidth="1.9" />
+
+            {/* Top bent kicking leg + detailed bare foot */}
             <g className="es-kick">
-              <path d="M 480 182 L 566 130 L 606 168" fill="none" stroke={C.pyjamaBlue} strokeWidth="28" strokeLinecap="round" strokeLinejoin="round" />
-              <ellipse cx="622" cy="176" rx="26" ry="13" fill={C.skin} stroke={C.ink} strokeWidth="2" transform="rotate(-18 622 176)" />
+              <path
+                d="M 468 184 L 548 134 Q 560 128 570 140 L 606 184 L 584 202 L 550 164 L 484 206 Z"
+                fill={C.pyjamaBlue}
+                stroke={C.ink}
+                strokeWidth="2.2"
+                strokeLinejoin="round"
+              />
+              {/* Darker inner knee crease */}
+              <path d="M 552 152 Q 560 158 556 168" fill="none" stroke="#2F5A82" strokeWidth="2" />
+              {/* Cuff line */}
+              <line x1="578" y1="194" x2="600" y2="178" stroke="#315E82" strokeWidth="2.2" />
+              {/* Realistic contoured bare foot with heel, arch & toes */}
+              <path
+                d="M 588 198 Q 584 218 598 224 Q 618 226 644 212 Q 664 202 666 188 Q 664 176 654 176 Q 644 178 634 188 Q 616 196 602 186 Z"
+                fill="url(#p41-skin)"
+                stroke={C.ink}
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              {/* Little toe creases */}
+              <path d="M 654 179 Q 652 186 656 190 M 646 183 Q 645 190 649 194" fill="none" stroke="#B6764E" strokeWidth="1.4" strokeLinecap="round" />
             </g>
-            <path d="M 480 228 L 626 238" stroke={C.pyjamaBlue} strokeWidth="26" strokeLinecap="round" />
-            {/* Pink blanket draped across bed */}
-            <path d="M 202 340 Q 258 214 398 182 Q 496 146 534 152 Q 528 248 424 340 Z" fill={C.blanketPink} stroke={C.ink} strokeWidth="2.6" />
+          </g>
+
+          {/* Soft draped pink blanket with natural folds & broad rounded edge */}
+          <g>
+            <path d="M 192 360 Q 248 258 372 222 Q 484 188 548 164 L 548 206 Q 502 280 436 360 Z" fill="#8C5914" opacity="0.2" />
+            <path
+              d="M 196 360 Q 222 292 272 250 Q 332 198 416 176 Q 488 156 544 150 Q 560 154 556 184 Q 542 232 496 286 Q 464 322 438 360 Z"
+              fill="url(#p41-blanket)"
+              stroke={C.ink}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path d="M 280 358 Q 334 278 442 218" fill="none" stroke="#9A3668" strokeWidth="3.5" opacity="0.5" strokeLinecap="round" />
+            <path d="M 348 358 Q 402 288 504 202" fill="none" stroke="#9A3668" strokeWidth="3" opacity="0.45" strokeLinecap="round" />
+            <path d="M 268 264 Q 350 202 456 178" fill="none" stroke="#F4B2D2" strokeWidth="4" opacity="0.52" strokeLinecap="round" />
+            <path d="M 268 258 Q 320 202 406 180" fill="none" stroke={C.ink} strokeWidth="1.6" opacity="0.42" />
           </g>
         </Frame>
       );
 
-    /* 10. Mother (purple kurta + green bangles) waking shocked Raghu (plaid shirt) in front of bookshelf */
+    /* 10. Mother waking startled Raghu — rich storybook recreation matching original book panel */
     case '/images/t1-ch1-p4-2.jpg':
       return (
-        <Frame label={alt} h={350}>
-          <rect width="700" height="350" fill="url(#es-lav-grad)" />
-          {/* Bookshelf with colourful books + cute pink piggy pot */}
-          <g transform="translate(154, 0)">
-            <rect width="276" height="170" fill="#B67C46" stroke={C.ink} strokeWidth="2.4" />
-            <rect x="8" y="8" width="260" height="72" fill="#4A3528" />
-            <rect x="8" y="88" width="260" height="74" fill="#4A3528" />
-            {[
-              [14, 18, 16, 62, '#FACC15'],
-              [34, 24, 14, 56, '#22C55E'],
-              [52, 14, 18, 66, '#EF4444'],
-              [136, 18, 16, 62, '#6366F1'],
-              [158, 12, 18, 68, '#FACC15'],
-              [184, 16, 16, 64, '#22C55E'],
-              [208, 18, 18, 62, '#EF4444'],
-              [232, 24, 16, 56, '#3B82F6'],
-            ].map(([bx, by, bw, bh, bc], i) => (
-              <rect key={i} x={Number(bx)} y={Number(by)} width={Number(bw)} height={Number(bh)} fill={String(bc)} stroke={C.ink} strokeWidth="1.5" />
-            ))}
-            {/* Cute pink round pot/piggy on bottom shelf */}
-            <circle cx="116" cy="134" r="24" fill="#E38BA3" stroke={C.ink} strokeWidth="2" />
-            <rect x="108" y="132" width="16" height="16" fill="#C46681" stroke={C.ink} strokeWidth="1.4" />
-            <circle cx="106" cy="126" r="2.2" fill={C.ink} />
-            <circle cx="126" cy="126" r="2.2" fill={C.ink} />
-            <rect x="168" y="102" width="14" height="60" fill="#22C55E" stroke={C.ink} strokeWidth="1.5" />
-            <rect x="188" y="96" width="16" height="66" fill="#EF4444" stroke={C.ink} strokeWidth="1.5" />
-          </g>
-          {/* Mother LEFT in purple kurta + green bangles + gold earring */}
-          <g className="es-bob-sm">
-            <path d="M 0 112 L 122 112 L 166 254 L 0 254 Z" fill={C.momPurple} stroke={C.ink} strokeWidth="2.6" />
-            {/* Pink blanket lap */}
-            <path d="M 38 252 Q 190 218 338 268 L 314 350 L 38 350 Z" fill={C.blanketPink} stroke={C.ink} strokeWidth="2.4" />
-            {/* Mother arms reaching gently */}
-            <g className="es-pat">
-              <path d="M 102 186 L 214 236 L 272 220" fill="none" stroke={C.skin} strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="276" cy="218" r="14" fill={C.skin} stroke={C.ink} strokeWidth="2" />
-              <ellipse cx="222" cy="232" rx="14" ry="8" fill="none" stroke="#3FA592" strokeWidth="5" />
+        <Frame label={alt} h={360}>
+          <defs>
+            <linearGradient id="p42-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#D7D0E4" />
+              <stop offset="100%" stopColor="#ECE7F5" />
+            </linearGradient>
+            <linearGradient id="p42-mom" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#9455A6" />
+              <stop offset="100%" stopColor="#6B347A" />
+            </linearGradient>
+            <linearGradient id="p42-blanket" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#E17EB0" />
+              <stop offset="50%" stopColor="#CC5E95" />
+              <stop offset="100%" stopColor="#A63F73" />
+            </linearGradient>
+            <linearGradient id="p42-skin" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stopColor="#F2BC92" />
+              <stop offset="100%" stopColor="#DCA073" />
+            </linearGradient>
+            <linearGradient id="p42-wood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#BC7E4A" />
+              <stop offset="100%" stopColor="#8F572C" />
+            </linearGradient>
+          </defs>
+
+          <rect width="700" height="360" fill="url(#p42-wall)" />
+
+          {/* Wooden bookshelf packed with colourful leaning/stacked books & pink pot */}
+          <g transform="translate(148, 0)">
+            <rect x="6" y="0" width="286" height="178" fill="#6D637C" opacity="0.22" />
+            <rect width="284" height="174" fill="url(#p42-wood)" stroke={C.ink} strokeWidth="2.4" rx="2" />
+            <rect x="9" y="9" width="266" height="72" fill="#463123" />
+            <rect x="9" y="90" width="266" height="74" fill="#463123" />
+            <line x1="9" y1="86" x2="275" y2="86" stroke="#D79F6E" strokeWidth="2" opacity="0.55" />
+
+            {/* Top shelf books (upright & leaning yellow book like original!) */}
+            <rect x="96" y="18" width="16" height="63" rx="1" fill="#FACC15" stroke={C.ink} strokeWidth="1.6" />
+            <line x1="100" y1="26" x2="108" y2="26" stroke="#92400E" strokeWidth="1.5" />
+            <rect x="114" y="22" width="13" height="59" rx="1" fill="#EF4444" stroke={C.ink} strokeWidth="1.6" />
+            <rect x="129" y="16" width="18" height="65" rx="1" fill="#4F46E5" stroke={C.ink} strokeWidth="1.6" />
+            <line x1="133" y1="26" x2="143" y2="26" stroke="#C7D2FE" strokeWidth="1.6" />
+            <rect x="150" y="12" width="16" height="72" rx="1" fill="#FDE047" stroke={C.ink} strokeWidth="1.6" transform="rotate(26 158 76)" />
+            <rect x="206" y="16" width="16" height="65" rx="1" fill="#6366F1" stroke={C.ink} strokeWidth="1.6" />
+            <rect x="224" y="14" width="18" height="67" rx="1" fill="#F59E0B" stroke={C.ink} strokeWidth="1.6" />
+            <rect x="244" y="20" width="14" height="61" rx="1" fill="#22C55E" stroke={C.ink} strokeWidth="1.6" />
+            <rect x="260" y="24" width="13" height="57" rx="1" fill="#DC2626" stroke={C.ink} strokeWidth="1.6" />
+
+            {/* Bottom shelf: horizontal stacked books left */}
+            <rect x="14" y="148" width="54" height="14" rx="2" fill="#F59E0B" stroke={C.ink} strokeWidth="1.5" />
+            <rect x="18" y="134" width="52" height="14" rx="2" fill="#EF4444" stroke={C.ink} strokeWidth="1.5" />
+            <rect x="14" y="120" width="48" height="14" rx="2" fill="#22C55E" stroke={C.ink} strokeWidth="1.5" />
+
+            {/* Cute round pink decorative pot / piggy */}
+            <g transform="translate(116, 134)">
+              <ellipse cx="0" cy="28" rx="22" ry="5" fill="#2B1C12" opacity="0.5" />
+              <path d="M -22 10 Q -24 -16 0 -22 Q 24 -16 22 10 Q 20 28 0 28 Q -20 28 -22 10 Z" fill="#E390A6" stroke={C.ink} strokeWidth="2" />
+              <path d="M -10 -22 Q 0 -16 10 -22" fill="none" stroke="#9D465E" strokeWidth="2" />
+              <ellipse cx="-8" cy="-4" rx="2.5" ry="3.5" fill="#63263A" />
+              <ellipse cx="8" cy="-4" rx="2.5" ry="3.5" fill="#63263A" />
+              <polygon points="-6,4 6,4 8,18 -8,18" fill="#A94965" stroke={C.ink} strokeWidth="1.4" />
+              <path d="M -14 -8 Q -6 -16 4 -15" fill="none" stroke="#FCE7F3" strokeWidth="2.5" opacity="0.6" strokeLinecap="round" />
             </g>
-            {/* Mother profile head */}
-            <circle cx="152" cy="84" r="66" fill={C.skin} stroke={C.ink} strokeWidth="2.6" />
-            <path d="M 86 98 Q 62 0 156 0 Q 230 0 218 68 Q 162 46 122 86 Z" fill={C.hair} />
-            <circle cx="122" cy="78" r="10" fill="none" stroke="#FDE047" strokeWidth="3" />
-            <circle cx="188" cy="76" r="4" fill={C.ink} />
-            <path d="M 186 112 Q 196 104 204 114" fill="none" stroke={C.ink} strokeWidth="2.4" />
+
+            {/* Bottom shelf upright books right */}
+            <rect x="166" y="102" width="14" height="62" rx="1" fill="#16A34A" stroke={C.ink} strokeWidth="1.5" />
+            <rect x="182" y="96" width="16" height="68" rx="1" fill="#DC2626" stroke={C.ink} strokeWidth="1.5" />
+            <rect x="202" y="104" width="14" height="60" rx="1" fill="#3B82F6" stroke={C.ink} strokeWidth="1.5" transform="rotate(14 209 164)" />
           </g>
-          {/* Shocked Raghu RIGHT waking up in plaid shirt */}
+
+          {/* Yellow pillow peeking behind Raghu at right */}
+          <path d="M 604 202 Q 664 176 700 184 L 700 326 L 614 316 Z" fill="#F6C84C" stroke={C.ink} strokeWidth="2.2" />
+
+          {/* Mother's lower torso / pink blanket draped over lap */}
+          <g>
+            <path d="M 0 248 L 106 248 L 106 360 L 0 360 Z" fill="#467CA8" stroke={C.ink} strokeWidth="2.2" />
+            <path
+              d="M 48 360 Q 48 256 126 242 Q 248 220 356 268 Q 348 318 326 360 Z"
+              fill="url(#p42-blanket)"
+              stroke={C.ink}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path d="M 104 358 Q 168 296 292 272" fill="none" stroke="#9B3869" strokeWidth="3" opacity="0.45" strokeLinecap="round" />
+            <path d="M 74 268 Q 190 232 326 268" fill="none" stroke="#F4B2D2" strokeWidth="3.5" opacity="0.5" strokeLinecap="round" />
+          </g>
+
+          {/* ── MOTHER (LEFT, LEANING FORWARD CARINGLY) ── */}
+          <g className="es-bob-sm">
+            <path d="M 0 76 Q 76 62 128 84 Q 150 120 170 250 L 0 254 Z" fill="url(#p42-mom)" stroke={C.ink} strokeWidth="2.4" strokeLinejoin="round" />
+            <path d="M 78 72 Q 112 96 124 84" fill="none" stroke={C.ink} strokeWidth="2" />
+            <path d="M 28 158 Q 74 176 116 154" fill="none" stroke="#4D2258" strokeWidth="2.2" opacity="0.5" />
+
+            {/* Lower gentle waking arm */}
+            <g className="es-pat">
+              <path d="M 110 156 Q 168 216 254 224" fill="none" stroke={C.ink} strokeWidth="24" strokeLinecap="round" />
+              <path d="M 110 156 Q 168 216 254 224" fill="none" stroke="url(#p42-skin)" strokeWidth="20" strokeLinecap="round" />
+              <ellipse cx="222" cy="218" rx="7" ry="12" fill="none" stroke="#2D9682" strokeWidth="4.2" transform="rotate(-12 222 218)" />
+              <ellipse cx="231" cy="220" rx="7" ry="12" fill="none" stroke="#48B59E" strokeWidth="3" transform="rotate(-12 231 220)" />
+              <g transform="translate(254, 224) rotate(-8)">
+                <ellipse cx="10" cy="0" rx="14" ry="8" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="1.8" />
+                <line x1="20" y1="-5" x2="36" y2="-8" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+                <line x1="20" y1="-5" x2="36" y2="-8" stroke="url(#p42-skin)" strokeWidth="4.5" strokeLinecap="round" />
+                <line x1="22" y1="-1" x2="40" y2="-2" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+                <line x1="22" y1="-1" x2="40" y2="-2" stroke="url(#p42-skin)" strokeWidth="4.5" strokeLinecap="round" />
+                <line x1="21" y1="3" x2="38" y2="5" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+                <line x1="21" y1="3" x2="38" y2="5" stroke="url(#p42-skin)" strokeWidth="4.5" strokeLinecap="round" />
+                <line x1="16" y1="7" x2="30" y2="12" stroke={C.ink} strokeWidth="6.2" strokeLinecap="round" />
+                <line x1="16" y1="7" x2="30" y2="12" stroke="url(#p42-skin)" strokeWidth="4" strokeLinecap="round" />
+              </g>
+            </g>
+
+            {/* Upper reassuring arm & hand */}
+            <g className="es-pat" style={{ animationDelay: '0.25s' }}>
+              <path d="M 116 142 Q 178 188 262 178" fill="none" stroke={C.ink} strokeWidth="23" strokeLinecap="round" />
+              <path d="M 116 142 Q 178 188 262 178" fill="none" stroke="url(#p42-skin)" strokeWidth="19" strokeLinecap="round" />
+              <ellipse cx="236" cy="182" rx="7" ry="11.5" fill="none" stroke="#2D9682" strokeWidth="4.2" transform="rotate(-18 236 182)" />
+              <g transform="translate(262, 178) rotate(-18)">
+                <ellipse cx="10" cy="0" rx="13" ry="7.5" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="1.8" />
+                <line x1="19" y1="-5" x2="34" y2="-10" stroke={C.ink} strokeWidth="6.6" strokeLinecap="round" />
+                <line x1="19" y1="-5" x2="34" y2="-10" stroke="url(#p42-skin)" strokeWidth="4.2" strokeLinecap="round" />
+                <line x1="21" y1="-1" x2="38" y2="-3" stroke={C.ink} strokeWidth="6.6" strokeLinecap="round" />
+                <line x1="21" y1="-1" x2="38" y2="-3" stroke="url(#p42-skin)" strokeWidth="4.2" strokeLinecap="round" />
+                <line x1="20" y1="4" x2="34" y2="6" stroke={C.ink} strokeWidth="6.6" strokeLinecap="round" />
+                <line x1="20" y1="4" x2="34" y2="6" stroke="url(#p42-skin)" strokeWidth="4.2" strokeLinecap="round" />
+              </g>
+            </g>
+
+            {/* Purple short flared sleeve overlapping shoulder */}
+            <path d="M 48 92 Q 94 78 134 108 L 116 168 Q 74 166 40 144 Z" fill="url(#p42-mom)" stroke={C.ink} strokeWidth="2.3" strokeLinejoin="round" />
+
+            {/* Mother neck & warm side-profile face */}
+            <path d="M 88 64 L 128 84 L 112 110 L 68 88 Z" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="2" />
+            <path
+              d="M 102 22 Q 162 2 204 28 Q 214 54 220 74 Q 216 98 206 116 Q 186 132 152 126 Q 112 118 96 76 Z"
+              fill="url(#p42-skin)"
+              stroke={C.ink}
+              strokeWidth="2.3"
+              strokeLinejoin="round"
+            />
+            <path d="M 212 52 Q 222 68 214 78" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" />
+            <circle cx="90" cy="40" r="24" fill={C.hair} stroke={C.ink} strokeWidth="2" />
+            <path
+              d="M 74 72 Q 66 24 104 4 Q 166 -8 212 22 Q 204 38 190 46 Q 170 28 144 38 Q 124 44 114 68 Z"
+              fill={C.hair}
+              stroke={C.ink}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <circle cx="116" cy="58" r="9.5" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="1.9" />
+            <circle cx="112" cy="70" r="8.5" fill="none" stroke="#EAB308" strokeWidth="2.8" />
+            <path d="M 184 44 Q 196 40 206 46" fill="none" stroke={C.ink} strokeWidth="2.3" strokeLinecap="round" />
+            <ellipse cx="196" cy="56" rx="3.4" ry="4" fill={C.ink} />
+            <circle cx="186" cy="78" r="10" fill={C.cheek} opacity="0.4" />
+            <path d="M 192 94 Q 202 88 210 92" fill="none" stroke="#9D3B32" strokeWidth="2.4" strokeLinecap="round" />
+          </g>
+
+          {/* ── RAGHU (RIGHT, WAKING UP STARTLED IN PLAID SHIRT) ── */}
           <g className="es-shake">
-            <path d="M 358 266 L 630 220 L 672 350 L 324 350 Z" fill="url(#es-plaid)" stroke={C.ink} strokeWidth="2.6" />
-            <circle cx="546" cy="176" r="78" fill={C.skin} stroke={C.ink} strokeWidth="2.6" />
-            <path d="M 468 158 Q 486 84 574 88 Q 650 96 648 188 Q 616 218 588 228 Q 574 172 548 148 Q 508 134 468 158 Z" fill={C.hair} />
-            <circle cx="520" cy="194" r="14" fill={C.cheek} opacity="0.58" />
-            <circle cx="496" cy="166" r="4.5" fill={C.ink} />
-            <path d="M 476 198 Q 492 184 504 202 Z" fill="#C2513A" stroke={C.ink} strokeWidth="2.4" />
-            <SweatDrop x={474} y={118} rot={-30} />
-            <SweatDrop x={442} y={142} rot={-55} delay="0.5s" />
+            <path
+              d="M 332 288 Q 418 228 536 206 Q 608 194 646 218 L 690 360 L 320 360 Z"
+              fill="url(#es-plaid)"
+              stroke={C.ink}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path d="M 526 204 L 566 232 L 584 202" fill="#4E6CA8" stroke={C.ink} strokeWidth="2" strokeLinejoin="round" />
+            <line x1="564" y1="232" x2="544" y2="358" stroke="#2D3A68" strokeWidth="2" opacity="0.6" />
+            {/* Raghu's resting foreground arm connected seamlessly to his hand */}
+            <path d="M 624 236 L 664 316 Q 642 332 502 316" fill="none" stroke={C.ink} strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 624 236 L 664 316 Q 642 332 502 316" fill="none" stroke="url(#p42-skin)" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M 594 214 Q 638 206 664 256 L 622 284 L 588 238 Z" fill="url(#es-plaid)" stroke={C.ink} strokeWidth="2.1" strokeLinejoin="round" />
+            <g transform="translate(502, 316) rotate(178)">
+              <ellipse cx="10" cy="0" rx="14" ry="9" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="1.9" />
+              <line x1="20" y1="-5" x2="36" y2="-9" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+              <line x1="20" y1="-5" x2="36" y2="-9" stroke="url(#p42-skin)" strokeWidth="4.6" strokeLinecap="round" />
+              <line x1="22" y1="-1" x2="40" y2="-2" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+              <line x1="22" y1="-1" x2="40" y2="-2" stroke="url(#p42-skin)" strokeWidth="4.6" strokeLinecap="round" />
+              <line x1="21" y1="4" x2="38" y2="7" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+              <line x1="21" y1="4" x2="38" y2="7" stroke="url(#p42-skin)" strokeWidth="4.6" strokeLinecap="round" />
+              <line x1="12" y1="-8" x2="22" y2="-16" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+              <line x1="12" y1="-8" x2="22" y2="-16" stroke="url(#p42-skin)" strokeWidth="4.6" strokeLinecap="round" />
+            </g>
+
+            <rect x="528" y="182" width="38" height="34" rx="10" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="2" />
+
+            <path
+              d="M 484 134 Q 492 78 564 74 Q 634 72 642 142 Q 642 200 582 214 Q 516 220 492 184 Q 486 170 484 158 Q 478 152 482 142 Q 484 138 484 134 Z"
+              fill="url(#p42-skin)"
+              stroke={C.ink}
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
+            <circle cx="606" cy="148" r="12" fill="url(#p42-skin)" stroke={C.ink} strokeWidth="2" />
+            <path d="M 604 142 Q 612 148 605 154" fill="none" stroke="#B6764E" strokeWidth="1.8" strokeLinecap="round" />
+            <path
+              d="M 486 116 Q 478 96 498 88 Q 492 66 522 64 Q 554 44 596 58 Q 642 66 654 114 Q 662 152 640 198 Q 624 202 612 192 Q 620 154 602 128 Q 574 112 552 126 Q 542 104 518 118 Q 502 108 486 116 Z"
+              fill={C.hair}
+              stroke={C.ink}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <path d="M 526 116 Q 538 106 548 112" fill="none" stroke={C.ink} strokeWidth="2.8" strokeLinecap="round" />
+            <ellipse cx="526" cy="134" rx="4.2" ry="5" fill={C.ink} />
+            <circle cx="527" cy="132" r="1.4" fill="#FFFFFF" />
+            <ellipse cx="556" cy="162" rx="14" ry="10.5" fill={C.cheek} opacity="0.58" />
+            <path d="M 498 176 Q 514 162 528 178 Q 512 192 498 176 Z" fill="#C45646" stroke={C.ink} strokeWidth="2.2" strokeLinejoin="round" />
+            <SweatDrop x={464} y={96} rot={-32} />
+            <SweatDrop x={442} y={128} rot={-58} delay="0.5s" />
           </g>
         </Frame>
       );
@@ -884,23 +1299,7 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
       return (
         <Frame label={alt} h={340}>
           <rect width="700" height="340" fill="url(#es-lav-grad)" />
-          {/* Blue sky window */}
-          <rect x="0" y="0" width="700" height="218" fill="url(#es-sky-win)" stroke={C.pinFrame} strokeWidth="6" />
-          <ellipse cx="212" cy="148" rx="46" ry="18" fill="#FFFFFF" opacity="0.82" />
-          <ellipse cx="388" cy="164" rx="52" ry="18" fill="#FFFFFF" opacity="0.78" />
-          {/* Tree branch hanging cleanly in upper middle sky, clear of Raghu's face */}
-          <g className="es-branch">
-            <path d="M 332 -4 Q 302 48 268 88" fill="none" stroke="#7E5632" strokeWidth="10" strokeLinecap="round" />
-            <path d="M 306 42 L 348 56" fill="none" stroke="#7E5632" strokeWidth="5" strokeLinecap="round" />
-            {[
-              [262, 86, -40],
-              [290, 74, 20],
-              [344, 58, 35],
-              [318, 28, -20],
-            ].map(([lx, ly, rot], i) => (
-              <ellipse key={i} cx={lx} cy={ly} rx="14" ry="7" fill={C.leafGreen} stroke={C.ink} strokeWidth="1.5" transform={`rotate(${rot} ${lx} ${ly})`} />
-            ))}
-          </g>
+          <WindowBranch x={0} y={0} w={700} h={218} />
           {/* Window sill */}
           <rect x="0" y="212" width="700" height="18" fill={C.pinFrame} stroke={C.ink} strokeWidth="2" />
           {/* Happy Raghu LEFT gesturing excitedly */}
@@ -960,10 +1359,9 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
             <circle cx="478" cy="158" r="13" fill={C.cheek} opacity="0.62" />
             <path d="M 468 124 Q 478 134 488 124" fill="none" stroke={C.ink} strokeWidth="3" strokeLinecap="round" />
             <path d="M 498 148 Q 514 146 512 160" fill="none" stroke={C.ink} strokeWidth="2.8" strokeLinecap="round" />
-            {/* Mother's long loving arm hugging Raghu with green bangle & hand */}
-            <path d="M 652 246 L 366 308" stroke={C.skin} strokeWidth="28" strokeLinecap="round" />
-            <circle cx="356" cy="310" r="17" fill={C.skin} stroke={C.ink} strokeWidth="2" />
-            <ellipse cx="394" cy="302" rx="13" ry="18" fill="none" stroke="#3FA592" strokeWidth="6" />
+            {/* Mother's long loving arm hugging Raghu with green bangle */}
+            <path d="M 652 246 L 348 312" stroke={C.skin} strokeWidth="28" strokeLinecap="round" />
+            <ellipse cx="384" cy="304" rx="14" ry="20" fill="none" stroke="#3FA592" strokeWidth="6" />
           </g>
           {/* Floating rosy hearts */}
           <path className="es-heart" d="M 492 56 C 482 42 468 50 474 64 L 492 80 L 510 64 C 516 50 502 42 492 56 Z" fill="#F43F5E" />
@@ -972,3 +1370,4 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
       );
   }
 };
+
