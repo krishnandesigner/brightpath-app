@@ -19,7 +19,7 @@ import type { ExamQuestionBlock, ExamSection, UnifiedExamPaper } from './examPap
 import { LESSON_CHAPTERS } from './syllabusData';
 import type { LessonChapter, WordMeaning } from '../types/domain';
 
-export type ExamBuilderSubject = 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer';
+export type ExamBuilderSubject = 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer' | 'GK';
 
 const EXAM_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
   ...ALL_ACTIVITY_QUESTION_MAPS,
@@ -1007,6 +1007,24 @@ export function generatePracticeExam(
   }
   if (subject === 'Computer') {
     return generateComputerPracticeExam(chapterIds);
+  }
+  if (subject === 'GK') {
+    const gkExam = generateComputerPracticeExam(chapterIds);
+    return {
+      ...gkExam,
+      id: `gen-gk-${Date.now()}`,
+      schoolName: 'BRIGHTPATH GK EXAMINATION',
+      title: 'GK Practice Exam',
+      subject: 'GK',
+      subjectColor: '#B45309',
+      subjectBg: '#FEF7E6',
+      instructions: [
+        'Questions are generated strictly from your selected GK chapters.',
+        'Objective, Picture Quiz and True/False questions are auto-graded on submission.',
+        'Short answer questions can be checked against the Model Answer Key.',
+        'Tap "New Paper" after finishing to generate a fresh set of questions.',
+      ],
+    };
   }
   const seen = loadSeenIds();
   const usedNow = new Set<string>();

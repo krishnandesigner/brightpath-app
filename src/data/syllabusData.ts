@@ -145,6 +145,15 @@ export const SUBJECTS: SubjectInfo[] = [
     accentColor: '#0F6EA8',
     description: 'Memory, storage devices, software and digital skills',
   },
+  {
+    id: 'gk',
+    name: 'General Knowledge (GK)',
+    shortName: 'GK',
+    emoji: '🌍',
+    bgColor: '#FEF7E6',
+    accentColor: '#B45309',
+    description: 'Plants, animals, nature facts and amazing discoveries',
+  },
 ];
 
 export interface TermContentEntry {
@@ -6302,6 +6311,422 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     ],
     examples: [],
     funFact: 'Quick exam revision: study all 30 terms from Algorithm to WWW!',
+  },
+  {
+    id: 'gk-c4-ch1-fragrant-flowers',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 1,
+    kind: 'chapter',
+    title: 'Fragrant Flowers',
+    subtitle: 'Plants and Animals · Flowers from India, Nepal, Sikkim & Pakistan',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🌸',
+    storyIntro:
+      'Everyone loves to watch the beautiful flowers blooming all around, especially during winter and spring. They beautify nature and its surroundings. There are different types of flowers with different colours and fragrance.',
+    narrationText:
+      'Chapter 1: Fragrant Flowers. Everyone loves to watch the beautiful flowers blooming all around, especially during winter and spring. They beautify nature and its surroundings. There are different types of flowers with different colours and fragrance. Lotus is the National Flower of India. Rhododendron is the National Flower of Nepal. Noble Orchid is the State Flower of Sikkim. Jasmine is the National Flower of Pakistan. Marigold is a source of oil for perfumes. Infopedia: Lotus is also the national flower of Egypt and Vietnam.',
+    storyContent: {
+      intro:
+        'Everyone loves to watch the beautiful flowers blooming all around, especially during winter and spring. They beautify nature and its surroundings. There are different types of flowers with different colours and fragrance.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch1-lotus.jpg',
+          imageAlt: 'Pink Lotus flower blooming on a pond',
+          paragraphs: [
+            '1. Lotus — It is the National Flower of India. It is planted in the soil bed of the pond. The leaves of the flower float on top of the water surface.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch1-rhododendron.jpg',
+          imageAlt: 'Bright pink Rhododendron flowers',
+          paragraphs: [
+            '2. Rhododendron — It is the National Flower of Nepal. The leaves are spirally arranged. The size of the leaf ranges from 1.2 cm to 50 cm.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch1-noble-orchid.jpg',
+          imageAlt: 'Purple-pink Noble Orchid blossoms',
+          paragraphs: [
+            '3. Noble Orchid — It is the State Flower of Sikkim. It is an orchid found in the Himalayan regions.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch1-jasmine.jpg',
+          imageAlt: 'White fragrant Jasmine flowers',
+          paragraphs: [
+            '4. Jasmine — It is the National Flower of Pakistan. It is a shrub widely cultivated because of the characteristic fragrance of their flowers.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch1-marigold.jpg',
+          imageAlt: 'Bright orange Marigold flower',
+          paragraphs: [
+            '5. Marigold — Its species vary in size from 0.01 m to 2.2 m. They have a musky, pungent smell. It is a source of oil for perfumes.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch1-lotus-mini.jpg',
+          imageAlt: 'Lotus floating on water',
+          paragraphs: [
+            'Infopedia: Lotus is also the national flower of Egypt and Vietnam.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Fragrance', meaning: 'A pleasant, sweet smell' },
+      { term: 'Spirally', meaning: 'Arranged in a twisting, winding curve around a stem' },
+      { term: 'Pungent', meaning: 'Having a sharp, strong smell' },
+      { term: 'Cultivated', meaning: 'Grown and cared for by people' },
+    ],
+    keyPoints: [
+      'Lotus is the National Flower of India (and also Egypt and Vietnam).',
+      'Rhododendron is the National Flower of Nepal.',
+      'Noble Orchid is the State Flower of Sikkim, found in the Himalayan regions.',
+      'Jasmine is the National Flower of Pakistan, known for its sweet fragrance.',
+      'Marigold has a musky, pungent smell and is a source of oil for perfumes.',
+    ],
+    examples: [
+      { title: 'India', detail: 'National Flower: Lotus', visualEmoji: '🪷' },
+      { title: 'Nepal', detail: 'National Flower: Rhododendron', visualEmoji: '🌺' },
+      { title: 'Sikkim', detail: 'State Flower: Noble Orchid', visualEmoji: '🌸' },
+      { title: 'Pakistan', detail: 'National Flower: Jasmine', visualEmoji: '🌼' },
+    ],
+    funFact: 'Lotus is also the national flower of Egypt and Vietnam!',
+  },
+  {
+    id: 'gk-c4-ch2-bird-watch',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 2,
+    kind: 'chapter',
+    title: 'Bird Watch',
+    subtitle: 'Amazing Birds · Fastest, smallest, tallest & heaviest flyers',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🦅',
+    storyIntro:
+      'Some birds have very unique features. There is no match for them in the world of birds.',
+    narrationText:
+      'Chapter 2: Bird Watch. Some birds have very unique features. There is no match for them in the world of birds. Antarctic Penguin dives upto a depth of 1300 feet and swims at 9 miles per hour. Kori Bustard is the heaviest flying bird at about 19 kgs. Turkey Vulture has the keenest sense of smell and sight. Bee Hummingbird is the smallest bird on earth with a heartbeat of 1000 times per minute and can fly backwards. Peregrine Falcon is the fastest flying bird diving at 180 miles per hour. Sarus Crane is the tallest bird which can easily fly, almost 6 feet tall.',
+    storyContent: {
+      intro:
+        'Some birds have very unique features. There is no match for them in the world of birds.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch2-penguin.jpg',
+          imageAlt: 'Antarctic Penguin standing by icy water',
+          paragraphs: [
+            '1. Antarctic Penguin — These birds are great swimmers. They can dive upto a depth of 1300 feet. They can swim at a speed of 9 miles per hour.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch2-kori-bustard.jpg',
+          imageAlt: 'Kori Bustard walking in grass',
+          paragraphs: [
+            '2. Kori Bustard — With a body weight of approximately 19 kgs, these birds are the heaviest flying birds.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch2-turkey-vulture.jpg',
+          imageAlt: 'Turkey Vulture soaring in the sky',
+          paragraphs: [
+            '3. Turkey Vulture — These birds are famous for their keenest sense of smell and sight.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch2-hummingbird.jpg',
+          imageAlt: 'Tiny Bee Hummingbird near an orange flower',
+          paragraphs: [
+            '4. Bee Hummingbird — It is the smallest bird on earth with a heartbeat of 1000 times per minute. It can fly backwards also.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch2-falcon.jpg',
+          imageAlt: 'Peregrine Falcon swooping through the air',
+          paragraphs: [
+            '5. Peregrine Falcon — This is the fastest flying bird which dives on its prey at a speed of 180 miles per hour.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch2-sarus-crane.jpg',
+          imageAlt: 'Two tall Sarus Cranes standing by water',
+          paragraphs: [
+            '6. Sarus Crane — With a height of almost 6 feet, this is the tallest bird which can easily fly.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Unique', meaning: 'Being the only one of its kind; very special' },
+      { term: 'Keenest', meaning: 'Sharpest and strongest (sense of smell or sight)' },
+      { term: 'Prey', meaning: 'An animal hunted and eaten by another animal' },
+      { term: 'Approximately', meaning: 'Close to an exact amount; about' },
+    ],
+    keyPoints: [
+      'Antarctic Penguin: great swimmer, dives up to 1300 feet, swims at 9 mph.',
+      'Kori Bustard: heaviest flying bird (approximately 19 kgs).',
+      'Turkey Vulture: famous for keenest sense of smell and sight.',
+      'Bee Hummingbird: smallest bird on earth, heartbeat 1000/min, flies backwards.',
+      'Peregrine Falcon: fastest flying bird, dives at 180 mph.',
+      'Sarus Crane: tallest flying bird (almost 6 feet tall).',
+    ],
+    examples: [
+      { title: 'Smallest Bird', detail: 'Bee Hummingbird (1000 beats/min)', visualEmoji: '🐦' },
+      { title: 'Fastest Bird', detail: 'Peregrine Falcon (180 mph dive)', visualEmoji: '⚡' },
+      { title: 'Heaviest Flyer', detail: 'Kori Bustard (~19 kgs)', visualEmoji: '🪶' },
+      { title: 'Tallest Flyer', detail: 'Sarus Crane (almost 6 feet)', visualEmoji: '🦩' },
+    ],
+    funFact: 'The tiny Bee Hummingbird can fly backwards and its heart beats 1000 times per minute!',
+  },
+  {
+    id: 'gk-c4-ch3-green-grasses',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 3,
+    kind: 'chapter',
+    title: 'Green Grasses',
+    subtitle: 'Useful Grasses · Food crops & building materials',
+    durationMin: 5,
+    xpReward: 40,
+    illustrationEmoji: '🌾',
+    storyIntro:
+      'Many varieties of grasses grow on our planet earth. We get many food items from these grasses. Some types of grasses give us building materials too.',
+    narrationText:
+      'Chapter 3: Green Grasses. Many varieties of grasses grow on our planet earth. We get many food items from these grasses. Some types of grasses give us building materials too. The eight grasses shown are Wheat, Rice, Bahia Grass, Maize, Bamboo, Sugarcane, Barley, and Millet. Infopedia: Bamboo is the fastest growing grass which can grow upto 1 metre in a day.',
+    storyContent: {
+      intro:
+        'Many varieties of grasses grow on our planet earth. We get many food items from these grasses. Some types of grasses give us building materials too.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch3-wheat.jpg',
+          imageAlt: 'Green wheat grass growing in a field',
+          paragraphs: [
+            '1. Wheat — A major grain grass used across the world to make flour, bread, and rotis.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-rice.jpg',
+          imageAlt: 'Golden rice panicles ready for harvest',
+          paragraphs: [
+            '2. Rice — One of the most important food grains grown from grass plants.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-bahia.jpg',
+          imageAlt: 'Thick green blades of Bahia Grass',
+          paragraphs: [
+            '3. Bahia Grass — A hardy green lawn and pasture grass.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-maize.jpg',
+          imageAlt: 'Maize corn cobs growing on tall green stalks',
+          paragraphs: [
+            '4. Maize — Also known as corn, a tall food grass bearing golden kernels.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-bamboo.jpg',
+          imageAlt: 'Tall green Bamboo stalks',
+          paragraphs: [
+            '5. Bamboo — A giant woody grass used as a strong building material. Infopedia: Bamboo is the fastest growing grass which can grow upto 1 metre in a day.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-sugarcane.jpg',
+          imageAlt: 'Tall Sugarcane stalks in a farm',
+          paragraphs: [
+            '6. Sugarcane — A tall sweet grass whose juice gives us sugar and jaggery.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-barley.jpg',
+          imageAlt: 'Green Barley spikes with long awns',
+          paragraphs: [
+            '7. Barley — A cereal grass grain used in soups, porridges, and health drinks.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch3-millet.jpg',
+          imageAlt: 'Tall Millet seed heads growing in a field',
+          paragraphs: [
+            '8. Millet — A nutritious small-seeded grain grass grown in dry regions.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Varieties', meaning: 'Different types or kinds of something' },
+      { term: 'Building materials', meaning: 'Items like bamboo used to build houses and structures' },
+    ],
+    keyPoints: [
+      'Wheat, Rice, Maize, Barley, and Millet are food grain grasses.',
+      'Sugarcane is a tall grass that gives us sugar.',
+      'Bahia Grass is a thick green grass.',
+      'Bamboo is the fastest growing grass — it can grow upto 1 metre in a day!',
+    ],
+    examples: [
+      { title: 'Food Grains', detail: 'Wheat, Rice, Maize, Barley, Millet', visualEmoji: '🌽' },
+      { title: 'Sweet Grass', detail: 'Sugarcane', visualEmoji: '🎋' },
+      { title: 'Building Material', detail: 'Bamboo (fastest growing!)', visualEmoji: '🎍' },
+    ],
+    funFact: 'Bamboo is the fastest growing grass which can grow upto 1 metre in a day.',
+  },
+  {
+    id: 'gk-c4-ch4-interesting-insects',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 4,
+    kind: 'chapter',
+    title: 'Interesting Insects',
+    subtitle: 'Record Breakers · Fastest, longest, heaviest & largest insects',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🦋',
+    storyIntro:
+      'Insects are found all over the world. They are the largest group of animals in the world.',
+    narrationText:
+      'Chapter 4: Interesting Insects. Insects are found all over the world. They are the largest group of animals in the world. Australian Tiger Beetle is the world’s fastest running insect. Flea is a wingless insect that can jump up to 30 cm in the air. Goliath Beetle is the world’s heaviest flying insect at 100 grams. Queen Alexandra’s Birdwing is the world’s largest butterfly with wings 25 cm wide. Stick Insect is the world’s longest insect, as long as 64 cm. Infopedia: The honeybee has to travel an average of 43,000 miles to collect enough nectar to make a pound of honey. Cockroaches can eat just about anything and can survive without food for long periods of time.',
+    storyContent: {
+      intro:
+        'Insects are found all over the world. They are the largest group of animals in the world.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch4-tiger-beetle.jpg',
+          imageAlt: 'Long-legged Australian Tiger Beetle',
+          paragraphs: [
+            '1. Australian Tiger Beetle — It is the world’s fastest running insect.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch4-flea.jpg',
+          imageAlt: 'Close-up of a brown wingless Flea',
+          paragraphs: [
+            '2. Flea — It is a wingless insect. It can jump up to 30 cm in the air.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch4-goliath-beetle.jpg',
+          imageAlt: 'Black-and-white patterned Goliath Beetle',
+          paragraphs: [
+            '3. Goliath Beetle — It is the world’s heaviest flying insect - 100gm in weight.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch4-birdwing.jpg',
+          imageAlt: 'Large black and yellow Queen Alexandra’s Birdwing butterfly',
+          paragraphs: [
+            '4. Queen Alexandra’s Birdwing — It is the world’s largest butterfly. Its wings are 25 cm wide.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch4-stick-insect.jpg',
+          imageAlt: 'Very long thin brown Stick Insect resting on a twig',
+          paragraphs: [
+            '5. Stick Insect — It is the world’s longest insect - as long as 64 cm.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Wingless', meaning: 'Without wings' },
+      { term: 'Nectar', meaning: 'A sweet liquid inside flowers collected by bees' },
+      { term: 'Survive', meaning: 'To stay alive even in difficult conditions' },
+    ],
+    keyPoints: [
+      'Australian Tiger Beetle: world’s fastest running insect.',
+      'Flea: wingless insect that jumps up to 30 cm in the air.',
+      'Goliath Beetle: heaviest flying insect (100gm).',
+      'Queen Alexandra’s Birdwing: largest butterfly (wings 25 cm wide).',
+      'Stick Insect: longest insect (as long as 64 cm).',
+      'Honeybee travels an average of 43,000 miles to make a pound of honey!',
+      'Cockroaches can eat just about anything and survive without food for long periods.',
+    ],
+    examples: [
+      { title: 'Fastest Runner', detail: 'Australian Tiger Beetle', visualEmoji: '🐞' },
+      { title: 'Heaviest Flyer', detail: 'Goliath Beetle (100gm)', visualEmoji: '🪲' },
+      { title: 'Largest Butterfly', detail: 'Queen Alexandra’s Birdwing (25 cm)', visualEmoji: '🦋' },
+      { title: 'Longest Insect', detail: 'Stick Insect (64 cm)', visualEmoji: '🌿' },
+    ],
+    funFact:
+      'The honeybee has to travel an average of 43,000 miles to collect enough nectar to make a pound of honey!',
+  },
+  {
+    id: 'gk-c4-ch5-desert-animals',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 5,
+    kind: 'chapter',
+    title: 'Desert Animals',
+    subtitle: 'Smart Survivors · Animals adapted to harsh desert life',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🦎',
+    storyIntro:
+      'Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert.',
+    narrationText:
+      'Chapter 5: Desert Animals. Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert. Greater Roadrunner eats insects, lizards, spiders, snakes, fruits, seeds and sometimes rodents, and nests in a bush, tree or cactus. Desert Toad is found in underground burrows or abandoned rodent tunnels and feeds on insects, spiders and small mice. Rattlesnake is a poisonous snake with a rattle on its tail, with about 30 species around the world. Meerkat is a small burrowing mammal in the mongoose family living in underground tunnels; a large group is called a mob.',
+    storyContent: {
+      intro:
+        'Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch5-roadrunner.jpg',
+          imageAlt: 'Greater Roadrunner standing on sandy desert ground',
+          paragraphs: [
+            '1. Greater Roadrunner — It eats insects, lizards, spiders, snakes, fruits, seeds and sometimes rodents. It usually makes a nest a few feet above the ground in a bush, tree or cactus.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch5-desert-toad.jpg',
+          imageAlt: 'Camouflaged Desert Toad on pale desert sand',
+          paragraphs: [
+            '2. Desert Toad — This animal is found in underground burrows or in abandoned rodent tunnels, if available. It feeds on insects, spiders and small mice.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch5-rattlesnake.jpg',
+          imageAlt: 'Coiled Rattlesnake with open mouth in the desert',
+          paragraphs: [
+            '3. Rattlesnake — It is a poisonous snake with a rattle on its tail. It can often be found buried in the sand of the desert or in animal burrows. There are about 30 species of this snake around the world.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch5-meerkat.jpg',
+          imageAlt: 'Alert Meerkat standing upright',
+          paragraphs: [
+            '4. Meerkat — It is a small burrowing mammal and a member of the mongoose family. It lives in a complex underground tunnel system. A large group of it is called a mob.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Adaptations', meaning: 'Special body features or habits that help animals survive' },
+      { term: 'Hostile', meaning: 'Harsh, unfriendly, and difficult to live in' },
+      { term: 'Burrows', meaning: 'Holes or tunnels dug underground by animals' },
+      { term: 'Mob', meaning: 'The name for a large group of meerkats' },
+    ],
+    keyPoints: [
+      'Greater Roadrunner nests a few feet above ground in a bush, tree, or cactus.',
+      'Desert Toad lives in underground burrows or abandoned rodent tunnels.',
+      'Rattlesnake is poisonous, has a rattle on its tail, and has about 30 species worldwide.',
+      'Meerkat belongs to the mongoose family; a large group is called a mob.',
+    ],
+    examples: [
+      { title: 'Cactus Nester', detail: 'Greater Roadrunner', visualEmoji: '🐦' },
+      { title: 'Tunnel Dweller', detail: 'Desert Toad', visualEmoji: '🐸' },
+      { title: 'Poisonous Rattle', detail: 'Rattlesnake (~30 species)', visualEmoji: '🐍' },
+      { title: 'Mongoose Family', detail: 'Meerkat (group = mob)', visualEmoji: '🐾' },
+    ],
+    funFact: 'A large group of meerkats living together in underground tunnels is called a mob!',
   },
 ];
 

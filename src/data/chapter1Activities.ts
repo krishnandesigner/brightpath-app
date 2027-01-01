@@ -10,6 +10,11 @@ import { COMP_CH7_ACTIVITIES } from './computerChapter7Activities';
 import { COMP_CH8_ACTIVITIES } from './computerChapter8Activities';
 import { COMP_EXTRAS_ACTIVITIES } from './computerExtrasActivities';
 import { COMP_TEST_PAPERS_ACTIVITIES } from './computerTestPapersActivities';
+import { GK_CH1_ACTIVITIES } from './gkChapter1Activities';
+import { GK_CH2_ACTIVITIES } from './gkChapter2Activities';
+import { GK_CH3_ACTIVITIES } from './gkChapter3Activities';
+import { GK_CH4_ACTIVITIES } from './gkChapter4Activities';
+import { GK_CH5_ACTIVITIES } from './gkChapter5Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1490,5 +1495,65 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FEF2F2',
     accentColor: '#B91C1C',
     activities: COMP_TEST_PAPERS_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch1-fragrant-flowers',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 1,
+    title: 'Fragrant Flowers',
+    subtitle: 'Lotus, Rhododendron, Noble Orchid, Jasmine & Marigold',
+    emoji: '🌸',
+    bgColor: '#FEF7E6',
+    accentColor: '#B45309',
+    activities: GK_CH1_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch2-bird-watch',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 2,
+    title: 'Bird Watch',
+    subtitle: 'Antarctic Penguin, Kori Bustard, Vulture, Hummingbird & more',
+    emoji: '🦅',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    activities: GK_CH2_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch3-green-grasses',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 3,
+    title: 'Green Grasses',
+    subtitle: 'Wheat, Rice, Bahia, Maize, Bamboo, Sugarcane, Barley & Millet',
+    emoji: '🌾',
+    bgColor: '#EEF6F1',
+    accentColor: '#2E7D4F',
+    activities: GK_CH3_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch4-interesting-insects',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 4,
+    title: 'Interesting Insects',
+    subtitle: 'Tiger Beetle, Flea, Goliath Beetle, Birdwing & Stick Insect',
+    emoji: '🦋',
+    bgColor: '#FFF1F2',
+    accentColor: '#BE123C',
+    activities: GK_CH4_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch5-desert-animals',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 5,
+    title: 'Desert Animals',
+    subtitle: 'Greater Roadrunner, Desert Toad, Rattlesnake & Meerkat',
+    emoji: '🦎',
+    bgColor: '#FFF7ED',
+    accentColor: '#C2410C',
+    activities: GK_CH5_ACTIVITIES,
   },
 ];

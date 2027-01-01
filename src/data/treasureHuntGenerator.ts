@@ -68,6 +68,11 @@ import { COMP_CH8_QUESTIONS } from './computerChapter8Activities';
 import { COMP_EXTRAS_QUESTIONS } from './computerExtrasActivities';
 import { COMP_TEST_PAPERS_QUESTIONS } from './computerTestPapersActivities';
 import { GRANNY_LAPTOP_QUESTIONS } from './grannyLaptopActivities';
+import { GK_CH1_MATCH_PAIRS, GK_CH1_QUESTIONS } from './gkChapter1Activities';
+import { GK_CH2_MATCH_PAIRS, GK_CH2_QUESTIONS } from './gkChapter2Activities';
+import { GK_CH3_MATCH_PAIRS, GK_CH3_QUESTIONS } from './gkChapter3Activities';
+import { GK_CH4_MATCH_PAIRS, GK_CH4_QUESTIONS } from './gkChapter4Activities';
+import { GK_CH5_MATCH_PAIRS, GK_CH5_QUESTIONS } from './gkChapter5Activities';
 import { HINDI_CH1_QUESTIONS } from './hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from './hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from './hindiChapter3Activities';
@@ -152,6 +157,11 @@ const ALL_QUESTION_SOURCES: Record<string, ActivityQuestion[]>[] = [
   COMP_EXTRAS_QUESTIONS,
   COMP_TEST_PAPERS_QUESTIONS,
   GRANNY_LAPTOP_QUESTIONS,
+  GK_CH1_QUESTIONS,
+  GK_CH2_QUESTIONS,
+  GK_CH3_QUESTIONS,
+  GK_CH4_QUESTIONS,
+  GK_CH5_QUESTIONS,
   HINDI_CH1_QUESTIONS,
   HINDI_CH2_QUESTIONS,
   HINDI_CH3_QUESTIONS,
@@ -234,6 +244,11 @@ const MATCH_PAIRS_BY_ACTIVITY: Record<string, MatchPair[]> = {
   'ml15-b-match': ML_CH15_MATCH_PAIRS,
   'comp1-g-timeline': COMP_CH1_MATCH_PAIRS,
   'comp2-f-shortcuts': COMP_CH2_SHORTCUT_PAIRS,
+  'gk1-b-match': GK_CH1_MATCH_PAIRS,
+  'gk2-b-match': GK_CH2_MATCH_PAIRS,
+  'gk3-b-match': GK_CH3_MATCH_PAIRS,
+  'gk4-b-match': GK_CH4_MATCH_PAIRS,
+  'gk5-b-match': GK_CH5_MATCH_PAIRS,
 };
 
 function getQuestionsForActivity(activityId: string): ActivityQuestion[] {
@@ -251,6 +266,7 @@ function toTreasureSubject(subjectLabel: string): TreasureSubject {
   if (subjectLabel === 'Hindi') return 'hindi';
   if (subjectLabel === 'Malayalam') return 'malayalam';
   if (subjectLabel === 'EVS') return 'evs';
+  if (subjectLabel === 'GK') return 'gk';
   if (subjectLabel.startsWith('Computer')) return 'computer';
   return 'english';
 }
@@ -261,6 +277,7 @@ const REWARD_IMAGE_BY_SUBJECT: Record<TreasureSubject, string> = {
   malayalam: '/images/treasure-reward-malayalam.jpg',
   evs: '/images/treasure-reward-english.jpg',
   computer: '/images/treasure-reward-ch1.jpg',
+  gk: '/images/treasure-reward-english.jpg',
 };
 
 const STOP_COORDS = [
@@ -306,6 +323,13 @@ const STICKER_SETS: Record<TreasureSubject, { emoji: string; title: string; colo
     { emoji: '💾', title: 'Memory Badge', color: '#0F766E' },
     { emoji: '👑', title: 'Code Crown', color: '#9333EA' },
     { emoji: '🌟', title: 'Cyber Star', color: '#EAB308' },
+  ],
+  gk: [
+    { emoji: '🌸', title: 'Nature Spark', color: '#D97706' },
+    { emoji: '🦅', title: 'Sky Watcher', color: '#0284C7' },
+    { emoji: '🌾', title: 'Green Explorer', color: '#16A34A' },
+    { emoji: '👑', title: 'Fact Crown', color: '#B45309' },
+    { emoji: '🌟', title: 'GK Champion', color: '#EAB308' },
   ],
 };
 

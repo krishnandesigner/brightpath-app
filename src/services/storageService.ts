@@ -41,6 +41,7 @@ export function createInitialStudentState(
       science: 0,
       social: 0,
       computer: 0,
+      gk: 0,
     },
   };
 }
@@ -123,7 +124,7 @@ export function markChapterCompleted(
     completedChapterIds: [...state.completedChapterIds, chapterId],
     subjectMastery: {
       ...state.subjectMastery,
-      [subjectId]: Math.min(100, state.subjectMastery[subjectId] + 6),
+      [subjectId]: Math.min(100, (state.subjectMastery[subjectId] ?? 0) + 6),
     },
   };
   saveStudentStateForUser(userId, next);
@@ -153,7 +154,7 @@ export function recordQuizResult(
     ],
     subjectMastery: {
       ...state.subjectMastery,
-      [subjectId]: Math.min(100, state.subjectMastery[subjectId] + Math.round((score / total) * 8)),
+      [subjectId]: Math.min(100, (state.subjectMastery[subjectId] ?? 0) + Math.round((score / total) * 8)),
     },
   };
   saveStudentStateForUser(userId, next);

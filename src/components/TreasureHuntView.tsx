@@ -96,6 +96,14 @@ const SUBJECT_META: {
       'bg-gradient-to-r from-[#38BDF8] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.3)]',
     inactiveClass: 'border border-[#BFE6FF] bg-white text-[#53587A] hover:bg-[#EFF8FF]',
   },
+  {
+    id: 'gk',
+    label: 'GK',
+    emoji: '🌍',
+    activeClass:
+      'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white shadow-[0_6px_14px_rgba(217,119,6,0.3)]',
+    inactiveClass: 'border border-[#FDE68A] bg-white text-[#53587A] hover:bg-[#FFFBEB]',
+  },
 ];
 
 /* ─── Animated SVG Island Map ─────────────────────────────────────── */

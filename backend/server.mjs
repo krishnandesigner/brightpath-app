@@ -351,6 +351,7 @@ function getStudentDashboard(userId) {
     science: 0,
     social: 0,
     computer: 0,
+    gk: 0,
   };
   for (const c of completedRows) {
     if (c.subject_id in subjectMastery) {

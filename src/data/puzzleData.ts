@@ -1,7 +1,7 @@
 import type { ClassLevel } from '../config/appConfig';
 import type { TermLabel } from './chapter1Activities';
 
-export type PuzzleSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer';
+export type PuzzleSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk';
 
 export interface PuzzleChapter {
   id: string;

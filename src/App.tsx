@@ -233,7 +233,7 @@ function dashboardToStudentState(payload: DashboardPayload): StudentState {
     completedChapterIds: payload.completedChapterIds,
     quizHistory: payload.quizHistory,
     notes: payload.notes,
-    subjectMastery: payload.subjectMastery,
+    subjectMastery: { ...base.subjectMastery, ...(payload.subjectMastery ?? {}) },
   };
 }
 

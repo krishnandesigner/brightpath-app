@@ -20,7 +20,8 @@ export type SubjectId =
   | 'maths'
   | 'science'
   | 'social'
-  | 'computer';
+  | 'computer'
+  | 'gk';
 
 export interface DashboardTile {
   id: Exclude<ModuleKey, 'home'>;

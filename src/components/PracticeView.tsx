@@ -102,6 +102,11 @@ import { COMP_CH8_QUESTIONS } from '../data/computerChapter8Activities';
 import { COMP_EXTRAS_QUESTIONS } from '../data/computerExtrasActivities';
 import { COMP_TEST_PAPERS_QUESTIONS } from '../data/computerTestPapersActivities';
 import { GRANNY_LAPTOP_QUESTIONS } from '../data/grannyLaptopActivities';
+import { GK_CH1_MATCH_PAIRS, GK_CH1_QUESTIONS } from '../data/gkChapter1Activities';
+import { GK_CH2_MATCH_PAIRS, GK_CH2_QUESTIONS } from '../data/gkChapter2Activities';
+import { GK_CH3_MATCH_PAIRS, GK_CH3_QUESTIONS } from '../data/gkChapter3Activities';
+import { GK_CH4_MATCH_PAIRS, GK_CH4_QUESTIONS } from '../data/gkChapter4Activities';
+import { GK_CH5_MATCH_PAIRS, GK_CH5_QUESTIONS } from '../data/gkChapter5Activities';
 import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from '../data/hindiChapter3Activities';
@@ -222,7 +227,7 @@ export function PracticeView({
   onBack,
   onFinishQuiz,
 }: PracticeViewProps) {
-  const [selectedSubject, setSelectedSubject] = useState<'english' | 'hindi' | 'malayalam' | 'evs' | 'computer'>('english');
+  const [selectedSubject, setSelectedSubject] = useState<'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk'>('english');
   const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
   const [selectedChapter, setSelectedChapter] = useState<PracticeChapter | null>(null);
   const [activeActivity, setActiveActivity] = useState<ActivityMeta | null>(null);
@@ -331,6 +336,9 @@ export function PracticeView({
     if (selectedSubject === 'computer') {
       return ch.subjectLabel === 'Computer';
     }
+    if (selectedSubject === 'gk') {
+      return ch.subjectLabel === 'GK';
+    }
     return ch.subjectLabel.startsWith('English') && (!ch.term || ch.term === effectiveTerm);
   });
 
@@ -414,6 +422,17 @@ export function PracticeView({
           >
             <span>💻</span> Computer
           </button>
+          <button
+            type="button"
+            onClick={() => setSelectedSubject('gk')}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+              selectedSubject === 'gk'
+                ? 'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white shadow-[0_6px_14px_rgba(217,119,6,0.3)]'
+                : 'border border-[#FDE68A] bg-white text-[#53587A] hover:bg-[#FFFBEB]'
+            }`}
+          >
+            <span>🌍</span> GK
+          </button>
         </div>
 
         {/* Ribbon Term Tabs (English only) */}
@@ -449,7 +468,9 @@ export function PracticeView({
                           ? 'EVS'
                           : selectedSubject === 'computer'
                             ? 'Computer'
-                            : 'Hindi'
+                            : selectedSubject === 'gk'
+                              ? 'GK'
+                              : 'Hindi'
                     } activities coming soon`}
               </p>
               <p className="mt-1 text-xs text-[#8B98A9]">
@@ -621,7 +642,9 @@ export function PracticeView({
           ? 'evs'
           : selectedChapter?.subjectLabel === 'Computer'
             ? 'computer'
-            : 'english';
+            : selectedChapter?.subjectLabel === 'GK'
+              ? 'gk'
+              : 'english';
 
   const activityDetails = selectedChapter
     ? {
@@ -725,7 +748,17 @@ export function PracticeView({
                                           ? COMP_CH1_MATCH_PAIRS
                                           : activeActivity.id === 'comp2-f-shortcuts'
                                             ? COMP_CH2_SHORTCUT_PAIRS
-                                            : HAND_MATCH_PAIRS;
+                                            : activeActivity.id === 'gk1-b-match'
+                                              ? GK_CH1_MATCH_PAIRS
+                                              : activeActivity.id === 'gk2-b-match'
+                                                ? GK_CH2_MATCH_PAIRS
+                                                : activeActivity.id === 'gk3-b-match'
+                                                  ? GK_CH3_MATCH_PAIRS
+                                                  : activeActivity.id === 'gk4-b-match'
+                                                    ? GK_CH4_MATCH_PAIRS
+                                                    : activeActivity.id === 'gk5-b-match'
+                                                      ? GK_CH5_MATCH_PAIRS
+                                                      : HAND_MATCH_PAIRS;
     return (
       <MatchPairsRunner
         title={activeActivity.title}
@@ -963,6 +996,11 @@ function McqRunner({
       COMP_EXTRAS_QUESTIONS[activity.id] ??
       COMP_TEST_PAPERS_QUESTIONS[activity.id] ??
       GRANNY_LAPTOP_QUESTIONS[activity.id] ??
+      GK_CH1_QUESTIONS[activity.id] ??
+      GK_CH2_QUESTIONS[activity.id] ??
+      GK_CH3_QUESTIONS[activity.id] ??
+      GK_CH4_QUESTIONS[activity.id] ??
+      GK_CH5_QUESTIONS[activity.id] ??
       HINDI_CH1_QUESTIONS[activity.id] ??
       HINDI_CH2_QUESTIONS[activity.id] ??
       HINDI_CH3_QUESTIONS[activity.id] ??

@@ -2,7 +2,7 @@ import type { ClassLevel } from '../config/appConfig';
 import type { TermLabel } from '../types/domain';
 import { COMP_CH1_MATCH_PAIRS, COMP_CH1_QUESTIONS } from './computerChapter1Activities';
 
-export type TreasureSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer';
+export type TreasureSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk';
 
 export type TreasureStopType = 'riddle' | 'gate' | 'match' | 'wordlock' | 'boss';
 

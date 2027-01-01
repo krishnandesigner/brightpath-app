@@ -20,6 +20,11 @@ import { C1T3C1_QUESTIONS } from './class1Term3Chapter1Activities';
 import { C1T3C2_QUESTIONS } from './class1Term3Chapter2Activities';
 import { C1T3C3_QUESTIONS } from './class1Term3Chapter3Activities';
 import { GRANNY_LAPTOP_QUESTIONS } from './grannyLaptopActivities';
+import { GK_CH1_QUESTIONS } from './gkChapter1Activities';
+import { GK_CH2_QUESTIONS } from './gkChapter2Activities';
+import { GK_CH3_QUESTIONS } from './gkChapter3Activities';
+import { GK_CH4_QUESTIONS } from './gkChapter4Activities';
+import { GK_CH5_QUESTIONS } from './gkChapter5Activities';
 import { HINDI_CH1_QUESTIONS } from './hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from './hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from './hindiChapter3Activities';
@@ -82,6 +87,11 @@ export const ALL_ACTIVITY_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
   ...C1T3C2_QUESTIONS,
   ...C1T3C3_QUESTIONS,
   ...GRANNY_LAPTOP_QUESTIONS,
+  ...GK_CH1_QUESTIONS,
+  ...GK_CH2_QUESTIONS,
+  ...GK_CH3_QUESTIONS,
+  ...GK_CH4_QUESTIONS,
+  ...GK_CH5_QUESTIONS,
   ...HINDI_CH1_QUESTIONS,
   ...HINDI_CH2_QUESTIONS,
   ...HINDI_CH3_QUESTIONS,
@@ -126,7 +136,12 @@ export const CHALLENGE_QUESTION_POOL: ChallengeQuestionItem[] = [];
 export const CHALLENGE_CHAPTERS: ChallengeChapterMeta[] = [];
 
 for (const ch of PRACTICE_CHAPTERS) {
-  const subject = ch.subjectLabel === 'Hindi' ? 'Hindi' : 'English';
+  const subject =
+    ch.subjectLabel === 'Hindi'
+      ? 'Hindi'
+      : ch.subjectLabel === 'GK'
+        ? 'GK'
+        : 'English';
   const termShort = ch.term ? ch.term.replace('Ribbon Term ', 'Ribbon ') : subject;
   const chapterTag = ch.chapterNumber > 0 ? `Ch ${ch.chapterNumber}` : 'Poem';
   let count = 0;
@@ -176,4 +191,4 @@ export const CHALLENGE_TERMS: TermLabel[] = [
   'Ribbon Term 3',
 ];
 
-export const CHALLENGE_SUBJECTS: string[] = ['English', 'Malayalam', 'Hindi'];
+export const CHALLENGE_SUBJECTS: string[] = ['English', 'Malayalam', 'Hindi', 'GK'];
