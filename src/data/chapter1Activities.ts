@@ -23,6 +23,15 @@ import { GK_CH10_ACTIVITIES } from './gkChapter10Activities';
 import { GK_CH11_ACTIVITIES } from './gkChapter11Activities';
 import { GK_CH12_ACTIVITIES } from './gkChapter12Activities';
 import { GK_CH13_ACTIVITIES } from './gkChapter13Activities';
+import { GK_CH14_ACTIVITIES } from './gkChapter14Activities';
+import { GK_CH15_ACTIVITIES } from './gkChapter15Activities';
+import { GK_CH16_ACTIVITIES } from './gkChapter16Activities';
+import { GK_CH17_ACTIVITIES } from './gkChapter17Activities';
+import { GK_CH18_ACTIVITIES } from './gkChapter18Activities';
+import { GK_CH19_ACTIVITIES } from './gkChapter19Activities';
+import { GK_CH20_ACTIVITIES } from './gkChapter20Activities';
+import { GK_CH21_ACTIVITIES } from './gkChapter21Activities';
+import { GK_CH22_ACTIVITIES } from './gkChapter22Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1659,5 +1668,113 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FFF7ED',
     accentColor: '#C2410C',
     activities: GK_CH13_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch14-quiz-india',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 14,
+    title: 'Quiz India',
+    subtitle: '28 States & 8 UTs, Chandigarh, Bharat Ratna, JRD Tata & more',
+    emoji: '🇮🇳',
+    bgColor: '#FFF7ED',
+    accentColor: '#C2410C',
+    activities: GK_CH14_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch15-famous-cartoons',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 15,
+    title: 'Famous Cartoons',
+    subtitle: 'Alice, Bagheera, Chacha Chaudhary, Mickey, Shin-chan & Spiderman',
+    emoji: '🐭',
+    bgColor: '#FEF7E6',
+    accentColor: '#B45309',
+    activities: GK_CH15_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch16-story-land',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 16,
+    title: 'Story Land',
+    subtitle: '12 classic fairy tales & fables quiz',
+    emoji: '🧚',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    activities: GK_CH16_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch17-proverbs',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 17,
+    title: 'Wise Sayings (Proverbs)',
+    subtitle: '10 timeless proverbs and their meanings',
+    emoji: '💡',
+    bgColor: '#F4F1FC',
+    accentColor: '#6341D4',
+    activities: GK_CH17_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch18-books-authors',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 18,
+    title: 'Books and Authors',
+    subtitle: '14 famous classic books and who wrote them',
+    emoji: '📚',
+    bgColor: '#EEF6F1',
+    accentColor: '#2E7D4F',
+    activities: GK_CH18_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch19-worlds-firsts',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 19,
+    title: 'World’s Firsts',
+    subtitle: 'Space, Everest, poles, US President & Chinese traveller',
+    emoji: '🚀',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    activities: GK_CH19_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch20-nicknames',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 20,
+    title: 'Nicknames',
+    subtitle: '11 famous titles, The Flying Sikh & The Master Blaster',
+    emoji: '🏷️',
+    bgColor: '#FFF1F2',
+    accentColor: '#BE123C',
+    activities: GK_CH20_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch21-social-reformers',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 21,
+    title: 'Social Reformers',
+    subtitle: 'Red Cross, Braille, slavery, apartheid, nursing & more',
+    emoji: '🤝',
+    bgColor: '#F4F1FC',
+    accentColor: '#6341D4',
+    activities: GK_CH21_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch22-worlds-delicacies',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 22,
+    title: 'World’s Delicacies',
+    subtitle: '9 yummy dishes and their countries of origin',
+    emoji: '🍕',
+    bgColor: '#FFF7ED',
+    accentColor: '#C2410C',
+    activities: GK_CH22_ACTIVITIES,
   },
 ];

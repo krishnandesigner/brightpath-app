@@ -90,6 +90,15 @@ import { GK_CH10_MATCH_PAIRS, GK_CH10_QUESTIONS } from './gkChapter10Activities'
 import { GK_CH11_MATCH_PAIRS, GK_CH11_QUESTIONS } from './gkChapter11Activities';
 import { GK_CH12_MATCH_PAIRS, GK_CH12_QUESTIONS } from './gkChapter12Activities';
 import { GK_CH13_MATCH_PAIRS, GK_CH13_QUESTIONS } from './gkChapter13Activities';
+import { GK_CH14_MATCH_PAIRS, GK_CH14_QUESTIONS } from './gkChapter14Activities';
+import { GK_CH15_MATCH_PAIRS, GK_CH15_QUESTIONS } from './gkChapter15Activities';
+import { GK_CH16_MATCH_PAIRS, GK_CH16_QUESTIONS } from './gkChapter16Activities';
+import { GK_CH17_MATCH_PAIRS, GK_CH17_QUESTIONS } from './gkChapter17Activities';
+import { GK_CH18_MATCH_PAIRS, GK_CH18_QUESTIONS } from './gkChapter18Activities';
+import { GK_CH19_MATCH_PAIRS, GK_CH19_QUESTIONS } from './gkChapter19Activities';
+import { GK_CH20_MATCH_PAIRS, GK_CH20_QUESTIONS } from './gkChapter20Activities';
+import { GK_CH21_MATCH_PAIRS, GK_CH21_QUESTIONS } from './gkChapter21Activities';
+import { GK_CH22_MATCH_PAIRS, GK_CH22_QUESTIONS } from './gkChapter22Activities';
 import { HINDI_CH1_QUESTIONS } from './hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from './hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from './hindiChapter3Activities';
@@ -202,6 +211,15 @@ const ALL_QUESTION_SOURCES: Record<string, ActivityQuestion[]>[] = [
   GK_CH11_QUESTIONS,
   GK_CH12_QUESTIONS,
   GK_CH13_QUESTIONS,
+  GK_CH14_QUESTIONS,
+  GK_CH15_QUESTIONS,
+  GK_CH16_QUESTIONS,
+  GK_CH17_QUESTIONS,
+  GK_CH18_QUESTIONS,
+  GK_CH19_QUESTIONS,
+  GK_CH20_QUESTIONS,
+  GK_CH21_QUESTIONS,
+  GK_CH22_QUESTIONS,
   HINDI_CH1_QUESTIONS,
   HINDI_CH2_QUESTIONS,
   HINDI_CH3_QUESTIONS,
@@ -297,6 +315,15 @@ const MATCH_PAIRS_BY_ACTIVITY: Record<string, MatchPair[]> = {
   'gk11-b-match': GK_CH11_MATCH_PAIRS,
   'gk12-b-match': GK_CH12_MATCH_PAIRS,
   'gk13-b-match': GK_CH13_MATCH_PAIRS,
+  'gk14-c-match': GK_CH14_MATCH_PAIRS,
+  'gk15-b-match': GK_CH15_MATCH_PAIRS,
+  'gk16-c-match': GK_CH16_MATCH_PAIRS,
+  'gk17-b-match': GK_CH17_MATCH_PAIRS,
+  'gk18-c-match': GK_CH18_MATCH_PAIRS,
+  'gk19-b-match': GK_CH19_MATCH_PAIRS,
+  'gk20-b-match': GK_CH20_MATCH_PAIRS,
+  'gk21-b-match': GK_CH21_MATCH_PAIRS,
+  'gk22-b-match': GK_CH22_MATCH_PAIRS,
 };
 
 function getQuestionsForActivity(activityId: string): ActivityQuestion[] {
