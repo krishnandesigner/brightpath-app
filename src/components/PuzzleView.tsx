@@ -12,7 +12,19 @@ import {
   Sparkles,
   Trophy,
   Type,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
+import { ConfettiBurst } from './ConfettiBurst';
+import {
+  isSfxMuted,
+  playChime,
+  playFanfare,
+  playOops,
+  playPop,
+  playSwap,
+  toggleSfxMuted,
+} from '../utils/gameAudio';
 import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import {
   type ImagePuzzleItem,
@@ -263,10 +275,12 @@ function ImagePuzzleBoard({
   const handleTileTap = (slotIdx: number) => {
     if (won) return;
     if (selectedIdx === null) {
+      playPop();
       setSelectedIdx(slotIdx);
       return;
     }
     if (selectedIdx === slotIdx) {
+      playPop();
       setSelectedIdx(null);
       return;
     }
@@ -278,8 +292,13 @@ function ImagePuzzleBoard({
 
     const solved = next.every((val, i) => val === i);
     if (solved) {
+      playFanfare();
       setWon(true);
       onWin();
+    } else if (next[slotIdx] === slotIdx || next[selectedIdx] === selectedIdx) {
+      playChime();
+    } else {
+      playSwap();
     }
   };
 
@@ -589,17 +608,20 @@ function LetterPuzzleBoard({
 
   const handleCellTap = (r: number, c: number) => {
     if (!startCell) {
+      playPop();
       setStartCell([r, c]);
       setMessage(`Start letter "${matrix[r][c]}" selected — now tap the LAST letter!`);
       return;
     }
     if (startCell[0] === r && startCell[1] === c) {
+      playPop();
       setStartCell(null);
       setMessage('Selection cleared. Tap the FIRST letter of an answer!');
       return;
     }
     const line = lineCellsBetween(startCell, [r, c]);
     if (!line) {
+      playPop();
       setStartCell([r, c]);
       setMessage(`Pick a straight or diagonal line from "${matrix[r][c]}"!`);
       return;
@@ -616,8 +638,14 @@ function LetterPuzzleBoard({
       setActiveHint(null);
       setMessage(`🎉 Correct! You found ${hit.word}! (+10 ★)`);
       onFindWord();
-      if (next.length === item.words.length) onAllFound?.();
+      if (next.length === item.words.length) {
+        playFanfare();
+        onAllFound?.();
+      } else {
+        playChime();
+      }
     } else {
+      playOops();
       setMessage(`"${fwd}" isn't an answer to the questions below — try again!`);
     }
     setStartCell(null);
@@ -629,7 +657,12 @@ function LetterPuzzleBoard({
     setFoundWords(next);
     setActiveHint(null);
     setMessage(`💡 Answer revealed: ${word}!`);
-    if (next.length === item.words.length) onAllFound?.();
+    if (next.length === item.words.length) {
+      playFanfare();
+      onAllFound?.();
+    } else {
+      playChime();
+    }
   };
 
   const allFound = foundWords.length === item.words.length;
@@ -909,6 +942,11 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
   const [selectedChapter, setSelectedChapter] = useState<PuzzleChapter | null>(null);
   const [active, setActive] = useState<ActivePuzzle>({ type: 'menu' });
   const [stars, setStars] = useState(0);
+  const [muted, setMuted] = useState(() => isSfxMuted());
+  const [confettiTrigger, setConfettiTrigger] = useState(0);
+
+  const handleToggleMute = () => setMuted(toggleSfxMuted());
+  const fireConfetti = () => setConfettiTrigger((c) => c + 1);
 
   const classChapters = useMemo(
     () => getAllPuzzleChapters(studentClassLevel),
@@ -983,10 +1021,25 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
             </div>
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
-            <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
-            {stars} ★
-          </span>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+              title={muted ? 'Turn sound on' : 'Mute sound'}
+              className={`flex h-8 w-8 items-center justify-center rounded-full shadow-xs ring-1 transition ${
+                muted
+                  ? 'bg-[#F1F5F9] text-[#64748B] ring-[#CBD5E1]'
+                  : 'bg-[#ECFDF5] text-[#059669] ring-[#A7F3D0]'
+              }`}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
+              <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+              {stars} ★
+            </span>
+          </div>
         </div>
 
         {/* Subject Pills (exact match with PracticeView) */}
@@ -1125,10 +1178,25 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
           {backLabel}
         </button>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] px-3.5 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
-          <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
-          {stars} Puzzle Stars
-        </span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleToggleMute}
+            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            title={muted ? 'Turn sound on' : 'Mute sound'}
+            className={`flex h-8 w-8 items-center justify-center rounded-full shadow-xs ring-1 transition ${
+              muted
+                ? 'bg-[#F1F5F9] text-[#64748B] ring-[#CBD5E1]'
+                : 'bg-[#ECFDF5] text-[#059669] ring-[#A7F3D0]'
+            }`}
+          >
+            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          </button>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFBEB] px-3.5 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
+            <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
+            {stars} Puzzle Stars
+          </span>
+        </div>
       </div>
 
       {/* Hero Banner */}
@@ -1231,6 +1299,7 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
           item={active.item}
           onWin={() => {
             setStars((s) => s + 20);
+            fireConfetti();
             onPuzzleComplete?.(active.item.chapterId, active.item.id);
           }}
         />
@@ -1240,9 +1309,14 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
         <LetterPuzzleBoard
           item={active.item}
           onFindWord={() => setStars((s) => s + 10)}
-          onAllFound={() => onPuzzleComplete?.(active.item.chapterId, active.item.id)}
+          onAllFound={() => {
+            fireConfetti();
+            onPuzzleComplete?.(active.item.chapterId, active.item.id);
+          }}
         />
       )}
+
+      <ConfettiBurst trigger={confettiTrigger} />
     </div>
   );
 }

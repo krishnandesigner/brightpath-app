@@ -11,7 +11,20 @@ import {
   RotateCcw,
   Sparkles,
   Trophy,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
+import { ConfettiBurst } from './ConfettiBurst';
+import {
+  isSfxMuted,
+  playChime,
+  playFanfare,
+  playGiftOpen,
+  playLockOpen,
+  playOops,
+  playPop,
+  toggleSfxMuted,
+} from '../utils/gameAudio';
 import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import { splitGraphemes } from '../data/puzzleGenerator';
 import {
@@ -383,10 +396,12 @@ function StopSurpriseReveal({
   stop,
   coinsEarned,
   onContinue,
+  onUnwrap,
 }: {
   stop: TreasureStopDef;
   coinsEarned: number;
   onContinue: () => void;
+  onUnwrap?: () => void;
 }) {
   const [opened, setOpened] = useState(false);
   const surprise = stop.surprise;
@@ -424,7 +439,11 @@ function StopSurpriseReveal({
 
           <button
             type="button"
-            onClick={() => setOpened(true)}
+            onClick={() => {
+              playGiftOpen();
+              setOpened(true);
+              onUnwrap?.();
+            }}
             aria-label="Open surprise gift box"
             className="th-wiggle mx-auto mt-5 flex h-28 w-28 items-center justify-center rounded-[30px] bg-white text-6xl shadow-[0_14px_30px_rgba(245,158,11,0.35)] ring-4 ring-[#FACC15] transition hover:scale-110 active:scale-95"
           >
@@ -500,11 +519,13 @@ function ChestCelebration({
   bonusCoins,
   onPlayAgain,
   onBackToMap,
+  onChestOpen,
 }: {
   chapter: TreasureHuntMapChapter;
   bonusCoins: number;
   onPlayAgain: () => void;
   onBackToMap: () => void;
+  onChestOpen?: () => void;
 }) {
   const [pickedChest, setPickedChest] = useState<number | null>(null);
 
@@ -548,7 +569,11 @@ function ChestCelebration({
               <button
                 key={i}
                 type="button"
-                onClick={() => setPickedChest(i)}
+                onClick={() => {
+                  playFanfare();
+                  setPickedChest(i);
+                  onChestOpen?.();
+                }}
                 className="th-chest-shake flex flex-col items-center gap-1.5 rounded-3xl border-2 border-[#F59E0B] bg-white/95 p-3 shadow-md transition hover:scale-105 hover:bg-[#FFFBEB] active:scale-95"
                 style={{ animationDelay: `${i * 0.18}s` }}
               >
@@ -687,6 +712,7 @@ function StopChallengeModal({
     if (!currentMcq) return;
     if (idx === currentMcq.correctIndex) {
       if (stop.type === 'gate' && stop.gateQuestions && gateIdx + 1 < stop.gateQuestions.length) {
+        playChime();
         setFeedback({ ok: true, text: '✅ Lock 1 opened! One more gate lock left!' });
         setShowHint(false);
         window.setTimeout(() => {
@@ -694,10 +720,12 @@ function StopChallengeModal({
           setFeedback(null);
         }, 700);
       } else {
+        playLockOpen();
         setFeedback({ ok: true, text: `🎉 Awesome! You earned ${stop.lootEmoji} ${stop.lootLabel}!` });
         window.setTimeout(onComplete, 750);
       }
     } else {
+      playOops();
       onLoseHeart();
       setFeedback({ ok: false, text: `Not quite! Tip: ${currentMcq.hint}` });
     }
@@ -711,10 +739,14 @@ function StopChallengeModal({
       setSelectedLeft(null);
       setFeedback({ ok: true, text: '✨ Map pieces snapped together!' });
       if (stop.matchPairs && next.length === stop.matchPairs.length) {
+        playLockOpen();
         setFeedback({ ok: true, text: `🎉 Full map piece earned! ${stop.lootEmoji}` });
         window.setTimeout(onComplete, 750);
+      } else {
+        playChime();
       }
     } else {
+      playOops();
       onLoseHeart();
       setSelectedLeft(null);
       setFeedback({ ok: false, text: 'Those two scraps do not match — try again!' });
@@ -724,6 +756,7 @@ function StopChallengeModal({
   const handleWordTileTap = (tileIdx: number) => {
     if (!stop.wordLock) return;
     if (pickedIndices.includes(tileIdx)) return;
+    playPop();
     const answerGraphemes = splitGraphemes(stop.wordLock.answer);
     const next = [...pickedIndices, tileIdx];
     setPickedIndices(next);
@@ -731,9 +764,11 @@ function StopChallengeModal({
     if (next.length === answerGraphemes.length) {
       const guess = next.map((i) => stop.wordLock!.scrambled[i]).join('');
       if (guess === stop.wordLock.answer) {
+        playLockOpen();
         setFeedback({ ok: true, text: `🔓 Padlock clicked open! "${guess}" is right!` });
         window.setTimeout(onComplete, 800);
       } else {
+        playOops();
         onLoseHeart();
         setFeedback({ ok: false, text: `"${guess}" didn't unlock it! ${stop.wordLock.hint}` });
         window.setTimeout(() => setPickedIndices([]), 650);
@@ -985,6 +1020,11 @@ export function TreasureHuntView({
     stop: TreasureStopDef;
     coinsEarned: number;
   } | null>(null);
+  const [muted, setMuted] = useState(() => isSfxMuted());
+  const [confettiTrigger, setConfettiTrigger] = useState(0);
+
+  const handleToggleMute = () => setMuted(toggleSfxMuted());
+  const fireConfetti = () => setConfettiTrigger((c) => c + 1);
 
   // Local replay session tracks strict sequential progress without deleting earned trophies/coins
   const [isReplaying, setIsReplaying] = useState(false);
@@ -1049,9 +1089,11 @@ export function TreasureHuntView({
       .slice(0, Math.max(0, stopIdx))
       .find((prev) => !activeCompletedSet.has(prev.id));
     if (missingPrev) {
+      playOops();
       setToast(`🔒 Complete Stop ${missingPrev.order} (${missingPrev.title}) first!`);
       return;
     }
+    playPop();
     // If all 5 stops are already complete and kid taps the final Chest, open their Grand Gift!
     if (
       stop.type === 'boss' &&
@@ -1133,6 +1175,19 @@ export function TreasureHuntView({
           </button>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+              title={muted ? 'Turn sound on' : 'Mute sound'}
+              className={`flex h-8 w-8 items-center justify-center rounded-full shadow-xs ring-1 transition ${
+                muted
+                  ? 'bg-[#F1F5F9] text-[#64748B] ring-[#CBD5E1]'
+                  : 'bg-[#ECFDF5] text-[#059669] ring-[#A7F3D0]'
+              }`}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
             {/* Hearts */}
             <span
               className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF1F2] px-2.5 py-1.5 text-xs font-extrabold text-[#BE123C] ring-1 ring-[#FECDD3]"
@@ -1202,12 +1257,14 @@ export function TreasureHuntView({
             bonusCoins={lastBonusCoins}
             onPlayAgain={handleReplay}
             onBackToMap={() => setShowCelebration(false)}
+            onChestOpen={fireConfetti}
           />
         ) : pendingSurprise ? (
           <StopSurpriseReveal
             stop={pendingSurprise.stop}
             coinsEarned={pendingSurprise.coinsEarned}
             onContinue={() => setPendingSurprise(null)}
+            onUnwrap={fireConfetti}
           />
         ) : activeStop ? (
           <StopChallengeModal
@@ -1226,11 +1283,12 @@ export function TreasureHuntView({
               chapter={selectedChapter}
               completedStops={activeCompletedSet}
               onSelectStop={handleSelectMapStop}
-              onLockedTap={(stop, req) =>
+              onLockedTap={(stop, req) => {
+                playOops();
                 setToast(
                   `🔒 Stop ${stop.order} is locked! Complete Stop ${req.order} (${req.title}) first.`
-                )
-              }
+                );
+              }}
             />
 
             {/* Quick Tap Hint + Next Stop / Open Grand Gift / Reset & Restore Buttons */}
@@ -1290,6 +1348,7 @@ export function TreasureHuntView({
             </p>
           </>
         )}
+        <ConfettiBurst trigger={confettiTrigger} />
       </div>
     );
   }
@@ -1319,9 +1378,24 @@ export function TreasureHuntView({
           </div>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
-          🪙 {persistState.totalCoins}
-        </span>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleToggleMute}
+            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            title={muted ? 'Turn sound on' : 'Mute sound'}
+            className={`flex h-8 w-8 items-center justify-center rounded-full shadow-xs ring-1 transition ${
+              muted
+                ? 'bg-[#F1F5F9] text-[#64748B] ring-[#CBD5E1]'
+                : 'bg-[#ECFDF5] text-[#059669] ring-[#A7F3D0]'
+            }`}
+          >
+            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          </button>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
+            🪙 {persistState.totalCoins}
+          </span>
+        </div>
       </div>
 
       {/* Trophy & Surprise Sticker Shelf Strip */}
