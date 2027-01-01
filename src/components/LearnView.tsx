@@ -26,6 +26,7 @@ import { ComputerCh7VisualBlock, isCh7VisualBlock } from './ComputerCh7VisualBlo
 import { ComputerCh8VisualBlock, isCh8VisualBlock } from './ComputerCh8VisualBlocks';
 import { ComputerExtrasVisualBlock, isExtraVisualBlock } from './ComputerExtrasVisualBlocks';
 import { SchoolPlaygroundScene } from './SchoolPlaygroundScene';
+import { EXAM_STORY_SCENE_URLS, ExamStoryScene } from './ExamStoryScenes';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -1042,15 +1043,23 @@ export function LearnView({
               </div>
             )}
 
-            {activeStoryPage.imageUrl && (
-              <div className="mt-4 overflow-hidden rounded-2xl bg-[#EEF5EC] shadow-sm">
-                <img
-                  src={activeStoryPage.imageUrl}
-                  alt={activeStoryPage.imageAlt ?? activeChapter.title}
-                  className="h-auto w-full object-cover"
-                />
-              </div>
-            )}
+            {activeStoryPage.imageUrl &&
+              (EXAM_STORY_SCENE_URLS.has(activeStoryPage.imageUrl) ? (
+                <div className="mt-4">
+                  <ExamStoryScene
+                    imageUrl={activeStoryPage.imageUrl}
+                    alt={activeStoryPage.imageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : (
+                <div className="mt-4 overflow-hidden rounded-2xl bg-[#EEF5EC] shadow-sm">
+                  <img
+                    src={activeStoryPage.imageUrl}
+                    alt={activeStoryPage.imageAlt ?? activeChapter.title}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              ))}
 
             {activeStoryPage.visualBlock &&
               (isExtraVisualBlock(activeStoryPage.visualBlock) ? (
@@ -1250,7 +1259,9 @@ export function LearnView({
               <div className="mt-5 space-y-6">
                 {activeStoryPage.panels.map((panel, pIdx) => {
                   const textFirst = activeChapter.subjectId === 'evs';
-                  const imgEl = (
+                  const imgEl = EXAM_STORY_SCENE_URLS.has(panel.imageUrl) ? (
+                    <ExamStoryScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
+                  ) : (
                     <div className="overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
                       <img
                         src={panel.imageUrl}
