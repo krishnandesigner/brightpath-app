@@ -603,38 +603,119 @@ export const ExamStoryScene: React.FC<{ imageUrl: string; alt: string }> = ({ im
         </Frame>
       );
 
-    /* 5. Close-up: Worried Raghu left, Teacher green kurta + pink dupatta patting shoulder right */
+    /* 5. Close-up: Worried Raghu left, full smiling Teacher in green kurta + pink dupatta patting shoulder right */
     case '/images/t1-ch1-p3-2.jpg':
       return (
-        <Frame label={alt} h={280}>
-          <rect width="700" height="280" fill="url(#es-wall-grad)" />
-          {/* Worried Raghu LEFT */}
+        <Frame label={alt} h={330}>
+          <defs>
+            <linearGradient id="p32-skin" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stopColor="#F2BC92" />
+              <stop offset="100%" stopColor="#DCA073" />
+            </linearGradient>
+            <linearGradient id="p32-green" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stopColor="#7DBE2F" />
+              <stop offset="100%" stopColor="#58931B" />
+            </linearGradient>
+            <linearGradient id="p32-dupatta" x1="0" y1="0" x2="0.6" y2="1">
+              <stop offset="0%" stopColor="#EC82B3" />
+              <stop offset="100%" stopColor="#C95289" />
+            </linearGradient>
+          </defs>
+
+          <rect width="700" height="330" fill="url(#es-wall-grad)" />
+
+          {/* ── WORRIED RAGHU (LEFT) ── */}
           <g className="es-shake">
-            <path d="M 62 214 L 284 214 L 310 280 L 42 280 Z" fill={C.shirtBlue} stroke={C.ink} strokeWidth="2.8" />
-            <StripedTie x={222} y={224} w={36} h={56} />
-            <circle cx="196" cy="126" r="88" fill={C.skin} stroke={C.ink} strokeWidth="2.8" />
-            <path d="M 102 128 Q 92 22 192 16 Q 282 14 286 98 Q 250 56 204 72 Q 168 48 134 86 Z" fill={C.hair} stroke={C.ink} strokeWidth="2.2" />
-            <circle cx="204" cy="146" r="20" fill={C.cheek} opacity="0.62" />
-            <circle cx="222" cy="108" r="5" fill={C.ink} />
-            <circle cx="262" cy="104" r="5" fill={C.ink} />
-            <path d="M 210 92 L 236 82" stroke={C.ink} strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M 252 80 L 274 88" stroke={C.ink} strokeWidth="3.5" strokeLinecap="round" />
-            <path d="M 232 166 Q 250 144 264 166 Z" fill="#C2513A" stroke={C.ink} strokeWidth="2.6" />
-            <SweatDrop x={82} y={108} rot={-62} />
-            <SweatDrop x={84} y={158} rot={-78} delay="0.5s" />
-            <SweatDrop x={302} y={138} rot={42} delay="0.9s" />
+            <path d="M 48 250 L 290 246 L 318 330 L 24 330 Z" fill={C.shirtBlue} stroke={C.ink} strokeWidth="2.6" strokeLinejoin="round" />
+            <polygon points="154,244 198,266 168,288" fill="#5B70AB" stroke={C.ink} strokeWidth="2" />
+            <polygon points="242,244 198,266 226,288" fill="#5B70AB" stroke={C.ink} strokeWidth="2" />
+            <StripedTie x={200} y={264} w={34} h={66} />
+            <rect x="176" y="218" width="46" height="36" rx="10" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2.2" />
+            <circle cx="112" cy="158" r="14" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2.2" />
+            <path d="M 109 152 Q 116 158 110 164" fill="none" stroke="#B6764E" strokeWidth="1.8" strokeLinecap="round" />
+            <ellipse cx="196" cy="152" rx="82" ry="86" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2.6" />
+            <path
+              d="M 114 152 Q 100 58 194 48 Q 278 44 282 126 Q 262 96 234 94 Q 214 78 192 98 Q 168 78 144 104 Q 124 122 114 152 Z"
+              fill={C.hair}
+              stroke={C.ink}
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            <ellipse cx="198" cy="176" rx="18" ry="13" fill={C.cheek} opacity="0.58" />
+            <path d="M 206 118 Q 222 106 236 112" fill="none" stroke={C.ink} strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M 248 110 Q 262 108 272 118" fill="none" stroke={C.ink} strokeWidth="3.2" strokeLinecap="round" />
+            <ellipse cx="224" cy="134" rx="4.5" ry="5.2" fill={C.ink} />
+            <circle cx="225.5" cy="132" r="1.4" fill="#FFFFFF" />
+            <ellipse cx="260" cy="132" rx="4.5" ry="5.2" fill={C.ink} />
+            <circle cx="261.5" cy="130" r="1.4" fill="#FFFFFF" />
+            <path d="M 248 144 Q 260 154 248 164" fill="none" stroke="#9B623C" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M 224 196 Q 244 176 260 198 Z" fill="#C45646" stroke={C.ink} strokeWidth="2.4" strokeLinejoin="round" />
+            <SweatDrop x={90} y={118} rot={-55} />
+            <SweatDrop x={82} y={172} rot={-75} delay="0.5s" />
+            <SweatDrop x={294} y={142} rot={42} delay="0.9s" />
           </g>
-          {/* Teacher RIGHT with green kurta + pink dupatta + comforting hand */}
-          <g>
-            <path d="M 498 84 L 700 84 L 700 280 L 490 280 Z" fill={C.teacherGreen} stroke={C.ink} strokeWidth="2.6" />
-            <path d="M 498 30 Q 598 118 700 32 L 700 94 Q 588 156 488 76 Z" fill={C.teacherDupatta} stroke={C.ink} strokeWidth="2.4" />
-            <circle cx="576" cy="78" r="10" fill="none" stroke={C.teacherDupattaDark} strokeWidth="2" />
-            <circle cx="642" cy="72" r="12" fill="none" stroke={C.teacherDupattaDark} strokeWidth="2" />
-            {/* Comforting arm extending across to Raghu */}
-            <path className="es-pat" d="M 556 146 Q 460 198 352 178" fill="none" stroke={C.skinWarm} strokeWidth="28" strokeLinecap="round" />
-            <circle className="es-pat" cx="316" cy="186" r="22" fill={C.skinWarm} stroke={C.ink} strokeWidth="2.2" />
-            {/* Corner of Teacher's hair & chin */}
-            <path d="M 498 0 Q 492 52 548 56 Q 592 58 636 0 Z" fill={C.hair} />
+
+          {/* ── TEACHER (RIGHT — FULL HEAD, KIND SMILE, GREEN KURTA, PINK DUPATTA, CONNECTED HAND!) ── */}
+          <g className="es-bob-sm">
+            <path
+              d="M 454 164 Q 442 66 518 28 Q 598 16 632 104 Q 652 178 634 224 L 462 218 Z"
+              fill={C.hair}
+              stroke={C.ink}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <path d="M 468 184 L 664 184 L 682 330 L 456 330 Z" fill="url(#p32-green)" stroke={C.ink} strokeWidth="2.6" strokeLinejoin="round" />
+            <path
+              d="M 456 184 Q 546 254 670 184 L 678 232 Q 550 296 446 226 Z"
+              fill="url(#p32-dupatta)"
+              stroke={C.ink}
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            <circle cx="514" cy="222" r="10" fill="none" stroke="#9D3767" strokeWidth="2" opacity="0.7" />
+            <circle cx="586" cy="230" r="12" fill="none" stroke="#9D3767" strokeWidth="2" opacity="0.7" />
+            <circle cx="636" cy="212" r="8" fill="none" stroke="#9D3767" strokeWidth="2" opacity="0.7" />
+
+            <g className="es-pat">
+              <path d="M 498 228 Q 422 252 336 228" fill="none" stroke={C.ink} strokeWidth="26" strokeLinecap="round" />
+              <path d="M 498 228 Q 422 252 336 228" fill="none" stroke="url(#p32-skin)" strokeWidth="21" strokeLinecap="round" />
+              <rect x="378" y="220" width="9" height="24" rx="3" fill="#475569" stroke={C.ink} strokeWidth="1.5" transform="rotate(8 382 232)" />
+              <g transform="translate(342, 228) rotate(172)">
+                <ellipse cx="10" cy="0" rx="15" ry="10" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2" />
+                <line x1="20" y1="-6" x2="36" y2="-10" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+                <line x1="20" y1="-6" x2="36" y2="-10" stroke="url(#p32-skin)" strokeWidth="4.6" strokeLinecap="round" />
+                <line x1="22" y1="-1" x2="40" y2="-2" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+                <line x1="22" y1="-1" x2="40" y2="-2" stroke="url(#p32-skin)" strokeWidth="4.6" strokeLinecap="round" />
+                <line x1="21" y1="4" x2="38" y2="7" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+                <line x1="21" y1="4" x2="38" y2="7" stroke="url(#p32-skin)" strokeWidth="4.6" strokeLinecap="round" />
+                <line x1="12" y1="-8" x2="22" y2="-18" stroke={C.ink} strokeWidth="6.8" strokeLinecap="round" />
+                <line x1="12" y1="-8" x2="22" y2="-18" stroke="url(#p32-skin)" strokeWidth="4.4" strokeLinecap="round" />
+              </g>
+            </g>
+
+            <path d="M 464 190 L 526 202 L 504 256 L 456 244 Z" fill="url(#p32-green)" stroke={C.ink} strokeWidth="2.3" strokeLinejoin="round" />
+
+            <rect x="526" y="160" width="38" height="36" rx="10" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2.2" />
+            <ellipse cx="536" cy="108" rx="60" ry="68" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2.5" />
+            <path
+              d="M 476 106 Q 480 42 544 40 Q 598 40 598 104 Q 576 62 536 66 Q 502 68 476 106 Z"
+              fill={C.hair}
+              stroke={C.ink}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <circle cx="594" cy="112" r="11" fill="url(#p32-skin)" stroke={C.ink} strokeWidth="2" />
+            <circle cx="594" cy="126" r="4.5" fill="#FACC15" stroke={C.ink} strokeWidth="1.4" />
+            <path d="M 498 88 Q 512 81 524 86" fill="none" stroke={C.ink} strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M 542 86 Q 554 81 566 88" fill="none" stroke={C.ink} strokeWidth="2.6" strokeLinecap="round" />
+            <ellipse cx="512" cy="102" rx="4" ry="4.5" fill={C.ink} />
+            <circle cx="513" cy="100.5" r="1.3" fill="#FFFFFF" />
+            <ellipse cx="552" cy="102" rx="4" ry="4.5" fill={C.ink} />
+            <circle cx="553" cy="100.5" r="1.3" fill="#FFFFFF" />
+            <path d="M 526 112 Q 518 122 528 128" fill="none" stroke="#9B623C" strokeWidth="2.2" strokeLinecap="round" />
+            <ellipse cx="500" cy="128" rx="12" ry="8.5" fill={C.cheek} opacity="0.45" />
+            <ellipse cx="564" cy="128" rx="12" ry="8.5" fill={C.cheek} opacity="0.45" />
+            <path d="M 514 142 Q 532 158 552 140" fill="none" stroke="#9D3B32" strokeWidth="2.8" strokeLinecap="round" />
           </g>
         </Frame>
       );
