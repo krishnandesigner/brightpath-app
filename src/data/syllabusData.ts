@@ -6665,14 +6665,14 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     chapterNumber: 5,
     kind: 'chapter',
     title: 'Desert Animals',
-    subtitle: 'Smart Survivors · Animals adapted to harsh desert life',
-    durationMin: 6,
-    xpReward: 40,
+    subtitle: 'Smart Survivors · 8 animals adapted to harsh desert life',
+    durationMin: 8,
+    xpReward: 50,
     illustrationEmoji: '🦎',
     storyIntro:
       'Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert.',
     narrationText:
-      'Chapter 5: Desert Animals. Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert. Greater Roadrunner eats insects, lizards, spiders, snakes, fruits, seeds and sometimes rodents, and nests in a bush, tree or cactus. Desert Toad is found in underground burrows or abandoned rodent tunnels and feeds on insects, spiders and small mice. Rattlesnake is a poisonous snake with a rattle on its tail, with about 30 species around the world. Meerkat is a small burrowing mammal in the mongoose family living in underground tunnels; a large group is called a mob.',
+      'Chapter 5: Desert Animals. Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert. Greater Roadrunner eats insects, lizards, spiders, snakes, fruits, seeds and sometimes rodents, and nests in a bush, tree or cactus. Desert Toad is found in underground burrows or abandoned rodent tunnels and feeds on insects, spiders and small mice. Rattlesnake is a poisonous snake with a rattle on its tail, with about 30 species around the world. Meerkat is a small burrowing mammal in the mongoose family living in underground tunnels; a large group is called a mob. Caracal lives in dry scrubs, dry woodlands and semi-deserts of Africa and strongly resembles the lynx. Fennec Fox digs an underground burrow to sleep during the hottest day; its ears keep it cool and help it hear prey. Jerboa takes large leaps over the hot desert sand with its hind legs. Kangaroo Rat lives in arid open areas, comes out at night when it is cooler, and has mouth pouches to carry food. Infopedia: Cactus Wren is a desert bird. Its average size is about 8 inches. It makes its nest in cactus.',
     storyContent: {
       intro:
         'Animals living in the desert need special adaptations to survive in the hostile living conditions of the desert.',
@@ -6706,6 +6706,34 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
             '4. Meerkat — It is a small burrowing mammal and a member of the mongoose family. It lives in a complex underground tunnel system. A large group of it is called a mob.',
           ],
         },
+        {
+          imageUrl: '/images/gk/gk-ch5-caracal.jpg',
+          imageAlt: 'Caracal wild cat with tufted ears',
+          paragraphs: [
+            '5. Caracal — It can be found in dry scrubs, dry woodlands and semi-deserts of Africa. It bears a strong resemblance to the lynx.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch5-fennec-fox.jpg',
+          imageAlt: 'Fennec Fox with huge ears',
+          paragraphs: [
+            '6. Fennec Fox — It will dig a burrow underground and sleep there during the day when it is the hottest. Its ears help to keep it cool and also enables it to hear its prey in the vast desert as well as under the ground.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch5-jerboa.jpg',
+          imageAlt: 'Small desert Jerboa with big ears on sand',
+          paragraphs: [
+            '7. Jerboa — It is not easy for this animal to walk on the sand during the daytime in a hot desert. It can take large leaps over the sand with its hind legs.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch5-kangaroo-rat.jpg',
+          imageAlt: 'Kangaroo Rat beside its underground burrow',
+          paragraphs: [
+            '8. Kangaroo Rat — It tends to live in arid, open areas and only go out at night when the temperatures are cooler. They have pouches on the sides of their mouth that can be used for carrying food.',
+          ],
+        },
       ],
     },
     wordMeanings: [
@@ -6713,20 +6741,27 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       { term: 'Hostile', meaning: 'Harsh, unfriendly, and difficult to live in' },
       { term: 'Burrows', meaning: 'Holes or tunnels dug underground by animals' },
       { term: 'Mob', meaning: 'The name for a large group of meerkats' },
+      { term: 'Resemblance', meaning: 'Looking very similar to something or someone else' },
+      { term: 'Arid', meaning: 'Extremely dry with very little rain' },
     ],
     keyPoints: [
       'Greater Roadrunner nests a few feet above ground in a bush, tree, or cactus.',
       'Desert Toad lives in underground burrows or abandoned rodent tunnels.',
       'Rattlesnake is poisonous, has a rattle on its tail, and has about 30 species worldwide.',
       'Meerkat belongs to the mongoose family; a large group is called a mob.',
+      'Caracal lives in dry scrubs, woodlands, and semi-deserts of Africa and resembles the lynx.',
+      'Fennec Fox has large ears that keep it cool and help it hear prey underground.',
+      'Jerboa takes large leaps over hot desert sand with its hind legs.',
+      'Kangaroo Rat comes out at night and carries food in pouches on the sides of its mouth.',
+      'Infopedia: Cactus Wren is a desert bird (~8 inches) that makes its nest in cactus.',
     ],
     examples: [
-      { title: 'Cactus Nester', detail: 'Greater Roadrunner', visualEmoji: '🐦' },
-      { title: 'Tunnel Dweller', detail: 'Desert Toad', visualEmoji: '🐸' },
-      { title: 'Poisonous Rattle', detail: 'Rattlesnake (~30 species)', visualEmoji: '🐍' },
-      { title: 'Mongoose Family', detail: 'Meerkat (group = mob)', visualEmoji: '🐾' },
+      { title: 'Cactus Nester', detail: 'Greater Roadrunner & Cactus Wren', visualEmoji: '🐦' },
+      { title: 'Tunnel Dwellers', detail: 'Desert Toad, Meerkat & Fennec Fox', visualEmoji: '🐾' },
+      { title: 'Sand Jumper', detail: 'Jerboa (hind-leg leaps)', visualEmoji: '🦘' },
+      { title: 'Night Forager', detail: 'Kangaroo Rat (mouth pouches)', visualEmoji: '🌙' },
     ],
-    funFact: 'A large group of meerkats living together in underground tunnels is called a mob!',
+    funFact: 'Cactus Wren is a desert bird. Its average size is about 8 inches. It makes its nest in cactus!',
   },
 ];
 

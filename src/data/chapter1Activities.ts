@@ -1550,7 +1550,7 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     classLevel: 4,
     chapterNumber: 5,
     title: 'Desert Animals',
-    subtitle: 'Greater Roadrunner, Desert Toad, Rattlesnake & Meerkat',
+    subtitle: 'Roadrunner, Toad, Rattlesnake, Meerkat, Caracal, Fennec Fox & more',
     emoji: '🦎',
     bgColor: '#FFF7ED',
     accentColor: '#C2410C',
