@@ -10,6 +10,17 @@ export const BIRD_MATCH_PAIRS: MatchPair[] = [
 
 export const TERM2_CH1_ACTIVITIES: ActivityMeta[] = [
   {
+    id: 't2c1-getsetgo-birds',
+    badge: 'Warm-up',
+    title: 'Get Set, Go! Birds Around Us',
+    subtitle: 'Spot birds near your house or school',
+    type: 'mcq',
+    bgColor: '#FEF9E6',
+    accentColor: '#9A884A',
+    countLabel: '4 Qs',
+    emoji: '🐦',
+  },
+  {
     id: 't2c1-a-read-answer',
     badge: 'A',
     title: 'Read and Answer',
@@ -114,6 +125,52 @@ const PRONOUN_RULE =
   'Pronouns (I, me, he, she, it, we, us, they, them) replace nouns. Possessive pronouns (mine, yours, his, hers, ours, theirs) show belonging.';
 
 export const TERM2_CH1_QUESTIONS: Record<string, ActivityQuestion[]> = {
+  't2c1-getsetgo-birds': [
+    {
+      id: 't2c1-gs1',
+      sectionLabel: 'Get Set, Go! · Birds',
+      prompt: 'Which small bird is commonly seen around our house or school?',
+      visualEmoji: '🐦',
+      imageUrl: '/images/t2-ch1-p1-fountain.jpg',
+      options: ['Sparrow', 'Penguin', 'Ostrich', 'Whale'],
+      correctIndex: 0,
+      explanation: 'Sparrows love hopping around homes, gardens, and schoolyards!',
+      xp: 10,
+    },
+    {
+      id: 't2c1-gs2',
+      sectionLabel: 'Get Set, Go! · Birds',
+      prompt: 'Which black bird is commonly seen near homes and trees?',
+      visualEmoji: '🐦‍⬛',
+      imageUrl: '/images/t2-ch1-p1-fountain.jpg',
+      options: ['Crow', 'Dolphin', 'Tortoise', 'Rabbit'],
+      correctIndex: 0,
+      explanation: 'Crows are clever birds often seen near houses and schools!',
+      xp: 10,
+    },
+    {
+      id: 't2c1-gs3',
+      sectionLabel: 'Get Set, Go! · Birds',
+      prompt: 'Which bird often builds nests on window ledges and balconies?',
+      visualEmoji: '🕊️',
+      imageUrl: '/images/t2-ch1-p1-fountain.jpg',
+      options: ['Pigeon', 'Shark', 'Ostrich', 'Tiger'],
+      correctIndex: 0,
+      explanation: 'Pigeons are frequently found around buildings, ledges, and parks!',
+      xp: 10,
+    },
+    {
+      id: 't2c1-gs4',
+      sectionLabel: 'Get Set, Go! · Birds',
+      prompt: 'Which bird is famous for singing sweetly from trees?',
+      visualEmoji: '🎶',
+      imageUrl: '/images/t2-ch1-p1-fountain.jpg',
+      options: ['Cuckoo (Koel)', 'Goldfish', 'Frog', 'Ostrich'],
+      correctIndex: 0,
+      explanation: 'The cuckoo (koel) sings a sweet melody in gardens and school trees!',
+      xp: 10,
+    },
+  ],
   't2c1-a-read-answer': [
     {
       id: 't2c1-a1',

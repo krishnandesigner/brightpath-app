@@ -263,13 +263,7 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       paragraphs: [],
       imageUrl: '/images/t1-ch1-p1-playground.jpg',
       imageAlt: 'School children reading, playing with a ball, and playing chess in the playground',
-      tableColumns: ['SUBJECTS', 'ACTIVITIES'],
-      tableRows: 1,
-      questions: [
-        'Complete these sentences:',
-        '1. The best thing about school is __________.',
-        '2. I wish we could __________ in school.',
-      ],
+      questions: [],
     },
     storyContent: {
       paragraphs: [],
@@ -562,16 +556,11 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     narrationText: 'Ribbon Term 1, English Chapter 3: Mina’s Letter.',
     getSetGo: {
       prompt:
-        'Talk to three of your classmates. Find out the following information and write in the columns below.',
+        'Talk to three of your classmates and find out their favourite TV programme, game/sport, and food.',
       paragraphs: [],
       imageUrl: '/images/t1-ch3-p1-tv.jpg',
       imageAlt: 'A boy eating popcorn and watching TV with his puppy beside him',
-      tableColumns: ['NAME', 'FAVOURITE TV PROGRAMME', 'FAVOURITE GAME/SPORT', 'FAVOURITE FOOD'],
-      tableRows: 3,
-      questions: [
-        'Now describe any one of them by filling in the blanks.',
-        'My classmate’s name is ________. I like her/him because she/he is ________ (quality). My classmate’s favourite TV programme is ________. She/He likes to play ________. She/He loves to eat ________.',
-      ],
+      questions: [],
     },
     storyContent: {
       intro:
@@ -715,12 +704,7 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       ],
       imageUrl: '/images/t1-ch4-p1-sumo.jpg',
       imageAlt: 'Two smiling sumo wrestlers standing opposite each other',
-      questions: [
-        'Circle the names of five Japanese cities in the list below.',
-        'Sapporo · Mahe · Shanghai · Osaka',
-        'Kobe · Suva · Oxford · Manila · Hong Kong',
-        'Kyoto · Taipei · Nashik · Hiroshima',
-      ],
+      questions: [],
     },
     storyContent: {
       intro:
@@ -860,11 +844,7 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       ],
       imageUrl: '/images/t2-ch1-p1-fountain.jpg',
       imageAlt: 'Colourful birds splashing and flying around a garden fountain',
-      questions: [
-        'Write the names of four birds that you see around your house or school.',
-        '1. ____________________   2. ____________________',
-        '3. ____________________   4. ____________________',
-      ],
+      questions: [],
     },
     storyContent: {
       intro:
@@ -1669,8 +1649,6 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
       imageUrl: '/images/ch3-zoo.jpg',
       imageAlt: 'Family visiting a zoo with monkeys, elephants, giraffes, a bear, and Mr Tiger',
       questions: [],
-      tableColumns: ['Name of the animal', 'What it looks like', 'How it behaves'],
-      tableRows: 3,
     },
     storyContent: {
       imageUrl: '/images/ch3-rabbit-rock.jpg',

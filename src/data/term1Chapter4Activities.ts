@@ -2,6 +2,17 @@ import type { ActivityMeta, ActivityQuestion } from './chapter1Activities';
 
 export const TERM1_CH4_ACTIVITIES: ActivityMeta[] = [
   {
+    id: 't1c4-getsetgo-cities',
+    badge: 'Warm-up',
+    title: 'Get Set, Go! Japanese Cities',
+    subtitle: 'Find the 5 cities in Japan',
+    type: 'mcq',
+    bgColor: '#FEF9E6',
+    accentColor: '#9A884A',
+    countLabel: '5 Qs',
+    emoji: '🗾',
+  },
+  {
     id: 't1c4-a-read-answer',
     badge: 'A',
     title: 'Read and Answer',
@@ -106,6 +117,63 @@ const ARTICLE_RULE =
   'Use a before consonant sounds, an before vowel sounds (first mention), and the when mentioning it again or for a particular thing.';
 
 export const TERM1_CH4_QUESTIONS: Record<string, ActivityQuestion[]> = {
+  't1c4-getsetgo-cities': [
+    {
+      id: 't1c4-gs1',
+      sectionLabel: 'Get Set, Go! · Japan Cities',
+      prompt: 'Which of these is a city in Japan?',
+      visualEmoji: '🇯🇵',
+      imageUrl: '/images/t1-ch4-p1-sumo.jpg',
+      options: ['Sapporo', 'Mahe', 'Shanghai', 'Oxford'],
+      correctIndex: 0,
+      explanation: 'Sapporo is a famous city in northern Japan!',
+      xp: 10,
+    },
+    {
+      id: 't1c4-gs2',
+      sectionLabel: 'Get Set, Go! · Japan Cities',
+      prompt: 'Which of these is a city in Japan?',
+      visualEmoji: '🇯🇵',
+      imageUrl: '/images/t1-ch4-p1-sumo.jpg',
+      options: ['Suva', 'Osaka', 'Manila', 'Hong Kong'],
+      correctIndex: 1,
+      explanation: 'Osaka is a major city in Japan!',
+      xp: 10,
+    },
+    {
+      id: 't1c4-gs3',
+      sectionLabel: 'Get Set, Go! · Japan Cities',
+      prompt: 'Which of these is a city in Japan?',
+      visualEmoji: '🇯🇵',
+      imageUrl: '/images/t1-ch4-p1-sumo.jpg',
+      options: ['Taipei', 'Nashik', 'Kobe', 'Shanghai'],
+      correctIndex: 2,
+      explanation: 'Kobe is a port city in Japan!',
+      xp: 10,
+    },
+    {
+      id: 't1c4-gs4',
+      sectionLabel: 'Get Set, Go! · Japan Cities',
+      prompt: 'Which of these is a city in Japan?',
+      visualEmoji: '🇯🇵',
+      imageUrl: '/images/t1-ch4-p1-sumo.jpg',
+      options: ['Oxford', 'Manila', 'Suva', 'Kyoto'],
+      correctIndex: 3,
+      explanation: 'Kyoto is an ancient historic city in Japan!',
+      xp: 10,
+    },
+    {
+      id: 't1c4-gs5',
+      sectionLabel: 'Get Set, Go! · Japan Cities',
+      prompt: 'Which of these is a city in Japan?',
+      visualEmoji: '🇯🇵',
+      imageUrl: '/images/t1-ch4-p1-sumo.jpg',
+      options: ['Hiroshima', 'Nashik', 'Hong Kong', 'Mahe'],
+      correctIndex: 0,
+      explanation: 'Hiroshima is one of the five Japanese cities in the list (Sapporo, Osaka, Kobe, Kyoto, Hiroshima)!',
+      xp: 10,
+    },
+  ],
   't1c4-a-read-answer': [
     {
       id: 't1c4-a1',

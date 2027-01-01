@@ -2,6 +2,17 @@ import type { ActivityMeta, ActivityQuestion } from './chapter1Activities';
 
 export const TERM1_CH3_ACTIVITIES: ActivityMeta[] = [
   {
+    id: 't1c3-getsetgo-classmate',
+    badge: 'Warm-up',
+    title: 'Get Set, Go! Classmate Chart',
+    subtitle: 'TV programme, sport, food & blanks',
+    type: 'mcq',
+    bgColor: '#FEF9E6',
+    accentColor: '#9A884A',
+    countLabel: '5 Qs',
+    emoji: '🧑‍🤝‍🧑',
+  },
+  {
     id: 't1c3-a-read-answer',
     badge: 'A',
     title: 'Read and Answer',
@@ -81,6 +92,63 @@ export const TERM1_CH3_ACTIVITIES: ActivityMeta[] = [
 ];
 
 export const TERM1_CH3_QUESTIONS: Record<string, ActivityQuestion[]> = {
+  't1c3-getsetgo-classmate': [
+    {
+      id: 't1c3-gs1',
+      sectionLabel: 'Get Set, Go! · Classmate Chart',
+      prompt: 'Which answer belongs in the FAVOURITE TV PROGRAMME column?',
+      visualEmoji: '📺',
+      imageUrl: '/images/t1-ch3-p1-tv.jpg',
+      options: ['A cartoon or science show', 'Football', 'Dosa', 'Helpful'],
+      correctIndex: 0,
+      explanation: 'Cartoon and science shows are TV programmes!',
+      xp: 10,
+    },
+    {
+      id: 't1c3-gs2',
+      sectionLabel: 'Get Set, Go! · Classmate Chart',
+      prompt: 'Which answer belongs in the FAVOURITE GAME/SPORT column?',
+      visualEmoji: '🏏',
+      imageUrl: '/images/t1-ch3-p1-tv.jpg',
+      options: ['Football', 'Idli', 'Popcorn', 'Quiz show'],
+      correctIndex: 0,
+      explanation: 'Football is a game/sport!',
+      xp: 10,
+    },
+    {
+      id: 't1c3-gs3',
+      sectionLabel: 'Get Set, Go! · Classmate Chart',
+      prompt: 'Which answer belongs in the FAVOURITE FOOD column?',
+      visualEmoji: '🍿',
+      imageUrl: '/images/t1-ch3-p1-tv.jpg',
+      options: ['Popcorn and dosa', 'Badminton', 'Kind', 'Cricket'],
+      correctIndex: 0,
+      explanation: 'Popcorn and dosa are foods you can love to eat!',
+      xp: 10,
+    },
+    {
+      id: 't1c3-gs4',
+      sectionLabel: 'Get Set, Go! · Fill in the Blank',
+      prompt: 'I like my classmate because she/he is ________ (quality).',
+      visualEmoji: '💛',
+      imageUrl: '/images/t1-ch3-p1-tv.jpg',
+      options: ['kind and helpful', 'rude', 'mean', 'selfish'],
+      correctIndex: 0,
+      explanation: 'Kind and helpful are positive qualities of a great friend!',
+      xp: 10,
+    },
+    {
+      id: 't1c3-gs5',
+      sectionLabel: 'Get Set, Go! · Fill in the Blank',
+      prompt: 'She/He likes to play ________.',
+      visualEmoji: '🎾',
+      imageUrl: '/images/t1-ch3-p1-tv.jpg',
+      options: ['badminton', 'mango', 'cartoon', 'kindness'],
+      correctIndex: 0,
+      explanation: 'Badminton is a game/sport you play!',
+      xp: 10,
+    },
+  ],
   't1c3-a-read-answer': [
     {
       id: 't1c3-a1',

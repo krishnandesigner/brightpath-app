@@ -2,6 +2,17 @@ import type { ActivityMeta, ActivityQuestion } from './chapter1Activities';
 
 export const TERM1_CH1_ACTIVITIES: ActivityMeta[] = [
   {
+    id: 't1c1-getsetgo-school',
+    badge: 'Warm-up',
+    title: 'Get Set, Go! School Fun',
+    subtitle: 'Subjects, activities & complete sentences',
+    type: 'mcq',
+    bgColor: '#FEF9E6',
+    accentColor: '#9A884A',
+    countLabel: '4 Qs',
+    emoji: '🏫',
+  },
+  {
     id: 't1c1-a-read-answer',
     badge: 'A',
     title: 'Read and Answer',
@@ -70,6 +81,62 @@ export const TERM1_CH1_ACTIVITIES: ActivityMeta[] = [
 ];
 
 export const TERM1_CH1_QUESTIONS: Record<string, ActivityQuestion[]> = {
+  't1c1-getsetgo-school': [
+    {
+      id: 't1c1-gs1',
+      sectionLabel: 'Get Set, Go!',
+      prompt: 'Which of these is a school SUBJECT?',
+      visualEmoji: '📚',
+      imageUrl: '/images/t1-ch1-p1-playground.jpg',
+      options: ['English', 'Football', 'Chess', 'Playground'],
+      correctIndex: 0,
+      explanation: 'English is a school subject; football and chess are school activities!',
+      xp: 10,
+    },
+    {
+      id: 't1c1-gs2',
+      sectionLabel: 'Get Set, Go!',
+      prompt: 'Which of these is a school ACTIVITY?',
+      visualEmoji: '⚽',
+      imageUrl: '/images/t1-ch1-p1-playground.jpg',
+      options: ['Playing ball and chess', 'Maths', 'Science', 'English'],
+      correctIndex: 0,
+      explanation: 'Playing ball, reading together, and playing chess are fun school activities!',
+      xp: 10,
+    },
+    {
+      id: 't1c1-gs3',
+      sectionLabel: 'Get Set, Go! · Complete Sentence',
+      prompt: 'The best thing about school is __________.',
+      visualEmoji: '🌟',
+      imageUrl: '/images/t1-ch1-p1-playground.jpg',
+      options: [
+        'learning new things with friends',
+        'forgetting all our books',
+        'missing the school bus',
+        'skipping classwork',
+      ],
+      correctIndex: 0,
+      explanation: 'School is wonderful for learning, playing, and growing with friends!',
+      xp: 10,
+    },
+    {
+      id: 't1c1-gs4',
+      sectionLabel: 'Get Set, Go! · Complete Sentence',
+      prompt: 'I wish we could __________ in school.',
+      visualEmoji: '🎉',
+      imageUrl: '/images/t1-ch1-p1-playground.jpg',
+      options: [
+        'have more fun games and story time',
+        'never read any stories',
+        'lose our pencils every day',
+        'stop learning together',
+      ],
+      correctIndex: 0,
+      explanation: 'More games, art, and story time make school even more exciting!',
+      xp: 10,
+    },
+  ],
   't1c1-a-read-answer': [
     {
       id: 't1c1-a1',

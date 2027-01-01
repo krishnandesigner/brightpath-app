@@ -2,6 +2,17 @@ import type { ActivityMeta, ActivityQuestion } from './chapter1Activities';
 
 export const CHAPTER_3_ACTIVITIES: ActivityMeta[] = [
   {
+    id: 'ch3-getsetgo-zoo',
+    badge: 'Warm-up',
+    title: 'Get Set, Go! Zoo Animals',
+    subtitle: 'What animals look like & how they behave',
+    type: 'mcq',
+    bgColor: '#FEF9E6',
+    accentColor: '#9A884A',
+    countLabel: '3 Qs',
+    emoji: '🐘',
+  },
+  {
     id: 'ch3-a-read-pairs',
     badge: 'A',
     title: 'Pick the Correct Sentence',
@@ -70,6 +81,56 @@ export const CHAPTER_3_ACTIVITIES: ActivityMeta[] = [
 ];
 
 export const CHAPTER_3_QUESTIONS: Record<string, ActivityQuestion[]> = {
+  'ch3-getsetgo-zoo': [
+    {
+      id: 'c3-gs1',
+      sectionLabel: 'Get Set, Go! · Zoo Chart',
+      prompt: 'Elephant — What does it look like?',
+      visualEmoji: '🐘',
+      imageUrl: '/images/ch3-zoo.jpg',
+      options: [
+        'Huge and grey with a long trunk and big ears',
+        'Tiny with colourful wings',
+        'Very tall with a long spotted neck',
+        'Orange fur with black stripes',
+      ],
+      correctIndex: 0,
+      explanation: 'Elephants are huge grey animals with big ears and a long trunk!',
+      xp: 10,
+    },
+    {
+      id: 'c3-gs2',
+      sectionLabel: 'Get Set, Go! · Zoo Chart',
+      prompt: 'Giraffe — What does it look like?',
+      visualEmoji: '🦒',
+      imageUrl: '/images/ch3-zoo.jpg',
+      options: [
+        'Very tall with a long neck and brown patches',
+        'Small with a bushy tail',
+        'Round with a hard shell',
+        'Big mane and loud roar',
+      ],
+      correctIndex: 0,
+      explanation: 'Giraffes are the tallest land animals with long necks and patches!',
+      xp: 10,
+    },
+    {
+      id: 'c3-gs3',
+      sectionLabel: 'Get Set, Go! · Zoo Chart',
+      prompt: 'Monkey — How does it behave?',
+      visualEmoji: '🐒',
+      imageUrl: '/images/ch3-zoo.jpg',
+      options: [
+        'Playful; swings and jumps from branch to branch',
+        'Swims deep under the ocean',
+        'Flies high above the clouds',
+        'Sleeps underwater all day',
+      ],
+      correctIndex: 0,
+      explanation: 'Monkeys are lively and love swinging and chattering in trees!',
+      xp: 10,
+    },
+  ],
   'ch3-a-read-pairs': [
     {
       id: 'c3-a1',
