@@ -1316,6 +1316,7 @@ export function LearnView({
               <div className="mt-5 space-y-6">
                 {activeStoryPage.panels.map((panel, pIdx) => {
                   const textFirst = activeChapter.subjectId === 'evs';
+                  const isGkCard = activeChapter.subjectId === 'gk';
                   const imgEl = STORY_3D_MEDIA_MAP[panel.imageUrl] ? (
                     <StoryHeroMedia
                       {...STORY_3D_MEDIA_MAP[panel.imageUrl]}
@@ -1325,6 +1326,14 @@ export function LearnView({
                     <ExamStoryScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
                   ) : WAY_TO_SCHOOL_SCENE_URLS.has(panel.imageUrl) ? (
                     <WayToSchoolScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
+                  ) : isGkCard ? (
+                    <div className="bg-[#FAF6EE]">
+                      <img
+                        src={panel.imageUrl}
+                        alt={panel.imageAlt}
+                        className="block h-auto w-full object-contain"
+                      />
+                    </div>
                   ) : (
                     <div className="overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
                       <img
@@ -1334,6 +1343,23 @@ export function LearnView({
                       />
                     </div>
                   );
+                  if (isGkCard) {
+                    return (
+                      <div
+                        key={pIdx}
+                        className="overflow-clip rounded-2xl border border-[#E6DFFF] bg-white shadow-[0_6px_18px_rgba(92,66,214,0.10)]"
+                      >
+                        {imgEl}
+                        {panel.paragraphs.length > 0 && (
+                          <div className="bp-hero-gradient flex min-h-[56px] flex-col items-center justify-center gap-1.5 px-5 py-3.5 text-center text-[15px] font-bold leading-snug text-white">
+                            {panel.paragraphs.map((para, idx) => (
+                              <p key={idx}>{para}</p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
                   const txtEl = panel.paragraphs.length > 0 ? (
                     <div className="space-y-2 text-[15.5px] leading-[1.7] text-[#2D3748]">
                       {panel.paragraphs.map((para, idx) => {
