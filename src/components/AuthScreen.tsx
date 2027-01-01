@@ -181,17 +181,16 @@ export function AuthScreen({
   return (
     <div className="min-h-screen bg-[#F4F0FF] pb-10">
       {/* Vibrant Purple Hero Header matching DashboardHome */}
-      <div className="bp-hero-gradient relative overflow-hidden rounded-b-[38px] px-5 pt-8 pb-16 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] pt-safe sm:px-6">
-        <span
+      <div className="bp-hero-gradient relative overflow-clip rounded-b-[38px] px-5 pt-8 pb-16 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] pt-safe sm:px-6">
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-8 h-40 w-40 rounded-full bg-white/10"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 -left-10 h-28 w-28 rounded-full bg-white/10"
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="absolute -top-10 -right-8 h-40 w-40 rounded-full bg-white/10" />
+          <span className="absolute bottom-4 -left-10 h-28 w-28 rounded-full bg-white/10" />
+        </div>
 
-        <div className="relative mx-auto w-full max-w-md">
+        <div className="relative z-10 mx-auto w-full max-w-md">
           {onCancel && mode !== 'setup' && (
             <button
               type="button"

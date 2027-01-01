@@ -2012,7 +2012,7 @@ function QuizResultCard({
   return (
     <div className="mx-auto w-full max-w-lg px-4 pt-safe pb-32 md:pt-8 animate-pop-in">
       {/* Celebratory Teal Sunburst Card (inspired by Image 1) */}
-      <div className="bp-celebrate-bg relative overflow-hidden rounded-[34px] px-6 pt-6 pb-7 text-center text-white shadow-[0_18px_40px_rgba(55,141,134,0.34)]">
+      <div className="bp-celebrate-bg relative overflow-clip rounded-[34px] px-6 pt-6 pb-7 text-center text-white shadow-[0_18px_40px_rgba(55,141,134,0.34)]">
         {contextLabel && (
           <span className="inline-block rounded-full bg-white/20 px-3.5 py-1 text-[11px] font-extrabold text-white backdrop-blur-sm">
             {contextLabel}

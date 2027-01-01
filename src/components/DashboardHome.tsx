@@ -58,18 +58,17 @@ export function DashboardHome({
   return (
     <div className="mx-auto w-full max-w-4xl pb-32">
       {/* Vibrant Purple Hero Welcome Banner (inspired by Image 2) */}
-      <div className="bp-hero-gradient relative overflow-hidden rounded-b-[34px] px-5 pt-3 pb-7 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] sm:px-6 md:mx-6 md:mt-4 md:rounded-[34px]">
+      <div className="bp-hero-gradient relative overflow-clip rounded-b-[34px] px-5 pt-3 pb-7 text-white shadow-[0_14px_34px_rgba(103,75,232,0.24)] sm:px-6 md:mx-6 md:mt-4 md:rounded-[34px]">
         {/* Decorative floating bubbles */}
-        <span
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-8 -right-6 h-32 w-32 rounded-full bg-white/10"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-3 left-10 h-16 w-16 rounded-full bg-white/10"
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="absolute -top-8 -right-6 h-32 w-32 rounded-full bg-white/10" />
+          <span className="absolute bottom-3 left-10 h-16 w-16 rounded-full bg-white/10" />
+        </div>
 
-        <div className="relative flex items-center justify-between gap-3">
+        <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide text-white backdrop-blur-sm">
               <Sparkles className="h-3 w-3 text-[#FFE45E]" />
@@ -145,7 +144,7 @@ export function DashboardHome({
                   isGameTile
                     ? 'min-h-[158px] flex-col justify-between sm:min-h-[172px] md:col-span-3 md:min-h-[126px] md:flex-row md:items-center md:gap-4'
                     : 'min-h-[158px] flex-col justify-between sm:min-h-[172px] md:col-span-2'
-                } overflow-hidden rounded-[26px] p-4 text-left shadow-[0_8px_20px_rgba(31,34,66,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(31,34,66,0.14)] active:scale-[0.97] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:rounded-[28px] sm:p-5 animate-fade-up`}
+                } overflow-clip rounded-[26px] p-4 text-left shadow-[0_8px_20px_rgba(31,34,66,0.08)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(31,34,66,0.14)] active:scale-[0.97] focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/25 sm:rounded-[28px] sm:p-5 animate-fade-up`}
               >
                 {/* Top-left glossy 3D icon */}
                 <div
@@ -220,13 +219,15 @@ export function DashboardHome({
           <button
             type="button"
             onClick={() => onOpenModule('challenge')}
-            className="group bp-hero-gradient relative mt-6 flex w-full items-center justify-between gap-4 overflow-hidden rounded-[28px] p-5 text-left text-white shadow-[0_12px_28px_rgba(103,75,232,0.28)] transition hover:-translate-y-0.5 active:scale-[0.98]"
+            className="group bp-hero-gradient relative mt-6 flex w-full items-center justify-between gap-4 overflow-clip rounded-[28px] p-5 text-left text-white shadow-[0_12px_28px_rgba(103,75,232,0.28)] transition hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            <span
+            <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-8 -bottom-10 h-36 w-36 rounded-full bg-white/15"
-            />
-            <div className="relative min-w-0 flex-1">
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+            >
+              <span className="absolute -right-8 -bottom-10 h-36 w-36 rounded-full bg-white/15" />
+            </div>
+            <div className="relative z-10 min-w-0 flex-1">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#FFE45E] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#5B3E00]">
                 <Trophy className="h-3 w-3" />
                 Daily Challenge

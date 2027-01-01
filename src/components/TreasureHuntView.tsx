@@ -116,7 +116,7 @@ function IslandTreasureMap({
   const allDone = completedStops.size === chapter.stops.length;
 
   return (
-    <div className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[32px] border-4 border-[#FDE68A] bg-[#38BDF8] shadow-[0_14px_34px_rgba(14,116,144,0.28)]">
+    <div className="relative mx-auto w-full max-w-[420px] overflow-clip rounded-[32px] border-4 border-[#FDE68A] bg-[#38BDF8] shadow-[0_14px_34px_rgba(14,116,144,0.28)]">
       <svg
         viewBox="0 0 360 440"
         className="block h-auto w-full select-none"
@@ -408,7 +408,7 @@ function StopSurpriseReveal({
   const surprise = stop.surprise;
 
   return (
-    <div className="relative overflow-hidden rounded-[32px] border-4 border-[#F59E0B] bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#EDE9FE] p-6 text-center shadow-[0_18px_40px_rgba(124,92,252,0.22)] animate-fade-up">
+    <div className="relative overflow-clip rounded-[32px] border-4 border-[#F59E0B] bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#EDE9FE] p-6 text-center shadow-[0_18px_40px_rgba(124,92,252,0.22)] animate-fade-up">
       <style>{`
         @keyframes thGiftWiggle {
           0%, 100% { transform: rotate(-6deg) scale(1); }
@@ -531,7 +531,7 @@ function ChestCelebration({
   const [pickedChest, setPickedChest] = useState<number | null>(null);
 
   return (
-    <div className="relative overflow-hidden rounded-[32px] border-4 border-[#FACC15] bg-gradient-to-br from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] p-6 text-center shadow-[0_18px_40px_rgba(217,119,6,0.3)] animate-fade-up">
+    <div className="relative overflow-clip rounded-[32px] border-4 border-[#FACC15] bg-gradient-to-br from-[#FEF9C3] via-[#FEF08A] to-[#FDE68A] p-6 text-center shadow-[0_18px_40px_rgba(217,119,6,0.3)] animate-fade-up">
       <style>{`
         @keyframes thChestPop {
           0% { transform: scale(0.75) rotate(-8deg); }

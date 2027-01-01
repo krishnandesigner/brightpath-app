@@ -57,26 +57,22 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') handleSkip();
       }}
-      className={`bp-hero-gradient fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-between overflow-hidden px-6 py-10 pt-safe pb-safe text-white transition-opacity duration-300 ${
+      className={`bp-hero-gradient fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-between overflow-clip px-6 py-10 pt-safe pb-safe text-white transition-opacity duration-300 ${
         isLeaving ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
       {/* Decorative floating bubbles matching Dashboard hero */}
-      <span
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -right-10 h-48 w-48 rounded-full bg-white/10"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 -left-14 h-40 w-40 rounded-full bg-white/10"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 right-8 h-52 w-52 rounded-full bg-white/10"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <span className="absolute -top-12 -right-10 h-48 w-48 rounded-full bg-white/10" />
+        <span className="absolute top-1/4 -left-14 h-40 w-40 rounded-full bg-white/10" />
+        <span className="absolute -bottom-16 right-8 h-52 w-52 rounded-full bg-white/10" />
+      </div>
 
       {/* Top curriculum pill */}
-      <div className="relative flex w-full max-w-sm items-center justify-center">
+      <div className="relative z-10 flex w-full max-w-sm items-center justify-center">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3.5 py-1.5 text-[11px] font-extrabold tracking-wide text-white backdrop-blur-sm ring-1 ring-white/25">
           <Sparkles className="h-3.5 w-3.5 text-[#FFE45E]" />
           {APP_CONFIG.curriculum} · Classes 1–5

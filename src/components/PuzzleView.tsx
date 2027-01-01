@@ -1200,26 +1200,33 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
       </div>
 
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-[#FF9F5A] via-[#FF8845] to-[#FFB46E] p-5 text-white shadow-[0_12px_28px_rgba(217,98,24,0.28)]">
-        <span className="pointer-events-none absolute -top-8 -right-8 h-32 w-32 rounded-full bg-white/15" />
-        <div className="relative flex items-center justify-between gap-4">
+      <div className="relative overflow-clip rounded-[30px] bg-gradient-to-br from-[#FF9F5A] via-[#FF8845] to-[#FFB46E] text-white shadow-[0_12px_28px_rgba(217,98,24,0.28)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+        >
+          <span className="absolute -top-8 -right-8 h-32 w-32 rounded-full bg-white/15" />
+        </div>
+        <div className="relative z-10 flex items-center justify-between gap-3 p-5 sm:gap-4 sm:p-6">
           <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/25 px-2.5 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide">
-              <Trophy className="h-3 w-3 text-[#FFE45E]" />
-              {active.type === 'menu'
-                ? `${selectedChapter?.subjectLabel} · Chapter ${selectedChapter?.chapterNumber}`
-                : active.type === 'image'
-                  ? `Image Puzzle · ${active.item.subjectLabel}`
-                  : `Letter Puzzle · ${active.item.chapterLabel}`}
+            <span className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full bg-white/25 px-2.5 py-0.5 text-[10.5px] font-extrabold leading-snug uppercase tracking-wide">
+              <Trophy className="h-3 w-3 shrink-0 text-[#FFE45E]" />
+              <span className="break-words">
+                {active.type === 'menu'
+                  ? `${selectedChapter?.subjectLabel} · Chapter ${selectedChapter?.chapterNumber}`
+                  : active.type === 'image'
+                    ? `Image Puzzle · ${active.item.subjectLabel}`
+                    : `Letter Puzzle · ${active.item.chapterLabel}`}
+              </span>
             </span>
-            <h2 className="mt-1.5 font-display text-2xl font-extrabold leading-tight">
+            <h2 className="mt-1.5 break-words font-display text-xl font-extrabold leading-tight sm:text-2xl">
               {active.type === 'menu' ? selectedChapter?.title : active.item.title}
             </h2>
-            <p className="mt-0.5 text-[13px] font-semibold text-white/90">
+            <p className="mt-0.5 break-words text-[13px] font-semibold text-white/90">
               {active.type === 'menu' ? selectedChapter?.subtitle : active.item.subtitle}
             </p>
           </div>
-          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-[22px] bg-white/90 p-1.5 shadow-md">
+          <div className="h-16 w-16 shrink-0 overflow-clip rounded-[20px] bg-white/90 p-1.5 shadow-md sm:h-20 sm:w-20 sm:rounded-[22px]">
             <img
               src="/images/tile3d-puzzle.svg"
               alt="Puzzle game icon"

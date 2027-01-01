@@ -82,7 +82,7 @@ export function DailyQuestCard({
     <>
       <section
         aria-label="Daily 3-Mission Quest Board"
-        className="mt-5 overflow-hidden rounded-[28px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_8px_24px_rgba(92,66,214,0.09)] sm:p-5"
+        className="mt-5 overflow-clip rounded-[28px] border-2 border-[#E5DCFF] bg-white p-4 shadow-[0_8px_24px_rgba(92,66,214,0.09)] sm:p-5"
       >
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2">
