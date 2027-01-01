@@ -1381,24 +1381,9 @@ export function TreasureHuntView({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            onClick={handleToggleMute}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            title={muted ? 'Turn sound on' : 'Mute sound'}
-            className={`flex h-8 w-8 items-center justify-center rounded-full shadow-xs ring-1 transition ${
-              muted
-                ? 'bg-[#F1F5F9] text-[#64748B] ring-[#CBD5E1]'
-                : 'bg-[#ECFDF5] text-[#059669] ring-[#A7F3D0]'
-            }`}
-          >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
-            🪙 {persistState.totalCoins}
-          </span>
-        </div>
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFFBEB] px-3 py-1.5 text-xs font-extrabold text-[#92400E] shadow-xs ring-1 ring-[#FDE68A]">
+          🪙 {persistState.totalCoins}
+        </span>
       </div>
 
       {/* Trophy & Surprise Sticker Shelf Strip */}
