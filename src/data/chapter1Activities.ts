@@ -15,6 +15,14 @@ import { GK_CH2_ACTIVITIES } from './gkChapter2Activities';
 import { GK_CH3_ACTIVITIES } from './gkChapter3Activities';
 import { GK_CH4_ACTIVITIES } from './gkChapter4Activities';
 import { GK_CH5_ACTIVITIES } from './gkChapter5Activities';
+import { GK_CH6_ACTIVITIES } from './gkChapter6Activities';
+import { GK_CH7_ACTIVITIES } from './gkChapter7Activities';
+import { GK_CH8_ACTIVITIES } from './gkChapter8Activities';
+import { GK_CH9_ACTIVITIES } from './gkChapter9Activities';
+import { GK_CH10_ACTIVITIES } from './gkChapter10Activities';
+import { GK_CH11_ACTIVITIES } from './gkChapter11Activities';
+import { GK_CH12_ACTIVITIES } from './gkChapter12Activities';
+import { GK_CH13_ACTIVITIES } from './gkChapter13Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -1555,5 +1563,101 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FFF7ED',
     accentColor: '#C2410C',
     activities: GK_CH5_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch6-plantations',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 6,
+    title: 'Plantations',
+    subtitle: 'Orchard, Greenhouse, Nursery, Farm, Vineyard, Garden & more',
+    emoji: '🍇',
+    bgColor: '#EEF6F1',
+    accentColor: '#2E7D4F',
+    activities: GK_CH6_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch7-harvest-celebrations',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 7,
+    title: 'Harvest Celebrations',
+    subtitle: 'Bihu, Baisakhi, Pongal, Onam & Basant Panchami',
+    emoji: '🎉',
+    bgColor: '#FEF7E6',
+    accentColor: '#B45309',
+    activities: GK_CH7_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch8-ancient-scientists',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 8,
+    title: 'Scientists of Ancient India',
+    subtitle: 'Charaka, Sushruta, Aryabhatta, Brahmagupta, Panini & more',
+    emoji: '🔭',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    activities: GK_CH8_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch9-indian-women-power',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 9,
+    title: 'Indian Women Power',
+    subtitle: 'Begum Hazrat Mahal, Rani Laxmi Bai, Annie Besant & more',
+    emoji: '👩‍⚖️',
+    bgColor: '#FFF1F2',
+    accentColor: '#BE123C',
+    activities: GK_CH9_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch10-wildlife-wealth',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 10,
+    title: 'Wildlife Wealth of India',
+    subtitle: 'Gir, Bandhavgarh, Keoladeo, Kaziranga, Corbett, Dudhwa & Bandipur',
+    emoji: '🦏',
+    bgColor: '#EEF6F1',
+    accentColor: '#2E7D4F',
+    activities: GK_CH10_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch11-nobel-laureates',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 11,
+    title: 'Nobel Laureates of India',
+    subtitle: 'Tagore, C V Raman, Khorana, Mother Teresa, Amartya Sen & more',
+    emoji: '🏅',
+    bgColor: '#FEF7E6',
+    accentColor: '#B45309',
+    activities: GK_CH11_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch12-business-magnates',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 12,
+    title: 'Indian Business Magnates',
+    subtitle: 'Ambani, Biocon, Birla, Adani, Godrej, Jindal, Tata & Mittal',
+    emoji: '🏢',
+    bgColor: '#E6F4FF',
+    accentColor: '#0F6EA8',
+    activities: GK_CH12_ACTIVITIES,
+  },
+  {
+    id: 'gk-c4-ch13-indias-extremes',
+    subjectLabel: 'GK',
+    classLevel: 4,
+    chapterNumber: 13,
+    title: 'India’s Extremes',
+    subtitle: '10 highest, longest, largest & smallest records of India',
+    emoji: '🗺️',
+    bgColor: '#FFF7ED',
+    accentColor: '#C2410C',
+    activities: GK_CH13_ACTIVITIES,
   },
 ];

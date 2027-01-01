@@ -107,6 +107,14 @@ import { GK_CH2_MATCH_PAIRS, GK_CH2_QUESTIONS } from '../data/gkChapter2Activiti
 import { GK_CH3_MATCH_PAIRS, GK_CH3_QUESTIONS } from '../data/gkChapter3Activities';
 import { GK_CH4_MATCH_PAIRS, GK_CH4_QUESTIONS } from '../data/gkChapter4Activities';
 import { GK_CH5_MATCH_PAIRS, GK_CH5_QUESTIONS } from '../data/gkChapter5Activities';
+import { GK_CH6_MATCH_PAIRS, GK_CH6_QUESTIONS } from '../data/gkChapter6Activities';
+import { GK_CH7_MATCH_PAIRS, GK_CH7_QUESTIONS } from '../data/gkChapter7Activities';
+import { GK_CH8_MATCH_PAIRS, GK_CH8_QUESTIONS } from '../data/gkChapter8Activities';
+import { GK_CH9_MATCH_PAIRS, GK_CH9_QUESTIONS } from '../data/gkChapter9Activities';
+import { GK_CH10_MATCH_PAIRS, GK_CH10_QUESTIONS } from '../data/gkChapter10Activities';
+import { GK_CH11_MATCH_PAIRS, GK_CH11_QUESTIONS } from '../data/gkChapter11Activities';
+import { GK_CH12_MATCH_PAIRS, GK_CH12_QUESTIONS } from '../data/gkChapter12Activities';
+import { GK_CH13_MATCH_PAIRS, GK_CH13_QUESTIONS } from '../data/gkChapter13Activities';
 import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from '../data/hindiChapter3Activities';
@@ -758,7 +766,23 @@ export function PracticeView({
                                                     ? GK_CH4_MATCH_PAIRS
                                                     : activeActivity.id === 'gk5-b-match'
                                                       ? GK_CH5_MATCH_PAIRS
-                                                      : HAND_MATCH_PAIRS;
+                                                      : activeActivity.id === 'gk6-b-match'
+                                                        ? GK_CH6_MATCH_PAIRS
+                                                        : activeActivity.id === 'gk7-b-match'
+                                                          ? GK_CH7_MATCH_PAIRS
+                                                          : activeActivity.id === 'gk8-b-match'
+                                                            ? GK_CH8_MATCH_PAIRS
+                                                            : activeActivity.id === 'gk9-b-match'
+                                                              ? GK_CH9_MATCH_PAIRS
+                                                              : activeActivity.id === 'gk10-b-match'
+                                                                ? GK_CH10_MATCH_PAIRS
+                                                                : activeActivity.id === 'gk11-b-match'
+                                                                  ? GK_CH11_MATCH_PAIRS
+                                                                  : activeActivity.id === 'gk12-b-match'
+                                                                    ? GK_CH12_MATCH_PAIRS
+                                                                    : activeActivity.id === 'gk13-b-match'
+                                                                      ? GK_CH13_MATCH_PAIRS
+                                                                      : HAND_MATCH_PAIRS;
     return (
       <MatchPairsRunner
         title={activeActivity.title}
@@ -1001,6 +1025,14 @@ function McqRunner({
       GK_CH3_QUESTIONS[activity.id] ??
       GK_CH4_QUESTIONS[activity.id] ??
       GK_CH5_QUESTIONS[activity.id] ??
+      GK_CH6_QUESTIONS[activity.id] ??
+      GK_CH7_QUESTIONS[activity.id] ??
+      GK_CH8_QUESTIONS[activity.id] ??
+      GK_CH9_QUESTIONS[activity.id] ??
+      GK_CH10_QUESTIONS[activity.id] ??
+      GK_CH11_QUESTIONS[activity.id] ??
+      GK_CH12_QUESTIONS[activity.id] ??
+      GK_CH13_QUESTIONS[activity.id] ??
       HINDI_CH1_QUESTIONS[activity.id] ??
       HINDI_CH2_QUESTIONS[activity.id] ??
       HINDI_CH3_QUESTIONS[activity.id] ??

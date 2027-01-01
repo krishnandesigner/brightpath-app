@@ -6763,6 +6763,664 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     ],
     funFact: 'Cactus Wren is a desert bird. Its average size is about 8 inches. It makes its nest in cactus!',
   },
+  {
+    id: 'gk-c4-ch6-plantations',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 6,
+    kind: 'chapter',
+    title: 'Plantations',
+    subtitle: 'Places Where Plants Grow · Orchards, vineyards, gardens & more',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🍇',
+    storyIntro:
+      'The places where different plants are grown are known by different names. How many are you aware of?',
+    narrationText:
+      'Chapter 6: Plantations. Orchard is a land where fruit trees are grown. Greenhouse is a glass building in which plants are grown to save them from bad weather. Nursery is a land where young plants are grown and sold. Farm is a land where we grow crops and rear useful or domestic animals. Vineyard is a place where grapes are grown. Garden is a place where flowers, vegetables and other plants are grown. Forest is a large area of land which is covered with trees. Pasture is a grassy land where cows, sheep and other farm animals graze. Infopedia: A place where water hyacinth, lotus or water chestnuts grow is called a pond.',
+    storyContent: {
+      intro:
+        'The places where different plants are grown are known by different names. How many are you aware of?',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch6-orchard.jpg',
+          imageAlt: 'Apple fruit trees in an orchard',
+          paragraphs: ['1. Orchard (Across) — A land where fruit trees are grown.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch6-vineyard.jpg',
+          imageAlt: 'Grapes growing on vines in a vineyard',
+          paragraphs: [
+            '2. Greenhouse (Across) — A glass building in which plants are grown to save them from bad weather.',
+            '3. Nursery (Across) — A land where young plants are grown and sold.',
+            '4. Farm (Across) — A land where we grow crops and rear useful or domestic animals.',
+            '5. Vineyard (Down) — A place where grapes are grown.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch6-garden.jpg',
+          imageAlt: 'Colourful flower beds in a garden',
+          paragraphs: ['6. Garden (Down) — A place where flowers, vegetables and other plants are grown.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch6-forest.jpg',
+          imageAlt: 'Dense green trees in a forest',
+          paragraphs: ['7. Forest (Down) — A large area of land which is covered with trees.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch6-pasture.jpg',
+          imageAlt: 'Sheep grazing on grassy pasture land',
+          paragraphs: [
+            '8. Pasture (Down) — A grassy land where cows, sheep and other farm animals graze.',
+            'Infopedia: A place where water hyacinth, lotus or water chestnuts grow is called a pond.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Orchard', meaning: 'A piece of land planted with fruit trees' },
+      { term: 'Greenhouse', meaning: 'A glass building protecting plants from bad weather' },
+      { term: 'Pasture', meaning: 'Grassy land where cows, sheep and farm animals graze' },
+      { term: 'Pond', meaning: 'A place where water hyacinth, lotus or water chestnuts grow' },
+    ],
+    keyPoints: [
+      'Orchard: fruit trees · Vineyard: grapes · Nursery: young plants grown and sold.',
+      'Greenhouse: glass building protecting plants from bad weather.',
+      'Farm: crops & domestic animals · Garden: flowers, vegetables and other plants.',
+      'Forest: large area covered with trees · Pasture: grassy grazing land.',
+      'Infopedia: water hyacinth, lotus or water chestnuts grow in a pond.',
+    ],
+    examples: [
+      { title: 'Fruit Trees', detail: 'Orchard', visualEmoji: '🍎' },
+      { title: 'Grapes', detail: 'Vineyard', visualEmoji: '🍇' },
+      { title: 'Young Plants', detail: 'Nursery', visualEmoji: '🌱' },
+      { title: 'Grazing Land', detail: 'Pasture', visualEmoji: '🐑' },
+    ],
+    funFact: 'A place where water hyacinth, lotus or water chestnuts grow is called a pond!',
+  },
+  {
+    id: 'gk-c4-ch7-harvest-celebrations',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 7,
+    kind: 'chapter',
+    title: 'Harvest Celebrations',
+    subtitle: 'Discover India · Bihu, Baisakhi, Pongal, Onam & Basant Panchami',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '🎉',
+    storyIntro:
+      'India is a land of agriculture. Harvest is celebrated when the crops are ripe and have been gathered. There are different forms of harvest festivals celebrated in different states of India.',
+    narrationText:
+      'Chapter 7: Harvest Celebrations. India is a land of agriculture. Harvest is celebrated when the crops are ripe and have been gathered. The five harvest festivals are Bihu, Baisakhi, Pongal, Onam, and Basant Panchami. Infopedia: Onam is the State festival of Kerala which is also called as the Festival of Rain Flowers.',
+    storyContent: {
+      intro:
+        'India is a land of agriculture. Harvest is celebrated when the crops are ripe and have been gathered. There are different forms of harvest festivals celebrated in different states of India.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch7-bihu.jpg',
+          imageAlt: 'Traditional Bihu folk dancers in Assam',
+          paragraphs: ['1. Bihu — A joyful harvest festival celebrated with traditional folk dance and music.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch7-baisakhi.jpg',
+          imageAlt: 'Colourful Baisakhi dance celebration with dhol',
+          paragraphs: ['2. Baisakhi — A vibrant spring harvest festival celebrated with lively dance and drums.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch7-pongal.jpg',
+          imageAlt: 'Traditional Pongal harvest feast on banana leaf with sugarcane',
+          paragraphs: ['3. Pongal — A traditional harvest celebration offering freshly cooked sweet rice and sugarcane.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch7-onam.jpg',
+          imageAlt: 'Onam celebration featuring Mahabali, flower carpet and boat race',
+          paragraphs: [
+            '4. Onam — Infopedia: Onam is the State festival of Kerala which is also called as the ‘Festival of Rain Flowers’.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch7-basant.jpg',
+          imageAlt: 'Children dressed in yellow celebrating Basant Panchami',
+          paragraphs: ['5. Basant Panchami — A bright yellow spring festival welcoming the blooming season.'],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Agriculture', meaning: 'Farming — growing crops and raising animals for food' },
+      { term: 'Harvest', meaning: 'Gathering ripe crops from the fields' },
+    ],
+    keyPoints: [
+      'India celebrates harvest when crops are ripe and gathered.',
+      'Five major harvest festivals: Bihu, Baisakhi, Pongal, Onam & Basant Panchami.',
+      'Infopedia: Onam is the State festival of Kerala, also called the ‘Festival of Rain Flowers’.',
+    ],
+    examples: [
+      { title: 'Kerala', detail: 'Onam (Festival of Rain Flowers)', visualEmoji: '🌼' },
+      { title: 'Harvest Feast', detail: 'Pongal', visualEmoji: '🍲' },
+      { title: 'Folk Dances', detail: 'Bihu & Baisakhi', visualEmoji: '🥁' },
+      { title: 'Yellow Spring', detail: 'Basant Panchami', visualEmoji: '💛' },
+    ],
+    funFact: 'Onam is the State festival of Kerala which is also called as the ‘Festival of Rain Flowers’!',
+  },
+  {
+    id: 'gk-c4-ch8-ancient-scientists',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 8,
+    kind: 'chapter',
+    title: 'Scientists of Ancient India',
+    subtitle: 'Great Minds · Medicine, surgery, maths, grammar & yoga',
+    durationMin: 8,
+    xpReward: 45,
+    illustrationEmoji: '🔭',
+    storyIntro:
+      'Scientists of ancient India have contributed a lot in the fields of Science, Mathematics and Medicine. Many great Indians are known all over the world for their valuable contributions.',
+    narrationText:
+      'Chapter 8: Scientists of Ancient India. Charaka is known as The Father of Indian Medicine. Bhaskaracharya wrote Siddhanta Shiromani. Panini was an ancient grammarian who wrote Ashtadhyayi with 3,959 rules of Sanskrit grammar. Brahmagupta gifted zero to the world. Sushruta is known as The Father of Surgery. Chanakya helped establish the Mauryan Empire. Aryabhatta discovered that the earth is round and moves on its axis. Patanjali was the founder of the Yoga system.',
+    storyContent: {
+      intro:
+        'Scientists of ancient India have contributed a lot in the fields of Science, Mathematics and Medicine. Many great Indians are known all over the world for their valuable contributions.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch8-charaka.jpg',
+          imageAlt: 'Portrait of Charaka',
+          paragraphs: ['1. Charaka (Across) — He is known as ‘The Father of Indian Medicine’.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-bhaskara.jpg',
+          imageAlt: 'Portrait of Bhaskaracharya',
+          paragraphs: ['2. Bhaskaracharya (Across) — A great mathematician and astronomer who wrote ‘Siddhanta Shiromani’.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-panini.jpg',
+          imageAlt: 'Illustration of Panini writing Sanskrit grammar',
+          paragraphs: ['3. Panini (Across) — He was an ancient grammarian who wrote ‘Ashtadhyayi’ - a book with 3,959 rules of Sanskrit grammar.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-brahmagupta.jpg',
+          imageAlt: 'Illustration of Brahmagupta',
+          paragraphs: ['4. Brahmagupta (Across) — He was a great mathematician who gifted ‘zero’ to the world.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-sushruta.jpg',
+          imageAlt: 'Illustration of Sushruta performing ancient surgery',
+          paragraphs: ['5. Sushruta (Down) — He was an ancient surgeon who is known as ‘The Father of Surgery’.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-chanakya.jpg',
+          imageAlt: 'Portrait of Chanakya',
+          paragraphs: ['6. Chanakya (Down) — A great politician and economist who helped to establish the Mauryan Empire.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-aryabhatta.jpg',
+          imageAlt: 'Portrait of Aryabhatta with starry sky',
+          paragraphs: ['7. Aryabhatta (Down) — He discovered that the earth is round and moves on its axis.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch8-patanjali.jpg',
+          imageAlt: 'Statue representing Patanjali and Yoga',
+          paragraphs: ['8. Patanjali (Down) — He was the founder of the Yoga system.'],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Astronomer', meaning: 'A scientist who studies stars, planets and space' },
+      { term: 'Grammarian', meaning: 'A scholar who studies and writes rules of language' },
+      { term: 'Axis', meaning: 'The imaginary line around which the Earth spins' },
+    ],
+    keyPoints: [
+      'Charaka: Father of Indian Medicine · Sushruta: Father of Surgery.',
+      'Bhaskaracharya wrote ‘Siddhanta Shiromani’.',
+      'Panini wrote ‘Ashtadhyayi’ (3,959 rules of Sanskrit grammar).',
+      'Brahmagupta gifted ‘zero’ to the world.',
+      'Chanakya helped establish the Mauryan Empire.',
+      'Aryabhatta discovered Earth is round and moves on its axis.',
+      'Patanjali founded the Yoga system.',
+    ],
+    examples: [
+      { title: 'Medicine & Surgery', detail: 'Charaka & Sushruta', visualEmoji: '🩺' },
+      { title: 'Mathematics', detail: 'Brahmagupta (zero) & Bhaskaracharya', visualEmoji: '➗' },
+      { title: 'Astronomy', detail: 'Aryabhatta (round Earth)', visualEmoji: '🌍' },
+      { title: 'Grammar & Yoga', detail: 'Panini & Patanjali', visualEmoji: '🧘' },
+    ],
+    funFact: 'Panini’s book ‘Ashtadhyayi’ contains 3,959 rules of Sanskrit grammar!',
+  },
+  {
+    id: 'gk-c4-ch9-indian-women-power',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 9,
+    kind: 'chapter',
+    title: 'Indian Women Power',
+    subtitle: 'Courageous Leaders · Freedom fighters & pioneers',
+    durationMin: 6,
+    xpReward: 40,
+    illustrationEmoji: '👩‍⚖️',
+    storyIntro:
+      'India has given birth to many courageous women. Their sacrifices and achievements are a source of inspiration for us.',
+    narrationText:
+      'Chapter 9: Indian Women Power. Begum Hazrat Mahal was the Begum of Awadh who fought against the Britishers. Rani Laxmi Bai was the first woman freedom fighter who led the freedom struggle of 1857. Annie Besant started the All India Home Rule League with Lokmanya Tilak in 1914. Madam Bhikaji Cama unfurled the flag of independence in Germany on 22 August 1907. Sarojini Naidu is called The Nightingale of India and was the first woman Governor of any Indian state. Infopedia: Justice M Fathima Beevi became the first woman judge of the Supreme Court of India on 6 October 1989.',
+    storyContent: {
+      intro:
+        'India has given birth to many courageous women. Their sacrifices and achievements are a source of inspiration for us.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch9-hazrat-mahal.jpg',
+          imageAlt: 'Portrait of Begum Hazrat Mahal',
+          paragraphs: [
+            '1. Begum Hazrat Mahal — She was the ‘Begum of Awadh’ who actively participated in the fight against the Britishers for freedom and protested against the demolition of temples and mosques.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch9-laxmi-bai.jpg',
+          imageAlt: 'Illustration of Rani Laxmi Bai on horseback',
+          paragraphs: [
+            '2. Rani Laxmi Bai — She was the first woman freedom fighter who led the freedom struggle of 1857. She died in the battlefield fighting against the Britishers.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch9-annie-besant.jpg',
+          imageAlt: 'Portrait of Annie Besant',
+          paragraphs: [
+            '3. Annie Besant — She was a British socialist who supported Indian self-rule. She started All India Home Rule League with Lokmanya Tilak in 1914.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch9-bhikaji-cama.jpg',
+          imageAlt: 'Portrait of Madam Bhikaji Cama',
+          paragraphs: [
+            '4. Madam Bhikaji Cama — She unfurled the flag of independence in Germany on 22 August, 1907. She was sent to exile in Europe until 1935.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch9-sarojini-naidu.jpg',
+          imageAlt: 'Portrait of Sarojini Naidu',
+          paragraphs: [
+            '5. Sarojini Naidu — She is called ‘The Nightingale of India’. She actively participated in the freedom struggle. She was the first woman to become the Governor of any Indian state.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Self-rule', meaning: 'Governing one’s own country independently' },
+      { term: 'Unfurled', meaning: 'Opened out and raised a flag' },
+      { term: 'Exile', meaning: 'Being forced to live away from one’s own country' },
+    ],
+    keyPoints: [
+      'Begum Hazrat Mahal: ‘Begum of Awadh’, fought against the Britishers.',
+      'Rani Laxmi Bai: led the freedom struggle of 1857.',
+      'Annie Besant: started All India Home Rule League with Lokmanya Tilak (1914).',
+      'Madam Bhikaji Cama: unfurled India’s flag in Germany (22 August 1907).',
+      'Sarojini Naidu: ‘The Nightingale of India’ & first woman Governor.',
+      'Infopedia: Justice M Fathima Beevi was the first woman Supreme Court judge (6 Oct 1989 – 29 Apr 1992).',
+    ],
+    examples: [
+      { title: '1857 Leader', detail: 'Rani Laxmi Bai', visualEmoji: '⚔️' },
+      { title: '1907 Flag in Germany', detail: 'Madam Bhikaji Cama', visualEmoji: '🇮🇳' },
+      { title: 'Nightingale of India', detail: 'Sarojini Naidu', visualEmoji: '🎤' },
+      { title: 'First Woman SC Judge', detail: 'Justice M Fathima Beevi', visualEmoji: '⚖️' },
+    ],
+    funFact:
+      'The first woman judge to be appointed to the Supreme Court of India on 6 October, 1989 was Justice M Fathima Beevi. She retired on 29 April, 1992.',
+  },
+  {
+    id: 'gk-c4-ch10-wildlife-wealth',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 10,
+    kind: 'chapter',
+    title: 'Wildlife Wealth of India',
+    subtitle: 'National Parks · 7 famous sanctuaries protecting rare animals',
+    durationMin: 8,
+    xpReward: 45,
+    illustrationEmoji: '🦏',
+    storyIntro:
+      'India is rich in its forest wealth. People appreciate the beauty of India’s landscape. Indian forests are home to many species of endangered animals. The government has set up many sanctuaries to protect these animals.',
+    narrationText:
+      'Chapter 10: Wildlife Wealth of India. Gir National Park in Gujarat protects Asian Lions. Bandhavgarh National Park in Madhya Pradesh is famous for White Tigers. Keoladeo National Park in Bharatpur Rajasthan is a wetland for migratory birds. Kaziranga National Park in Assam protects the One-Horned Rhinoceros. Jim Corbett National Park in Uttarakhand was set up in 1936 to protect the Bengal Tiger. Dudhwa National Park in Uttar Pradesh protects Swamp Deer and tigers. Bandipur National Park 80 kms from Mysore is home to elephants. Infopedia: Jaisalmer Desert National Park (294 sq. km.) and Wild Ass Sanctuary in the Rann of Kutch.',
+    storyContent: {
+      intro:
+        'India is rich in its forest wealth. People appreciate the beauty of India’s landscape. Indian forests are home to many species of endangered animals. The government has set up many sanctuaries to protect these animals.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch10-gir.jpg',
+          imageAlt: 'Asian Lions drinking at Gir National Park',
+          paragraphs: [
+            '1. Gir National Park — Located in the State of Gujarat, this park was established on 18 September 1965. It is the only Wildlife Sanctuary in India with the majestic Asian Lions.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch10-bandhavgarh.jpg',
+          imageAlt: 'White Tiger walking in Bandhavgarh National Park',
+          paragraphs: [
+            '2. Bandhavgarh National Park — Declared as a National Park in the year 2006, it is one of the largest National Parks of Madhya Pradesh. It is famous for its White Tigers.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch10-keoladeo.jpg',
+          imageAlt: 'Migratory birds flying over Keoladeo wetland',
+          paragraphs: [
+            '3. Keoladeo National Park — Located in Bharatpur district of Rajasthan, this is a man-made wet land declared as a National Park. It is one of the best places to observe the beauty of migratory birds and other birds of India.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch10-kaziranga.jpg',
+          imageAlt: 'One-horned rhinoceros in Kaziranga National Park',
+          paragraphs: [
+            '4. Kaziranga National Park — It is the only natural habitat of the endangered One-Horned Rhinoceros in the world. Located in Assam, it is one of the largest and most visited National Parks of India. It was declared a Tiger Reserve Forest in 2006.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch10-jim-corbett.jpg',
+          imageAlt: 'Bengal Tiger crossing near safari jeeps in Jim Corbett National Park',
+          paragraphs: [
+            '5. Jim Corbett National Park — In the Himalayan range of Uttarakhand, it is one of the best and the oldest National Parks of India. It was set up in 1936 to protect the Bengal Tiger.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch10-dudhwa.jpg',
+          imageAlt: 'Tiger and swamp deer in Dudhwa National Park',
+          paragraphs: [
+            '6. Dudhwa National Park — Situated in the State of Uttar Pradesh, it was declared a Wildlife Sanctuary for Swamp Deer in the year 1958. It was declared as a Tiger Reserve in 1987 due to its large number of tigers.',
+          ],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch10-bandipur.jpg',
+          imageAlt: 'Herd of wild elephants in Bandipur National Park',
+          paragraphs: [
+            '7. Bandipur National Park — It is one of the most beautiful National Parks of India. It is a natural home to elephants and other endangered species of animals. It is 80 kms away from Mysore.',
+          ],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Endangered', meaning: 'At serious risk of disappearing forever' },
+      { term: 'Sanctuary', meaning: 'A protected natural area where wild animals live safely' },
+      { term: 'Migratory birds', meaning: 'Birds that travel long distances between seasons' },
+    ],
+    keyPoints: [
+      'Gir (Gujarat, 1965): Asian Lions · Bandhavgarh (Madhya Pradesh): White Tigers.',
+      'Keoladeo (Bharatpur, Rajasthan): migratory birds wetland.',
+      'Kaziranga (Assam): One-Horned Rhinoceros (Tiger Reserve 2006).',
+      'Jim Corbett (Uttarakhand, 1936): oldest park, Bengal Tiger.',
+      'Dudhwa (Uttar Pradesh): Swamp Deer (1958), Tiger Reserve (1987).',
+      'Bandipur (80 kms from Mysore): elephants & endangered animals.',
+      'Infopedia: Jaisalmer Desert National Park (294 sq. km.) & Wild Ass Sanctuary (Rann of Kutch).',
+    ],
+    examples: [
+      { title: 'Gujarat', detail: 'Gir (Asian Lions)', visualEmoji: '🦁' },
+      { title: 'Assam', detail: 'Kaziranga (One-Horned Rhino)', visualEmoji: '🦏' },
+      { title: 'Uttarakhand', detail: 'Jim Corbett (1936, Bengal Tiger)', visualEmoji: '🐅' },
+      { title: 'Near Mysore', detail: 'Bandipur (Elephants)', visualEmoji: '🐘' },
+    ],
+    funFact:
+      'The two famous wildlife sanctuaries located in the desert region of India are the 294 sq. km. Jaisalmer Desert National Park and the Wild Ass Sanctuary in the Rann of Kutch!',
+  },
+  {
+    id: 'gk-c4-ch11-nobel-laureates',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 11,
+    kind: 'chapter',
+    title: 'Nobel Laureates of India',
+    subtitle: 'Pride of India · 9 Nobel Prize winners from 1913 to 2019',
+    durationMin: 8,
+    xpReward: 45,
+    illustrationEmoji: '🏅',
+    storyIntro:
+      'India is proud of its Nobel Prize winners who achieved greatness in Literature, Physics, Medicine, Peace, Economics and Chemistry.',
+    narrationText:
+      'Chapter 11: Nobel Laureates of India. Rabindranath Tagore won Literature in 1913. C V Raman won Physics in 1930 for scattering of light. Har Gobind Khorana won Physiology and Medicine in 1968. Mother Teresa won Peace in 1979. Amartya Sen won Welfare Economics in 1998. Kailash Satyarthi won Peace with Malala Yousafzai in 2014. S Chandrasekhar won Physics in 1983. V Ramakrishnan won Chemistry in 2009. Abhijit Banerjee won Economics in 2019.',
+    storyContent: {
+      intro:
+        'Explore the inspiring Nobel Prize winners of India and the fields in which they made history:',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch11-tagore.jpg',
+          imageAlt: 'Portrait of Rabindranath Tagore',
+          paragraphs: ['1. Rabindranath Tagore — He was the first Asian to be awarded the Nobel Prize for Literature in the year 1913.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-cv-raman.jpg',
+          imageAlt: 'Portrait of C V Raman',
+          paragraphs: ['2. C V Raman — He received a Nobel Prize in Physics for his work on the scattering of light in the year 1930.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-khorana.jpg',
+          imageAlt: 'Portrait of Har Gobind Khorana',
+          paragraphs: ['3. Har Gobind Khorana — He was the winner of the Nobel Prize for Physiology and Medicine in the year 1968.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-teresa.jpg',
+          imageAlt: 'Portrait of Mother Teresa',
+          paragraphs: ['4. Mother Teresa — She was the first Indian Woman to receive the Nobel Prize for Peace in the year 1979.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-amartya-sen.jpg',
+          imageAlt: 'Portrait of Amartya Sen',
+          paragraphs: ['5. Amartya Sen — He was awarded the Nobel Prize for his contribution to welfare economics in the year 1998.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-satyarthi.jpg',
+          imageAlt: 'Portrait of Kailash Satyarthi',
+          paragraphs: ['6. Kailash Satyarthi — He was awarded the Nobel Prize for Peace along with Malala Yousafzai in the year 2014.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-chandrasekhar.jpg',
+          imageAlt: 'Portrait of S Chandrasekhar',
+          paragraphs: ['7. S Chandrasekhar — He was awarded the Nobel Prize for Physics in the year 1983.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-ramakrishnan.jpg',
+          imageAlt: 'Portrait of V Ramakrishnan',
+          paragraphs: ['8. V Ramakrishnan — He was awarded the Nobel Prize for Chemistry in the year 2009.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch11-banerjee.jpg',
+          imageAlt: 'Portrait of Abhijit Banerjee',
+          paragraphs: ['9. Abhijit Banerjee — He is an Indian American who, along with his team, won the Nobel Prize for Economics in 2019.'],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Laureate', meaning: 'A person honoured with a very high prize like the Nobel Prize' },
+      { term: 'Scattering of light', meaning: 'The spreading of light rays when they hit tiny particles' },
+    ],
+    keyPoints: [
+      '1913 Literature: Rabindranath Tagore (first Asian).',
+      '1930 Physics: C V Raman · 1983 Physics: S Chandrasekhar.',
+      '1968 Medicine: Har Gobind Khorana · 2009 Chemistry: V Ramakrishnan.',
+      '1979 Peace: Mother Teresa · 2014 Peace: Kailash Satyarthi (with Malala Yousafzai).',
+      '1998 Economics: Amartya Sen · 2019 Economics: Abhijit Banerjee.',
+    ],
+    examples: [
+      { title: 'Literature (1913)', detail: 'Rabindranath Tagore', visualEmoji: '📚' },
+      { title: 'Physics (1930)', detail: 'C V Raman', visualEmoji: '💡' },
+      { title: 'Peace (1979 & 2014)', detail: 'Mother Teresa & Kailash Satyarthi', visualEmoji: '🕊️' },
+      { title: 'Economics (1998 & 2019)', detail: 'Amartya Sen & Abhijit Banerjee', visualEmoji: '📈' },
+    ],
+    funFact: 'Rabindranath Tagore was the first Asian ever to win a Nobel Prize (Literature, 1913)!',
+  },
+  {
+    id: 'gk-c4-ch12-business-magnates',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 12,
+    kind: 'chapter',
+    title: 'Indian Business Magnates',
+    subtitle: 'Industry Leaders · Founders & chairpersons of major companies',
+    durationMin: 7,
+    xpReward: 40,
+    illustrationEmoji: '🏢',
+    storyIntro:
+      'Since ancient times, India had trade links with many countries. In those times Indians traded in spices and cotton. Since then Indian business has come a long way.',
+    narrationText:
+      'Chapter 12: Indian Business Magnates. Mukesh Ambani is Chairman of Reliance Industries. Kiran Mazumdar Shaw is Chairperson of Biocon Limited. Kumar Mangalam Birla chairs the Aditya Birla Group. Gautam Adani founded the Adani Group. Adi Godrej chairs the Godrej Group. Savitri Jindal is chairperson emeritus of O.P. Jindal Group. Ratan Tata led the Tata Group and Nano car. Lakshmi Mittal directs ArcelorMittal. Infopedia: On 10th February 1929, JRD Tata obtained the first pilot licence issued in India.',
+    storyContent: {
+      intro:
+        'Since ancient times, India had trade links with many countries. In those times Indians traded in spices and cotton. Since then Indian business has come a long way.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch12-ambani.jpg',
+          imageAlt: 'Portrait of Mukesh Ambani',
+          paragraphs: ['1. Mukesh Ambani — Chairman of the Reliance Industries which is now a company with involvement in diversified business fields.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-mazumdar.jpg',
+          imageAlt: 'Portrait of Kiran Mazumdar Shaw',
+          paragraphs: ['2. Kiran Mazumdar Shaw — She is the chairperson of Biocon Limited. She has earned the Padma Shri and the Padma Vibhushan Awards.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-birla.jpg',
+          imageAlt: 'Portrait of Kumar Mangalam Birla',
+          paragraphs: ['3. Kumar Mangalam Birla — Currently the chairman of Aditya Birla Group which has its presence in more than 30 countries.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-adani.jpg',
+          imageAlt: 'Portrait of Gautam Adani',
+          paragraphs: ['4. Gautam Adani — He is the chairman and the founder of the Adani Group. He is an Ahmedabad-based multinational conglomerate involved in port development.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-godrej.jpg',
+          imageAlt: 'Portrait of Adi Godrej',
+          paragraphs: ['5. Adi Godrej — Chairman of the Godrej Group and the fourth richest Parsi in the world.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-jindal.jpg',
+          imageAlt: 'Portrait of Savitri Jindal',
+          paragraphs: ['6. Savitri Jindal — The wealthiest woman of India. She was the chairperson emeritus of O.P. Jindal Group.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-ratan-tata.jpg',
+          imageAlt: 'Portrait of Ratan Tata',
+          paragraphs: ['7. Ratan Tata — He was the Chairman of the Tata Group. He was the person behind the cheapest car ‘Nano’ and is the richest Parsi in the world.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch12-mittal.jpg',
+          imageAlt: 'Portrait of Lakshmi Mittal',
+          paragraphs: ['8. Lakshmi Mittal — Director of the world’s largest steel making company called ArcelorMittal.'],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Magnate', meaning: 'A very successful and influential business leader' },
+      { term: 'Diversified', meaning: 'Working across many different kinds of businesses' },
+      { term: 'Conglomerate', meaning: 'A large company combining several different businesses' },
+    ],
+    keyPoints: [
+      'Mukesh Ambani (Reliance) · Kiran Mazumdar Shaw (Biocon).',
+      'Kumar Mangalam Birla (Aditya Birla Group) · Gautam Adani (Adani Group).',
+      'Adi Godrej (Godrej Group) · Savitri Jindal (O.P. Jindal Group).',
+      'Ratan Tata (Tata Group, Nano) · Lakshmi Mittal (ArcelorMittal).',
+      'Infopedia: On 10th February, 1929, JRD Tata obtained the first pilot licence issued in India.',
+    ],
+    examples: [
+      { title: 'Reliance Industries', detail: 'Mukesh Ambani', visualEmoji: '🏭' },
+      { title: 'Biocon Limited', detail: 'Kiran Mazumdar Shaw', visualEmoji: '🧬' },
+      { title: 'Tata Group (Nano)', detail: 'Ratan Tata', visualEmoji: '🚗' },
+      { title: 'ArcelorMittal', detail: 'Lakshmi Mittal', visualEmoji: '🏗️' },
+    ],
+    funFact: 'On 10th February, 1929, JRD Tata obtained the first pilot licence issued in India!',
+  },
+  {
+    id: 'gk-c4-ch13-indias-extremes',
+    subjectId: 'gk',
+    classLevel: 4,
+    chapterNumber: 13,
+    kind: 'chapter',
+    title: 'India’s Extremes',
+    subtitle: 'Superlatives of India · 10 tallest, longest, largest & smallest records',
+    durationMin: 8,
+    xpReward: 45,
+    illustrationEmoji: '🗺️',
+    storyIntro:
+      'From the Himalayan peaks to the coasts of the Indian Ocean, India is a very vast country. It is the seventh largest country in the world by area.',
+    narrationText:
+      'Chapter 13: India’s Extremes. Qutub Minar is the Highest Minar. Gol Gumbaz is the Largest Dome. Bhupen Hazarika Setu (Dhola-Sadiya Bridge) is the Longest Bridge. Indian Museum is the Largest Museum. Akshardham is the Largest Hindu Temple Complex. Kangchenjunga is the Highest Peak. Statue of Unity is the Highest Statue. Tehri Dam is the Highest Dam. Lakshadweep is the Smallest Union Territory. Ganga is the Longest River.',
+    storyContent: {
+      intro:
+        'From the Himalayan peaks to the coasts of the Indian Ocean, India is a very vast country. It is the seventh largest country in the world by area.',
+      paragraphs: [],
+      panels: [
+        {
+          imageUrl: '/images/gk/gk-ch13-qutub-minar.jpg',
+          imageAlt: 'Qutub Minar tower',
+          paragraphs: ['1. The Highest Minar — Qutub Minar.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-gol-gumbaz.jpg',
+          imageAlt: 'Gol Gumbaz monument',
+          paragraphs: ['2. The Largest Dome — Gol Gumbaz.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-bhupen-setu.jpg',
+          imageAlt: 'Bhupen Hazarika Setu long bridge across river',
+          paragraphs: ['3. The Longest Bridge — Bhupen Hazarika Setu (Dhola - Sadiya Bridge).'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-indian-museum.jpg',
+          imageAlt: 'Courtyard of the Indian Museum',
+          paragraphs: ['4. The Largest Museum — Indian Museum.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-akshardham.jpg',
+          imageAlt: 'Akshardham Temple Complex',
+          paragraphs: ['5. The Largest Hindu Temple Complex — Akshardham.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-kangchenjunga.jpg',
+          imageAlt: 'Snow-covered peak of Kangchenjunga',
+          paragraphs: ['6. The Highest Peak — Kangchenjunga.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-statue-unity.jpg',
+          imageAlt: 'Statue of Unity',
+          paragraphs: ['7. The Highest Statue — Statue of Unity.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-tehri-dam.jpg',
+          imageAlt: 'Tehri Dam',
+          paragraphs: ['8. The Highest Dam — Tehri Dam.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-lakshadweep.jpg',
+          imageAlt: 'Aerial island view of Lakshadweep',
+          paragraphs: ['9. The Smallest Union Territory — Lakshadweep.'],
+        },
+        {
+          imageUrl: '/images/gk/gk-ch13-ganga.jpg',
+          imageAlt: 'Wide view of River Ganga along ghats',
+          paragraphs: ['10. The Longest River — Ganga.'],
+        },
+      ],
+    },
+    wordMeanings: [
+      { term: 'Superlative', meaning: 'The highest, largest, longest or smallest of its kind' },
+      { term: 'Union Territory', meaning: 'A region of India governed directly by the central government' },
+    ],
+    keyPoints: [
+      'India is the seventh largest country in the world by area.',
+      'Highest Minar: Qutub Minar · Largest Dome: Gol Gumbaz · Largest Museum: Indian Museum.',
+      'Longest Bridge: Bhupen Hazarika Setu (Dhola - Sadiya Bridge) · Longest River: Ganga.',
+      'Largest Hindu Temple Complex: Akshardham · Highest Peak: Kangchenjunga.',
+      'Highest Statue: Statue of Unity · Highest Dam: Tehri Dam · Smallest UT: Lakshadweep.',
+    ],
+    examples: [
+      { title: 'Highest Peak', detail: 'Kangchenjunga', visualEmoji: '🏔️' },
+      { title: 'Highest Statue', detail: 'Statue of Unity', visualEmoji: '🗿' },
+      { title: 'Longest River', detail: 'Ganga', visualEmoji: '🌊' },
+      { title: 'Smallest UT', detail: 'Lakshadweep', visualEmoji: '🏝️' },
+    ],
+    funFact: 'India is the seventh largest country in the world by area!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
