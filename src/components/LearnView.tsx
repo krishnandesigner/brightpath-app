@@ -27,6 +27,7 @@ import { ComputerCh8VisualBlock, isCh8VisualBlock } from './ComputerCh8VisualBlo
 import { ComputerExtrasVisualBlock, isExtraVisualBlock } from './ComputerExtrasVisualBlocks';
 import { SchoolPlaygroundScene } from './SchoolPlaygroundScene';
 import { EXAM_STORY_SCENE_URLS, ExamStoryScene } from './ExamStoryScenes';
+import { WAY_TO_SCHOOL_SCENE_URLS, WayToSchoolScene } from './WayToSchoolScenes';
 import {
   playNaturalSegments,
   singPoemLines,
@@ -943,6 +944,14 @@ export function LearnView({
               <div className="mt-5">
                 <SchoolPlaygroundScene />
               </div>
+            ) : activeChapter.getSetGo.imageUrl &&
+              WAY_TO_SCHOOL_SCENE_URLS.has(activeChapter.getSetGo.imageUrl) ? (
+              <div className="mt-5">
+                <WayToSchoolScene
+                  imageUrl={activeChapter.getSetGo.imageUrl}
+                  alt={activeChapter.getSetGo.imageAlt ?? activeChapter.title}
+                />
+              </div>
             ) : (
               activeChapter.getSetGo.imageUrl && (
                 <div className="mt-5 overflow-hidden rounded-2xl bg-[#FAF4E1] shadow-sm">
@@ -1047,6 +1056,13 @@ export function LearnView({
               (EXAM_STORY_SCENE_URLS.has(activeStoryPage.imageUrl) ? (
                 <div className="mt-4">
                   <ExamStoryScene
+                    imageUrl={activeStoryPage.imageUrl}
+                    alt={activeStoryPage.imageAlt ?? activeChapter.title}
+                  />
+                </div>
+              ) : WAY_TO_SCHOOL_SCENE_URLS.has(activeStoryPage.imageUrl) ? (
+                <div className="mt-4">
+                  <WayToSchoolScene
                     imageUrl={activeStoryPage.imageUrl}
                     alt={activeStoryPage.imageAlt ?? activeChapter.title}
                   />
@@ -1261,6 +1277,8 @@ export function LearnView({
                   const textFirst = activeChapter.subjectId === 'evs';
                   const imgEl = EXAM_STORY_SCENE_URLS.has(panel.imageUrl) ? (
                     <ExamStoryScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
+                  ) : WAY_TO_SCHOOL_SCENE_URLS.has(panel.imageUrl) ? (
+                    <WayToSchoolScene imageUrl={panel.imageUrl} alt={panel.imageAlt} />
                   ) : (
                     <div className="overflow-hidden rounded-2xl bg-[#FAF6EE] shadow-sm">
                       <img
