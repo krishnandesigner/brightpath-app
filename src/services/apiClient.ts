@@ -467,6 +467,17 @@ export async function resetAdminUserAccess(userId: string): Promise<{
   return { invitation: res.data?.invitation, error: res.error };
 }
 
+export async function deleteAdminUser(userId: string): Promise<{
+  ok?: boolean;
+  error?: string;
+}> {
+  const res = await apiFetch<{ ok: boolean; deletedId: string }>(
+    `/api/admin/users/${encodeURIComponent(userId)}`,
+    { method: 'DELETE' }
+  );
+  return { ok: res.data?.ok, error: res.error };
+}
+
 export async function linkParentStudent(params: {
   parentId: string;
   studentId: string;

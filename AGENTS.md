@@ -33,3 +33,13 @@ Whenever a new chapter (or poem/unit) is added to BrightPath, wire its data into
    - Never alter unrelated existing chapter/activity data or existing app functions.
    - Run `npm run build` (`tsc -b && vite build`) and confirm **0 errors**.
    - Commit only the intended files and push to `main` so Railway auto-redeploys.
+
+## Low-Quota Mode (Default for New Chapters)
+
+To keep token and quota usage low when adding chapters from uploaded textbook photos:
+
+- **No vector/AI images:** Crop figures directly from the uploaded textbook photos into `public/images/` (no `.svg` illustrations, inline `<svg>` drawings, or `image-generator` subagents unless explicitly asked).
+- **1 contact sheet for crop verification:** Stitch all newly cropped photos into a single labeled contact-sheet image (in scratch) and inspect it with **1** `read_file` call instead of reading each crop individually.
+- **Reuse existing patterns & minimize reads:** Follow the latest matching chapter files directly (for Science: `src/data/scienceTerm2Chapter4Activities.ts` and `src/components/ScienceT2Ch4VisualBlocks.tsx`), read only targeted line ranges of large files (`syllabusData.ts`, `chapter1Activities.ts`, `PracticeView.tsx`), and batch independent edits in parallel.
+- **Batch builds:** When adding multiple chapters in sequence, skip `npm run build` between chapters unless the user asks — run one final `npm run build` at the end of the batch.
+- **No unnecessary server restarts:** Assume the user may run `npm start` / `npm run dev` in their own terminal; only start/check local servers when explicitly asked.

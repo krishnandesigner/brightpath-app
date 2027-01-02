@@ -177,7 +177,9 @@ function mapDbChapterToLessonChapter(rec: PublishedChapterRecord): LessonChapter
     id: rec.id,
     subjectId: rec.subjectSlug,
     classLevel: rec.classLevel,
-    term: rec.ribbon ? ribbonTermMap[rec.ribbon] : undefined,
+    term: rec.ribbon
+      ? (ribbonTermMap[rec.ribbon] ?? rec.ribbon)
+      : rec.term?.trim() || undefined,
     chapterNumber: rec.chapterNumber,
     kind: rec.kind,
     title: rec.title,

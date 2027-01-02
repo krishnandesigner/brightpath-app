@@ -549,7 +549,7 @@ const server = http.createServer(async (req, res) => {
 
     /* -------------------- AUTHENTICATION -------------------- */
     if (method === 'POST' && pathname === '/api/auth/login') {
-      const { email, password, loginRole, classLevel } = await readBody(req);
+      const { email, password, loginRole } = await readBody(req);
       const cleanEmail = String(email || '').trim().toLowerCase();
       if (!cleanEmail || !password) {
         return sendJson(res, 400, { message: 'Email and password are required.' });
@@ -605,39 +605,14 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      // 3-factor student validation: email + assigned class + password
+      // Students sign in with email + password and are placed directly in their Admin-assigned class
       if (user.role === 'student') {
-        const requestedClass = Number(classLevel);
-        if (!requestedClass || requestedClass < 1 || requestedClass > 5) {
-          return sendJson(res, 400, {
-            message: 'Please select your assigned Class (Class 1–5) to sign in.',
-          });
-        }
         const assignedCls = user.class_id
           ? db.prepare(`SELECT level, name FROM classes WHERE id = ?`).get(user.class_id)
           : null;
-        if (!assignedCls || Number(assignedCls.level) !== requestedClass) {
+        if (!assignedCls) {
           return sendJson(res, 403, {
-            message: 'Selected class does not match your account. Please select your assigned class.',
-          });
-        }
-      }
-
-      // Parent class check when classLevel is supplied
-      if (user.role === 'parent' && classLevel) {
-        const linkedClasses = db
-          .prepare(
-            `SELECT c.level FROM parent_student_links psl
-             JOIN users s ON s.id = psl.student_id
-             LEFT JOIN classes c ON c.id = s.class_id
-             WHERE psl.parent_id = ?`
-          )
-          .all(user.id)
-          .map((r) => Number(r.level))
-          .filter(Boolean);
-        if (linkedClasses.length > 0 && !linkedClasses.includes(Number(classLevel))) {
-          return sendJson(res, 403, {
-            message: 'No linked student found in the selected class.',
+            message: 'No class is assigned to your account yet. Please contact the BrightPath Admin.',
           });
         }
       }
@@ -1155,6 +1130,33 @@ const server = http.createServer(async (req, res) => {
       });
       const updated = db.prepare(`SELECT * FROM users WHERE id = ?`).get(targetId);
       return sendJson(res, 200, { user: formatUser(updated) });
+    }
+
+    if (method === 'DELETE' && /^\/api\/admin\/users\/[^/]+$/.test(pathname)) {
+      const actor = requireAuth(req, res);
+      if (!actor) return;
+      if (!requireRoles(actor, ['super_admin', 'admin'], res)) return;
+      const targetId = pathname.split('/').pop();
+      const existing = db.prepare(`SELECT * FROM users WHERE id = ?`).get(targetId);
+      if (!existing) return sendJson(res, 404, { message: 'User not found.' });
+      if (existing.id === actor.id) {
+        return sendJson(res, 400, { message: 'You cannot delete your own account.' });
+      }
+      if (existing.role === 'super_admin' && actor.role !== 'super_admin') {
+        return sendJson(res, 403, { message: 'Only Super Admin can delete Super Admin accounts.' });
+      }
+      if (existing.status !== 'inactive') {
+        return sendJson(res, 400, {
+          message: 'Only deactivated (inactive) users can be deleted. Deactivate the user first.',
+        });
+      }
+      db.prepare(`DELETE FROM users WHERE id = ?`).run(targetId);
+      logAudit(actor.id, 'DELETE_USER', 'users', targetId, {
+        email: existing.email,
+        role: existing.role,
+        fullName: existing.full_name,
+      });
+      return sendJson(res, 200, { ok: true, deletedId: targetId });
     }
 
     if (method === 'POST' && /^\/api\/admin\/users\/[^/]+\/reset-access$/.test(pathname)) {

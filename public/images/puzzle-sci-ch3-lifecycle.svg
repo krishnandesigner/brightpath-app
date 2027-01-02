@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="pond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="65%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="600" height="600" fill="url(#sky)"/>
+
+  <!-- Warm Sun & Rays -->
+  <circle cx="96" cy="96" r="56" fill="url(#sun)"/>
+  <g stroke="#FEF08A" stroke-width="6" stroke-linecap="round" opacity="0.75">
+    <line x1="96" y1="18" x2="96" y2="30"/>
+    <line x1="96" y1="162" x2="96" y2="174"/>
+    <line x1="18" y1="96" x2="30" y2="96"/>
+    <line x1="162" y1="96" x2="174" y2="96"/>
+    <line x1="40" y1="40" x2="49" y2="49"/>
+    <line x1="143" y1="143" x2="152" y2="152"/>
+    <line x1="152" y1="40" x2="143" y2="49"/>
+    <line x1="49" y1="143" x2="40" y2="152"/>
+  </g>
+
+  <!-- Soft Fluffy Clouds -->
+  <g fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="430" cy="88" rx="52" ry="24"/>
+    <ellipse cx="396" cy="98" rx="34" ry="20"/>
+    <ellipse cx="468" cy="98" rx="36" ry="20"/>
+    <ellipse cx="268" cy="122" rx="40" ry="18"/>
+    <ellipse cx="242" cy="130" rx="26" ry="15"/>
+    <ellipse cx="296" cy="130" rx="26" ry="15"/>
+  </g>
+
+  <!-- Rolling Green Hills -->
+  <path d="M0 320 Q180 245 360 315 Q490 355 600 285 L600 600 L0 600 Z" fill="url(#hill1)"/>
+  <path d="M0 375 Q210 330 400 390 Q510 420 600 355 L600 600 L0 600 Z" fill="#22C55E"/>
+
+  <!-- Tree Branch on Upper Right with Bird Nest & Eggs + Chrysalis -->
+  <path d="M600 185 Q470 215 385 180" stroke="#78350F" stroke-width="26" fill="none" stroke-linecap="round"/>
+  <path d="M510 198 Q465 155 430 148" stroke="#78350F" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <!-- Foliage clusters -->
+  <g fill="#15803D">
+    <circle cx="555" cy="160" r="46"/>
+    <circle cx="585" cy="210" r="42"/>
+    <circle cx="520" cy="130" r="34"/>
+  </g>
+  <g fill="#22C55E">
+    <circle cx="542" cy="148" r="28"/>
+    <circle cx="576" cy="195" r="24"/>
+  </g>
+  <!-- Bird Nest with 3 speckled eggs -->
+  <ellipse cx="458" cy="184" rx="46" ry="16" fill="#A16207"/>
+  <ellipse cx="458" cy="176" rx="38" ry="11" fill="#78350F"/>
+  <ellipse cx="442" cy="170" rx="10" ry="13" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1.5"/>
+  <ellipse cx="460" cy="168" rx="10" ry="13" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.5"/>
+  <ellipse cx="477" cy="171" rx="10" ry="13" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1.5"/>
+  <!-- Hanging Pupa (Chrysalis) -->
+  <line x1="400" y1="184" x2="400" y2="212" stroke="#4D7C0F" stroke-width="3"/>
+  <path d="M390 212 Q400 202 410 212 Q418 242 400 264 Q382 242 390 212 Z" fill="#84CC16" stroke="#3F6212" stroke-width="2.5"/>
+
+  <!-- Big Monarch Butterfly Flying -->
+  <g transform="translate(290 215) rotate(-14)">
+    <path d="M0 0 C-38 -52, -78 -36, -64 4 C-78 36, -34 52, 0 12 Z" fill="#F97316" stroke="#1F2937" stroke-width="4.5"/>
+    <path d="M0 0 C38 -52, 78 -36, 64 4 C78 36, 34 52, 0 12 Z" fill="#FB923C" stroke="#1F2937" stroke-width="4.5"/>
+    <ellipse cx="-38" cy="-12" rx="14" ry="8" fill="#FEF08A"/>
+    <ellipse cx="38" cy="-12" rx="14" ry="8" fill="#FEF08A"/>
+    <ellipse cx="-30" cy="18" rx="9" ry="6" fill="#FDE047"/>
+    <ellipse cx="30" cy="18" rx="9" ry="6" fill="#FDE047"/>
+    <ellipse cx="0" cy="8" rx="7" ry="26" fill="#1F2937"/>
+    <path d="M-2 -18 Q-12 -36 -20 -40 M2 -18 Q12 -36 20 -40" stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Clear Blue Pond (Bottom Right Quadrant) -->
+  <ellipse cx="425" cy="495" rx="160" ry="86" fill="#0EA5E9" stroke="#A16207" stroke-width="10"/>
+  <ellipse cx="425" cy="490" rx="146" ry="74" fill="url(#pond)"/>
+  <!-- Lily pad -->
+  <path d="M342 480 A40 24 0 1 1 338 494 L378 486 Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+  <!-- Happy Green Frog -->
+  <g transform="translate(382 464)">
+    <ellipse cx="0" cy="8" rx="28" ry="20" fill="#4ADE80" stroke="#15803D" stroke-width="2.5"/>
+    <ellipse cx="0" cy="13" rx="18" ry="12" fill="#DCFCE7"/>
+    <circle cx="-12" cy="-10" r="10" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+    <circle cx="12" cy="-10" r="10" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+    <circle cx="-12" cy="-11" r="4.5" fill="#1F2937"/>
+    <circle cx="12" cy="-11" r="4.5" fill="#1F2937"/>
+    <circle cx="-10" cy="-13" r="1.5" fill="#FFFFFF"/>
+    <circle cx="14" cy="-13" r="1.5" fill="#FFFFFF"/>
+    <path d="M-10 4 Q0 12 10 4" stroke="#14532D" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Cute Tadpole swimming -->
+  <g transform="translate(495 508)">
+    <path d="M12 0 Q34 -12 52 2 Q34 14 12 0 Z" fill="#1E293B" opacity="0.65"/>
+    <ellipse cx="0" cy="0" rx="14" ry="9" fill="#0F172A"/>
+    <circle cx="-5" cy="-2" r="2.2" fill="#FFFFFF"/>
+    <circle cx="-5" cy="-2" r="1" fill="#000000"/>
+  </g>
+  <!-- Frog eggs cluster -->
+  <g fill="#E0F2FE" stroke="#475569" stroke-width="1.2">
+    <circle cx="468" cy="456" r="6"/><circle cx="468" cy="456" r="2.4" fill="#0F172A"/>
+    <circle cx="481" cy="458" r="6"/><circle cx="481" cy="458" r="2.4" fill="#0F172A"/>
+    <circle cx="474" cy="469" r="6"/><circle cx="474" cy="469" r="2.4" fill="#0F172A"/>
+    <circle cx="488" cy="470" r="6"/><circle cx="488" cy="470" r="2.4" fill="#0F172A"/>
+  </g>
+  <!-- Pink Lotus blossom -->
+  <g transform="translate(526 446)">
+    <ellipse cx="0" cy="14" rx="28" ry="11" fill="#16A34A"/>
+    <path d="M-18 8 C-24 -8, -8 -14, 0 -4 C8 -14, 24 -8, 18 8 Z" fill="#F472B6"/>
+    <path d="M-10 8 C-14 -14, 0 -22, 10 8 Z" fill="#FBCFE8"/>
+    <circle cx="0" cy="3" r="5" fill="#FACC15"/>
+  </g>
+
+  <!-- Mother Cat & Kitten (Bottom Left Quadrant) -->
+  <g transform="translate(132 458)">
+    <!-- Tail -->
+    <path d="M-36 32 Q-76 20 -66 -22" stroke="#D97706" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="22" rx="44" ry="34" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+    <ellipse cx="6" cy="26" rx="26" ry="20" fill="#FEF3C7"/>
+    <!-- Head -->
+    <circle cx="14" cy="-24" r="32" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+    <!-- Ears -->
+    <polygon points="-14,-44 -18,-74 4,-54" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+    <polygon points="24,-54 44,-74 42,-42" fill="#F59E0B" stroke="#92400E" stroke-width="3"/>
+    <polygon points="-9,-48 -11,-64 1,-52" fill="#FBCFE8"/>
+    <polygon points="27,-52 38,-64 37,-45" fill="#FBCFE8"/>
+    <!-- Face -->
+    <circle cx="4" cy="-28" r="4" fill="#1F2937"/>
+    <circle cx="24" cy="-28" r="4" fill="#1F2937"/>
+    <polygon points="10,-19 18,-19 14,-14" fill="#EC4899"/>
+    <path d="M8 -11 Q14 -6 20 -11" stroke="#78350F" stroke-width="2" fill="none"/>
+    <!-- Cute Kitten -->
+    <g transform="translate(64 34) scale(0.62)">
+      <ellipse cx="0" cy="18" rx="34" ry="26" fill="#FBBF24" stroke="#92400E" stroke-width="3.5"/>
+      <circle cx="0" cy="-20" r="28" fill="#FBBF24" stroke="#92400E" stroke-width="3.5"/>
+      <polygon points="-22,-36 -26,-62 -6,-44" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+      <polygon points="6,-44 26,-62 22,-36" fill="#FBBF24" stroke="#92400E" stroke-width="3"/>
+      <circle cx="-10" cy="-22" r="4.5" fill="#1F2937"/>
+      <circle cx="10" cy="-22" r="4.5" fill="#1F2937"/>
+      <polygon points="-4,-14 4,-14 0,-9" fill="#EC4899"/>
+    </g>
+  </g>
+
+  <!-- Green Caterpillar crawling on giant leaf (Mid Left) -->
+  <path d="M22 332 Q105 278 188 336 Q106 392 22 332 Z" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+  <path d="M24 332 Q106 322 184 336" stroke="#86EFAC" stroke-width="3" fill="none"/>
+  <g transform="translate(68 318)">
+    <circle cx="0" cy="6" r="10" fill="#84CC16" stroke="#365314" stroke-width="2"/>
+    <circle cx="18" cy="2" r="11" fill="#A3E635" stroke="#365314" stroke-width="2"/>
+    <circle cx="38" cy="4" r="11" fill="#84CC16" stroke="#365314" stroke-width="2"/>
+    <circle cx="58" cy="0" r="13" fill="#A3E635" stroke="#365314" stroke-width="2"/>
+    <circle cx="63" cy="-4" r="2.6" fill="#1F2937"/>
+    <path d="M58 6 Q64 9 68 5" stroke="#14532D" stroke-width="1.8" fill="none"/>
+  </g>
+
+  <!-- Colorful Wildflowers -->
+  <g>
+    <circle cx="58" cy="542" r="12" fill="#F43F5E"/><circle cx="58" cy="542" r="5" fill="#FDE047"/>
+    <circle cx="102" cy="560" r="10" fill="#A855F7"/><circle cx="102" cy="560" r="4" fill="#FEF08A"/>
+    <circle cx="242" cy="534" r="11" fill="#EC4899"/><circle cx="242" cy="534" r="4.5" fill="#FEF08A"/>
+    <circle cx="272" cy="568" r="9" fill="#FFFFFF"/><circle cx="272" cy="568" r="4" fill="#FACC15"/>
+  </g>
+</svg>

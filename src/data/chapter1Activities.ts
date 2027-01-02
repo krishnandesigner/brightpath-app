@@ -47,6 +47,19 @@ import { GK_CH34_ACTIVITIES } from './gkChapter34Activities';
 import { GK_CH35_ACTIVITIES } from './gkChapter35Activities';
 import { GK_CH36_ACTIVITIES } from './gkChapter36Activities';
 import { GK_CH37_ACTIVITIES } from './gkChapter37Activities';
+import { SCI_CH1_ACTIVITIES } from './scienceChapter1Activities';
+import { SCI_CH2_ACTIVITIES } from './scienceChapter2Activities';
+import { SCI_CH3_ACTIVITIES } from './scienceChapter3Activities';
+import { SCI_CH4_ACTIVITIES } from './scienceChapter4Activities';
+import { SCI_CH5_ACTIVITIES } from './scienceChapter5Activities';
+import { SCI_T2_CH1_ACTIVITIES } from './scienceTerm2Chapter1Activities';
+import { SCI_T2_CH2_ACTIVITIES } from './scienceTerm2Chapter2Activities';
+import { SCI_T2_CH3_ACTIVITIES } from './scienceTerm2Chapter3Activities';
+import { SCI_T2_CH4_ACTIVITIES } from './scienceTerm2Chapter4Activities';
+import { SCI_T3_CH1_ACTIVITIES } from './scienceTerm3Chapter1Activities';
+import { SCI_T3_CH2_ACTIVITIES } from './scienceTerm3Chapter2Activities';
+import { SCI_T3_CH3_ACTIVITIES } from './scienceTerm3Chapter3Activities';
+import { SCI_T3_CH4_ACTIVITIES } from './scienceTerm3Chapter4Activities';
 import { C1T1C1_ACTIVITIES } from './class1Term1Chapter1Activities';
 import { C1T1C2_ACTIVITIES } from './class1Term1Chapter2Activities';
 import { C1T1C3_ACTIVITIES } from './class1Term1Chapter3Activities';
@@ -154,7 +167,7 @@ export interface PracticeChapter {
   id: string;
   classLevel?: number;
   subjectLabel: string;
-  term?: TermLabel;
+  term?: TermLabel | (string & {});
   chapterNumber: number;
   title: string;
   subtitle: string;
@@ -1971,5 +1984,174 @@ export const PRACTICE_CHAPTERS: PracticeChapter[] = [
     bgColor: '#FEF7E6',
     accentColor: '#B45309',
     activities: GK_CH37_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t1-plants-food',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 1,
+    title: 'Plants: Preparing and Storing Food',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, HOTS, Stomata Experiment, Iodine Test & Values',
+    emoji: '🌿',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_CH1_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t1-plants-surviving',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 2,
+    title: 'Plants: Living and Surviving',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, Match, HOTS, Fun To Do & Life Skills',
+    emoji: '🌴',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_CH2_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t1-animals-life',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 3,
+    title: 'Animals: How Life Goes On',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, Unscramble, HOTS, Crossword, Values & Match',
+    emoji: '🦋',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_CH3_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t1-animals-surviving',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 4,
+    title: 'Animals: Living and Surviving',
+    subtitle: 'Odd One Out, Checkpoint, Read & Answer, True/False, Table C, HOTS, Facts & Match',
+    emoji: '🦁',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_CH4_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t1-food-digestion',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 5,
+    title: 'Food and Digestion',
+    subtitle: 'Nutrients, Table B, Match C, Digestive System G, HOTS, Preservation & Plates',
+    emoji: '🥗',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_CH5_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t2-teeth-microbes',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 1,
+    title: 'Teeth and Microbes',
+    subtitle: 'Checkpoint, Read & Answer, Crossword F, Dentist Life Skills & Microbes Match',
+    emoji: '🦷',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_T2_CH1_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t2-safety-first',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 2,
+    title: 'Safety First',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, Match B, HOTS & Expiry Date Life Skills',
+    emoji: '🩹',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_T2_CH2_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t2-clothes-wear',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 3,
+    title: 'The Right Clothes to Wear',
+    subtitle: 'Checkpoint, Read & Answer, True/False, HOTS, Indian States Fun F & Match',
+    emoji: '👕',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_T2_CH3_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t2-air-water-weather',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 4,
+    title: 'Air, Water and Weather',
+    subtitle: 'Checkpoint, Read & Answer, Experiments, Crossword H, Values, Match & Term 2 Revision Worksheet',
+    emoji: '🌤️',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_T2_CH4_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t3-earth-and-neighbours',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 1,
+    title: 'The Earth and Its Neighbours',
+    subtitle: 'Get Set Go, Read & Answer, Planets, Earth & Volcanoes, HOTS & Life Skills',
+    emoji: '🪐',
+    bgColor: '#EEF2FF',
+    accentColor: '#4F46E5',
+    activities: SCI_T3_CH1_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t3-solids-liquids-gases',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 2,
+    title: 'Solids, Liquids and Gases',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, HOTS, Experiment G & Match',
+    emoji: '🧪',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_T3_CH2_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t3-force-work-energy',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 3,
+    title: 'Force, Work and Energy',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, HOTS, Life Skills & Match',
+    emoji: '⚡',
+    bgColor: '#FFFBEB',
+    accentColor: '#D97706',
+    activities: SCI_T3_CH3_ACTIVITIES,
+  },
+  {
+    id: 'sci-c4-t3-clean-world',
+    subjectLabel: 'Science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 4,
+    title: 'A Clean World',
+    subtitle: 'Get Set Go, Checkpoint, Read & Answer, HOTS, Revision Worksheet & Match',
+    emoji: '🌍',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    activities: SCI_T3_CH4_ACTIVITIES,
   },
 ];

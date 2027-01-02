@@ -45,9 +45,7 @@ export function AuthScreen({
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [classLevel, setClassLevel] = useState<ClassLevel>(4);
-  const [loginRole, setLoginRole] = useState<'admin' | 'student' | 'teacher' | 'parent'>('admin');
-  const [loginClassLevel, setLoginClassLevel] = useState<ClassLevel | ''>('');
-  const [requestedRole, setRequestedRole] = useState<'student' | 'parent'>('student');
+  const [loginRole, setLoginRole] = useState<'admin' | 'student' | 'teacher'>('admin');
   const [avatarEmoji, setAvatarEmoji] = useState('🦄');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -132,7 +130,7 @@ export function AuthScreen({
           password,
           classLevel,
           avatarEmoji,
-          requestedRole,
+          requestedRole: 'student',
         });
         if (res.error) {
           setError(res.error);
@@ -155,10 +153,6 @@ export function AuthScreen({
       setError('Please enter both email and password.');
       return;
     }
-    if (loginRole === 'student' && !loginClassLevel) {
-      setError('Please select your assigned class (Class 1–5).');
-      return;
-    }
 
     setLoading(true);
     try {
@@ -166,10 +160,6 @@ export function AuthScreen({
         email,
         password,
         loginRole,
-        classLevel:
-          loginRole === 'student' || loginRole === 'parent'
-            ? loginClassLevel || undefined
-            : undefined,
       });
       if (res.error) setError(res.error);
       else if (res.user) onSuccess(res.user);
@@ -351,31 +341,6 @@ export function AuthScreen({
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setRequestedRole('student')}
-                    className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
-                      requestedRole === 'student'
-                        ? 'bg-[#7C5CFC] text-white shadow-sm'
-                        : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
-                    }`}
-                  >
-                    Student
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRequestedRole('parent')}
-                    className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
-                      requestedRole === 'parent'
-                        ? 'bg-[#7C5CFC] text-white shadow-sm'
-                        : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
-                    }`}
-                  >
-                    Parent
-                  </button>
-                </div>
-
                 <div>
                   <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
                     Pick Avatar
@@ -398,29 +363,27 @@ export function AuthScreen({
                   </div>
                 </div>
 
-                {requestedRole === 'student' && (
-                  <div>
-                    <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
-                      Class
-                    </label>
-                    <div className="mt-1.5 flex gap-1.5">
-                      {APP_CONFIG.supportedClasses.map((lvl) => (
-                        <button
-                          key={lvl}
-                          type="button"
-                          onClick={() => setClassLevel(lvl)}
-                          className={`flex-1 rounded-xl py-2 text-xs font-extrabold transition ${
-                            classLevel === lvl
-                              ? 'bg-[#7C5CFC] text-white shadow-sm'
-                              : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
-                          }`}
-                        >
-                          C{lvl}
-                        </button>
-                      ))}
-                    </div>
+                <div>
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">
+                    Class
+                  </label>
+                  <div className="mt-1.5 flex gap-1.5">
+                    {APP_CONFIG.supportedClasses.map((lvl) => (
+                      <button
+                        key={lvl}
+                        type="button"
+                        onClick={() => setClassLevel(lvl)}
+                        className={`flex-1 rounded-xl py-2 text-xs font-extrabold transition ${
+                          classLevel === lvl
+                            ? 'bg-[#7C5CFC] text-white shadow-sm'
+                            : 'bg-[#F4F0FF] text-[#5B5F7E] hover:bg-[#EAE4FF]'
+                        }`}
+                      >
+                        C{lvl}
+                      </button>
+                    ))}
                   </div>
-                )}
+                </div>
               </>
             )}
 
@@ -438,11 +401,8 @@ export function AuthScreen({
                       id="login-role-select"
                       value={loginRole}
                       onChange={(e) => {
-                        const next = e.target.value as 'admin' | 'student' | 'teacher' | 'parent';
+                        const next = e.target.value as 'admin' | 'student' | 'teacher';
                         setLoginRole(next);
-                        if (next !== 'student' && next !== 'parent') {
-                          setLoginClassLevel('');
-                        }
                         setError(null);
                       }}
                       className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
@@ -450,7 +410,6 @@ export function AuthScreen({
                       <option value="admin">Admin</option>
                       <option value="student">Student</option>
                       <option value="teacher">Teacher</option>
-                      <option value="parent">Parent</option>
                     </select>
                   </div>
                 )}
@@ -468,35 +427,6 @@ export function AuthScreen({
                     className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
                   />
                 </div>
-
-                {mode === 'login' && (loginRole === 'student' || loginRole === 'parent') && (
-                  <div>
-                    <label
-                      htmlFor="login-class-select"
-                      className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]"
-                    >
-                      Class {loginRole === 'student' ? '*' : ''}
-                    </label>
-                    <select
-                      id="login-class-select"
-                      required={loginRole === 'student'}
-                      value={loginClassLevel}
-                      onChange={(e) =>
-                        setLoginClassLevel(
-                          e.target.value ? (Number(e.target.value) as ClassLevel) : ''
-                        )
-                      }
-                      className="mt-1 w-full rounded-2xl border-2 border-[#EAE4FF] bg-[#FAF8FF] px-3.5 py-2.5 text-sm font-semibold text-[#1F2242] transition focus:border-[#7C5CFC] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#7C5CFC]/15"
-                    >
-                      <option value="">Select class...</option>
-                      {APP_CONFIG.supportedClasses.map((lvl) => (
-                        <option key={lvl} value={lvl}>
-                          Class {lvl}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
 
                 <div>
                   <label className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6E7391]">

@@ -25,7 +25,6 @@ import {
   playPop,
   toggleSfxMuted,
 } from '../utils/gameAudio';
-import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import { splitGraphemes } from '../data/puzzleGenerator';
 import {
   getMapTotalCoins,
@@ -87,6 +86,14 @@ const SUBJECT_META: {
     activeClass:
       'bg-gradient-to-r from-[#34C77B] to-[#1FA463] text-white shadow-[0_6px_14px_rgba(31,164,99,0.3)]',
     inactiveClass: 'border border-[#C9EEDB] bg-white text-[#53587A] hover:bg-[#ECFAF2]',
+  },
+  {
+    id: 'science',
+    label: 'Science',
+    emoji: '🔬',
+    activeClass:
+      'bg-gradient-to-r from-[#10B981] to-[#047857] text-white shadow-[0_6px_14px_rgba(4,120,87,0.3)]',
+    inactiveClass: 'border border-[#A7F3D0] bg-white text-[#53587A] hover:bg-[#ECFDF5]',
   },
   {
     id: 'computer',
@@ -1018,7 +1025,7 @@ export function TreasureHuntView({
     loadTreasureMapState(userId)
   );
   const [selectedSubject, setSelectedSubject] = useState<TreasureSubject>('english');
-  const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
+  const [selectedTerm, setSelectedTerm] = useState<string>('');
   const [selectedChapter, setSelectedChapter] = useState<TreasureHuntMapChapter | null>(null);
   const [activeStop, setActiveStop] = useState<TreasureStopDef | null>(null);
   const [hearts, setHearts] = useState(3);
@@ -1149,20 +1156,37 @@ export function TreasureHuntView({
     });
   };
 
-  const availableEnglishTerms = RIBBON_TERMS.filter((t) =>
-    classMaps.some((ch) => ch.subject === 'english' && ch.term === t)
+  const availableSubjects = SUBJECT_META.filter((subj) =>
+    classMaps.some((ch) => ch.subject === subj.id)
   );
-  const effectiveTerm: TermLabel =
-    availableEnglishTerms.length > 0 && !availableEnglishTerms.includes(selectedTerm)
-      ? availableEnglishTerms[0]
-      : selectedTerm;
+  const effectiveSubjectMeta =
+    availableSubjects.find((s) => s.id === selectedSubject) ??
+    availableSubjects[0] ??
+    null;
 
-  const visibleChapters = classMaps.filter((ch) => {
-    if (selectedSubject === 'english') {
-      return ch.subject === 'english' && (!ch.term || ch.term === effectiveTerm);
-    }
-    return ch.subject === selectedSubject;
-  });
+  const subjectMaps = effectiveSubjectMeta
+    ? classMaps.filter((ch) => ch.subject === effectiveSubjectMeta.id)
+    : [];
+
+  const availableTerms = Array.from(
+    new Set(
+      subjectMaps
+        .map((ch) => ch.term?.trim())
+        .filter((t): t is string => Boolean(t))
+    )
+  ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  const effectiveTerm =
+    availableTerms.length > 0 && availableTerms.includes(selectedTerm)
+      ? selectedTerm
+      : (availableTerms[0] ?? '');
+
+  const visibleChapters = subjectMaps.filter(
+    (ch) =>
+      availableTerms.length === 0 ||
+      !ch.term?.trim() ||
+      ch.term.trim() === effectiveTerm
+  );
 
   const earnedTrophies = Object.values(persistState.trophies);
 
@@ -1365,7 +1389,7 @@ export function TreasureHuntView({
   }
 
   // ── Step 1: Subject Pills + Ribbon Term Tabs + Trophy Shelf ────────────────
-  const activeSubjectMeta = SUBJECT_META.find((s) => s.id === selectedSubject);
+  const activeSubjectMeta = effectiveSubjectMeta;
 
   return (
     <div className="mx-auto w-full max-w-3xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
@@ -1436,26 +1460,28 @@ export function TreasureHuntView({
         </div>
       </div>
 
-      {/* Subject Pills */}
-      <div className="mt-1 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
-        {SUBJECT_META.map((subj) => (
-          <button
-            key={subj.id}
-            type="button"
-            onClick={() => setSelectedSubject(subj.id)}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === subj.id ? subj.activeClass : subj.inactiveClass
-            }`}
-          >
-            <span>{subj.emoji}</span> {subj.label}
-          </button>
-        ))}
-      </div>
+      {/* Subject Pills (only subjects with chapters in this class) */}
+      {availableSubjects.length > 0 && (
+        <div className="mt-1 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+          {availableSubjects.map((subj) => (
+            <button
+              key={subj.id}
+              type="button"
+              onClick={() => setSelectedSubject(subj.id)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                effectiveSubjectMeta?.id === subj.id ? subj.activeClass : subj.inactiveClass
+              }`}
+            >
+              <span>{subj.emoji}</span> {subj.label}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {/* Ribbon Term Tabs (English only) */}
-      {selectedSubject === 'english' && (
+      {/* Term / Ribbon Tabs (only terms/ribbons present for this class & subject) */}
+      {availableTerms.length > 0 && (
         <div className="mt-1.5 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-          {RIBBON_TERMS.map((term) => (
+          {availableTerms.map((term) => (
             <button
               key={term}
               type="button"
@@ -1478,9 +1504,11 @@ export function TreasureHuntView({
           <div className="rounded-[24px] border border-dashed border-[#99F6E4] bg-[#F0FDFA] px-5 py-8 text-center">
             <p className="text-3xl" aria-hidden="true">🏝️</p>
             <p className="mt-2 font-display text-sm font-bold text-[#0A3B38]">
-              {selectedSubject === 'english'
-                ? `${effectiveTerm} islands coming soon`
-                : `${activeSubjectMeta?.label ?? 'Subject'} islands coming soon`}
+              {activeSubjectMeta
+                ? effectiveTerm
+                  ? `${activeSubjectMeta.label} · ${effectiveTerm} islands coming soon`
+                  : `${activeSubjectMeta.label} islands coming soon`
+                : `No treasure islands in Class ${student.classLevel} yet!`}
             </p>
             <p className="mt-1 text-xs font-medium text-[#475569]">
               Try our live interactive sample island in Computer · Chapter 1!

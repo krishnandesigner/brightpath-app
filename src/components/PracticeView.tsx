@@ -17,7 +17,6 @@ import {
   ACTIVITY_QUESTIONS,
   HAND_MATCH_PAIRS,
   PRACTICE_CHAPTERS,
-  RIBBON_TERMS,
   STORY_ORDER_ITEMS,
   type ActivityMeta,
   type MatchPair,
@@ -139,6 +138,59 @@ import { GK_CH34_QUESTIONS } from '../data/gkChapter34Activities';
 import { GK_CH35_QUESTIONS } from '../data/gkChapter35Activities';
 import { GK_CH36_MATCH_PAIRS, GK_CH36_QUESTIONS } from '../data/gkChapter36Activities';
 import { GK_CH37_QUESTIONS } from '../data/gkChapter37Activities';
+import {
+  SCI_CH1_MATCH_PAIRS,
+  SCI_CH1_QUESTIONS,
+} from '../data/scienceChapter1Activities';
+import {
+  SCI_CH2_MATCH_PAIRS,
+  SCI_CH2_QUESTIONS,
+} from '../data/scienceChapter2Activities';
+import {
+  SCI_CH3_MATCH_PAIRS,
+  SCI_CH3_QUESTIONS,
+} from '../data/scienceChapter3Activities';
+import {
+  SCI_CH4_MATCH_PAIRS,
+  SCI_CH4_QUESTIONS,
+} from '../data/scienceChapter4Activities';
+import {
+  SCI_CH5_MATCH_PAIRS,
+  SCI_CH5_QUESTIONS,
+} from '../data/scienceChapter5Activities';
+import {
+  SCI_T2_CH1_MATCH_PAIRS,
+  SCI_T2_CH1_QUESTIONS,
+} from '../data/scienceTerm2Chapter1Activities';
+import {
+  SCI_T2_CH2_MATCH_PAIRS,
+  SCI_T2_CH2_QUESTIONS,
+} from '../data/scienceTerm2Chapter2Activities';
+import {
+  SCI_T2_CH3_MATCH_PAIRS,
+  SCI_T2_CH3_QUESTIONS,
+} from '../data/scienceTerm2Chapter3Activities';
+import {
+  SCI_T2_CH4_MATCH_PAIRS,
+  SCI_T2_CH4_QUESTIONS,
+} from '../data/scienceTerm2Chapter4Activities';
+import {
+  SCI_T3_CH1_GET_SET_MATCH_PAIRS,
+  SCI_T3_CH1_MATCH_PAIRS,
+  SCI_T3_CH1_QUESTIONS,
+} from '../data/scienceTerm3Chapter1Activities';
+import {
+  SCI_T3_CH2_MATCH_PAIRS,
+  SCI_T3_CH2_QUESTIONS,
+} from '../data/scienceTerm3Chapter2Activities';
+import {
+  SCI_T3_CH3_MATCH_PAIRS,
+  SCI_T3_CH3_QUESTIONS,
+} from '../data/scienceTerm3Chapter3Activities';
+import {
+  SCI_T3_CH4_MATCH_PAIRS,
+  SCI_T3_CH4_QUESTIONS,
+} from '../data/scienceTerm3Chapter4Activities';
 import { HINDI_CH1_QUESTIONS } from '../data/hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from '../data/hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from '../data/hindiChapter3Activities';
@@ -259,8 +311,8 @@ export function PracticeView({
   onBack,
   onFinishQuiz,
 }: PracticeViewProps) {
-  const [selectedSubject, setSelectedSubject] = useState<'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk'>('english');
-  const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
+  const [selectedSubject, setSelectedSubject] = useState<string>('english');
+  const [selectedTerm, setSelectedTerm] = useState<string>('');
   const [selectedChapter, setSelectedChapter] = useState<PracticeChapter | null>(null);
   const [activeActivity, setActiveActivity] = useState<ActivityMeta | null>(null);
 
@@ -318,7 +370,9 @@ export function PracticeView({
       chapters.push({
         id: ch.id,
         chapterNumber: ch.chapterNumber,
-        term: ch.ribbon ? ribbonMap[ch.ribbon] : undefined,
+        term: ch.ribbon
+          ? (ribbonMap[ch.ribbon] ?? ch.ribbon)
+          : ch.term?.trim() || undefined,
         subjectLabel:
           ch.subjectSlug === 'hindi'
             ? 'Hindi'
@@ -326,7 +380,17 @@ export function PracticeView({
               ? 'Malayalam'
               : ch.subjectSlug === 'evs'
                 ? 'EVS'
-                : 'English',
+                : ch.subjectSlug === 'computer'
+                  ? 'Computer'
+                  : ch.subjectSlug === 'gk'
+                    ? 'GK'
+                    : ch.subjectSlug === 'maths'
+                      ? 'Maths'
+                      : ch.subjectSlug === 'science'
+                        ? 'Science'
+                        : ch.subjectSlug === 'social'
+                          ? 'Social'
+                          : 'English',
         title: ch.title,
         subtitle: ch.subtitle || ch.term,
         emoji: ch.emoji || '📖',
@@ -347,32 +411,119 @@ export function PracticeView({
     ...dbPracticeData.chapters,
   ];
 
-  const availableEnglishTerms = RIBBON_TERMS.filter((t) =>
-    allPracticeChapters.some((ch) => ch.subjectLabel.startsWith('English') && ch.term === t)
-  );
-  const effectiveTerm: TermLabel =
-    availableEnglishTerms.length > 0 && !availableEnglishTerms.includes(selectedTerm)
-      ? availableEnglishTerms[0]
-      : selectedTerm;
+  const practiceSubjectMeta: {
+    id: string;
+    label: string;
+    emoji: string;
+    matches: (ch: PracticeChapter) => boolean;
+    activeClass: string;
+    inactiveClass: string;
+  }[] = [
+    {
+      id: 'english',
+      label: 'English',
+      emoji: '📖',
+      matches: (ch) => ch.subjectLabel.startsWith('English'),
+      activeClass: 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.3)]',
+      inactiveClass: 'border border-[#E5DCFF] bg-white text-[#53587A] hover:bg-[#F3EEFF]',
+    },
+    {
+      id: 'hindi',
+      label: 'Hindi',
+      emoji: '🪔',
+      matches: (ch) => ch.subjectLabel === 'Hindi',
+      activeClass: 'bg-gradient-to-r from-[#FF8C42] to-[#F26419] text-white shadow-[0_6px_14px_rgba(242,100,25,0.3)]',
+      inactiveClass: 'border border-[#FFE0C4] bg-white text-[#53587A] hover:bg-[#FFF4EA]',
+    },
+    {
+      id: 'malayalam',
+      label: 'Malayalam',
+      emoji: '🌺',
+      matches: (ch) => ch.subjectLabel === 'Malayalam',
+      activeClass: 'bg-gradient-to-r from-[#EC4899] to-[#D946EF] text-white shadow-[0_6px_14px_rgba(236,72,153,0.3)]',
+      inactiveClass: 'border border-[#FFD0E6] bg-white text-[#53587A] hover:bg-[#FFF0F7]',
+    },
+    {
+      id: 'evs',
+      label: 'EVS',
+      emoji: '🌱',
+      matches: (ch) => ch.subjectLabel === 'EVS',
+      activeClass: 'bg-gradient-to-r from-[#34C77B] to-[#1FA463] text-white shadow-[0_6px_14px_rgba(31,164,99,0.3)]',
+      inactiveClass: 'border border-[#C9EEDB] bg-white text-[#53587A] hover:bg-[#ECFAF2]',
+    },
+    {
+      id: 'computer',
+      label: 'Computer',
+      emoji: '💻',
+      matches: (ch) => ch.subjectLabel.startsWith('Computer'),
+      activeClass: 'bg-gradient-to-r from-[#38BDF8] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.3)]',
+      inactiveClass: 'border border-[#BFE6FF] bg-white text-[#53587A] hover:bg-[#EFF8FF]',
+    },
+    {
+      id: 'gk',
+      label: 'GK',
+      emoji: '🌍',
+      matches: (ch) => ch.subjectLabel === 'GK',
+      activeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white shadow-[0_6px_14px_rgba(217,119,6,0.3)]',
+      inactiveClass: 'border border-[#FDE68A] bg-white text-[#53587A] hover:bg-[#FFFBEB]',
+    },
+    {
+      id: 'maths',
+      label: 'Maths',
+      emoji: '🔢',
+      matches: (ch) => ch.subjectLabel === 'Maths',
+      activeClass: 'bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] text-white shadow-[0_6px_14px_rgba(29,78,216,0.3)]',
+      inactiveClass: 'border border-[#BFDBFE] bg-white text-[#53587A] hover:bg-[#EFF6FF]',
+    },
+    {
+      id: 'science',
+      label: 'Science',
+      emoji: '🔬',
+      matches: (ch) => ch.subjectLabel === 'Science',
+      activeClass: 'bg-gradient-to-r from-[#10B981] to-[#047857] text-white shadow-[0_6px_14px_rgba(4,120,87,0.3)]',
+      inactiveClass: 'border border-[#A7F3D0] bg-white text-[#53587A] hover:bg-[#ECFDF5]',
+    },
+    {
+      id: 'social',
+      label: 'Social',
+      emoji: '🗺️',
+      matches: (ch) => ch.subjectLabel === 'Social',
+      activeClass: 'bg-gradient-to-r from-[#F97316] to-[#C2410C] text-white shadow-[0_6px_14px_rgba(194,65,12,0.3)]',
+      inactiveClass: 'border border-[#FED7AA] bg-white text-[#53587A] hover:bg-[#FFF7ED]',
+    },
+  ];
 
-  const visibleChapters = allPracticeChapters.filter((ch) => {
-    if (selectedSubject === 'hindi') {
-      return ch.subjectLabel === 'Hindi';
-    }
-    if (selectedSubject === 'malayalam') {
-      return ch.subjectLabel === 'Malayalam';
-    }
-    if (selectedSubject === 'evs') {
-      return ch.subjectLabel === 'EVS';
-    }
-    if (selectedSubject === 'computer') {
-      return ch.subjectLabel === 'Computer';
-    }
-    if (selectedSubject === 'gk') {
-      return ch.subjectLabel === 'GK';
-    }
-    return ch.subjectLabel.startsWith('English') && (!ch.term || ch.term === effectiveTerm);
-  });
+  const availableSubjects = practiceSubjectMeta.filter((s) =>
+    allPracticeChapters.some(s.matches)
+  );
+  const effectiveSubjectMeta =
+    availableSubjects.find((s) => s.id === selectedSubject) ??
+    availableSubjects[0] ??
+    null;
+
+  const subjectChapters = effectiveSubjectMeta
+    ? allPracticeChapters.filter(effectiveSubjectMeta.matches)
+    : [];
+
+  const availableTerms = Array.from(
+    new Set(
+      subjectChapters
+        .map((ch) => ch.term?.trim())
+        .filter((t): t is string => Boolean(t))
+    )
+  ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  const effectiveTerm =
+    availableTerms.length > 0 && availableTerms.includes(selectedTerm)
+      ? selectedTerm
+      : (availableTerms[0] ?? '');
+
+  const visibleChapters = subjectChapters.filter(
+    (ch) =>
+      availableTerms.length === 0 ||
+      !ch.term?.trim() ||
+      ch.term.trim() === effectiveTerm
+  );
 
   // Step 1: Choose Chapter
   if (!selectedChapter && !activeActivity) {
@@ -397,80 +548,30 @@ export function PracticeView({
           </div>
         </div>
 
-        {/* Subject Pills */}
-        <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
-          <button
-            type="button"
-            onClick={() => setSelectedSubject('english')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === 'english'
-                ? 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.3)]'
-                : 'border border-[#E5DCFF] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
-            }`}
-          >
-            <span>📖</span> English
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedSubject('hindi')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === 'hindi'
-                ? 'bg-gradient-to-r from-[#FF8C42] to-[#F26419] text-white shadow-[0_6px_14px_rgba(242,100,25,0.3)]'
-                : 'border border-[#FFE0C4] bg-white text-[#53587A] hover:bg-[#FFF4EA]'
-            }`}
-          >
-            <span>🪔</span> Hindi
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedSubject('malayalam')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === 'malayalam'
-                ? 'bg-gradient-to-r from-[#EC4899] to-[#D946EF] text-white shadow-[0_6px_14px_rgba(236,72,153,0.3)]'
-                : 'border border-[#FFD0E6] bg-white text-[#53587A] hover:bg-[#FFF0F7]'
-            }`}
-          >
-            <span>🌺</span> Malayalam
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedSubject('evs')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === 'evs'
-                ? 'bg-gradient-to-r from-[#34C77B] to-[#1FA463] text-white shadow-[0_6px_14px_rgba(31,164,99,0.3)]'
-                : 'border border-[#C9EEDB] bg-white text-[#53587A] hover:bg-[#ECFAF2]'
-            }`}
-          >
-            <span>🌱</span> EVS
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedSubject('computer')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === 'computer'
-                ? 'bg-gradient-to-r from-[#38BDF8] to-[#0284C7] text-white shadow-[0_6px_14px_rgba(2,132,199,0.3)]'
-                : 'border border-[#BFE6FF] bg-white text-[#53587A] hover:bg-[#EFF8FF]'
-            }`}
-          >
-            <span>💻</span> Computer
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedSubject('gk')}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === 'gk'
-                ? 'bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white shadow-[0_6px_14px_rgba(217,119,6,0.3)]'
-                : 'border border-[#FDE68A] bg-white text-[#53587A] hover:bg-[#FFFBEB]'
-            }`}
-          >
-            <span>🌍</span> GK
-          </button>
-        </div>
+        {/* Subject Pills (only subjects with chapters in this class) */}
+        {availableSubjects.length > 0 && (
+          <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+            {availableSubjects.map((subj) => (
+              <button
+                key={subj.id}
+                type="button"
+                onClick={() => setSelectedSubject(subj.id)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                  effectiveSubjectMeta?.id === subj.id
+                    ? subj.activeClass
+                    : subj.inactiveClass
+                }`}
+              >
+                <span>{subj.emoji}</span> {subj.label}
+              </button>
+            ))}
+          </div>
+        )}
 
-        {/* Ribbon Term Tabs (English only) */}
-        {selectedSubject === 'english' && (
+        {/* Term / Ribbon Tabs (only terms/ribbons present for this class & subject) */}
+        {availableTerms.length > 0 && (
           <div className="mt-1.5 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-            {RIBBON_TERMS.map((term) => (
+            {availableTerms.map((term) => (
               <button
                 key={term}
                 type="button"
@@ -491,19 +592,11 @@ export function PracticeView({
           {visibleChapters.length === 0 ? (
             <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] px-5 py-8 text-center">
               <p className="font-display text-sm font-bold text-[#374151]">
-                {selectedSubject === 'english'
-                  ? `${effectiveTerm} activities coming soon`
-                  : `${
-                      selectedSubject === 'malayalam'
-                        ? 'Malayalam'
-                        : selectedSubject === 'evs'
-                          ? 'EVS'
-                          : selectedSubject === 'computer'
-                            ? 'Computer'
-                            : selectedSubject === 'gk'
-                              ? 'GK'
-                              : 'Hindi'
-                    } activities coming soon`}
+                {effectiveSubjectMeta
+                  ? effectiveTerm
+                    ? `${effectiveSubjectMeta.label} · ${effectiveTerm} activities coming soon`
+                    : `${effectiveSubjectMeta.label} activities coming soon`
+                  : `No activities in Class ${studentClassLevel} yet!`}
               </p>
               <p className="mt-1 text-xs text-[#8B98A9]">
                 Share activities for this chapter to add interactive quizzes here.
@@ -672,7 +765,9 @@ export function PracticeView({
         ? 'malayalam'
         : selectedChapter?.subjectLabel === 'EVS'
           ? 'evs'
-          : selectedChapter?.subjectLabel === 'Computer'
+          : selectedChapter?.subjectLabel === 'Science'
+            ? 'science'
+            : selectedChapter?.subjectLabel === 'Computer'
             ? 'computer'
             : selectedChapter?.subjectLabel === 'GK'
               ? 'gk'
@@ -848,7 +943,35 @@ export function PracticeView({
                                                                                                               ? GK_CH33_MATCH_PAIRS
                                                                                                               : activeActivity.id === 'gk36-b-match'
                                                                                                                 ? GK_CH36_MATCH_PAIRS
-                                                                                                                : HAND_MATCH_PAIRS;
+                                                                                                                : activeActivity.id === 'sci1-match-parts'
+                                                                                                                  ? SCI_CH1_MATCH_PAIRS
+                                                                                                                  : activeActivity.id === 'sci2-b-match'
+                                                                                                                    ? SCI_CH2_MATCH_PAIRS
+                                                                                                                    : activeActivity.id === 'sci3-match-babies'
+                                                                                                                      ? SCI_CH3_MATCH_PAIRS
+                                                                                                                      : activeActivity.id === 'sci4-match-groups'
+                                                                                                                        ? SCI_CH4_MATCH_PAIRS
+                                                                                                                        : activeActivity.id === 'sci5-c-match'
+                                                                                                                          ? SCI_CH5_MATCH_PAIRS
+                                                                                                                          : activeActivity.id === 'scit2c1-match-microbes'
+                                                                                                                            ? SCI_T2_CH1_MATCH_PAIRS
+                                                                                                                            : activeActivity.id === 'scit2c2-b-match'
+                                                                                                                              ? SCI_T2_CH2_MATCH_PAIRS
+                                                                                                                              : activeActivity.id === 'scit2c3-match-fibres'
+                                                                                                                                ? SCI_T2_CH3_MATCH_PAIRS
+                                                                                                                                : activeActivity.id === 'scit2c4-match-terms'
+                                                                                                                                  ? SCI_T2_CH4_MATCH_PAIRS
+                                                                                                                                  : activeActivity.id === 'scit3c1-gs-match'
+                                                                                                                                    ? SCI_T3_CH1_GET_SET_MATCH_PAIRS
+                                                                                                                                    : activeActivity.id === 'scit3c1-b-match'
+                                                                                                                                      ? SCI_T3_CH1_MATCH_PAIRS
+                                                                                                                                      : activeActivity.id === 'scit3c2-match'
+                                                                                                                                        ? SCI_T3_CH2_MATCH_PAIRS
+                                                                                                                                        : activeActivity.id === 'scit3c3-match'
+                                                                                                                                          ? SCI_T3_CH3_MATCH_PAIRS
+                                                                                                                                          : activeActivity.id === 'scit3c4-match'
+                                                                                                                                            ? SCI_T3_CH4_MATCH_PAIRS
+                                                                                                                                            : HAND_MATCH_PAIRS;
     return (
       <MatchPairsRunner
         title={activeActivity.title}
@@ -1123,6 +1246,19 @@ function McqRunner({
       GK_CH35_QUESTIONS[activity.id] ??
       GK_CH36_QUESTIONS[activity.id] ??
       GK_CH37_QUESTIONS[activity.id] ??
+      SCI_CH1_QUESTIONS[activity.id] ??
+      SCI_CH2_QUESTIONS[activity.id] ??
+      SCI_CH3_QUESTIONS[activity.id] ??
+      SCI_CH4_QUESTIONS[activity.id] ??
+      SCI_CH5_QUESTIONS[activity.id] ??
+      SCI_T2_CH1_QUESTIONS[activity.id] ??
+      SCI_T2_CH2_QUESTIONS[activity.id] ??
+      SCI_T2_CH3_QUESTIONS[activity.id] ??
+      SCI_T2_CH4_QUESTIONS[activity.id] ??
+      SCI_T3_CH1_QUESTIONS[activity.id] ??
+      SCI_T3_CH2_QUESTIONS[activity.id] ??
+      SCI_T3_CH3_QUESTIONS[activity.id] ??
+      SCI_T3_CH4_QUESTIONS[activity.id] ??
       HINDI_CH1_QUESTIONS[activity.id] ??
       HINDI_CH2_QUESTIONS[activity.id] ??
       HINDI_CH3_QUESTIONS[activity.id] ??

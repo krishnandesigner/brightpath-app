@@ -16,10 +16,17 @@ import { COMP_CH8_QUESTIONS } from './computerChapter8Activities';
 import { COMP_EXTRAS_QUESTIONS } from './computerExtrasActivities';
 import { COMP_TEST_PAPERS_QUESTIONS } from './computerTestPapersActivities';
 import type { ExamQuestionBlock, ExamSection, UnifiedExamPaper } from './examPapers';
+import { MATCH_PAIRS_BY_ACTIVITY } from './puzzleGenerator';
 import { LESSON_CHAPTERS } from './syllabusData';
 import type { LessonChapter, WordMeaning } from '../types/domain';
 
-export type ExamBuilderSubject = 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer' | 'GK';
+export type ExamBuilderSubject = 'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Science' | 'Computer' | 'GK';
+
+export type GkPaperFormat = 'auto' | 'paper-1' | 'paper-2';
+
+export interface GenerateExamOptions {
+  gkFormat?: GkPaperFormat;
+}
 
 const EXAM_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
   ...ALL_ACTIVITY_QUESTION_MAPS,
@@ -38,7 +45,7 @@ const EXAM_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
 export interface SelectableChapter {
   id: string;
   subject: ExamBuilderSubject;
-  term?: TermLabel;
+  term?: TermLabel | (string & {});
   chapterNumber: number;
   kind: 'chapter' | 'poem';
   title: string;
@@ -998,9 +1005,461 @@ function generateComputerPracticeExam(chapterIds: string[]): UnifiedExamPaper {
   };
 }
 
+const GK_FORMAT_KEY = 'brightpath_gk_last_format_v1';
+
+function resolveGkFormat(requested: GkPaperFormat = 'auto'): 'paper-1' | 'paper-2' {
+  if (requested === 'paper-1' || requested === 'paper-2') {
+    try {
+      sessionStorage.setItem(GK_FORMAT_KEY, requested);
+    } catch {
+      // Ignore storage errors
+    }
+    return requested;
+  }
+  let next: 'paper-1' | 'paper-2' = 'paper-1';
+  try {
+    const prev = sessionStorage.getItem(GK_FORMAT_KEY);
+    next = prev === 'paper-1' ? 'paper-2' : 'paper-1';
+    sessionStorage.setItem(GK_FORMAT_KEY, next);
+  } catch {
+    next = 'paper-1';
+  }
+  return next;
+}
+
+function normalizeAnswerVariants(answer: string): string[] {
+  const variants = new Set<string>();
+  const add = (val: string) => {
+    const clean = val.trim().replace(/[.?!]+$/, '').trim();
+    if (clean) variants.add(clean);
+  };
+  add(answer);
+  add(answer.replace(/\([^)]*\)/g, ' '));
+  add(answer.replace(/^(the|a|an)\s+/i, ''));
+  for (const part of answer.split(/\s*[·/,–-]\s*/)) {
+    if (part.trim().length >= 3) add(part);
+  }
+  return Array.from(variants);
+}
+
+function shrinkMcqToThreeOptions(
+  options: string[],
+  correctIndex: number
+): { options: string[]; correctIndex: number } {
+  const safeCorrectIdx = Math.max(0, Math.min(options.length - 1, correctIndex));
+  const correctOpt = options[safeCorrectIdx];
+  if (options.length <= 3) {
+    return { options: [...options], correctIndex: safeCorrectIdx };
+  }
+  const distractors = shuffle(
+    options.filter((opt, idx) => idx !== safeCorrectIdx && opt !== correctOpt)
+  ).slice(0, 2);
+  const picked = shuffle([correctOpt, ...distractors]);
+  return {
+    options: picked,
+    correctIndex: picked.indexOf(correctOpt),
+  };
+}
+
+function buildGkBlankPrompt(prompt: string, answer: string): string | null {
+  const trimmed = prompt.trim();
+  if (/_{2,}/.test(trimmed)) return trimmed;
+  if (answer.length >= 2 && trimmed.toLowerCase().includes(answer.toLowerCase())) {
+    const escaped = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return trimmed.replace(new RegExp(escaped, 'i'), '__________');
+  }
+  if (/[:?]$/.test(trimmed)) {
+    return `${trimmed.replace(/[:?]$/, '')}: __________`;
+  }
+  return `${trimmed} __________`;
+}
+
+function generateGkTestPaperExam(
+  chapterIds: string[],
+  requestedFormat: GkPaperFormat = 'auto'
+): UnifiedExamPaper {
+  const format = resolveGkFormat(requestedFormat);
+  const seen = loadSeenIds();
+  const usedNow = new Set<string>();
+  const usedImages = new Set<string>();
+  const selectedPractice = PRACTICE_CHAPTERS.filter(
+    (p) => chapterIds.includes(p.id) && p.subjectLabel === 'GK'
+  );
+
+  type GkQ = ActivityQuestion & { sourceTag: string };
+  const allQs: GkQ[] = [];
+  const allMatchPairs: { id: string; left: string; right: string; sourceTag: string }[] = [];
+
+  for (const pch of selectedPractice) {
+    for (const act of pch.activities) {
+      if (act.type === 'match') {
+        const pairs = MATCH_PAIRS_BY_ACTIVITY[act.id] ?? [];
+        for (const p of pairs) {
+          allMatchPairs.push({
+            id: `${pch.id}:${p.id}`,
+            left: p.left,
+            right: p.right,
+            sourceTag: pch.title,
+          });
+        }
+        continue;
+      }
+      if (act.type !== 'mcq') continue;
+      const qs = EXAM_QUESTION_MAPS[act.id] ?? [];
+      for (const q of qs) {
+        allQs.push({
+          ...q,
+          id: `${pch.id}:${q.id}`,
+          sourceTag: pch.title,
+        });
+      }
+    }
+  }
+
+  const tfPool = allQs.filter(isTrueFalseQuestion);
+  const nonTfPool = allQs.filter((q) => !isTrueFalseQuestion(q));
+  const imagePool: GkQ[] = [];
+  const seenImgPaths = new Set<string>();
+  for (const q of shuffle(nonTfPool)) {
+    if (q.imageUrl && !seenImgPaths.has(q.imageUrl)) {
+      seenImgPaths.add(q.imageUrl);
+      imagePool.push(q);
+    }
+  }
+  const blankFirstPool = nonTfPool.filter((q) => /_{2,}/.test(q.prompt));
+  const shortAnswerEligible = nonTfPool.filter(
+    (q) => (q.options[q.correctIndex] ?? '').length <= 42
+  );
+
+  const pickFreshImages = (count: number): GkQ[] => {
+    const picked = pickFresh(
+      imagePool.filter((q) => q.imageUrl && !usedImages.has(q.imageUrl)),
+      count,
+      seen,
+      usedNow
+    );
+    for (const p of picked) {
+      if (p.imageUrl) usedImages.add(p.imageUrl);
+    }
+    return picked;
+  };
+
+  const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+  const sections: ExamSection[] = [];
+  let totalMarks = 0;
+
+  // Section A (BOTH Test Paper 1 & Test Paper 2): Put a tick (✓) on the correct options (5 MCQs, 3 choices each)
+  const mcqCandidates = nonTfPool.filter((q) => !/_{2,}/.test(q.prompt));
+  const secAChosen = pickFresh(
+    mcqCandidates.length >= 3 ? mcqCandidates : nonTfPool,
+    Math.min(5, mcqCandidates.length || nonTfPool.length),
+    seen,
+    usedNow
+  );
+  if (secAChosen.length > 0) {
+    sections.push({
+      id: 'A',
+      heading: 'SECTION A',
+      subheading: 'Multiple Choice · Tick the Correct Option',
+      blocks: [
+        {
+          kind: 'mcq-group',
+          id: 'gen-gk-secA-tick',
+          numberLabel: 'A.',
+          prompt: 'Put a tick (✓) on the correct options:',
+          marks: secAChosen.length,
+          marksLabel: '[1 mark each]',
+          tickStyle: true,
+          items: secAChosen.map((q, idx) => {
+            const shrunk = shrinkMcqToThreeOptions(q.options, q.correctIndex);
+            return {
+              id: q.id,
+              label: `${idx + 1}.`,
+              prompt: q.prompt,
+              options: shrunk.options,
+              correctIndex: shrunk.correctIndex,
+              explanation: q.explanation,
+              sourceTag: q.sourceTag,
+            };
+          }),
+        },
+      ],
+    });
+    totalMarks += secAChosen.length;
+  }
+
+  if (format === 'paper-1') {
+    // Test Paper 1 — B: Identify the following (4 images)
+    const imgChosen = pickFreshImages(Math.min(4, imagePool.length));
+    if (imgChosen.length > 0) {
+      sections.push({
+        id: 'B',
+        heading: 'SECTION B',
+        subheading: 'Picture Identification',
+        blocks: [
+          {
+            kind: 'image-identify',
+            id: 'gen-gk-p1-secB-img',
+            numberLabel: 'B.',
+            prompt: 'Identify the following:',
+            marks: imgChosen.length,
+            marksLabel: '[1 mark each]',
+            items: imgChosen.map((q, idx) => {
+              const ans = q.options[q.correctIndex] ?? '';
+              return {
+                id: `gk-img-${q.id}`,
+                label: `${idx + 1}`,
+                imageUrl: q.imageUrl!,
+                modelAnswer: ans,
+                acceptedAnswers: normalizeAnswerVariants(ans),
+                explanation: q.explanation,
+                sourceTag: q.sourceTag,
+              };
+            }),
+          },
+        ],
+      });
+      totalMarks += imgChosen.length;
+    }
+
+    // Test Paper 1 — C: Match the following (5 pairs)
+    const uniqueLeftPairs: typeof allMatchPairs = [];
+    const seenLeft = new Set<string>();
+    for (const p of shuffle(allMatchPairs)) {
+      const k = p.left.trim().toLowerCase();
+      if (!seenLeft.has(k)) {
+        seenLeft.add(k);
+        uniqueLeftPairs.push(p);
+      }
+      if (uniqueLeftPairs.length >= 5) break;
+    }
+    if (uniqueLeftPairs.length >= 2) {
+      const shuffledRights = shuffle(uniqueLeftPairs.map((p) => p.right));
+      // Ensure not identical ordering when possible
+      if (
+        shuffledRights.length > 1 &&
+        shuffledRights.every((r, i) => r === uniqueLeftPairs[i].right)
+      ) {
+        const first = shuffledRights.shift()!;
+        shuffledRights.push(first);
+      }
+      sections.push({
+        id: 'C',
+        heading: 'SECTION C',
+        subheading: 'Match Column A with Column B',
+        blocks: [
+          {
+            kind: 'match-pairs',
+            id: 'gen-gk-p1-secC-match',
+            numberLabel: 'C.',
+            prompt: 'Match the following:',
+            marks: uniqueLeftPairs.length,
+            marksLabel: '[1 mark each]',
+            pairs: uniqueLeftPairs.map((p, idx) => ({
+              id: `gk-mp-${p.id}`,
+              leftLabel: `${idx + 1}.`,
+              left: p.left,
+              right: p.right,
+              sourceTag: p.sourceTag,
+            })),
+            shuffledRight: shuffledRights.map((text, idx) => ({
+              key: letters[idx] ?? String(idx + 1),
+              text,
+            })),
+          },
+        ],
+      });
+      totalMarks += uniqueLeftPairs.length;
+    }
+
+    // Test Paper 1 — D: Fill in the blanks (5 items)
+    const blankSource = [
+      ...blankFirstPool,
+      ...nonTfPool.filter((q) => !/_{2,}/.test(q.prompt) && !usedNow.has(q.id)),
+    ];
+    const blankChosen = pickFresh(
+      blankSource.length > 0 ? blankSource : nonTfPool,
+      Math.min(5, blankSource.length || nonTfPool.length),
+      seen,
+      usedNow
+    );
+    if (blankChosen.length > 0) {
+      sections.push({
+        id: 'D',
+        heading: 'SECTION D',
+        subheading: 'Fill in the Blanks',
+        blocks: [
+          {
+            kind: 'short-answer-group',
+            id: 'gen-gk-p1-secD-blanks',
+            numberLabel: 'D.',
+            prompt: 'Fill in the blanks:',
+            marks: blankChosen.length,
+            marksLabel: '[1 mark each]',
+            layout: 'blanks',
+            items: blankChosen.map((q, idx) => {
+              const ans = q.options[q.correctIndex] ?? '';
+              return {
+                id: `gk-bl-${q.id}`,
+                label: `${idx + 1}.`,
+                prompt: buildGkBlankPrompt(q.prompt, ans) ?? q.prompt,
+                modelAnswer: ans,
+                acceptedAnswers: normalizeAnswerVariants(ans),
+                explanation: q.explanation,
+                sourceTag: q.sourceTag,
+              };
+            }),
+          },
+        ],
+      });
+      totalMarks += blankChosen.length;
+    }
+  } else {
+    // Test Paper 2 — B: Name the following (5 items)
+    const namePool =
+      shortAnswerEligible.length >= 3 ? shortAnswerEligible : nonTfPool;
+    const nameChosen = pickFresh(
+      namePool,
+      Math.min(5, namePool.length),
+      seen,
+      usedNow
+    );
+    if (nameChosen.length > 0) {
+      sections.push({
+        id: 'B',
+        heading: 'SECTION B',
+        subheading: 'One-Word / Short Recall',
+        blocks: [
+          {
+            kind: 'short-answer-group',
+            id: 'gen-gk-p2-secB-name',
+            numberLabel: 'B.',
+            prompt: 'Name the following:',
+            marks: nameChosen.length,
+            marksLabel: '[1 mark each]',
+            layout: 'name',
+            items: nameChosen.map((q, idx) => {
+              const ans = q.options[q.correctIndex] ?? '';
+              return {
+                id: `gk-nm-${q.id}`,
+                label: `${idx + 1}.`,
+                prompt: q.prompt,
+                modelAnswer: ans,
+                acceptedAnswers: normalizeAnswerVariants(ans),
+                explanation: q.explanation,
+                sourceTag: q.sourceTag,
+              };
+            }),
+          },
+        ],
+      });
+      totalMarks += nameChosen.length;
+    }
+
+    // Test Paper 2 — C: State 'True' or 'False' (5 items)
+    const tfChosen = pickFresh(tfPool, Math.min(5, tfPool.length), seen, usedNow);
+    if (tfChosen.length > 0) {
+      sections.push({
+        id: 'C',
+        heading: 'SECTION C',
+        subheading: 'True or False',
+        blocks: [
+          {
+            kind: 'true-false',
+            id: 'gen-gk-p2-secC-tf',
+            numberLabel: 'C.',
+            prompt: "State 'True' or 'False':",
+            marks: tfChosen.length,
+            marksLabel: '[1 mark each]',
+            items: tfChosen.map((q, idx) => ({
+              id: `gk-tf-${q.id}`,
+              label: `${idx + 1}.`,
+              statement: q.prompt,
+              answer: getTrueFalseAnswer(q),
+              explanation: q.explanation,
+              sourceTag: q.sourceTag,
+            })),
+          },
+        ],
+      });
+      totalMarks += tfChosen.length;
+    }
+
+    // Test Paper 2 — D: Identify the following images (4 images)
+    const imgChosen = pickFreshImages(Math.min(4, imagePool.length));
+    if (imgChosen.length > 0) {
+      sections.push({
+        id: 'D',
+        heading: 'SECTION D',
+        subheading: 'Picture Identification',
+        blocks: [
+          {
+            kind: 'image-identify',
+            id: 'gen-gk-p2-secD-img',
+            numberLabel: 'D.',
+            prompt: 'Identify the following images:',
+            marks: imgChosen.length,
+            marksLabel: '[1 mark each]',
+            items: imgChosen.map((q, idx) => {
+              const ans = q.options[q.correctIndex] ?? '';
+              return {
+                id: `gk-img-${q.id}`,
+                label: `${idx + 1}`,
+                imageUrl: q.imageUrl!,
+                modelAnswer: ans,
+                acceptedAnswers: normalizeAnswerVariants(ans),
+                explanation: q.explanation,
+                sourceTag: q.sourceTag,
+              };
+            }),
+          },
+        ],
+      });
+      totalMarks += imgChosen.length;
+    }
+  }
+
+  saveSeenIds(seen);
+
+  const chapterSummary =
+    selectedPractice.length <= 2
+      ? selectedPractice.map((c) => c.title).join(', ')
+      : `${selectedPractice.length} chapters selected (${selectedPractice
+          .slice(0, 2)
+          .map((c) => c.title)
+          .join(', ')} +${selectedPractice.length - 2} more)`;
+
+  const paperLabel = format === 'paper-1' ? 'Test Paper 1' : 'Test Paper 2';
+  return {
+    id: `gen-gk-${format}-${Date.now()}`,
+    source: 'generated',
+    schoolName: 'BRIGHTPATH GK EXAMINATION',
+    title: `GK ${paperLabel}`,
+    subject: 'GK',
+    subjectColor: '#B45309',
+    subjectBg: '#FEF7E6',
+    classLabel: 'Class : IV',
+    totalMarks: Math.max(1, totalMarks),
+    durationMinutes: Math.max(20, Math.round(totalMarks * 1.5)),
+    instructions: [
+      `Follows your GK textbook ${paperLabel} format (${
+        format === 'paper-1'
+          ? 'Tick the options · Identify images · Match · Fill in the blanks'
+          : 'Tick the options · Name the following · True/False · Identify images'
+      }).`,
+      'Questions are generated strictly from your selected GK chapters.',
+      'All sections are auto-graded on submission (spelling-trimmed & case-insensitive).',
+      'Tap "New Paper" after finishing to get a fresh test paper.',
+    ],
+    chapterSummary,
+    sections,
+  };
+}
+
 export function generatePracticeExam(
   subject: ExamBuilderSubject,
-  chapterIds: string[]
+  chapterIds: string[],
+  options?: GenerateExamOptions
 ): UnifiedExamPaper {
   if (subject === 'Hindi') {
     return generateHindiSampleExam(chapterIds);
@@ -1009,22 +1468,7 @@ export function generatePracticeExam(
     return generateComputerPracticeExam(chapterIds);
   }
   if (subject === 'GK') {
-    const gkExam = generateComputerPracticeExam(chapterIds);
-    return {
-      ...gkExam,
-      id: `gen-gk-${Date.now()}`,
-      schoolName: 'BRIGHTPATH GK EXAMINATION',
-      title: 'GK Practice Exam',
-      subject: 'GK',
-      subjectColor: '#B45309',
-      subjectBg: '#FEF7E6',
-      instructions: [
-        'Questions are generated strictly from your selected GK chapters.',
-        'Objective, Picture Quiz and True/False questions are auto-graded on submission.',
-        'Short answer questions can be checked against the Model Answer Key.',
-        'Tap "New Paper" after finishing to generate a fresh set of questions.',
-      ],
-    };
+    return generateGkTestPaperExam(chapterIds, options?.gkFormat);
   }
   const seen = loadSeenIds();
   const usedNow = new Set<string>();
@@ -1559,8 +2003,8 @@ export function generatePracticeExam(
     schoolName: 'BRIGHTPATH PRACTICE EXAMINATION',
     title: `${subject} Practice Exam`,
     subject,
-    subjectColor: '#4E8A6E',
-    subjectBg: '#EEF6F1',
+    subjectColor: subject === 'Science' ? '#059669' : '#4E8A6E',
+    subjectBg: subject === 'Science' ? '#ECFDF5' : '#EEF6F1',
     classLabel: `Class : ${romanMap[detectedClass] ?? detectedClass}`,
     totalMarks,
     durationMinutes: Math.max(20, Math.round((totalMarks / 25) * 60)),

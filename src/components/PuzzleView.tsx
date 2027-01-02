@@ -25,7 +25,6 @@ import {
   playSwap,
   toggleSfxMuted,
 } from '../utils/gameAudio';
-import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
 import {
   type ImagePuzzleItem,
   type LetterPuzzleItem,
@@ -927,6 +926,14 @@ const SUBJECT_META: {
     inactiveClass: 'border border-[#C9EEDB] bg-white text-[#53587A] hover:bg-[#ECFAF2]',
   },
   {
+    id: 'science',
+    label: 'Science',
+    emoji: '🔬',
+    activeClass:
+      'bg-gradient-to-r from-[#10B981] to-[#047857] text-white shadow-[0_6px_14px_rgba(4,120,87,0.3)]',
+    inactiveClass: 'border border-[#A7F3D0] bg-white text-[#53587A] hover:bg-[#ECFDF5]',
+  },
+  {
     id: 'computer',
     label: 'Computer',
     emoji: '💻',
@@ -946,7 +953,7 @@ const SUBJECT_META: {
 
 export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: PuzzleViewProps) {
   const [selectedSubject, setSelectedSubject] = useState<PuzzleSubject>('english');
-  const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
+  const [selectedTerm, setSelectedTerm] = useState<string>('');
   const [selectedChapter, setSelectedChapter] = useState<PuzzleChapter | null>(null);
   const [active, setActive] = useState<ActivePuzzle>({ type: 'menu' });
   const [stars, setStars] = useState(0);
@@ -961,20 +968,37 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
     [studentClassLevel]
   );
 
-  const availableEnglishTerms = RIBBON_TERMS.filter((t) =>
-    classChapters.some((ch) => ch.subject === 'english' && ch.term === t)
+  const availableSubjects = SUBJECT_META.filter((subj) =>
+    classChapters.some((ch) => ch.subject === subj.id)
   );
-  const effectiveTerm: TermLabel =
-    availableEnglishTerms.length > 0 && !availableEnglishTerms.includes(selectedTerm)
-      ? availableEnglishTerms[0]
-      : selectedTerm;
+  const effectiveSubjectMeta =
+    availableSubjects.find((s) => s.id === selectedSubject) ??
+    availableSubjects[0] ??
+    null;
 
-  const visibleChapters = classChapters.filter((ch) => {
-    if (selectedSubject === 'english') {
-      return ch.subject === 'english' && (!ch.term || ch.term === effectiveTerm);
-    }
-    return ch.subject === selectedSubject;
-  });
+  const subjectChapters = effectiveSubjectMeta
+    ? classChapters.filter((ch) => ch.subject === effectiveSubjectMeta.id)
+    : [];
+
+  const availableTerms = Array.from(
+    new Set(
+      subjectChapters
+        .map((ch) => ch.term?.trim())
+        .filter((t): t is string => Boolean(t))
+    )
+  ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  const effectiveTerm =
+    availableTerms.length > 0 && availableTerms.includes(selectedTerm)
+      ? selectedTerm
+      : (availableTerms[0] ?? '');
+
+  const visibleChapters = subjectChapters.filter(
+    (ch) =>
+      availableTerms.length === 0 ||
+      !ch.term?.trim() ||
+      ch.term.trim() === effectiveTerm
+  );
 
   const chapterImagePuzzles = useMemo(
     () => (selectedChapter ? getImagePuzzlesForChapter(selectedChapter) : []),
@@ -1006,7 +1030,7 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
 
   // Step 1: Subject & Ribbon Term → Choose Chapter (matches PracticeView!)
   if (!selectedChapter && active.type === 'menu') {
-    const activeSubjectMeta = SUBJECT_META.find((s) => s.id === selectedSubject);
+    const activeSubjectMeta = effectiveSubjectMeta;
     return (
       <div className="mx-auto w-full max-w-3xl px-5 pt-safe pb-28 sm:px-6 md:pt-8 animate-fade-up">
         <div className="flex items-center justify-between gap-3 py-3">
@@ -1035,26 +1059,28 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
           </span>
         </div>
 
-        {/* Subject Pills (exact match with PracticeView) */}
-        <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
-          {SUBJECT_META.map((subj) => (
-            <button
-              key={subj.id}
-              type="button"
-              onClick={() => setSelectedSubject(subj.id)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-                selectedSubject === subj.id ? subj.activeClass : subj.inactiveClass
-              }`}
-            >
-              <span>{subj.emoji}</span> {subj.label}
-            </button>
-          ))}
-        </div>
+        {/* Subject Pills (only subjects with chapters in this class) */}
+        {availableSubjects.length > 0 && (
+          <div className="mt-2 flex gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+            {availableSubjects.map((subj) => (
+              <button
+                key={subj.id}
+                type="button"
+                onClick={() => setSelectedSubject(subj.id)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                  effectiveSubjectMeta?.id === subj.id ? subj.activeClass : subj.inactiveClass
+                }`}
+              >
+                <span>{subj.emoji}</span> {subj.label}
+              </button>
+            ))}
+          </div>
+        )}
 
-        {/* Ribbon Term Tabs (English only — exact match with PracticeView) */}
-        {selectedSubject === 'english' && (
+        {/* Term / Ribbon Tabs (only terms/ribbons present for this class & subject) */}
+        {availableTerms.length > 0 && (
           <div className="mt-1.5 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-            {RIBBON_TERMS.map((term) => (
+            {availableTerms.map((term) => (
               <button
                 key={term}
                 type="button"
@@ -1076,9 +1102,11 @@ export function PuzzleView({ studentClassLevel, onBack, onPuzzleComplete }: Puzz
           {visibleChapters.length === 0 ? (
             <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] px-5 py-8 text-center">
               <p className="font-display text-sm font-bold text-[#374151]">
-                {selectedSubject === 'english'
-                  ? `${effectiveTerm} puzzles coming soon`
-                  : `${activeSubjectMeta?.label ?? 'Subject'} puzzles coming soon`}
+                {activeSubjectMeta
+                  ? effectiveTerm
+                    ? `${activeSubjectMeta.label} · ${effectiveTerm} puzzles coming soon`
+                    : `${activeSubjectMeta.label} puzzles coming soon`
+                  : `No puzzles in Class ${studentClassLevel} yet!`}
               </p>
               <p className="mt-1 text-xs text-[#8B98A9]">
                 Each chapter will include 1 Image Puzzle and 3–4 Letter Puzzles.

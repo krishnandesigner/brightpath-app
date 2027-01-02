@@ -137,6 +137,15 @@ export const SUBJECTS: SubjectInfo[] = [
     description: 'Nature, environment and everyday science chapters',
   },
   {
+    id: 'science',
+    name: 'Science',
+    shortName: 'Science',
+    emoji: '🔬',
+    bgColor: '#ECFDF5',
+    accentColor: '#059669',
+    description: 'Plants, living things, experiments and everyday science',
+  },
+  {
     id: 'computer',
     name: 'Computer Science',
     shortName: 'Computer',
@@ -8802,6 +8811,976 @@ export const LESSON_CHAPTERS: LessonChapter[] = [
     ],
     funFact: 'Solving odd-one-out visual puzzles trains your brain like a superpower!',
   },
+  {
+    id: 'sci-c4-t1-plants-food',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 1,
+    kind: 'chapter',
+    title: 'Plants: Preparing and Storing Food',
+    subtitle: 'Photosynthesis, parts of a leaf, unusual plants & balance in nature',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🌿',
+    storyIntro:
+      'How green and beautiful is this tree! Why are leaves green, and how do plants make and store food?',
+    narrationText:
+      'Ribbon Term 1, Science Chapter 1: Plants: Preparing and Storing Food. The presence of a substance called chlorophyll makes a leaf green. Only green leaves can make food for the plant or the tree since they contain chlorophyll. A plant takes in water from the soil and carbon dioxide from the air. In the presence of sunlight, the green leaves change air and water into food in the form of sugar. This process is called photosynthesis.',
+    storyContent: {
+      intro: 'Explore how green leaves prepare food using air, water, chlorophyll and sunlight.',
+      paragraphs: [],
+      visualBlock: 'sci1-get-set-go',
+      narrationText:
+        'How green and beautiful is this tree! It is full of green leaves. Why are leaves green? Why do most plants and trees have green leaves? The presence of a substance called chlorophyll makes a leaf green. Only green leaves can make food for the plant or the tree since they contain chlorophyll. Green leaves need air, water and sunlight to prepare food. Food for Plants. A plant takes in water from the soil and carbon dioxide from the air. In the presence of sunlight, the green leaves change air and water into food in the form of sugar. Sunlight provides energy to these leaves for preparing food. Hence, water, carbon dioxide, chlorophyll and sunlight are needed by leaves to prepare food. Photo means light and synthesis means putting together. Since sunlight is required to put water and carbon dioxide together to prepare food, this process is called photosynthesis.',
+    },
+    extraPages: [
+      {
+        intro: 'Parts of a leaf, stomata, and how plants use and store their food.',
+        paragraphs: [],
+        visualBlock: 'sci1-food-leaf',
+        narrationText:
+          'Parts of a Leaf. Take a peepal leaf. Observe the lower surface of the leaf. You will see a main vein running along the centre of the leaf. It has a number of side veins. The main vein is called midrib. It is formed by a double pipeline of cells. One pipeline carries water and minerals to all the cells of the leaf. The other carries prepared food from the green cells to the other parts of the plant. On the underside of a leaf are tiny pores called stomata, singular stoma. During photosynthesis, a leaf takes in carbon dioxide and gives out oxygen and water vapour through the stomata. How do plants use their food? The food prepared by plants is in the form of simple sugar. It is used in a number of ways by the plant. It is used to get energy. Some of it is used for growth. Extra food is stored in the form of starch in leaves, stems or roots. We eat that part of a plant which has food stored in it: mango fruit, spinach leaves, peas seeds, carrot root, and sugarcane stem.',
+      },
+      {
+        intro: 'Some unusual plants and Experiment 1: Does a green leaf have starch?',
+        paragraphs: [],
+        visualBlock: 'sci1-unusual-exp1',
+        narrationText:
+          'Some Unusual Plants. Some plants like the cactus do not have leaves. Where, then, is their food made? It is made in their green stems. Moulds and mushrooms are non-green plants. They do not have chlorophyll. They cannot make their food. They get their food from dead and decaying plants and animals. The leaves of some plants like the croton have chlorophyll, but they appear dark red. This is because of the presence of a red substance that hides the green chlorophyll. Does photosynthesis take place in such leaves? Yes, it does, because chlorophyll is present. Experiment 1: Does a green leaf have starch? Step 1: Pick a fallen green leaf of a healthy plant. Step 2: Bleach the leaf by first boiling it in water and then boiling it in alcohol. Step 3: Wash it in cold water. Step 4: Add a few drops of iodine. Conclusion: When you add iodine to the bleached leaf, it turns blue-black. This shows that starch is present in a green leaf.',
+      },
+      {
+        intro: 'Experiment 2 (sunlight) & Experiment 3 (chlorophyll).',
+        paragraphs: [],
+        visualBlock: 'sci1-exp2-exp3',
+        narrationText:
+          'Experiment 2: Is sunlight needed for photosynthesis? Step 1: Take a healthy potted plant and keep it in the dark for about twenty-four hours. Step 2: Cover one of its leaves partly with a strip of black paper. Keep the plant out in the sunlight for four to five hours. Step 3: Bleach the covered leaf by first boiling it in water and then in alcohol. Step 4: Wash it in cold water. Add a few drops of iodine. Conclusion: The part of the leaf that was covered with black paper does not turn blue-black. This part of the leaf does not contain starch, because it did not get any sunlight. So, sunlight is needed for photosynthesis. Experiment 3: Is chlorophyll needed for photosynthesis? Step 1: Take a coleus leaf. Draw its outline on a sheet of paper. Mark the green and non-green areas. Step 2: Bleach the leaf by first boiling it in water and then boiling it in alcohol. Step 3: Wash it in cold water. Add a few drops of iodine. Step 4: With the help of the paper outline, find out which parts of the leaf turn blue-black. Conclusion: The parts of the leaf which are green in colour show the presence of starch. This shows that the green substance, that is chlorophyll, is needed for photosynthesis.',
+      },
+      {
+        intro: 'Energy flow, interdependence & maintaining the balance in nature.',
+        paragraphs: [],
+        visualBlock: 'sci1-energy-balance',
+        narrationText:
+          'Energy Flow in Living Things. We need energy for every activity we do. This energy comes from food. This food is prepared by green plants. Green plants trap the sun’s energy during photosynthesis to prepare food. This energy is passed on to humans and animals when they eat the plants. This way energy flows from the sun to plants and then to animals and human beings. Animals, Plants and Humans Depend on Each Other. Animals and plants depend on each other for survival. Animals and humans need food to eat and oxygen to breathe. Plants give them this food and oxygen. Plants need carbon dioxide to prepare food. Animals and humans breathe out carbon dioxide. This is used by plants. So, plants, animals and humans depend on each other. Balance in Nature. A balance needs to be maintained between the number of plants and animals. To maintain this balance in nature, we have to protect both plant and animal life. Under wildlife protection programmes, wild animals are given special protection in forest reserves, national parks and sanctuaries. Programmes like Vanamahotsava help promote the planting of trees. People are made aware of the harmful effects caused by the continuous cutting down of trees. If life on earth has to go on, a balance in nature must be maintained.',
+      },
+    ],
+    wordMeanings: [
+      {
+        term: 'photosynthesis',
+        meaning: 'the process of preparation of food by green leaves of plants',
+      },
+      {
+        term: 'stomata',
+        meaning: 'openings on the underside of a leaf',
+      },
+    ],
+    keyPoints: [
+      'The process of preparation of food in the green leaves of plants is known as photosynthesis.',
+      'Water, carbon dioxide, chlorophyll and sunlight are required by plants to prepare food.',
+      'Leaves have a. stomata to take in carbon dioxide and give out oxygen and water vapour, b. veins to carry water and food, and c. green cells with chlorophyll to make food.',
+      'The food made by a leaf is a. used to get energy, b. used for growth, and c. stored as starch.',
+      'The energy from the sun is trapped by plants and then passed on to animals and humans in the form of food.',
+      'Animals, plants and humans depend on each other for survival. A balance between plants and animals is needed for life on earth to go on.',
+    ],
+    examples: [
+      { title: 'Mango', detail: 'Fruit', visualEmoji: '🥭' },
+      { title: 'Spinach', detail: 'Leaves', visualEmoji: '🥬' },
+      { title: 'Peas', detail: 'Seeds', visualEmoji: '🫛' },
+      { title: 'Carrot', detail: 'Root', visualEmoji: '🥕' },
+      { title: 'Sugarcane', detail: 'Stem', visualEmoji: '🎋' },
+    ],
+    funFact:
+      'Programmes like Vanamahotsava help promote the planting of trees to keep the balance in nature!',
+  },
+  {
+    id: 'sci-c4-t1-plants-surviving',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 2,
+    kind: 'chapter',
+    title: 'Plants: Living and Surviving',
+    subtitle: 'Terrestrial plants, aquatic plants, grass family, insectivorous plants & rainforests',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🌴',
+    storyIntro:
+      'Plants grow on mountain slopes, on ocean beds, in deserts and in river valleys — how do they survive in each place?',
+    narrationText:
+      'Ribbon Term 1, Science Chapter 2: Plants: Living and Surviving. Plants differ from each other depending on the surroundings where they grow. Terrestrial plants grow on land in hilly areas, plains, hot and damp areas, deserts and marshy areas. Aquatic plants grow in water as floating, fixed or underwater plants.',
+    storyContent: {
+      intro: 'Terrestrial plants — hilly areas and the plains.',
+      paragraphs: [],
+      visualBlock: 'sci2-terrestrial-1',
+      narrationText:
+        'Plants grow on mountain slopes, on ocean beds, in deserts and in river valleys. In fact they grow almost everywhere. Plants differ from each other depending on the surroundings where they grow. Terrestrial Plants. The word terrestrial means living on land. Plants that grow on land are called terrestrial plants. In hilly areas, where it is generally cold, trees are tall and straight. These trees have needle-like leaves. Instead of flowers, these trees bear cones. The pine, fir and cedar, deodar, are some such trees. Spruce trees are found in very cold places. In the plains, trees have lots of branches. These trees can bear the heat, but shed their leaves during winter. Teak, sheesham, neem, peepal, and sal are some such trees.',
+    },
+    extraPages: [
+      {
+        intro: 'Hot and damp areas, deserts and marshy areas.',
+        paragraphs: [],
+        visualBlock: 'sci2-terrestrial-2',
+        narrationText:
+          'In hot and damp areas, trees have lots of leaves. But they do not shed their leaves in winter. They remain evergreen. Some plants that grow in such places are coconut, pepper, rubber, ebony, mahogany and rosewood. In deserts, most plants grow without leaves. Cactus is one such plant. Some desert plants have spines instead of leaves. Spines prevent the loss of water. The green, fleshy stem of such plants contains chlorophyll and makes food. It also stores water. In marshy areas, the soil is sticky and clayey. The plants that grow here are called mangroves. Their roots do not get air as the soil is covered with water. So, the roots grow out of the soil and water to breathe. Such roots are called breathing roots.',
+      },
+      {
+        intro: 'Aquatic plants — floating, fixed and underwater plants.',
+        paragraphs: [],
+        visualBlock: 'sci2-aquatic',
+        narrationText:
+          'Aquatic Plants. Plants that grow in water are called aquatic plants. Aquatic plants are of three types: floating plants, fixed plants and underwater plants. Floating plants: Duckweed, water lettuce and water hyacinth float because they are light or small in size. These plants protect small water animals from the heat of the sun. Fixed plants: Lotus and water lily are fixed to the bed of the pond. The stem of the lotus is hollow and light which keeps the leaves and flowers afloat. The leaves are broad and have stomata only on the upper side. Underwater plants: Hydrilla, tape grass and pondweed remain under water. They have long, ribbon-like, narrow leaves with no stomata at all. They breathe through their body surface and clean aquarium water by removing carbon dioxide breathed out by fish and turtles.',
+      },
+      {
+        intro: 'Plants of the grass family — cereals, sugar, bamboo and paper.',
+        paragraphs: [],
+        visualBlock: 'sci2-grass',
+        narrationText:
+          'Plants of the Grass Family. Cereal plants like wheat, rice, jowar, bajra and oats provide food for humans and fodder for animals. Sugar is obtained from sugarcane plants. Bamboo plants are actually giant grass. Bamboo is used for making brooms, baskets, chairs, mats, curtains, toys and huts. Bamboo shoots are rich in vitamins. Paper was first made by the people of Egypt from a grass called papyrus. From papyrus comes the word paper. Some plants of the grass family are used in preparing medicines. Dried grass is used as packing material. The roots of the plants of the grass family help to bind the soil.',
+      },
+      {
+        intro: 'Insectivorous plants, rainforests, Fun To Do & indoor plant life skills.',
+        paragraphs: [],
+        visualBlock: 'sci2-unusual-rainforests',
+        narrationText:
+          'Some Unusual Plants. Plants which eat animals, insects, are called insectivorous plants. In Venus flytrap, the leaf is folded into two halves. When an insect sits on the leaf, the two halves close and the insect is trapped. The pitcher plant and the sundew are other examples of insectivorous plants. Rainforests. Rainforests are hot and wet forests that are found mostly near the equator. Most rainforests exist in parts of Asia, Africa, South America and Australia. Climbers that grow in rainforests are called lianas. Some are as thick and strong as ropes. Life Skills: Keep a plate under a pot, water regularly, keep near a window, remove yellow leaves, and transfer it to the veranda after a few days.',
+      },
+    ],
+    wordMeanings: [
+      { term: 'marshy areas', meaning: 'low-lying and wet areas' },
+      { term: 'insectivorous plants', meaning: 'plants that eat insects' },
+    ],
+    keyPoints: [
+      'Plants have different features to suit their natural surroundings.',
+      'In hilly areas, plants have needle-like leaves. In the plains, plants have lots of branches. In deserts, plants have no leaves at all.',
+      'The plants that grow in marshy areas are called mangroves. They have breathing roots.',
+      'Aquatic plants have special features to help them float or stay under water.',
+      'Plants of the grass family are useful to us in many ways.',
+      'Insectivorous plants eat insects.',
+    ],
+    examples: [
+      { title: 'Hilly Areas', detail: 'Pine, fir, cedar & spruce', visualEmoji: '🌲' },
+      { title: 'Hot & Damp', detail: 'Coconut, pepper & rubber', visualEmoji: '🥥' },
+      { title: 'Desert', detail: 'Cactus (spines & green stem)', visualEmoji: '🌵' },
+      { title: 'Marshy', detail: 'Mangroves (breathing roots)', visualEmoji: '🌿' },
+      { title: 'Aquatic', detail: 'Duckweed, lotus & hydrilla', visualEmoji: '🪷' },
+      { title: 'Insectivorous', detail: 'Venus flytrap, pitcher plant & sundew', visualEmoji: '🪴' },
+    ],
+    funFact:
+      'Climbers that grow in rainforests are called lianas. Some are as thick and strong as ropes!',
+  },
+  {
+    id: 'sci-c4-t1-animals-life',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 3,
+    kind: 'chapter',
+    title: 'Animals: How Life Goes On',
+    subtitle: 'Mammals, eggs, chick embryo, frog, cockroach & butterfly life cycles',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🦋',
+    storyIntro:
+      'Living things do not live forever — how do mammals, birds, frogs, reptiles and insects keep life going on earth?',
+    narrationText:
+      'Ribbon Term 1, Science Chapter 3: Animals: How Life Goes On. The process by which living things produce more of their own kind is called reproduction. Some animals give birth to young ones and feed them on their milk — they are mammals. Others like birds, fish, frogs, reptiles and insects lay eggs.',
+    storyContent: {
+      intro: 'Lifespan, reproduction, mammals & care of the young.',
+      paragraphs: [],
+      visualBlock: 'sci3-mammals',
+      narrationText:
+        'Living things do not live forever. They die after completing their lifespan. For life to go on, living things must produce more of their own kind. The process by which living things produce more of their own kind is called reproduction. Animals reproduce in two different ways. Some give birth to young ones whereas some lay eggs. Animals which give birth to young ones and feed them on their milk are called mammals. They are the most developed among all animals. Examples are cats, horses, goats, rabbits, rats and humans. Bats, whales and dolphins are also mammals. The smallest living mammal is the Kitti’s hog-nosed bat, about one inch long and weighing about two grams. Mammals take care of their babies for a long period of time.',
+    },
+    extraPages: [
+      {
+        intro: 'Birds, parts of an egg & 21-day development of a chick embryo.',
+        paragraphs: [],
+        visualBlock: 'sci3-birds-egg',
+        narrationText:
+          'Some Animals Lay Eggs. Birds reproduce by laying eggs. Most birds build nests to lay eggs and sit on them to keep them warm. Each egg has a hard protective outer shell. Within the shell is the egg white called the albumen. Within the albumen is the round, yellow yolk. The chick is formed and grows inside the yolk. A growing baby is called an embryo. The chick embryo uses the yolk as its food. The chick comes out after twenty-one days.',
+      },
+      {
+        intro: 'Fish, frogs, reptiles & 3-stage insect life cycle (cockroach).',
+        paragraphs: [],
+        visualBlock: 'sci3-frog-cockroach',
+        narrationText:
+          'Other egg-laying animals. Fish and frogs lay eggs in water. A fish lays thousands of eggs at a time; many eggs and baby fish are eaten by big fish. A frog’s egg develops into a tadpole, which slowly changes into an adult frog. Reptiles like lizards, turtles and snakes lay their eggs in holes in the ground. All insects hatch from eggs. Grasshoppers and cockroaches have three stages: egg, nymph, and adult. After moulting many times, a nymph changes into an adult.',
+      },
+      {
+        intro: '4-stage insect life cycle — butterfly (egg, caterpillar, pupa, adult).',
+        paragraphs: [],
+        visualBlock: 'sci3-butterfly',
+        narrationText:
+          'Other insects like houseflies and butterflies have four stages in their life cycle. The young one that hatches from the egg is called a larva. The larva of a housefly is called a maggot. The larva of a butterfly is called a caterpillar. The caterpillar eats leaves and grows rapidly. After some time it forms a covering called pupa around itself. Later the pupa bursts open and the butterfly comes out. Adult insects do not look after their babies.',
+      },
+      {
+        intro: 'Butterfly experiment, crossword clues & balcony nest values.',
+        paragraphs: [],
+        visualBlock: 'sci3-do-and-learn',
+        narrationText:
+          'Experiment G: Observe the life cycle of a butterfly using lemon leaves inside a wide-mouthed jar covered with thin muslin cloth. Try Crossword H and Balcony Bird Nest Values I inside Activities!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'lifespan', meaning: 'the period of time for which a living thing lives or is expected to live' },
+      { term: 'reproduction', meaning: 'the process of producing young ones of the same kind' },
+      { term: 'nymph', meaning: 'young one of an insect resembling the adult' },
+      { term: 'moulting', meaning: 'shedding of old skin or shell' },
+      { term: 'larva', meaning: 'the young one that is different from the adult insect' },
+    ],
+    keyPoints: [
+      'Animals need to reproduce so that life on earth goes on.',
+      'Animals reproduce by giving birth to young ones or by laying eggs.',
+      'Animals that give birth to young ones and suckle them are called mammals.',
+      'Mammals are the most developed among all animals.',
+      'Birds, fish, frogs, reptiles and insects reproduce by laying eggs.',
+      'Some animals give more parental care to their young ones than others do.',
+    ],
+    examples: [
+      { title: 'Mammals', detail: 'Humans, cats, bats, whales & dolphins', visualEmoji: '🐋' },
+      { title: 'Egg Parts', detail: 'Shell, albumen (white) & yolk (yellow)', visualEmoji: '🥚' },
+      { title: '3-Stage Insects', detail: 'Egg → Nymph → Adult (cockroach)', visualEmoji: '🪳' },
+      { title: '4-Stage Insects', detail: 'Egg → Larva → Pupa → Adult (butterfly)', visualEmoji: '🦋' },
+    ],
+    funFact:
+      'The smallest living mammal is the Kitti’s hog-nosed bat — about one inch long and weighing just two grams!',
+  },
+  {
+    id: 'sci-c4-t1-animals-surviving',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 4,
+    kind: 'chapter',
+    title: 'Animals: Living and Surviving',
+    subtitle: 'Adaptation, habitats, food habits, camouflage & protection',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🦁',
+    storyIntro:
+      'Millions of years ago dinosaurs disappeared — how do animals adapt to their habitats, food habits and enemies to survive?',
+    narrationText:
+      'Ribbon Term 1, Science Chapter 4: Animals: Living and Surviving. The process of changing to suit the surroundings is called adaptation. The natural home of an animal is called its habitat. Animals are grouped as terrestrial, aquatic, amphibian, aerial and arboreal according to their habitats.',
+    storyContent: {
+      intro: 'Adaptation, habitat & terrestrial animals.',
+      paragraphs: [],
+      visualBlock: 'sci4-habitats-1',
+      narrationText:
+        'Millions of years ago, huge animals called dinosaurs roamed the earth. They could not adjust to the cold conditions and died. The process of changing to suit the surroundings is called adaptation. The natural home of an animal is called its habitat. Terrestrial animals like horses, lions and camels live on land, move with legs, and breathe through lungs. Snakes crawl using plates or scales. Polar bears and arctic foxes have fur and fat under the skin to keep warm. Lizards and frogs sleep for several months to protect themselves from the cold — this is called hibernation. Desert animals have thick, less hairy skin.',
+    },
+    extraPages: [
+      {
+        intro: 'Aquatic animals & amphibians.',
+        paragraphs: [],
+        visualBlock: 'sci4-habitats-2',
+        narrationText:
+          'Aquatic animals like fish, snails, turtles and crabs live in water. They have fins, webbed feet or paddle-like limbs suited for swimming. Fish and crabs have gills to breathe in water. Amphibians like frogs, toads, salamanders and newts live both on land and in water. They have limbs for swimming, moist skin to breathe in water, and lungs to breathe on land.',
+      },
+      {
+        intro: 'Aerial animals & arboreal animals.',
+        paragraphs: [],
+        visualBlock: 'sci4-aerial-arboreal',
+        narrationText:
+          'Aerial animals fly in the air using wings. Bats are the only mammals that can fly. Flying animals have light bones, feathers, and a boat-shaped body. Arboreal animals like monkeys, tree lizards, flying squirrels and opossums spend most of their time on trees. They have claws, broad hip girdles, and a monkey has a long curly tail.',
+      },
+      {
+        intro: 'Adaptations for food, camouflage, protection & FactWise.',
+        paragraphs: [],
+        visualBlock: 'sci4-food-protection',
+        narrationText:
+          'Herbivores eat plants. Carnivores eat flesh and have tearing teeth. Omnivores like bears, crows and cockroaches eat both plants and animals. Parasites like mosquitoes, leeches, hookworms and bugs live on or inside hosts. Animals protect themselves by fast movement, large size, and camouflage — like zebras, tigers, leopards, arctic foxes, stick insects and leaf insects. FactWise: the tiny sea urchin can bore its way out of a shark stomach!',
+      },
+      {
+        intro: 'Habitat table quiz, field trip & Giant Panda Club!',
+        paragraphs: [],
+        visualBlock: 'sci4-do-and-learn',
+        narrationText:
+          'Try completing the habitat table in Activities C! Field Trip G: visit a zoo, wildlife sanctuary or national park. Project H: Giant Pandas live in bamboo forests high in the mountains.',
+      },
+    ],
+    wordMeanings: [
+      { term: 'adaptation', meaning: 'process of changing to suit the environment' },
+      { term: 'amphibian', meaning: 'animal that lives both on land and in water' },
+      { term: 'aerial animals', meaning: 'animals that fly in the air most of the time' },
+      { term: 'arboreal animals', meaning: 'animals that spend most of their time on trees' },
+      { term: 'carnivores', meaning: 'animals that eat flesh' },
+      { term: 'omnivores', meaning: 'animals that eat both plants and flesh' },
+      { term: 'parasites', meaning: 'animals that live on or inside the bodies of other animals' },
+    ],
+    keyPoints: [
+      'In the natural world, a plant or an animal adapts or changes itself to suit its surroundings.',
+      'Animals can be grouped according to their habitats as a. terrestrial, b. aquatic, c. amphibian, d. aerial, and e. arboreal.',
+      'Animals can be grouped as herbivores, carnivores, omnivores and parasites according to their food habits.',
+      'Fast movement, large size and merging with the surroundings are three common ways by which animals protect themselves from their enemies.',
+    ],
+    examples: [
+      { title: 'Terrestrial', detail: 'Horse, deer, camel, polar bear', visualEmoji: '🐪' },
+      { title: 'Aquatic', detail: 'Fish, turtle, crab', visualEmoji: '🐢' },
+      { title: 'Amphibian', detail: 'Frog, toad, salamander', visualEmoji: '🐸' },
+      { title: 'Aerial', detail: 'Swallow, bat, eagle, goose', visualEmoji: '🦅' },
+      { title: 'Arboreal', detail: 'Monkey, flying squirrel, opossum', visualEmoji: '🐒' },
+    ],
+    funFact:
+      'The sea urchin is just 3 to 10 cm long — when swallowed by a shark, it curls into a spiky ball and bores its way out!',
+  },
+  {
+    id: 'sci-c4-t1-food-digestion',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 1',
+    chapterNumber: 5,
+    kind: 'chapter',
+    title: 'Food and Digestion',
+    subtitle: 'Nutrients, balanced diet, digestion, preparing & preserving food',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🥗',
+    storyIntro:
+      'All living things need food — what nutrients does food give us, how is it digested, and how do we preserve it?',
+    narrationText:
+      'Ribbon Term 1, Science Chapter 5: Food and Digestion. Food contains substances called nutrients which provide nourishment to the body — proteins, carbohydrates, fats, vitamins and minerals, plus roughage and water.',
+    storyContent: {
+      intro: 'Why we need food & nutrients in food.',
+      paragraphs: [],
+      visualBlock: 'sci5-intro-nutrients',
+      narrationText:
+        'All living things need food. Food helps us to grow and to stay alive. It gives us energy to work and keeps us fit and healthy. Food contains substances called nutrients which provide nourishment to the body. Food contains nutrients like proteins, carbohydrates, fats, vitamins and minerals. Food also contains roughage and water.',
+    },
+    extraPages: [
+      {
+        intro: 'What carbohydrates, fats, proteins, vitamins, minerals, roughage & water do for us.',
+        paragraphs: [],
+        visualBlock: 'sci5-nutrient-types',
+        narrationText:
+          'Carbohydrates give us energy to work; sugar and starch are two types of carbohydrates. Fats give us more energy than starch or sugar and help keep our body warm. Foods rich in carbohydrates and fats are energy-giving foods. Proteins help us to grow — they are body-building foods. Vitamins help our body fight diseases. Minerals help in the formation of bones, teeth and blood. Foods rich in vitamins and minerals are protective foods. Roughage is fibre that adds bulk to food. Water makes up three-fourths of our body weight. A balanced diet has the right amounts of all nutrients.',
+      },
+      {
+        intro: 'Digestion of food, the human digestive system & tips for proper digestion.',
+        paragraphs: [],
+        visualBlock: 'sci5-digestion',
+        narrationText:
+          'Digestion is the process of breaking down of food into a simpler form. Digestion begins in the mouth where saliva changes insoluble starch into soluble sugar. Food passes through the food pipe into the stomach, a hollow muscular bag that churns food and breaks down proteins. In the small intestine, juices from its walls, liver and pancreas completely digest food, and blood vessels absorb it. The large intestine absorbs extra water, and waste passes out through the anus. FactWise: if our intestines were not coiled but straight, we would be nearly thirty-three feet tall!',
+      },
+      {
+        intro: 'Preparing food & things to remember while cooking.',
+        paragraphs: [],
+        visualBlock: 'sci5-preparing',
+        narrationText:
+          'We eat raw as well as cooked food. Wash raw fruits and vegetables properly before eating. Rice and potatoes are boiled, idlis are steamed, puris are fried, and potatoes, brinjals and meat are sometimes roasted. Cooking makes food soft, tasty and easily digestible and kills germs. Remember: do not throw away pulse-soaking water, do not wash vegetables and fruits after cutting them, and do not overcook.',
+      },
+      {
+        intro: 'Methods of preserving food, digestive diagram & balanced meal plates.',
+        paragraphs: [],
+        visualBlock: 'sci5-preserving',
+        narrationText:
+          'Preservation is the process of treating food in a way that preserves its value for a long time. Fig. 5.7 shows six methods of preserving food: refrigeration, pickling using salt, drying, jellying using sugar, canning and boiling. Try Activity G to label the digestive system and Life Skills J to compare Plate A and Plate B inside Activities!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'nutrients', meaning: 'substances in food which keep us alive and healthy' },
+      { term: 'digestion', meaning: 'the process of breaking down of food into a simpler form' },
+    ],
+    keyPoints: [
+      'Food helps us to grow, gives us energy and keeps us healthy.',
+      'Carbohydrates and fats give us energy and keep us warm. Proteins help us to grow.',
+      'Vitamins and minerals keep us fit and healthy.',
+      'Digestion is the process of changing food into a simpler form that can be absorbed and used by the body.',
+      'Digestive juices from our mouth, stomach and small intestine help us to digest our food.',
+      'Cooking makes food soft, tasty and easily digestible.',
+      'Cooked or uncooked food can be preserved in different ways.',
+    ],
+    examples: [
+      { title: 'Energy-giving', detail: 'Carbohydrates & Fats (rice, potato, butter)', visualEmoji: '⚡' },
+      { title: 'Body-building', detail: 'Proteins (eggs, fish, pulses, milk)', visualEmoji: '🥚' },
+      { title: 'Protective', detail: 'Vitamins & Minerals (fruits & veggies)', visualEmoji: '🥦' },
+      { title: 'Preservation', detail: 'Refrigeration, pickling, drying, jellying, canning, boiling', visualEmoji: '🫙' },
+    ],
+    funFact:
+      'If our intestines were not coiled but straight, we would have had to be nearly thirty-three feet tall!',
+  },
+  {
+    id: 'sci-c4-t2-teeth-microbes',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 1,
+    kind: 'chapter',
+    title: 'Teeth and Microbes',
+    subtitle: 'Sets & kinds of teeth, tooth structure, dental care & microbes',
+    durationMin: 12,
+    xpReward: 60,
+    illustrationEmoji: '🦷',
+    storyIntro:
+      'Clean teeth help us smile, speak clearly and chew food — and tiny microbes live all around us!',
+    narrationText:
+      'Ribbon Term 2, Science Chapter 1: Teeth and Microbes. Humans have two sets of teeth: 20 milk or temporary teeth, and 32 permanent teeth. A tooth has crown, neck and root, and three layers: enamel, dentine and pulp. Microbes are tiny living things seen only through a microscope.',
+    storyContent: {
+      intro: 'Get Set, Go! brushing poem & two sets of teeth.',
+      paragraphs: [],
+      visualBlock: 'sci-t2-c1-sets',
+      narrationText:
+        'Your teeth are important, they help you to chew, they help you to smile and say How do you do. Be sure to take care of them morning and night, by brushing and flossing, you will keep your teeth bright. A newborn baby has no teeth. By age two-and-a-half, a child has 20 milk or temporary teeth. Between ages six and twelve, 32 permanent teeth replace them: 16 in the upper jaw and 16 in the lower jaw.',
+    },
+    extraPages: [
+      {
+        intro: 'Four kinds of teeth & structure of a tooth.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c1-kinds-struct',
+        narrationText:
+          'Incisors are four chisel-shaped front teeth for cutting and biting. Canines are sharp tearing teeth. Premolars are four broad cracking teeth in each jaw, like nutcrackers. Molars are six broad grinding teeth in each jaw. A tooth has three parts: crown, neck and root. Its three layers are hard outer enamel (the hardest substance in our body), middle dentine, and soft inner pulp containing blood vessels and nerves.',
+      },
+      {
+        intro: 'Care of teeth, brushing tips & introduction to microbes.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c1-care-microbes',
+        narrationText:
+          'Bacteria attack stuck food bits and form sticky plaque, leading to tooth decay, bad breath, cavities, toothache, bleeding gums and indigestion. Calcium and Vitamin C keep teeth and gums healthy. Brush every morning and night moving upwards and downwards, use dental floss, rinse after meals, avoid too many sweets and colas, and visit your dentist regularly. Microbes are tiny living things seen only through a microscope and grow rapidly with warmth, moisture, food and air. Disease-causing microbes are called germs.',
+      },
+      {
+        intro: 'Viruses, protozoa, fungi, useful microbes & crossword.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c1-microbes-useful',
+        narrationText:
+          'FactWise: microbes are the oldest form of life on earth and most do not cause disease. Viruses are smaller than bacteria and cause chickenpox, flu, polio, dengue and common cold. Protozoa cause malaria and dysentery. Fungi cause ringworm and athlete’s foot. Useful microbes include yeast (makes bread soft) and helpful bacteria that turn milk into curd, produce vitamins, rot dead matter, and help digest roughage in animals.',
+      },
+    ],
+    wordMeanings: [
+      { term: 'decaying', meaning: 'here, germs infecting and weakening a tooth' },
+      { term: 'dental floss', meaning: 'a silk thread used for cleaning between the teeth' },
+      { term: 'microbes', meaning: 'tiny living things that can be seen only through a microscope' },
+    ],
+    keyPoints: [
+      'Good teeth a. make us look good, b. help us to speak clearly and c. help us to chew.',
+      'Humans have two sets of teeth – milk teeth and permanent teeth.',
+      'There are 20 teeth in the set of milk teeth and 32 teeth in the set of permanent teeth.',
+      'A tooth has three parts – crown, neck and root.',
+      'A tooth has three layers – enamel, dentine and pulp.',
+      'Tooth decay results in bad breath, bleeding of gums and indigestion.',
+      'Microbes are very small living things that can be seen only through a microscope.',
+      'Some microbes are harmful as they cause diseases. Disease-causing microbes are called germs. Some microbes are useful.',
+    ],
+    examples: [
+      { title: 'Incisors & Canines', detail: 'Cutting/biting & tearing teeth', visualEmoji: '✂️' },
+      { title: 'Premolars & Molars', detail: 'Cracking & grinding teeth', visualEmoji: '🦷' },
+      { title: 'Tooth Layers', detail: 'Enamel, dentine & pulp', visualEmoji: '✨' },
+      { title: '4 Microbes', detail: 'Bacteria, viruses, protozoa & fungi', visualEmoji: '🔬' },
+    ],
+    funFact:
+      'Enamel is the hardest substance in our body — and microbes are the oldest form of life on earth!',
+  },
+  {
+    id: 'sci-c4-t2-safety-first',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 2,
+    kind: 'chapter',
+    title: 'Safety First',
+    subtitle: 'Safety at home, school, playground, road & first aid',
+    durationMin: 10,
+    xpReward: 55,
+    illustrationEmoji: '🩹',
+    storyIntro:
+      'Accidents can be avoided when we follow safety rules — and knowing first aid can save lives!',
+    narrationText:
+      'Ribbon Term 2, Science Chapter 2: Safety First. Accidents cause harm to life and property. Follow safety rules at home, school, on the playground, in the swimming pool, and on the road. Always remember: Prevention is better than cure.',
+    storyContent: {
+      intro: 'Safety at home: slipping on the floor.',
+      paragraphs: [],
+      visualBlock: 'sci-t2-c2-home-1',
+      narrationText:
+        'Accidents cause harm to life and property, pain and suffering. They can be avoided by following safety rules at home, at school, on the playground and on the road. Common injuries at home are slipping on the floor, burns, electric shocks and chemical poisoning. Keep floors clean and dry, do not leave toys on the floor, and use a step ladder or stool to reach high places.',
+    },
+    extraPages: [
+      {
+        intro: 'Burns, electric shocks, poisoning & safety at school.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c2-home-2',
+        narrationText:
+          'Never wear synthetic clothes in the kitchen as they catch fire easily. Turn off gas stoves when not in use and check gas pipes regularly. Do not touch electrical fittings with wet hands, stay away from running table fans or heaters, and turn off the main switch or MCB if there is an electric shock or spark. Label poisonous chemicals, keep them away from eatables, and never take medicine without asking an adult. At school, do not rush on stairs, climb desks or slide down railings.',
+      },
+      {
+        intro: 'Playground, swimming pool & road safety.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c2-pool-road',
+        narrationText:
+          'On the playground, follow the rules of the game and wait for your turn at rides. Use a swimming tube if you are not an expert swimmer and always swim in the presence of an adult. On the road, walk on the footpath, cross only at the zebra crossing after looking right, left and right again when traffic stops, and never rush.',
+      },
+      {
+        intro: 'First aid for cuts, fainting, insect bites & burns.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c2-first-aid',
+        narrationText:
+          'First aid is the medical help given to an injured person before proper medical aid arrives. Be calm and keep the person comfortable. For minor cuts: wash with water, apply antiseptic cream, bandage bleeding wounds, keep away dirt and flies, and call a doctor. If someone faints: lay them with head lower than the body, allow fresh air, loosen clothes, and sprinkle cold water. For insect bites: wash with soap and water and apply ice. For minor burns: wash with cold running water, put an ice pack, and apply antiseptic cream. Always remember: Prevention is better than cure.',
+      },
+    ],
+    wordMeanings: [
+      { term: 'electrical appliances', meaning: 'gadgets, like toasters and irons, which run on electricity' },
+    ],
+    keyPoints: [
+      'Accidents cause harm to life and damage to property. They also cause pain and suffering.',
+      'Follow safety rules to avoid accidents.',
+      'Accidents at home include slipping on the floor, burns, electric shocks and poisoning.',
+      'Bleeding wounds, fainting, insect bites, snake bites and burns are a few emergencies that need first aid.',
+    ],
+    examples: [
+      { title: 'Kitchen Safety', detail: 'Avoid synthetic clothes; turn off gas', visualEmoji: '🔥' },
+      { title: 'Electric Safety', detail: 'Dry hands; turn off MCB if spark', visualEmoji: '⚡' },
+      { title: 'Road Safety', detail: 'Footpath & zebra crossing', visualEmoji: '🚶' },
+      { title: 'First Aid', detail: 'Cuts, burns, fainting & insect bites', visualEmoji: '🩹' },
+    ],
+    funFact: 'Always remember: “Prevention is better than cure!” — and never take medicine without checking its expiry date.',
+  },
+  {
+    id: 'sci-c4-t2-clothes-wear',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 3,
+    kind: 'chapter',
+    title: 'The Right Clothes to Wear',
+    subtitle: 'Natural & synthetic fibres, traditional wear, uniforms & care of clothes',
+    durationMin: 10,
+    xpReward: 55,
+    illustrationEmoji: '👕',
+    storyIntro:
+      'Clothes are as important to us as a house — how do we choose and care for the right clothes?',
+    narrationText:
+      'Ribbon Term 2, Science Chapter 3: The Right Clothes to Wear. Clothes protect us from dust, heat, cold, rain and insect bites. They are made from natural fibres (cotton, jute, linen, wool, silk, fur) or synthetic fibres (nylon, rayon, polyester).',
+    storyContent: {
+      intro: 'Get Set, Go! & early humans and clothes across seasons.',
+      paragraphs: [],
+      visualBlock: 'sci-t2-c3-intro',
+      narrationText:
+        'Long ago, when humans lived in caves, they used animal skin, leaves and the bark of trees to cover themselves. Gradually they learnt the art of weaving and stitching clothes. We need clothes all the time: for home, school, play, parties, sleeping, and different seasons. Clothes are as important to us as a house.',
+    },
+    extraPages: [
+      {
+        intro: 'Why we need clothes, natural fibres & synthetic fibres.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c3-fibres',
+        narrationText:
+          'Clothes make us look smart and protect us from dust, heat, cold, rain and insect bites. Natural fibres come from plants (cotton, jute, linen) or animals (wool, silk, fur). Synthetic fibres like nylon, rayon and polyester are prepared artificially and are stretchable, waterproof, wrinkle-free and non-porous. In hot weather, white or light-coloured cotton clothes keep us cool.',
+      },
+      {
+        intro: 'Regional, traditional & workplace clothes.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c3-regions-work',
+        narrationText:
+          'In cold weather, woollen clothes prevent body heat from escaping. People in different regions wear traditional clothes suited to climate and custom — like saree in India and kimono in Japan. Doctors and nurses wear white coats, factory workers wear overalls, soldiers wear uniforms made from tough material, and students wear school uniforms.',
+      },
+      {
+        intro: 'Socks and shoes, care & storing of clothes & Indian states puzzle.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c3-care',
+        narrationText:
+          'Socks and shoes protect our feet from dust, heat, cold, germs and worms. Never wear wet or dirty socks or tight shoes. Wash dirty clothes with soap or detergent, dry in the sun, iron them, and mend tears in time. Disinfect a patient’s clothes with antiseptic solution. Store silk and woollen clothes with mothballs or dried neem leaves to keep insects away. Try Fun To Do F to identify the four Indian states inside Activities!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'waterproof', meaning: 'through which water cannot pass' },
+      { term: 'non-porous', meaning: 'something that does not allow water or air to pass through it' },
+      { term: 'overall', meaning: 'a single piece of clothing that covers a person from the head or neck to the feet' },
+      { term: 'disinfected', meaning: 'freed from germs' },
+    ],
+    keyPoints: [
+      'Clothes protect us from dust, heat, cold, rain and insect bites.',
+      'We must wear clothes that are suited to the climate.',
+      'Shoes and socks protect our feet from dust, heat, cold and infection.',
+      'Clean clothes make us look smart and keep us healthy.',
+      'Regular washing and proper storing of clothes make them last longer.',
+    ],
+    examples: [
+      { title: 'Plant Fibres', detail: 'Cotton, jute & linen', visualEmoji: '🌿' },
+      { title: 'Animal Fibres', detail: 'Wool, silk & fur', visualEmoji: '🧶' },
+      { title: 'Synthetic Fibres', detail: 'Nylon, rayon & polyester', visualEmoji: '👗' },
+      { title: 'Storage Care', detail: 'Mothballs or dried neem leaves', visualEmoji: '🍃' },
+    ],
+    funFact: 'Remember: “A stitch in time saves nine!” — mending tears early makes clothes last longer.',
+  },
+  {
+    id: 'sci-c4-t2-air-water-weather',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 2',
+    chapterNumber: 4,
+    kind: 'chapter',
+    title: 'Air, Water and Weather',
+    subtitle: 'Sun, winds, land & sea breeze, evaporation, purification, underground water & Revision Worksheet',
+    durationMin: 14,
+    xpReward: 65,
+    illustrationEmoji: '🌤️',
+    storyIntro:
+      'Why does a sunny day suddenly turn rainy? Discover how the sun drives winds, breezes, clouds, rain and clean drinking water!',
+    narrationText:
+      'Ribbon Term 2, Science Chapter 4: Air, Water and Weather. The sun causes changes in weather. Warm air rises and cooler air moves in to take its place. Water changes into vapour by evaporation and back into drops by condensation.',
+    storyContent: {
+      intro: 'Get Set, Go! weather words, the sun, wind & hot/cold air experiments.',
+      paragraphs: [],
+      visualBlock: 'sci-t2-c4-sun-air',
+      narrationText:
+        'It is the sun which causes changes in the weather. Weather is the condition of the atmosphere surrounding us at a particular time. In India, winter, summer and rainy season are the three main seasons. Noon is the hottest part of the day because the sun is overhead and its rays fall straight. Warm air is lighter and rises up; cool air is heavier and moves in to take its place, causing wind to blow. Experiment 1 shows a candle flame always burns upwards. Experiment 2 shows hot air always rises up.',
+    },
+    extraPages: [
+      {
+        intro: 'Air currents, sand vs water experiment, sea breeze & land breeze.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c4-breeze',
+        narrationText:
+          'Experiment 3 shows air currents formed inside a box with two chimneys. Experiment 4 shows sand absorbs heat faster than water and cools down faster too. During the day, a cool sea breeze blows towards the land. At night, a cool land breeze blows towards the sea.',
+      },
+      {
+        intro: 'Evaporation, condensation & forms of water in nature.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c4-water-forms',
+        narrationText:
+          'Evaporation is water changing into water vapour on heating. It is faster when there is strong wind, a large exposed surface, high temperature and dry air. Condensation is water vapour changing into water on cooling. In nature, we see fog, dew, frost, hail and snow.',
+      },
+      {
+        intro: 'Impurities, purification of water & underground water.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c4-purify-ground',
+        narrationText:
+          'Water contains insoluble impurities, soluble impurities and disease-causing germs. Insoluble impurities are removed by sedimentation, decantation and filtration. Germs are killed by chlorination, bleaching powder, potassium permanganate (for wells) and boiling (safest method). Rainwater seeps through soil and porous rocks to collect underground; its level is called the water table.',
+      },
+      {
+        intro: 'Experiments F & G, Crossword H, Values J & Term 2 Revision Worksheet.',
+        paragraphs: [],
+        visualBlock: 'sci-t2-c4-do-learn',
+        narrationText:
+          'Try Experiment F (evaporation under a fan), Activity G (comparing cloth, strainer and filter paper), Crossword H, Values J, and the complete Term 2 Revision Worksheet inside Activities!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'humid', meaning: 'when you feel sticky and sweat doesn’t dry; it is humid because there is a lot of moisture in the air' },
+      { term: 'evaporation', meaning: 'water changing into water vapour on heating' },
+      { term: 'condensation', meaning: 'water vapour changing into water on cooling' },
+      { term: 'sedimentation', meaning: 'settling down of heavy insoluble impurities in a liquid' },
+      { term: 'decantation', meaning: 'gently pouring liquid into another vessel after sedimentation' },
+      { term: 'filtration', meaning: 'purifying impure liquid by straining' },
+    ],
+    keyPoints: [
+      'The sun causes changes in weather. It affects the temperature and causes winds to blow.',
+      'Air currents are set up when warm air rises and cooler air takes its place.',
+      'Land gets heated faster than water. It cools down faster too.',
+      'On heating, liquid water changes into water vapour. This is called evaporation.',
+      'On cooling, water vapour changes into liquid water. This is called condensation.',
+      'In nature, the effect of evaporation and condensation of water is seen as rain, dew, frost, fog, hail and snow.',
+      'Water has soluble impurities, insoluble impurities and disease-causing germs.',
+      'Insoluble impurities are removed by sedimentation and decantation, and filtration.',
+    ],
+    examples: [
+      { title: 'Sea Breeze', detail: 'Day · Sea → Land', visualEmoji: '🌊' },
+      { title: 'Land Breeze', detail: 'Night · Land → Sea', visualEmoji: '🌙' },
+      { title: 'Forms of Water', detail: 'Fog, dew, frost, hail & snow', visualEmoji: '❄️' },
+      { title: 'Purification', detail: 'Sedimentation, filtration, boiling & chlorination', visualEmoji: '🚰' },
+    ],
+    funFact: 'The safest method of purifying water is to boil it, as boiling destroys germs!',
+  },
+  {
+    id: 'sci-c4-t3-earth-and-neighbours',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 1,
+    kind: 'chapter',
+    title: 'The Earth and Its Neighbours',
+    subtitle: 'Stars, planets, solar system, Earth layers, volcanoes, seasons & Indian festivals',
+    durationMin: 15,
+    xpReward: 70,
+    illustrationEmoji: '🪐',
+    storyIntro:
+      'Look up at the night sky! Travel from twinkling stars and the Milky Way to all eight planets, inside Earth’s glowing core, and around the Sun to discover why seasons change.',
+    narrationText:
+      'Ribbon Term 3, Science Chapter 1: The Earth and Its Neighbours. Stars are huge balls of gases that give off their own heat and light. The Sun and the eight planets revolving around it along with their satellites make up the solar system.',
+    storyContent: {
+      intro: 'The Sky, Stars, Constellations, Milky Way & Planets (page 99).',
+      paragraphs: [],
+      visualBlock: 'sci-t3-c1-sky-stars',
+      narrationText:
+        'The sky is full of heavenly objects. You can see the Sun in the day sky, and the Moon and innumerable twinkling stars at night. A star is a huge ball of gases that gives out light and heat. Patterns of stars are called constellations. Our Milky Way Galaxy is spiral-shaped and has billions of stars. The Earth on which we live is a planet; it does not have light or heat of its own.',
+    },
+    extraPages: [
+      {
+        intro: 'Planets, Orbits, Satellites & Our Solar System (page 100).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c1-solar-system',
+        narrationText:
+          'When the sun’s light falls upon the Earth it shines. Eight planets move around the Sun in fixed circular paths known as orbits. Mars is called the Red Planet. Venus is called the morning star or evening star. Uranus and Neptune can be seen only through a telescope. Satellites are small heavenly bodies that revolve around planets. The Sun, the eight planets and their satellites make up the solar system.',
+      },
+      {
+        intro: 'More About Planets table, FactWise Venus & Our Planet Earth (page 101).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c1-more-planets',
+        narrationText:
+          'Mercury (Budh) is first with 0 satellites; Venus (Shukra) second with 0; Earth (Prithvi) third with 1; Mars (Mangal) fourth with 2; Jupiter (Brihaspati) fifth with 79; Saturn (Shani) sixth with 82; Uranus (Arun) seventh with 27; Neptune (Varun) eighth with 14. Venus is covered with thick white clouds that trap heat, making its rocks hotter than boiling water.',
+      },
+      {
+        intro: 'Layers of the Earth, Volcanoes & Movements of the Earth (page 102).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c1-earth-layers',
+        narrationText:
+          'Today the Earth is like a half-boiled egg: its outer hard surface is the crust, inside is the hot molten core, and between them is the solid mantle. Volcanoes can be active, dormant or extinct. The axis runs through the North Pole and South Pole, and the equator divides the Earth into two equal halves.',
+      },
+      {
+        intro: 'Seasons, Tilted Axis & Festivals and the Heavenly Bodies (pages 104–105).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c1-seasons-festivals',
+        narrationText:
+          'When the North Pole is towards the Sun, it is summer in the Northern Hemisphere and winter in the Southern Hemisphere. When the North Pole is turned away, it is winter in the Northern Hemisphere and summer in the Southern Hemisphere. Seasons are caused by the tilted axis of the Earth and the revolution of the Earth. Many festivals like Eid, Holi, Pongal, Ugadi, Baisakhi and Bihu are linked to heavenly bodies and seasons.',
+      },
+      {
+        intro: 'Do and Learn: Project F, Fun To Do G, Science Online H & Life Skills I (page 107).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c1-do-learn',
+        narrationText:
+          'Try making a solar system chart in nine teams, act out the cycle of day and night, visit rsgr.in/ri-sc-4-4 to learn more about planets and satellites, and answer the Life Skills festival activity inside Activities!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'star', meaning: 'a heavenly body having its own heat and light' },
+      { term: 'planet', meaning: 'a heavenly body with no heat or light of its own' },
+      { term: 'hemisphere', meaning: 'one half of a sphere, here, the Earth' },
+      { term: 'rotation', meaning: 'spinning of the Earth on its axis' },
+      { term: 'revolution', meaning: 'movement of the Earth around the Sun' },
+    ],
+    keyPoints: [
+      'A star is a huge ball of gases. A star gives off its own heat and light.',
+      'Constellations are groups of stars which appear in definite patterns.',
+      'A planet is a heavenly body that moves around the Sun in a fixed orbit. It reflects the Sun’s light which falls on it.',
+      'Including the Earth, there are eight planets that orbit around the Sun. The Sun, the eight planets and their natural satellites form the solar system.',
+      'Satellites are small heavenly bodies that revolve around planets. The Moon is the Earth’s natural satellite.',
+      'Seasons are caused due to the Earth’s tilted axis and its revolution around the Sun.',
+    ],
+    examples: [
+      { title: 'Inner Planets', detail: 'Mercury, Venus, Earth & Mars', visualEmoji: '🔴' },
+      { title: 'Outer Planets', detail: 'Jupiter, Saturn, Uranus & Neptune', visualEmoji: '🪐' },
+      { title: 'Earth Layers', detail: 'Crust, mantle & core', visualEmoji: '🌋' },
+      { title: 'Seasons & Festivals', detail: 'Holi, Eid-ul-Fitr, Pongal, Ugadi, Baisakhi & Bihu', visualEmoji: '🪔' },
+    ],
+    funFact: 'Venus rotates backwards, so on Venus the sun rises in the west and sets in the east!',
+  },
+  {
+    id: 'sci-c4-t3-solids-liquids-gases',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 2,
+    kind: 'chapter',
+    title: 'Solids, Liquids and Gases',
+    subtitle: 'Matter, molecules, interchangeable states, solute, solvent & solution',
+    durationMin: 12,
+    xpReward: 65,
+    illustrationEmoji: '🧪',
+    storyIntro:
+      'Why does a pencil stay hard while milk pours and perfume fills a whole room? Zoom inside matter to see how tiny molecules behave!',
+    narrationText:
+      'Ribbon Term 3, Science Chapter 2: Solids, Liquids and Gases. Matter is anything that occupies space and has weight. All matter is made up of tiny molecules and exists in three interchangeable states: solid, liquid and gas.',
+    storyContent: {
+      intro: 'What is Matter?, Molecules & States of Matter (page 108).',
+      paragraphs: [],
+      visualBlock: 'sci-t3-c2-matter',
+      narrationText:
+        'Things around us are made of different materials like wood, glass, metal, paper and plastic. Matter is anything that occupies space and has weight. All matter is made up of molecules, the smallest substances in matter that can exist independently. Matter exists in three states: solid, liquid and gas.',
+    },
+    extraPages: [
+      {
+        intro: 'Properties of Solids, Liquids & Gases + Experiment 1 (page 109).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c2-states',
+        narrationText:
+          'Solids have tightly packed molecules, so they have a fixed shape and fixed volume. Liquids have loosely packed molecules, so they have no fixed shape and can be poured, but keep a fixed volume. Gases have very loosely packed molecules, so they have no fixed shape or volume and flow easily. Solid, liquid and gas are interchangeable states.',
+      },
+      {
+        intro: 'Experiment 2, Fig. 2.2 Interchangeable States, Wax Candle & Checkpoint (page 110).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c2-interchange',
+        narrationText:
+          'One form of matter can be changed into another by heating or cooling: ice heats to water, water heats to water vapour, water vapour cools to water, and water cools to ice. Solid wax also melts when heated.',
+      },
+      {
+        intro: 'Dissolving Solids in Water, Solute, Solvent, Solution & Experiments 3–4 (page 111).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c2-dissolving',
+        narrationText:
+          'When sugar dissolves in water, sugar is the solute, water is the solvent, and sweet water is the solution. Sugar molecules scatter into the empty spaces between water molecules, so the volume of the solution remains almost the same as the volume of the solvent.',
+      },
+      {
+        intro: 'Do and Learn: Experiment G & Field Trip H (page 113).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c2-do-learn',
+        narrationText:
+          'Try Experiment G with four tumblers of sugar, sand, salt and chalk powder inside Activities, and learn how an ice factory makes ice!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'material', meaning: 'a substance that things can be made from' },
+      { term: 'molecules', meaning: 'tiny particles that make up matter' },
+      { term: 'volume', meaning: 'the space occupied by a solid, liquid or gas' },
+    ],
+    keyPoints: [
+      'Matter occupies space and has weight.',
+      'Matter is found in three states – solid, liquid and gas.',
+      'A solid substance that dissolves in a liquid is called a solute.',
+      'The liquid in which a solid dissolves is called a solvent.',
+      'The solute and the solvent together form a solution.',
+    ],
+    examples: [
+      { title: 'Solids', detail: 'Pencil, book, chair, stone, candle', visualEmoji: '🧱' },
+      { title: 'Liquids', detail: 'Milk, water, tea, ink', visualEmoji: '🥛' },
+      { title: 'Gases', detail: 'Air, oxygen, smoke, perfume vapour', visualEmoji: '💨' },
+      { title: 'Solution', detail: 'Sugar (solute) + Water (solvent)', visualEmoji: '🧪' },
+    ],
+    funFact: 'Dissolving sugar in water does not raise the water level because sugar molecules tuck into empty spaces between water molecules!',
+  },
+  {
+    id: 'sci-c4-t3-force-work-energy',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 3,
+    kind: 'chapter',
+    title: 'Force, Work and Energy',
+    subtitle: 'Types of force, work, simple machines & sources of energy',
+    durationMin: 14,
+    xpReward: 70,
+    illustrationEmoji: '⚡',
+    storyIntro:
+      'From hitting a cricket ball to lifting loads with pulleys and powering homes with sunlight — discover how force, work, simple machines and energy move our world!',
+    narrationText:
+      'Ribbon Term 3, Science Chapter 3: Force, Work and Energy. Force is a push or pull that can move a body, stop a moving body or change its direction. Work is done when force moves an object through a distance. Simple machines make work easier, and energy is the ability to do work.',
+    storyContent: {
+      intro: 'Force & Types of Force (pages 114–115).',
+      paragraphs: [],
+      visualBlock: 'sci-t3-c3-force',
+      narrationText:
+        'Force is used to move a body, stop a moving body and change the direction of a moving body. Different types of force include muscular force, mechanical force, elastic force, gravitational force and frictional force.',
+    },
+    extraPages: [
+      {
+        intro: 'Work & Simple Machines: Lever, Pulley, Wheel and Axle, Inclined Plane (page 115).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c3-work',
+        narrationText:
+          'When we use force on an object and the object moves through a distance, work is done. Simple machines such as the lever, pulley, wheel and axle, inclined plane, screw and wedge help us do work faster, with less effort, or by changing the direction of force.',
+      },
+      {
+        intro: 'Simple Machines Examples, Screw, Wedge, Experiment 1 & Energy (page 116).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c3-machines',
+        narrationText:
+          'A screw is an inclined plane wound around a rod and holds things together. A wedge is shaped like two inclined planes attached back to back and cuts hard objects. Energy is the ability to do work.',
+      },
+      {
+        intro: 'Sources of Energy & Different Forms of Energy (pages 117–118).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c3-energy',
+        narrationText:
+          'Most of our energy comes from the sun. We also get energy from wind, water, atoms and the hot interior of the earth, called geothermal energy. Energy can be changed from one form to another.',
+      },
+      {
+        intro: 'Words to Know, Quick Recap, Project E & Life Skills F (pages 118–119).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c3-do-learn',
+        narrationText:
+          'Review the key terms force, work, machine and energy, try the energy exhibition project, and practice saving electricity in daily life!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'force', meaning: 'a push or a pull that makes a body move or stop moving' },
+      { term: 'work', meaning: 'when force is applied on a body to make it move through a distance' },
+      { term: 'machine', meaning: 'a tool that makes work easy' },
+      { term: 'energy', meaning: 'the ability to do work' },
+    ],
+    keyPoints: [
+      'Force can move a body, stop a moving body and change the direction of a moving body.',
+      'Force is applied to push or pull something.',
+      'Work is done when force moves an object through a certain distance.',
+      'Work is made easier by using tools. These tools are called simple machines.',
+      'Energy is the ability to do work.',
+    ],
+    examples: [
+      { title: 'Types of Force', detail: 'Muscular, mechanical, elastic, gravitational, frictional', visualEmoji: '💪' },
+      { title: 'Simple Machines', detail: 'Lever, pulley, wheel and axle, inclined plane, screw, wedge', visualEmoji: '⚙️' },
+      { title: 'Sources of Energy', detail: 'Sun (solar), wind, water, atom, geothermal', visualEmoji: '☀️' },
+      { title: 'Energy Change', detail: 'Electric motor: electrical → mechanical; Drum: muscular → sound', visualEmoji: '🥁' },
+    ],
+    funFact: 'Standing still all day with a heavy load on your head counts as zero scientific work because the load does not move through a distance!',
+  },
+  {
+    id: 'sci-c4-t3-clean-world',
+    subjectId: 'science',
+    classLevel: 4,
+    term: 'Ribbon Term 3',
+    chapterNumber: 4,
+    kind: 'chapter',
+    title: 'A Clean World',
+    subtitle: 'Pollution, biodegradable & non-biodegradable waste, reuse & recycle',
+    durationMin: 14,
+    xpReward: 70,
+    illustrationEmoji: '🌍',
+    storyIntro:
+      'What makes our air, water and land dirty, and how can we protect our planet? Learn the four types of pollution, waste types and smart recycling habits!',
+    narrationText:
+      'Ribbon Term 3, Science Chapter 4: A Clean World. Our environment includes all living and non-living things surrounding us. Pollution means the presence of harmful substances in air, water and land. We must segregate biodegradable and non-biodegradable waste and say no to plastic bags.',
+    storyContent: {
+      intro: 'Our Environment & Pollution (page 120).',
+      paragraphs: [],
+      visualBlock: 'sci-t3-c4-environment',
+      narrationText:
+        'The environment includes all living and non-living things surrounding us. Rising population leads to cutting trees, more factories and more vehicles. Pollution means the presence of harmful substances in air, water and land, called pollutants.',
+    },
+    extraPages: [
+      {
+        intro: 'Types of Pollution: Air, Water, Land & Noise + Checkpoint (pages 121–122).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c4-pollution-types',
+        narrationText:
+          'There are four main types of pollution: air pollution from smoke and gases, water pollution from waste and chemicals, land pollution from domestic, industrial and agricultural waste, and noise pollution from loudspeakers, vehicles and machines.',
+      },
+      {
+        intro: 'Types of Waste & Preventing Pollution (page 122).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c4-waste',
+        narrationText:
+          'Biodegradable waste like fruit peels, paper and wood decomposes into the soil. Non-biodegradable waste like plastic, metal, glass and rubber never rots. Separating wet and dry waste and using CNG or LPG helps prevent pollution.',
+      },
+      {
+        intro: 'Reuse or Recycle, Words to Know & Quick Recap (page 123).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c4-recycle',
+        narrationText:
+          'Say no to plastic bags and carry paper or jute bags. Plastics that can be recycled carry the universal recycling symbol.',
+      },
+      {
+        intro: 'Do and Learn: Recycling Paper, Project G & Values I (page 125).',
+        paragraphs: [],
+        visualBlock: 'sci-t3-c4-do-learn',
+        narrationText:
+          'Try making recycled paper from old newspaper with an adult, collect pollution pictures for a chart, and donate old clothes to help others!',
+      },
+    ],
+    wordMeanings: [
+      { term: 'biodegradable waste', meaning: 'waste that decomposes or rots and gets mixed with the soil' },
+      { term: 'non-biodegradable waste', meaning: 'waste that never rots or decomposes' },
+    ],
+    keyPoints: [
+      'Our environment includes everything that surrounds us.',
+      'Pollution means the presence of harmful substances in air, water and land.',
+      'Air pollution is caused by smoke and poisonous gases from vehicles and industrial units.',
+      'Water pollution is caused by the disposal of waste from living things, industries and agricultural fields into water.',
+      'Land pollution is caused by the disposal of domestic, industrial and agricultural waste on land.',
+      'Noise pollution is caused by loudspeakers, music systems, vehicles and machines.',
+      'As responsible citizens we must help panchayats, municipalities and corporations to reduce pollution. Say ‘No’ to plastic.',
+    ],
+    examples: [
+      { title: 'Air Pollution', detail: 'Smoke from factories, coal, petrol, diesel', visualEmoji: '🏭' },
+      { title: 'Water Pollution', detail: 'Soapy waste, sewage, fertilizers, chemicals', visualEmoji: '💧' },
+      { title: 'Biodegradable', detail: 'Fruit peels, vegetable peels, paper, wood', visualEmoji: '🍂' },
+      { title: 'Non-biodegradable', detail: 'Plastic, metal, glass, rubber', visualEmoji: '♻️' },
+    ],
+    funFact: 'Wet waste can be turned into nutrient-rich manure or compost inside decomposing pits instead of polluting landfills!',
+  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
@@ -8964,6 +9943,207 @@ export function getTutorResponse(question: string, classLevel: number): { text: 
     return {
       topicTag: 'Word Wise · Ch 1',
       text: `Adding “-less” makes the opposite of “-ful” words! Careful → careless, harmful → harmless, fearful → fearless, meaningful → meaningless, thoughtful → thoughtless, hopeful → hopeless.`,
+    };
+  }
+  if (
+    q.includes('photosynthesis') ||
+    q.includes('chlorophyll') ||
+    q.includes('stomata') ||
+    q.includes('stoma') ||
+    q.includes('midrib') ||
+    q.includes('starch')
+  ) {
+    return {
+      topicTag: 'Science · Ch 1 · Plants: Preparing and Storing Food',
+      text: `Green leaves contain chlorophyll and prepare food (sugar) from water, carbon dioxide and sunlight — a process called photosynthesis. The main vein (midrib) carries water/minerals and food, stomata on the underside of leaves exchange carbon dioxide, oxygen and water vapour, and extra food is stored as starch!`,
+    };
+  }
+  if (
+    q.includes('cactus') ||
+    q.includes('croton') ||
+    q.includes('mould') ||
+    q.includes('mushroom') ||
+    q.includes('vanamahotsava') ||
+    q.includes('balance in nature')
+  ) {
+    return {
+      topicTag: 'Science · Ch 1 · Unusual Plants & Balance in Nature',
+      text: `A cactus prepares food in its green stem. Moulds and mushrooms are non-green plants without chlorophyll that get food from dead and decaying plants and animals. Croton leaves look dark red because a red substance hides their green chlorophyll, so they still perform photosynthesis. Vanamahotsava promotes planting trees to keep a balance in nature!`,
+    };
+  }
+  if (
+    q.includes('mangrove') ||
+    q.includes('breathing root') ||
+    q.includes('marshy') ||
+    q.includes('terrestrial') ||
+    q.includes('aquatic') ||
+    q.includes('hydrilla') ||
+    q.includes('duckweed') ||
+    q.includes('papyrus') ||
+    q.includes('liana') ||
+    q.includes('insectivorous') ||
+    q.includes('venus flytrap') ||
+    q.includes('pitcher plant') ||
+    q.includes('sundew') ||
+    q.includes('rainforest')
+  ) {
+    return {
+      topicTag: 'Science · Ch 2 · Plants: Living and Surviving',
+      text: `Terrestrial plants live on land: hilly areas (pine, fir, cedar), plains (mango, banyan, neem), hot & damp areas (coconut, pepper, rubber), deserts (cactus), and marshy areas (mangroves with breathing roots). Aquatic plants include floating (duckweed, water lettuce, water hyacinth), fixed (lotus, water lily), and underwater (hydrilla, tape grass, pondweed). Venus flytrap, pitcher plant and sundew are insectivorous plants, and papyrus grass gave us paper in Egypt!`,
+    };
+  }
+  if (
+    q.includes('mammal') ||
+    q.includes('reproduction') ||
+    q.includes('lifespan') ||
+    q.includes('albumen') ||
+    q.includes('yolk') ||
+    q.includes('embryo') ||
+    q.includes('tadpole') ||
+    q.includes('nymph') ||
+    q.includes('moulting') ||
+    q.includes('larva') ||
+    q.includes('maggot') ||
+    q.includes('caterpillar') ||
+    q.includes('pupa') ||
+    q.includes('cockroach') ||
+    q.includes('butterfly') ||
+    q.includes('whale') ||
+    q.includes('dolphin') ||
+    q.includes('kitti')
+  ) {
+    return {
+      topicTag: 'Science · Ch 3 · Animals: How Life Goes On',
+      text: `Animals reproduce by giving birth (mammals — including bats, whales and dolphins!) or laying eggs (birds, fish, frogs, reptiles, insects). A bird's egg has shell, albumen (white), and yolk (yellow food for the embryo; hatches in 21 days). Cockroaches/grasshoppers have 3 stages (egg → nymph → adult by moulting), while butterflies/houseflies have 4 stages (egg → larva [caterpillar/maggot] → pupa → adult)!`,
+    };
+  }
+  if (
+    q.includes('adaptation') ||
+    q.includes('habitat') ||
+    q.includes('hibernation') ||
+    q.includes('amphibian') ||
+    q.includes('aerial') ||
+    q.includes('arboreal') ||
+    q.includes('herbivore') ||
+    q.includes('carnivore') ||
+    q.includes('omnivore') ||
+    q.includes('parasite') ||
+    q.includes('camouflage') ||
+    q.includes('ostrich') ||
+    q.includes('sea urchin') ||
+    q.includes('giant panda')
+  ) {
+    return {
+      topicTag: 'Science · Ch 4 · Animals: Living and Surviving',
+      text: `Adaptation is changing to suit the environment (habitat). Animals are grouped by habitat: terrestrial (lungs/legs), aquatic (gills/fins), amphibian (moist skin + lungs), aerial (wings & light boat-shaped body — bats are the only flying mammals!), and arboreal (claws & curly tails). By food: herbivores, carnivores, omnivores and parasites. Animals stay safe through fast movement, large size, and camouflage!`,
+    };
+  }
+  if (
+    q.includes('nutrient') ||
+    q.includes('carbohydrate') ||
+    q.includes('protein') ||
+    q.includes('vitamin') ||
+    q.includes('mineral') ||
+    q.includes('roughage') ||
+    q.includes('balanced diet') ||
+    q.includes('digestion') ||
+    q.includes('saliva') ||
+    q.includes('intestine') ||
+    q.includes('pancreas') ||
+    q.includes('liver') ||
+    q.includes('preservation') ||
+    q.includes('pickling') ||
+    q.includes('jellying')
+  ) {
+    return {
+      topicTag: 'Science · Ch 5 · Food and Digestion',
+      text: `Nutrients in food include carbohydrates & fats (energy-giving), proteins (body-building), and vitamins & minerals (protective), plus roughage and water. Digestion starts in the mouth with saliva, continues in the stomach, and finishes in the small intestine (with liver & pancreas juices) where blood absorbs nutrients! Preserve food by refrigeration, pickling (salt), drying, jellying (sugar), canning and boiling.`,
+    };
+  }
+  if (
+    q.includes('tooth') ||
+    q.includes('teeth') ||
+    q.includes('incisor') ||
+    q.includes('canine') ||
+    q.includes('premolar') ||
+    q.includes('molar') ||
+    q.includes('enamel') ||
+    q.includes('dentine') ||
+    q.includes('pulp') ||
+    q.includes('plaque') ||
+    q.includes('floss') ||
+    q.includes('microbe') ||
+    q.includes('bacteria') ||
+    q.includes('virus') ||
+    q.includes('protozoa') ||
+    q.includes('fungi') ||
+    q.includes('fungus') ||
+    q.includes('yeast')
+  ) {
+    return {
+      topicTag: 'Science · Ribbon 2 Ch 1 · Teeth and Microbes',
+      text: `Humans get 20 milk teeth and then 32 permanent teeth (incisors cut, canines tear, premolars crack, molars grind). Each tooth has crown, neck and root, plus enamel (hardest substance!), dentine and soft pulp. Microbes (bacteria, viruses, protozoa, fungi) need warmth, moisture, food and air. Harmful ones are germs; useful ones include yeast (soft bread) and curd-making bacteria!`,
+    };
+  }
+  if (
+    q.includes('safety') ||
+    q.includes('first aid') ||
+    q.includes('electric shock') ||
+    q.includes('mcb') ||
+    q.includes('synthetic') ||
+    q.includes('zebra crossing') ||
+    q.includes('footpath') ||
+    q.includes('faint') ||
+    q.includes('insect bite') ||
+    q.includes('burn') ||
+    q.includes('expiry')
+  ) {
+    return {
+      topicTag: 'Science · Ribbon 2 Ch 2 · Safety First',
+      text: `Follow safety rules at home (dry floors, put away toys, no synthetic clothes in kitchen, never touch electrical fittings with wet hands, labelled chemicals away from eatables), at school, in pools (swimming tube + adult) and on the road (footpath & zebra crossing). First aid helps cuts (wash, antiseptic, bandage), fainting (head lower than body, fresh air), insect bites (soap, water & ice), and minor burns (cold water, ice pack, antiseptic cream)!`,
+    };
+  }
+  if (
+    q.includes('fibre') ||
+    q.includes('fiber') ||
+    q.includes('linen') ||
+    q.includes('nylon') ||
+    q.includes('rayon') ||
+    q.includes('polyester') ||
+    q.includes('kimono') ||
+    q.includes('overall') ||
+    q.includes('mothball') ||
+    q.includes('neem leaves') ||
+    q.includes('waterproof') ||
+    q.includes('non-porous') ||
+    q.includes('disinfect')
+  ) {
+    return {
+      topicTag: 'Science · Ribbon 2 Ch 3 · The Right Clothes to Wear',
+      text: `Clothes protect us from dust, heat, cold, rain and insect bites. Natural fibres come from plants (cotton, jute, linen) or animals (wool, silk, fur); synthetic fibres (nylon, rayon, polyester) are human-made, waterproof, stretchable and non-porous. Disinfect a patient's clothes, wear clean dry socks and proper shoes, and store silk/woollen clothes with mothballs or dried neem leaves!`,
+    };
+  }
+  if (
+    q.includes('weather') ||
+    q.includes('sea breeze') ||
+    q.includes('land breeze') ||
+    q.includes('evaporation') ||
+    q.includes('condensation') ||
+    q.includes('humid') ||
+    q.includes('frost') ||
+    q.includes('hail') ||
+    q.includes('fog') ||
+    q.includes('dew') ||
+    q.includes('sedimentation') ||
+    q.includes('decantation') ||
+    q.includes('filtration') ||
+    q.includes('chlorination') ||
+    q.includes('water table') ||
+    q.includes('potassium permanganate')
+  ) {
+    return {
+      topicTag: 'Science · Ribbon 2 Ch 4 · Air, Water and Weather',
+      text: `The sun causes changes in weather and winds (warm air rises, cooler air moves in). Land heats and cools faster than water, causing cool sea breeze (day) and land breeze (night). Evaporation turns water into vapour; condensation turns vapour into water (rain, fog, dew, frost, hail, snow). Purify water by sedimentation/decantation, filtration, chlorination, potassium permanganate (wells) and boiling! The level of underground water is the water table.`,
     };
   }
 

@@ -2,7 +2,7 @@ import type { ClassLevel } from '../config/appConfig';
 import type { TermLabel } from '../types/domain';
 import { COMP_CH1_MATCH_PAIRS, COMP_CH1_QUESTIONS } from './computerChapter1Activities';
 
-export type TreasureSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk';
+export type TreasureSubject = 'english' | 'hindi' | 'malayalam' | 'evs' | 'science' | 'computer' | 'gk';
 
 export type TreasureStopType = 'riddle' | 'gate' | 'match' | 'wordlock' | 'boss';
 
@@ -60,7 +60,7 @@ export interface TreasureStopDef {
 export interface TreasureHuntMapChapter {
   id: string;
   subject: TreasureSubject;
-  term?: TermLabel;
+  term?: TermLabel | (string & {});
   classLevel: ClassLevel;
   chapterNumber: number;
   subjectLabel: string;

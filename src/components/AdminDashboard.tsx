@@ -27,6 +27,7 @@ import {
 import { AdminAcademicManager } from './AdminAcademicManager';
 import {
   createAdminUser,
+  deleteAdminUser,
   fetchAcademicCatalog,
   fetchAdminOverview,
   fetchAdminRegistrations,
@@ -397,6 +398,24 @@ export function AdminDashboard({ currentUser, onBack, onLogout }: AdminDashboard
     if (res.error) setError(res.error);
     else {
       flash(`${usr.fullName} is now ${nextStatus}.`);
+      loadAll();
+    }
+  };
+
+  const handleDeleteUser = async (usr: AuthUser) => {
+    if (usr.status !== 'inactive') {
+      setError('Deactivate this user before deleting.');
+      return;
+    }
+    const confirmed = window.confirm(
+      `Permanently delete "${usr.fullName}" (${usr.email})? This will remove their account and progress data and cannot be undone.`
+    );
+    if (!confirmed) return;
+    const res = await deleteAdminUser(usr.id);
+    if (res.error) setError(res.error);
+    else {
+      if (editingUser?.id === usr.id) setEditingUser(null);
+      flash(`Deleted ${usr.fullName}.`);
       loadAll();
     }
   };
@@ -1507,6 +1526,19 @@ export function AdminDashboard({ currentUser, onBack, onLogout }: AdminDashboard
                                     {usr.status === 'active' ? 'Deactivate' : 'Activate'}
                                   </button>
                                 )}
+                                {usr.id !== currentUser.id &&
+                                  usr.status === 'inactive' &&
+                                  (usr.role !== 'super_admin' ||
+                                    currentUser.role === 'super_admin') && (
+                                    <button
+                                      type="button"
+                                      disabled={isLockedByOtherEdit}
+                                      onClick={() => handleDeleteUser(usr)}
+                                      className="rounded-lg bg-[#FEF2F2] px-2.5 py-1 text-[11px] font-bold text-[#C53030] hover:bg-[#FEE2E2] disabled:cursor-not-allowed"
+                                    >
+                                      Delete
+                                    </button>
+                                  )}
                               </div>
                             </td>
                           </tr>

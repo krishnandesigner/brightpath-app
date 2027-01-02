@@ -114,6 +114,23 @@ import { GK_CH34_QUESTIONS } from './gkChapter34Activities';
 import { GK_CH35_QUESTIONS } from './gkChapter35Activities';
 import { GK_CH36_MATCH_PAIRS, GK_CH36_QUESTIONS } from './gkChapter36Activities';
 import { GK_CH37_QUESTIONS } from './gkChapter37Activities';
+import { SCI_CH1_MATCH_PAIRS, SCI_CH1_QUESTIONS } from './scienceChapter1Activities';
+import { SCI_CH2_MATCH_PAIRS, SCI_CH2_QUESTIONS } from './scienceChapter2Activities';
+import { SCI_CH3_MATCH_PAIRS, SCI_CH3_QUESTIONS } from './scienceChapter3Activities';
+import { SCI_CH4_MATCH_PAIRS, SCI_CH4_QUESTIONS } from './scienceChapter4Activities';
+import { SCI_CH5_MATCH_PAIRS, SCI_CH5_QUESTIONS } from './scienceChapter5Activities';
+import { SCI_T2_CH1_MATCH_PAIRS, SCI_T2_CH1_QUESTIONS } from './scienceTerm2Chapter1Activities';
+import { SCI_T2_CH2_MATCH_PAIRS, SCI_T2_CH2_QUESTIONS } from './scienceTerm2Chapter2Activities';
+import { SCI_T2_CH3_MATCH_PAIRS, SCI_T2_CH3_QUESTIONS } from './scienceTerm2Chapter3Activities';
+import { SCI_T2_CH4_MATCH_PAIRS, SCI_T2_CH4_QUESTIONS } from './scienceTerm2Chapter4Activities';
+import {
+  SCI_T3_CH1_GET_SET_MATCH_PAIRS,
+  SCI_T3_CH1_MATCH_PAIRS,
+  SCI_T3_CH1_QUESTIONS,
+} from './scienceTerm3Chapter1Activities';
+import { SCI_T3_CH2_MATCH_PAIRS, SCI_T3_CH2_QUESTIONS } from './scienceTerm3Chapter2Activities';
+import { SCI_T3_CH3_MATCH_PAIRS, SCI_T3_CH3_QUESTIONS } from './scienceTerm3Chapter3Activities';
+import { SCI_T3_CH4_MATCH_PAIRS, SCI_T3_CH4_QUESTIONS } from './scienceTerm3Chapter4Activities';
 import { HINDI_CH1_QUESTIONS } from './hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from './hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from './hindiChapter3Activities';
@@ -250,6 +267,19 @@ const ALL_QUESTION_SOURCES: Record<string, ActivityQuestion[]>[] = [
   GK_CH35_QUESTIONS,
   GK_CH36_QUESTIONS,
   GK_CH37_QUESTIONS,
+  SCI_CH1_QUESTIONS,
+  SCI_CH2_QUESTIONS,
+  SCI_CH3_QUESTIONS,
+  SCI_CH4_QUESTIONS,
+  SCI_CH5_QUESTIONS,
+  SCI_T2_CH1_QUESTIONS,
+  SCI_T2_CH2_QUESTIONS,
+  SCI_T2_CH3_QUESTIONS,
+  SCI_T2_CH4_QUESTIONS,
+  SCI_T3_CH1_QUESTIONS,
+  SCI_T3_CH2_QUESTIONS,
+  SCI_T3_CH3_QUESTIONS,
+  SCI_T3_CH4_QUESTIONS,
   HINDI_CH1_QUESTIONS,
   HINDI_CH2_QUESTIONS,
   HINDI_CH3_QUESTIONS,
@@ -293,7 +323,7 @@ const ALL_QUESTION_SOURCES: Record<string, ActivityQuestion[]>[] = [
   VEGGY_LION_QUESTIONS,
 ];
 
-const MATCH_PAIRS_BY_ACTIVITY: Record<string, MatchPair[]> = {
+export const MATCH_PAIRS_BY_ACTIVITY: Record<string, MatchPair[]> = {
   'c1t1c3-getsetgo-match': C1T1C3_OBJECT_MATCH_PAIRS,
   'c1t1c3-a-match': C1T1C3_CHILDREN_MATCH_PAIRS,
   'c1t1c3-e-opposites': C1T1C3_OPPOSITES_MATCH_PAIRS,
@@ -366,6 +396,20 @@ const MATCH_PAIRS_BY_ACTIVITY: Record<string, MatchPair[]> = {
   'gk32-c-match': GK_CH32_MATCH_PAIRS,
   'gk33-b-match': GK_CH33_MATCH_PAIRS,
   'gk36-b-match': GK_CH36_MATCH_PAIRS,
+  'sci1-match-parts': SCI_CH1_MATCH_PAIRS,
+  'sci2-b-match': SCI_CH2_MATCH_PAIRS,
+  'sci3-match-babies': SCI_CH3_MATCH_PAIRS,
+  'sci4-match-groups': SCI_CH4_MATCH_PAIRS,
+  'sci5-c-match': SCI_CH5_MATCH_PAIRS,
+  'scit2c1-match-microbes': SCI_T2_CH1_MATCH_PAIRS,
+  'scit2c2-b-match': SCI_T2_CH2_MATCH_PAIRS,
+  'scit2c3-match-fibres': SCI_T2_CH3_MATCH_PAIRS,
+  'scit2c4-match-terms': SCI_T2_CH4_MATCH_PAIRS,
+  'scit3c1-gs-match': SCI_T3_CH1_GET_SET_MATCH_PAIRS,
+  'scit3c1-b-match': SCI_T3_CH1_MATCH_PAIRS,
+  'scit3c2-match': SCI_T3_CH2_MATCH_PAIRS,
+  'scit3c3-match': SCI_T3_CH3_MATCH_PAIRS,
+  'scit3c4-match': SCI_T3_CH4_MATCH_PAIRS,
 };
 
 function getQuestionsForActivity(activityId: string): ActivityQuestion[] {
@@ -383,6 +427,7 @@ function toPuzzleSubject(subjectLabel: string): PuzzleSubject {
   if (subjectLabel === 'Hindi') return 'hindi';
   if (subjectLabel === 'Malayalam') return 'malayalam';
   if (subjectLabel === 'EVS') return 'evs';
+  if (subjectLabel === 'Science') return 'science';
   if (subjectLabel === 'GK') return 'gk';
   if (subjectLabel.startsWith('Computer')) return 'computer';
   return 'english';

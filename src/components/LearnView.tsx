@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { APP_CONFIG } from '../config/appConfig';
 import { LESSON_CHAPTERS, SUBJECTS } from '../data/syllabusData';
-import type { LessonChapter, StudentState, SubjectId, TermLabel } from '../types/domain';
+import type { LessonChapter, StudentState, SubjectId } from '../types/domain';
 import { ComputerVisualBlock } from './ComputerVisualBlocks';
 import { ComputerCh2VisualBlock, isCh2VisualBlock } from './ComputerCh2VisualBlocks';
 import { ComputerCh3VisualBlock, isCh3VisualBlock } from './ComputerCh3VisualBlocks';
@@ -25,6 +25,19 @@ import { ComputerCh6VisualBlock, isCh6VisualBlock } from './ComputerCh6VisualBlo
 import { ComputerCh7VisualBlock, isCh7VisualBlock } from './ComputerCh7VisualBlocks';
 import { ComputerCh8VisualBlock, isCh8VisualBlock } from './ComputerCh8VisualBlocks';
 import { ComputerExtrasVisualBlock, isExtraVisualBlock } from './ComputerExtrasVisualBlocks';
+import { ScienceCh1VisualBlock, isSciCh1VisualBlock } from './ScienceCh1VisualBlocks';
+import { ScienceCh2VisualBlock, isSciCh2VisualBlock } from './ScienceCh2VisualBlocks';
+import { ScienceCh3VisualBlock, isSciCh3VisualBlock } from './ScienceCh3VisualBlocks';
+import { ScienceCh4VisualBlock, isSciCh4VisualBlock } from './ScienceCh4VisualBlocks';
+import { ScienceCh5VisualBlock, isSciCh5VisualBlock } from './ScienceCh5VisualBlocks';
+import { ScienceT2Ch1VisualBlock, isSciT2Ch1VisualBlock } from './ScienceT2Ch1VisualBlocks';
+import { ScienceT2Ch2VisualBlock, isSciT2Ch2VisualBlock } from './ScienceT2Ch2VisualBlocks';
+import { ScienceT2Ch3VisualBlock, isSciT2Ch3VisualBlock } from './ScienceT2Ch3VisualBlocks';
+import { ScienceT2Ch4VisualBlock, isSciT2Ch4VisualBlock } from './ScienceT2Ch4VisualBlocks';
+import { ScienceT3Ch1VisualBlock, isSciT3Ch1VisualBlock } from './ScienceT3Ch1VisualBlocks';
+import { ScienceT3Ch2VisualBlock, isSciT3Ch2VisualBlock } from './ScienceT3Ch2VisualBlocks';
+import { ScienceT3Ch3VisualBlock, isSciT3Ch3VisualBlock } from './ScienceT3Ch3VisualBlocks';
+import { ScienceT3Ch4VisualBlock, isSciT3Ch4VisualBlock } from './ScienceT3Ch4VisualBlocks';
 import { SchoolPlaygroundScene } from './SchoolPlaygroundScene';
 import { EXAM_STORY_SCENE_URLS, ExamStoryScene } from './ExamStoryScenes';
 import { WAY_TO_SCHOOL_SCENE_URLS, WayToSchoolScene } from './WayToSchoolScenes';
@@ -42,11 +55,18 @@ import {
   highlightSpokenPhrase,
 } from '../utils/readingHighlight';
 
-const RIBBON_TERMS: TermLabel[] = [
-  'Ribbon Term 1',
-  'Ribbon Term 2',
-  'Ribbon Term 3',
-];
+const EXTRA_SUBJECT_META: Record<
+  string,
+  { id: SubjectId; shortName: string; name: string; emoji: string; accentColor: string }
+> = {
+  maths: { id: 'maths', shortName: 'Maths', name: 'Mathematics', emoji: '🔢', accentColor: '#2563EB' },
+  science: { id: 'science', shortName: 'Science', name: 'Science', emoji: '🔬', accentColor: '#059669' },
+  social: { id: 'social', shortName: 'Social', name: 'Social Studies', emoji: '🗺️', accentColor: '#D97706' },
+};
+
+function sortTermsNaturally(terms: string[]): string[] {
+  return [...terms].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
 
 interface LearnViewProps {
   student: StudentState;
@@ -130,7 +150,7 @@ export function LearnView({
     ...extraChapters,
   ];
   const [selectedSubject, setSelectedSubject] = useState<SubjectId | 'all'>('english');
-  const [selectedTerm, setSelectedTerm] = useState<TermLabel>('Ribbon Term 1');
+  const [selectedTerm, setSelectedTerm] = useState<string>('');
   const [activeChapterId, setActiveChapterId] = useState<string | null>(
     () => initialChapterId ?? null
   );
@@ -175,13 +195,66 @@ export function LearnView({
     };
   }, []);
 
-  const chapters = allChapters.filter((c) => {
-    const classMatch = Number(c.classLevel) === Number(student.classLevel);
+  const classChapters = allChapters.filter(
+    (c) => Number(c.classLevel) === Number(student.classLevel)
+  );
+
+  const availableSubjectItems = (() => {
+    const presentIds = new Set(classChapters.map((c) => c.subjectId));
+    const ordered = SUBJECTS.filter((s) => presentIds.has(s.id)).map((s) => ({
+      id: s.id,
+      shortName: s.shortName,
+      emoji: s.emoji,
+      accentColor: s.accentColor,
+    }));
+    for (const id of presentIds) {
+      if (!ordered.some((item) => item.id === id) && EXTRA_SUBJECT_META[id]) {
+        const extra = EXTRA_SUBJECT_META[id];
+        ordered.push({
+          id: extra.id,
+          shortName: extra.shortName,
+          emoji: extra.emoji,
+          accentColor: extra.accentColor,
+        });
+      }
+    }
+    return ordered;
+  })();
+
+  const effectiveSubject: SubjectId | 'all' =
+    selectedSubject === 'all' && availableSubjectItems.length > 1
+      ? 'all'
+      : availableSubjectItems.some((s) => s.id === selectedSubject)
+        ? selectedSubject
+        : (availableSubjectItems[0]?.id ?? 'all');
+
+  const availableTerms =
+    effectiveSubject === 'all'
+      ? []
+      : sortTermsNaturally(
+          Array.from(
+            new Set(
+              classChapters
+                .filter((c) => c.subjectId === effectiveSubject && c.term?.trim())
+                .map((c) => c.term!.trim())
+            )
+          )
+        );
+
+  const effectiveTerm =
+    availableTerms.length > 0 && availableTerms.includes(selectedTerm)
+      ? selectedTerm
+      : (availableTerms[0] ?? '');
+
+  const chapters = classChapters.filter((c) => {
     const subjectMatch =
-      selectedSubject === 'all' || c.subjectId === selectedSubject;
+      effectiveSubject === 'all' || c.subjectId === effectiveSubject;
     const termMatch =
-      c.subjectId === 'english' && c.term ? c.term === selectedTerm : true;
-    return classMatch && subjectMatch && termMatch;
+      effectiveSubject === 'all' ||
+      availableTerms.length === 0 ||
+      !c.term?.trim() ||
+      c.term.trim() === effectiveTerm;
+    return subjectMatch && termMatch;
   });
 
   const isPoem = (chapter: LessonChapter) => Boolean(chapter.poemContent);
@@ -1119,7 +1192,33 @@ export function LearnView({
               ))}
 
             {activeStoryPage.visualBlock &&
-              (isExtraVisualBlock(activeStoryPage.visualBlock) ? (
+              (isSciT3Ch4VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT3Ch4VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT3Ch3VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT3Ch3VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT3Ch2VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT3Ch2VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT3Ch1VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT3Ch1VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT2Ch4VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT2Ch4VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT2Ch3VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT2Ch3VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT2Ch2VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT2Ch2VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciT2Ch1VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceT2Ch1VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciCh5VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceCh5VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciCh4VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceCh4VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciCh3VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceCh3VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciCh2VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceCh2VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isSciCh1VisualBlock(activeStoryPage.visualBlock) ? (
+                <ScienceCh1VisualBlock kind={activeStoryPage.visualBlock} />
+              ) : isExtraVisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerExtrasVisualBlock kind={activeStoryPage.visualBlock} />
               ) : isCh8VisualBlock(activeStoryPage.visualBlock) ? (
                 <ComputerCh8VisualBlock kind={activeStoryPage.visualBlock} />
@@ -1739,58 +1838,61 @@ export function LearnView({
         </div>
       </div>
 
-      {/* Subject filter pills */}
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-        {SUBJECTS.map((subj) => (
-          <button
-            key={subj.id}
-            type="button"
-            onClick={() => {
-              setSelectedSubject(subj.id);
-            }}
-            style={
-              selectedSubject === subj.id
-                ? { backgroundColor: subj.accentColor, color: '#FFFFFF' }
-                : undefined
-            }
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-              selectedSubject === subj.id
-                ? 'shadow-[0_6px_14px_rgba(92,66,214,0.22)]'
-                : 'border border-[#E8E2FC] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
-            }`}
-          >
-            <span>{subj.emoji}</span>
-            {subj.shortName}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => {
-            setSelectedSubject('all');
-          }}
-          className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
-            selectedSubject === 'all'
-              ? 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.28)]'
-              : 'border border-[#E8E2FC] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
-          }`}
-        >
-          All Subjects
-        </button>
-      </div>
+      {/* Subject filter pills (only subjects that have chapters in this class) */}
+      {availableSubjectItems.length > 0 && (
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+          {availableSubjectItems.map((subj) => (
+            <button
+              key={subj.id}
+              type="button"
+              onClick={() => {
+                setSelectedSubject(subj.id);
+              }}
+              style={
+                effectiveSubject === subj.id
+                  ? { backgroundColor: subj.accentColor, color: '#FFFFFF' }
+                  : undefined
+              }
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                effectiveSubject === subj.id
+                  ? 'shadow-[0_6px_14px_rgba(92,66,214,0.22)]'
+                  : 'border border-[#E8E2FC] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
+              }`}
+            >
+              <span>{subj.emoji}</span>
+              {subj.shortName}
+            </button>
+          ))}
+          {availableSubjectItems.length > 1 && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedSubject('all');
+              }}
+              className={`shrink-0 rounded-full px-4 py-2 text-xs font-extrabold transition active:scale-95 ${
+                effectiveSubject === 'all'
+                  ? 'bp-hero-gradient text-white shadow-[0_6px_14px_rgba(111,82,245,0.28)]'
+                  : 'border border-[#E8E2FC] bg-white text-[#53587A] hover:bg-[#F3EEFF]'
+              }`}
+            >
+              All Subjects
+            </button>
+          )}
+        </div>
+      )}
 
-      {/* Ribbon Term filter pills for English */}
-      {selectedSubject === 'english' && (
+      {/* Term / Ribbon filter pills (only terms/ribbons present for this class & subject) */}
+      {effectiveSubject !== 'all' && availableTerms.length > 0 && (
         <div className="mt-2 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
-          {RIBBON_TERMS.map((term) => (
+          {availableTerms.map((term) => (
             <button
               key={term}
               type="button"
               onClick={() => {
-                setSelectedSubject('english');
                 setSelectedTerm(term);
               }}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-bold transition ${
-                selectedTerm === term
+                effectiveTerm === term
                   ? 'bg-[#4E8A6E] text-white shadow-sm'
                   : 'bg-[#EEF6F1] text-[#4E8A6E] hover:bg-[#E0EFE6]'
               }`}
@@ -1805,7 +1907,7 @@ export function LearnView({
       {chapters.length === 0 ? (
         <div className="mt-4 rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] p-8 text-center">
           <p className="font-display text-sm font-bold text-[#374151]">
-            No {selectedSubject === 'all' ? '' : `${SUBJECTS.find((s) => s.id === selectedSubject)?.shortName ?? selectedSubject} `}chapters in Class {student.classLevel} yet!
+            No {availableSubjectItems.length === 0 || effectiveSubject === 'all' ? '' : `${availableSubjectItems.find((s) => s.id === effectiveSubject)?.shortName ?? effectiveSubject} `}chapters in Class {student.classLevel} yet!
           </p>
           <p className="mt-1 text-xs text-[#6B7280]">
             Upload chapter pages for Class {student.classLevel} in Admin and they will appear right here.

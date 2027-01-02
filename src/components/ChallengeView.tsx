@@ -13,8 +13,6 @@ import type { AuthUser, PublishedChapterRecord } from '../services/apiClient';
 import {
   CHALLENGE_CHAPTERS,
   CHALLENGE_QUESTION_POOL,
-  CHALLENGE_SUBJECTS,
-  CHALLENGE_TERMS,
   type ChallengeQuestionItem,
 } from '../data/challengeQuestionPool';
 import type { TermLabel } from '../data/chapter1Activities';
@@ -77,7 +75,9 @@ export function ChallengeView({
             id: q.id || `db-chq-${ch.id}-${dbItems.length}`,
             classLevel: Number(ch.classLevel),
             subject: subjTag,
-            term: (ch.ribbon ? ribbonMap[ch.ribbon] : 'Ribbon Term 1') ?? 'Ribbon Term 1',
+            term: ch.ribbon
+              ? (ribbonMap[ch.ribbon] ?? ch.ribbon)
+              : ch.term?.trim() || undefined,
             termShort: ch.ribbon || ch.term,
             chapterId: ch.id,
             chapterTag: `Ch ${ch.chapterNumber}`,
@@ -119,7 +119,9 @@ export function ChallengeView({
           id: ch.id,
           classLevel: Number(ch.classLevel),
           subject: normalizeSubjectTag(ch.subjectName, ch.subjectSlug),
-          term: (ch.ribbon ? ribbonMap[ch.ribbon] : 'Ribbon Term 1') ?? 'Ribbon Term 1',
+          term: ch.ribbon
+            ? (ribbonMap[ch.ribbon] ?? ch.ribbon)
+            : ch.term?.trim() || undefined,
           termShort: ch.ribbon || ch.term,
           chapterTag: ch.kind === 'poem' ? 'Poem' : `Ch ${ch.chapterNumber}`,
           title: ch.title,
@@ -139,7 +141,7 @@ export function ChallengeView({
   }, [extraDbChapters, studentClassLevel, excludedBuiltInIds]);
 
   const allChallengeSubjects = useMemo(() => {
-    const set = new Set<string>(CHALLENGE_SUBJECTS);
+    const set = new Set<string>();
     for (const c of allChallengeChapters) {
       set.add(c.subject);
     }
@@ -194,19 +196,61 @@ export function ChallengeView({
   // Slide-out right drawer state (draft selections + active Ribbon tab)
   const [filterOpen, setFilterOpen] = useState(false);
   const [draftSubjects, setDraftSubjects] = useState<string[]>(['English']);
-  const [activeRibbonTab, setActiveRibbonTab] = useState<TermLabel>('Ribbon Term 1');
+  const [activeRibbonTab, setActiveRibbonTab] = useState<string>('');
   const [draftChapterIds, setDraftChapterIds] = useState<string[]>([]);
+
+  const effectiveSelectedSubjects = useMemo(() => {
+    const valid = selectedSubjects.filter((s) => allChallengeSubjects.includes(s));
+    if (valid.length > 0) return valid;
+    return allChallengeSubjects.length > 0 ? [allChallengeSubjects[0]] : [];
+  }, [selectedSubjects, allChallengeSubjects]);
+
+  const effectiveDraftSubjects = useMemo(
+    () => draftSubjects.filter((s) => allChallengeSubjects.includes(s)),
+    [draftSubjects, allChallengeSubjects]
+  );
+
+  const availableChallengeTerms = useMemo(() => {
+    const matching = allChallengeChapters.filter(
+      (c) =>
+        effectiveDraftSubjects.length === 0 ||
+        effectiveDraftSubjects.includes(c.subject)
+    );
+    return Array.from(
+      new Set(
+        matching
+          .map((c) => c.term?.trim())
+          .filter((t): t is string => Boolean(t))
+      )
+    ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  }, [allChallengeChapters, effectiveDraftSubjects]);
+
+  const effectiveRibbonTab =
+    availableChallengeTerms.length > 0 &&
+    availableChallengeTerms.includes(activeRibbonTab)
+      ? activeRibbonTab
+      : (availableChallengeTerms[0] ?? '');
 
   const filteredPool = useMemo(() => {
     return fullQuestionPool.filter((q) => {
       const subjectOk =
-        selectedSubjects.length === 0 || selectedSubjects.includes(q.subject);
+        effectiveSelectedSubjects.length === 0 ||
+        effectiveSelectedSubjects.includes(q.subject);
       if (selectedChapterIds.length === 0) {
-        return subjectOk && q.term === 'Ribbon Term 1';
+        if (
+          effectiveSelectedSubjects.length === 1 &&
+          effectiveSelectedSubjects[0] === 'English' &&
+          allChallengeChapters.some(
+            (c) => c.subject === 'English' && c.term === 'Ribbon Term 1'
+          )
+        ) {
+          return subjectOk && q.term === 'Ribbon Term 1';
+        }
+        return subjectOk;
       }
       return subjectOk && selectedChapterIds.includes(q.chapterId);
     });
-  }, [fullQuestionPool, selectedSubjects, selectedChapterIds]);
+  }, [fullQuestionPool, effectiveSelectedSubjects, selectedChapterIds, allChallengeChapters]);
 
   const draftPoolCount = useMemo(() => {
     if (draftChapterIds.length === 0) return 0;
@@ -240,7 +284,17 @@ export function ChallengeView({
 
   const filterSummaryText = useMemo(() => {
     if (selectedChapterIds.length === 0) {
-      return 'Ribbon 1 · All chapters';
+      if (effectiveSelectedSubjects.length === 0) return 'No chapters available';
+      if (
+        effectiveSelectedSubjects.length === 1 &&
+        effectiveSelectedSubjects[0] === 'English' &&
+        allChallengeChapters.some(
+          (c) => c.subject === 'English' && c.term === 'Ribbon Term 1'
+        )
+      ) {
+        return 'Ribbon 1 · All chapters';
+      }
+      return `${effectiveSelectedSubjects.join(', ')} · All chapters`;
     }
     const chosenTerms = Array.from(
       new Set(
@@ -250,19 +304,18 @@ export function ChallengeView({
       )
     );
     return `${chosenTerms.join(', ')} · ${selectedChapterIds.length} ch. selected`;
-  }, [allChallengeChapters, selectedChapterIds]);
+  }, [allChallengeChapters, selectedChapterIds, effectiveSelectedSubjects]);
 
   const openFilterDrawer = () => {
-    setDraftSubjects(selectedSubjects);
+    setDraftSubjects(effectiveSelectedSubjects);
     setDraftChapterIds(selectedChapterIds);
-    // Focus on the first Ribbon that has selected chapters, otherwise Ribbon Term 1
     if (selectedChapterIds.length > 0) {
       const firstSelected = allChallengeChapters.find((c) =>
         selectedChapterIds.includes(c.id)
       );
-      setActiveRibbonTab(firstSelected?.term ?? 'Ribbon Term 1');
+      setActiveRibbonTab(firstSelected?.term ?? '');
     } else {
-      setActiveRibbonTab('Ribbon Term 1');
+      setActiveRibbonTab('');
     }
     setFilterOpen(true);
   };
@@ -282,8 +335,8 @@ export function ChallengeView({
   };
 
   const clearDraftFilters = () => {
-    setDraftSubjects(['English']);
-    setActiveRibbonTab('Ribbon Term 1');
+    setDraftSubjects(allChallengeSubjects[0] ? [allChallengeSubjects[0]] : []);
+    setActiveRibbonTab('');
     setDraftChapterIds([]);
   };
 
@@ -313,10 +366,10 @@ export function ChallengeView({
 
   const visibleDraftChapters = allChallengeChapters.filter((c) => {
     const subjectOk =
-      draftSubjects.length === 0 || draftSubjects.includes(c.subject);
+      effectiveDraftSubjects.length === 0 || effectiveDraftSubjects.includes(c.subject);
     if (!subjectOk) return false;
-    if (c.subject === 'English') {
-      return c.term === activeRibbonTab;
+    if (availableChallengeTerms.length > 0 && c.term?.trim()) {
+      return c.term.trim() === effectiveRibbonTab;
     }
     return true;
   });
@@ -454,18 +507,18 @@ export function ChallengeView({
             )}
           </div>
 
-          {/* Ribbon Term Tabs (English only) */}
-          {(draftSubjects.length === 0 || draftSubjects.includes('English')) && (
+          {/* Term / Ribbon Tabs (only terms/ribbons present for this class & subject) */}
+          {availableChallengeTerms.length > 0 && (
           <div>
             <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
-              Ribbon Term (English)
+              Term / Ribbon
             </p>
             <div className="flex flex-wrap gap-2">
-              {CHALLENGE_TERMS.map((term) => {
-                const isTabActive = activeRibbonTab === term;
+              {availableChallengeTerms.map((term) => {
+                const isTabActive = effectiveRibbonTab === term;
                 const short = term.replace('Ribbon Term ', 'Ribbon ');
                 const countInTerm = allChallengeChapters.filter(
-                  (c) => c.term === term && draftChapterIds.includes(c.id)
+                  (c) => c.term?.trim() === term && draftChapterIds.includes(c.id)
                 ).length;
                 return (
                   <button
@@ -495,7 +548,7 @@ export function ChallengeView({
               })}
             </div>
             <p className="mt-1.5 text-[11px] text-[#8B98A9]">
-              Tap a Ribbon to view its chapters. Selections stay saved across all Ribbons.
+              Tap a tab to view its chapters. Selections stay saved across all tabs.
             </p>
           </div>
           )}

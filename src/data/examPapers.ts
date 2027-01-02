@@ -81,6 +81,8 @@ export type ExamQuestionBlock =
       prompt: string;
       marks: number;
       marksLabel: string;
+      /** Renders compact textbook tick-box style `(a) Option [ ]  (b) Option [ ]  (c) Option [ ]` */
+      tickStyle?: boolean;
       items: {
         id: string;
         label: string;
@@ -89,6 +91,61 @@ export type ExamQuestionBlock =
         correctIndex: number;
         explanation: string;
         imageUrl?: string;
+        sourceTag?: string;
+      }[];
+    }
+  | {
+      kind: 'image-identify';
+      id: string;
+      numberLabel: string;
+      prompt: string;
+      marks: number;
+      marksLabel: string;
+      items: {
+        id: string;
+        label: string;
+        imageUrl: string;
+        hint?: string;
+        modelAnswer: string;
+        acceptedAnswers?: string[];
+        explanation?: string;
+        sourceTag?: string;
+      }[];
+    }
+  | {
+      kind: 'match-pairs';
+      id: string;
+      numberLabel: string;
+      prompt: string;
+      marks: number;
+      marksLabel: string;
+      pairs: {
+        id: string;
+        leftLabel: string;
+        left: string;
+        right: string;
+        sourceTag?: string;
+      }[];
+      shuffledRight: {
+        key: string;
+        text: string;
+      }[];
+    }
+  | {
+      kind: 'short-answer-group';
+      id: string;
+      numberLabel: string;
+      prompt: string;
+      marks: number;
+      marksLabel: string;
+      layout: 'blanks' | 'name';
+      items: {
+        id: string;
+        label: string;
+        prompt: string;
+        modelAnswer: string;
+        acceptedAnswers?: string[];
+        explanation?: string;
         sourceTag?: string;
       }[];
     }
@@ -109,7 +166,7 @@ export type ExamQuestionBlock =
     };
 
 export interface ExamSection {
-  id: 'A' | 'B' | 'C';
+  id: 'A' | 'B' | 'C' | 'D';
   heading: string;
   subheading?: string;
   instruction?: string;

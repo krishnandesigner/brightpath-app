@@ -13,11 +13,12 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { RIBBON_TERMS, type TermLabel } from '../data/chapter1Activities';
+import { type TermLabel } from '../data/chapter1Activities';
 import {
   generatePracticeExam,
   getSelectableChapters,
   type ExamBuilderSubject,
+  type GkPaperFormat,
 } from '../data/examGenerator';
 import {
   EXAM_TERMS,
@@ -36,7 +37,7 @@ interface CompetitionViewProps {
   onBack: () => void;
   onToggleJoin: (competitionId: string) => void;
   onFinishExam?: (
-    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk',
+    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'science' | 'computer' | 'gk',
     sourceId: string,
     score: number,
     total: number,
@@ -59,6 +60,8 @@ function formatTimer(seconds: number) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+const SHOW_SCHOOL_EXAM_PAPER = false;
+
 export function CompetitionView({
   student,
   extraDbChapters = [],
@@ -66,15 +69,18 @@ export function CompetitionView({
   onBack,
   onFinishExam,
 }: CompetitionViewProps) {
-  const [tab, setTab] = useState<'school' | 'create'>('school');
+  const [tab, setTab] = useState<'school' | 'create'>(
+    SHOW_SCHOOL_EXAM_PAPER ? 'school' : 'create'
+  );
   const [selectedSchoolSubject, setSelectedSchoolSubject] = useState<
-    'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Computer' | 'GK'
+    'English' | 'Hindi' | 'Malayalam' | 'EVS' | 'Science' | 'Computer' | 'GK'
   >('English');
   const [selectedSchoolTerm, setSelectedSchoolTerm] = useState<ExamTerm>('Term 1');
 
   // Create Exam Builder state
   const [builderSubject, setBuilderSubject] = useState<ExamBuilderSubject>('English');
-  const [activeRibbonTab, setActiveRibbonTab] = useState<TermLabel>('Ribbon Term 1');
+  const [gkFormat, setGkFormat] = useState<GkPaperFormat>('auto');
+  const [activeRibbonTab, setActiveRibbonTab] = useState<string>('');
   const [selectedChapterIds, setSelectedChapterIds] = useState<string[]>([]);
   const [builderError, setBuilderError] = useState<string | null>(null);
 
@@ -84,6 +90,7 @@ export function CompetitionView({
   const [lastBuilderSelection, setLastBuilderSelection] = useState<{
     subject: ExamBuilderSubject;
     chapterIds: string[];
+    gkFormat?: GkPaperFormat;
   } | null>(null);
 
   const dbExamPapers = useMemo<UnifiedExamPaper[]>(() => {
@@ -169,35 +176,99 @@ export function CompetitionView({
     return paperSubject.toLowerCase().includes(filter.toLowerCase());
   };
 
-  const termPapers = useMemo(
+  const ALL_SCHOOL_SUBJECTS = ['English', 'Hindi', 'Malayalam', 'EVS', 'Science', 'Computer', 'GK'] as const;
+  const availableSchoolSubjects = useMemo(
     () =>
-      allSchoolPapers.filter(
-        (p) =>
-          p.term === selectedSchoolTerm &&
-          matchesSchoolSubject(p.subject, selectedSchoolSubject)
+      ALL_SCHOOL_SUBJECTS.filter((subj) =>
+        allSchoolPapers.some((p) => matchesSchoolSubject(p.subject, subj))
       ),
-    [allSchoolPapers, selectedSchoolTerm, selectedSchoolSubject]
+    [allSchoolPapers]
   );
 
+  const effectiveSchoolSubject = availableSchoolSubjects.includes(selectedSchoolSubject)
+    ? selectedSchoolSubject
+    : (availableSchoolSubjects[0] ?? null);
+
+  const availableSchoolTerms = useMemo(
+    () =>
+      effectiveSchoolSubject
+        ? EXAM_TERMS.filter((term) =>
+            allSchoolPapers.some(
+              (p) =>
+                p.term === term &&
+                matchesSchoolSubject(p.subject, effectiveSchoolSubject)
+            )
+          )
+        : [],
+    [allSchoolPapers, effectiveSchoolSubject]
+  );
+
+  const effectiveSchoolTerm =
+    effectiveSchoolSubject && availableSchoolTerms.includes(selectedSchoolTerm)
+      ? selectedSchoolTerm
+      : (availableSchoolTerms[0] ?? null);
+
+  const termPapers = useMemo(
+    () =>
+      effectiveSchoolSubject && effectiveSchoolTerm
+        ? allSchoolPapers.filter(
+            (p) =>
+              p.term === effectiveSchoolTerm &&
+              matchesSchoolSubject(p.subject, effectiveSchoolSubject)
+          )
+        : [],
+    [allSchoolPapers, effectiveSchoolTerm, effectiveSchoolSubject]
+  );
+
+  const ALL_BUILDER_SUBJECTS: ExamBuilderSubject[] = [
+    'English',
+    'Hindi',
+    'Malayalam',
+    'EVS',
+    'Science',
+    'Computer',
+    'GK',
+  ];
+
+  const availableBuilderSubjects = useMemo(
+    () =>
+      ALL_BUILDER_SUBJECTS.filter((subj) => {
+        const hasBuiltIn = getSelectableChapters(subj, student.classLevel).some(
+          (c) => !excludedBuiltInIds.includes(c.id)
+        );
+        const hasDb = extraDbChapters.some(
+          (ch) => (ch.subjectSlug || '').toLowerCase() === subj.toLowerCase()
+        );
+        return hasBuiltIn || hasDb;
+      }),
+    [student.classLevel, excludedBuiltInIds, extraDbChapters]
+  );
+
+  const effectiveBuilderSubject: ExamBuilderSubject | null =
+    availableBuilderSubjects.includes(builderSubject)
+      ? builderSubject
+      : (availableBuilderSubjects[0] ?? null);
+
   const allSubjectChapters = useMemo(() => {
-    const builtIn = getSelectableChapters(builderSubject, student.classLevel).filter(
+    if (!effectiveBuilderSubject) return [];
+    const builtIn = getSelectableChapters(effectiveBuilderSubject, student.classLevel).filter(
       (c) => !excludedBuiltInIds.includes(c.id)
     );
     const dbMatching = extraDbChapters
       .filter((ch) => {
         const slug = (ch.subjectSlug || '').toLowerCase();
-        return slug === builderSubject.toLowerCase();
+        return slug === effectiveBuilderSubject.toLowerCase();
       })
       .map((ch) => ({
         id: ch.id,
-        subject: builderSubject,
+        subject: effectiveBuilderSubject,
         term: ch.ribbon
           ? ((ch.ribbon === 'Ribbon 2'
               ? 'Ribbon Term 2'
               : ch.ribbon === 'Ribbon 3'
                 ? 'Ribbon Term 3'
                 : 'Ribbon Term 1') as TermLabel)
-          : undefined,
+          : ch.term?.trim() || undefined,
         chapterNumber: ch.chapterNumber,
         kind: ch.kind,
         title: ch.title,
@@ -208,14 +279,31 @@ export function CompetitionView({
         meaningCount: ch.wordMeanings?.length ?? 0,
       }));
     return [...builtIn, ...dbMatching];
-  }, [builderSubject, extraDbChapters, student.classLevel, excludedBuiltInIds]);
+  }, [effectiveBuilderSubject, extraDbChapters, student.classLevel, excludedBuiltInIds]);
+
+  const availableBuilderTerms = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          allSubjectChapters
+            .map((ch) => ch.term?.trim())
+            .filter((t): t is string => Boolean(t))
+        )
+      ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })),
+    [allSubjectChapters]
+  );
+
+  const effectiveBuilderTerm =
+    availableBuilderTerms.length > 0 && availableBuilderTerms.includes(activeRibbonTab)
+      ? activeRibbonTab
+      : (availableBuilderTerms[0] ?? '');
 
   const visibleChapters = useMemo(() => {
-    if (builderSubject === 'English') {
-      return allSubjectChapters.filter((ch) => ch.term === activeRibbonTab);
-    }
-    return allSubjectChapters;
-  }, [builderSubject, allSubjectChapters, activeRibbonTab]);
+    if (availableBuilderTerms.length === 0) return allSubjectChapters;
+    return allSubjectChapters.filter(
+      (ch) => !ch.term?.trim() || ch.term.trim() === effectiveBuilderTerm
+    );
+  }, [allSubjectChapters, availableBuilderTerms, effectiveBuilderTerm]);
 
   const toggleChapter = (id: string) => {
     setBuilderError(null);
@@ -292,19 +380,23 @@ export function CompetitionView({
         subjectColor:
           builderSubject === 'EVS'
             ? '#4E8A6E'
-            : builderSubject === 'Computer'
-              ? '#0284C7'
-              : builderSubject === 'GK'
-                ? '#B45309'
-                : '#3B7FA6',
+            : builderSubject === 'Science'
+              ? '#059669'
+              : builderSubject === 'Computer'
+                ? '#0284C7'
+                : builderSubject === 'GK'
+                  ? '#B45309'
+                  : '#3B7FA6',
         subjectBg:
           builderSubject === 'EVS'
             ? '#EEF6EC'
-            : builderSubject === 'Computer'
-              ? '#E6F4FF'
-              : builderSubject === 'GK'
-                ? '#FEF7E6'
-                : '#E9F3FA',
+            : builderSubject === 'Science'
+              ? '#ECFDF5'
+              : builderSubject === 'Computer'
+                ? '#E6F4FF'
+                : builderSubject === 'GK'
+                  ? '#FEF7E6'
+                  : '#E9F3FA',
         classLabel: `Class ${dbSelected[0].classLevel}`,
         totalMarks: Math.max(1, totalMarks),
         durationMinutes: 45,
@@ -364,11 +456,16 @@ export function CompetitionView({
         ],
       };
     } else {
-      generated = generatePracticeExam(builderSubject, selectedChapterIds);
+      generated = generatePracticeExam(
+        effectiveBuilderSubject ?? builderSubject,
+        selectedChapterIds,
+        { gkFormat }
+      );
     }
     setLastBuilderSelection({
-      subject: builderSubject,
+      subject: effectiveBuilderSubject ?? builderSubject,
       chapterIds: [...selectedChapterIds],
+      gkFormat,
     });
     setPaperMode('take');
     setActivePaper(generated);
@@ -379,7 +476,8 @@ export function CompetitionView({
     if (!lastBuilderSelection) return;
     const generated = generatePracticeExam(
       lastBuilderSelection.subject,
-      lastBuilderSelection.chapterIds
+      lastBuilderSelection.chapterIds,
+      { gkFormat: lastBuilderSelection.gkFormat ?? 'auto' }
     );
     setPaperMode('take');
     setActivePaper(generated);
@@ -418,86 +516,94 @@ export function CompetitionView({
         <div>
           <h1 className="font-display text-xl font-extrabold text-[#1F2937]">Exam</h1>
           <p className="text-xs font-medium text-[#6B7280]">
-            School exam papers & custom practice tests
+            {SHOW_SCHOOL_EXAM_PAPER
+              ? 'School exam papers & custom practice tests'
+              : 'Create custom practice exams from your chapters'}
           </p>
         </div>
       </div>
 
       {/* Two Separate Tabs */}
-      <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F5F6F8] p-1">
-        <button
-          type="button"
-          onClick={() => setTab('school')}
-          className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
-            tab === 'school'
-              ? 'bg-white text-[#1F2937] shadow-sm'
-              : 'text-[#6B7280] hover:text-[#374151]'
-          }`}
-        >
-          School Exam Paper
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('create')}
-          className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
-            tab === 'create'
-              ? 'bg-white text-[#1F2937] shadow-sm'
-              : 'text-[#6B7280] hover:text-[#374151]'
-          }`}
-        >
-          Create Exam
-        </button>
-      </div>
+      {SHOW_SCHOOL_EXAM_PAPER && (
+        <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F5F6F8] p-1">
+          <button
+            type="button"
+            onClick={() => setTab('school')}
+            className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
+              tab === 'school'
+                ? 'bg-white text-[#1F2937] shadow-sm'
+                : 'text-[#6B7280] hover:text-[#374151]'
+            }`}
+          >
+            School Exam Paper
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('create')}
+            className={`rounded-xl py-2.5 text-xs font-extrabold transition ${
+              tab === 'create'
+                ? 'bg-white text-[#1F2937] shadow-sm'
+                : 'text-[#6B7280] hover:text-[#374151]'
+            }`}
+          >
+            Create Exam
+          </button>
+        </div>
+      )}
 
       {/* TAB 1: SCHOOL EXAM PAPER */}
-      {tab === 'school' && (
+      {SHOW_SCHOOL_EXAM_PAPER && tab === 'school' && (
         <div className="mt-4 space-y-4">
-          {/* Subject & Term Pill Tabs (matching Create Exam style) */}
-          <div className="space-y-4 rounded-[22px] border border-[#EEF2F6] bg-white p-4 shadow-[0_3px_14px_rgba(31,41,55,0.03)]">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
-                1. Select Subject
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {(['English', 'Hindi', 'Malayalam', 'EVS', 'Computer', 'GK'] as const).map((subj) => {
-                  const active = selectedSchoolSubject === subj;
-                  const count = allSchoolPapers.filter((p) =>
-                    matchesSchoolSubject(p.subject, subj)
-                  ).length;
-                  const emoji =
-                    subj === 'English'
-                      ? '📖'
-                      : subj === 'Hindi'
-                        ? '🪔'
-                        : subj === 'Malayalam'
-                          ? '🌺'
-                          : subj === 'Computer'
-                            ? '💻'
-                            : subj === 'GK'
-                              ? '🌍'
-                              : '🌱';
-                  return (
-                    <button
-                      key={subj}
-                      type="button"
-                      onClick={() => setSelectedSchoolSubject(subj)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
-                        active
-                          ? subj === 'Hindi'
-                            ? 'bg-[#C46A2C] text-white shadow-sm'
-                            : subj === 'Malayalam'
-                              ? 'bg-[#7A739C] text-white shadow-sm'
+          {/* Subject & Term Pill Tabs (only subjects/terms with papers in this class) */}
+          {availableSchoolSubjects.length > 0 && (
+            <div className="space-y-4 rounded-[22px] border border-[#EEF2F6] bg-white p-4 shadow-[0_3px_14px_rgba(31,41,55,0.03)]">
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                  1. Select Subject
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {availableSchoolSubjects.map((subj) => {
+                    const active = effectiveSchoolSubject === subj;
+                    const count = allSchoolPapers.filter((p) =>
+                      matchesSchoolSubject(p.subject, subj)
+                    ).length;
+                    const emoji =
+                      subj === 'English'
+                        ? '📖'
+                        : subj === 'Hindi'
+                          ? '🪔'
+                          : subj === 'Malayalam'
+                            ? '🌺'
+                            : subj === 'Science'
+                              ? '🔬'
                               : subj === 'Computer'
-                                ? 'bg-[#0284C7] text-white shadow-sm'
+                                ? '💻'
                                 : subj === 'GK'
-                                  ? 'bg-[#B45309] text-white shadow-sm'
-                                  : 'bg-[#4E8A6E] text-white shadow-sm'
-                          : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
-                      }`}
-                    >
-                      <span>{emoji}</span>
-                      <span>{subj}</span>
-                      {count > 0 && (
+                                  ? '🌍'
+                                  : '🌱';
+                    return (
+                      <button
+                        key={subj}
+                        type="button"
+                        onClick={() => setSelectedSchoolSubject(subj)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                          active
+                            ? subj === 'Hindi'
+                              ? 'bg-[#C46A2C] text-white shadow-sm'
+                              : subj === 'Malayalam'
+                                ? 'bg-[#7A739C] text-white shadow-sm'
+                                : subj === 'Science'
+                                  ? 'bg-[#059669] text-white shadow-sm'
+                                  : subj === 'Computer'
+                                    ? 'bg-[#0284C7] text-white shadow-sm'
+                                    : subj === 'GK'
+                                      ? 'bg-[#B45309] text-white shadow-sm'
+                                      : 'bg-[#4E8A6E] text-white shadow-sm'
+                            : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                        }`}
+                      >
+                        <span>{emoji}</span>
+                        <span>{subj}</span>
                         <span
                           className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
                             active ? 'bg-white/25 text-white' : 'bg-white text-[#4B5563]'
@@ -505,61 +611,62 @@ export function CompetitionView({
                         >
                           {count}
                         </span>
-                      )}
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div className="border-t border-[#F1F5F9] pt-3.5">
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
-                2. Select Term
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {EXAM_TERMS.map((term) => {
-                  const active = selectedSchoolTerm === term;
-                  const count = allSchoolPapers.filter(
-                    (p) =>
-                      p.term === term &&
-                      matchesSchoolSubject(p.subject, selectedSchoolSubject)
-                  ).length;
-                  return (
-                    <button
-                      key={term}
-                      type="button"
-                      onClick={() => setSelectedSchoolTerm(term)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
-                        active
-                          ? 'bg-[#3B7FA6] text-white shadow-sm'
-                          : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
-                      }`}
-                    >
-                      <span>{term}</span>
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
-                          active
-                            ? 'bg-white/25 text-white'
-                            : count > 0
-                              ? 'bg-white text-[#3B7FA6]'
-                              : 'bg-white/70 text-[#9CA3AF]'
-                        }`}
-                      >
-                        {count > 0 ? `${count} Paper${count > 1 ? 's' : ''}` : 'Soon'}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              {availableSchoolTerms.length > 0 && (
+                <div className="border-t border-[#F1F5F9] pt-3.5">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                    2. Select Term
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {availableSchoolTerms.map((term) => {
+                      const active = effectiveSchoolTerm === term;
+                      const count = allSchoolPapers.filter(
+                        (p) =>
+                          p.term === term &&
+                          effectiveSchoolSubject !== null &&
+                          matchesSchoolSubject(p.subject, effectiveSchoolSubject)
+                      ).length;
+                      return (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => setSelectedSchoolTerm(term)}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                            active
+                              ? 'bg-[#3B7FA6] text-white shadow-sm'
+                              : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
+                          }`}
+                        >
+                          <span>{term}</span>
+                          <span
+                            className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
+                              active ? 'bg-white/25 text-white' : 'bg-white text-[#3B7FA6]'
+                            }`}
+                          >
+                            {count} Paper{count > 1 ? 's' : ''}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
+          )}
 
           {/* Term Exam Paper Cards */}
           {termPapers.length === 0 ? (
             <div className="rounded-[22px] border border-dashed border-[#DCE3EC] bg-[#FAFBFD] p-8 text-center">
               <FileText className="mx-auto h-8 w-8 text-[#CBD5E1]" />
               <p className="mt-2 font-display text-sm font-bold text-[#374151]">
-                {selectedSchoolSubject} · {selectedSchoolTerm} paper not added yet
+                {effectiveSchoolSubject && effectiveSchoolTerm
+                  ? `${effectiveSchoolSubject} · ${effectiveSchoolTerm} paper not added yet`
+                  : `No exam papers added for Class ${student.classLevel} yet`}
               </p>
               <p className="mt-1 text-xs text-[#8B98A9]">
                 Once your {selectedSchoolTerm} school exam paper is uploaded, it will appear right here automatically.
@@ -648,14 +755,19 @@ export function CompetitionView({
       {/* TAB 2: CREATE EXAM */}
       {tab === 'create' && (
         <div className="mt-4 space-y-4">
-          {/* Subject Picker */}
+          {/* Subject Picker (only subjects with chapters in this class) */}
           <div className="rounded-[22px] border border-[#EEF2F6] bg-white p-4 shadow-[0_3px_14px_rgba(31,41,55,0.03)]">
             <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6B7280]">
               1. Select Subject
             </p>
+            {availableBuilderSubjects.length === 0 ? (
+              <p className="mt-2 text-xs font-medium text-[#6B7280]">
+                No chapters added for Class {student.classLevel} yet.
+              </p>
+            ) : (
             <div className="mt-2.5 flex flex-wrap gap-2">
-              {(['English', 'Hindi', 'Malayalam', 'EVS', 'Computer', 'GK'] as ExamBuilderSubject[]).map((subj) => {
-                const active = builderSubject === subj;
+              {availableBuilderSubjects.map((subj) => {
+                const active = effectiveBuilderSubject === subj;
                 return (
                   <button
                     key={subj}
@@ -671,11 +783,13 @@ export function CompetitionView({
                           ? 'bg-[#C46A2C] text-white shadow-sm'
                           : subj === 'Malayalam'
                             ? 'bg-[#7A739C] text-white shadow-sm'
-                            : subj === 'Computer'
-                              ? 'bg-[#0284C7] text-white shadow-sm'
-                              : subj === 'GK'
-                                ? 'bg-[#B45309] text-white shadow-sm'
-                                : 'bg-[#4E8A6E] text-white shadow-sm'
+                            : subj === 'Science'
+                              ? 'bg-[#059669] text-white shadow-sm'
+                              : subj === 'Computer'
+                                ? 'bg-[#0284C7] text-white shadow-sm'
+                                : subj === 'GK'
+                                  ? 'bg-[#B45309] text-white shadow-sm'
+                                  : 'bg-[#4E8A6E] text-white shadow-sm'
                         : 'bg-[#F5F7FA] text-[#4B5563] hover:bg-[#E9EFF5]'
                     }`}
                   >
@@ -686,17 +800,20 @@ export function CompetitionView({
                           ? '🪔'
                           : subj === 'Malayalam'
                             ? '🌺'
-                            : subj === 'Computer'
-                              ? '💻'
-                              : subj === 'GK'
-                                ? '🌍'
-                                : '🌱'}
+                            : subj === 'Science'
+                              ? '🔬'
+                              : subj === 'Computer'
+                                ? '💻'
+                                : subj === 'GK'
+                                  ? '🌍'
+                                  : '🌱'}
                     </span>
                     {subj}
                   </button>
                 );
               })}
             </div>
+            )}
           </div>
 
           {/* Chapter Selection */}
@@ -724,13 +841,13 @@ export function CompetitionView({
               </div>
             </div>
 
-            {/* Ribbon Term Tabs (English only) */}
-            {builderSubject === 'English' && (
+            {/* Term / Ribbon Tabs (only terms/ribbons present for this class & subject) */}
+            {availableBuilderTerms.length > 0 && (
               <div className="mt-3 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                {RIBBON_TERMS.map((term) => {
-                  const isTab = activeRibbonTab === term;
+                {availableBuilderTerms.map((term) => {
+                  const isTab = effectiveBuilderTerm === term;
                   const countSelectedInTerm = allSubjectChapters.filter(
-                    (c) => c.term === term && selectedChapterIds.includes(c.id)
+                    (c) => c.term?.trim() === term && selectedChapterIds.includes(c.id)
                   ).length;
                   return (
                     <button
@@ -831,18 +948,58 @@ export function CompetitionView({
             )}
           </div>
 
+          {/* GK Textbook Test Paper Format Picker */}
+          {effectiveBuilderSubject === 'GK' && (
+            <div className="rounded-[22px] border border-[#FDE68A] bg-[#FFFBEB]/80 p-4 space-y-2.5">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#92400E]">
+                3. Textbook Test Paper Format
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: 'auto', label: 'Auto Mix (1 & 2)' },
+                    { id: 'paper-1', label: 'Test Paper 1' },
+                    { id: 'paper-2', label: 'Test Paper 2' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setGkFormat(opt.id)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                      gkFormat === opt.id
+                        ? 'bg-[#B45309] text-white shadow-sm'
+                        : 'border border-[#FDE68A] bg-white text-[#92400E] hover:bg-[#FEF3C7]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11.5px] font-medium leading-relaxed text-[#78350F]">
+                <strong>Test Paper 1:</strong> A. Tick options (3 choices) · B. Identify
+                images · C. Match the following · D. Fill in the blanks.
+                <br />
+                <strong>Test Paper 2:</strong> A. Tick options (3 choices) · B. Name the
+                following · C. True / False · D. Identify images.
+              </p>
+            </div>
+          )}
+
           {/* Paper Pattern Info & Create Button */}
-          <div className="rounded-[22px] border border-[#EEF2F6] bg-[#FEF9E6]/65 p-4 text-xs text-[#5C4E22]">
-            <p className="font-display font-extrabold text-[#3D351E]">
-              Auto-Generated Exam Pattern
-            </p>
-            <p className="mt-1 font-medium leading-relaxed">
-              Mirrors your school sample paper: <strong>Section A</strong> (Extract &
-              Comprehension), <strong>Section B</strong> (Grammar, Punctuation & Ordering),
-              <strong> Section C</strong> (Literature, True/False & Word Meanings) — fresh
-              questions every time you create an exam.
-            </p>
-          </div>
+          {effectiveBuilderSubject !== 'GK' && (
+            <div className="rounded-[22px] border border-[#EEF2F6] bg-[#FEF9E6]/65 p-4 text-xs text-[#5C4E22]">
+              <p className="font-display font-extrabold text-[#3D351E]">
+                Auto-Generated Exam Pattern
+              </p>
+              <p className="mt-1 font-medium leading-relaxed">
+                Mirrors your school sample paper: <strong>Section A</strong> (Extract &
+                Comprehension), <strong>Section B</strong> (Grammar, Punctuation & Ordering),
+                <strong> Section C</strong> (Literature, True/False & Word Meanings) — fresh
+                questions every time you create an exam.
+              </p>
+            </div>
+          )}
 
           <button
             type="button"
@@ -875,7 +1032,7 @@ function UnifiedExamRunner({
   onBack: () => void;
   onRegenerate?: () => void;
   onFinishExam?: (
-    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk',
+    subjectId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'science' | 'computer' | 'gk',
     sourceId: string,
     score: number,
     total: number,
@@ -902,8 +1059,27 @@ function UnifiedExamRunner({
   const [alphaOrders, setAlphaOrders] = useState<Record<string, string[]>>({});
   const [tfAnswers, setTfAnswers] = useState<Record<string, boolean>>({});
   const [mcqAnswers, setMcqAnswers] = useState<Record<string, number>>({});
+  const [matchAnswers, setMatchAnswers] = useState<Record<string, string>>({});
   const [selfScores, setSelfScores] = useState<Record<string, boolean>>({});
   const [revealedAnswers, setRevealedAnswers] = useState<Record<string, boolean>>({});
+
+  const normalizeTextAns = (val: string) =>
+    val
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const isTextAnswerCorrect = (
+    raw: string | undefined,
+    modelAnswer: string,
+    acceptedAnswers?: string[]
+  ) => {
+    const clean = normalizeTextAns(raw ?? '');
+    if (!clean) return false;
+    const candidates = [modelAnswer, ...(acceptedAnswers ?? [])].map(normalizeTextAns);
+    return candidates.some((c) => c.length > 0 && c === clean);
+  };
 
   const isSelfCheckOnlySubject = /hindi|malayalam|हिन्दी|മലയാളം/i.test(paper.subject);
 
@@ -962,6 +1138,27 @@ function UnifiedExamRunner({
           for (const item of block.items) {
             secAutoT += 1;
             if (mcqAnswers[item.id] === item.correctIndex) secAutoC += 1;
+          }
+        } else if (block.kind === 'image-identify') {
+          for (const item of block.items) {
+            secAutoT += 1;
+            if (isTextAnswerCorrect(textAnswers[item.id], item.modelAnswer, item.acceptedAnswers)) {
+              secAutoC += 1;
+            }
+          }
+        } else if (block.kind === 'match-pairs') {
+          for (const pair of block.pairs) {
+            secAutoT += 1;
+            const chosenKey = matchAnswers[pair.id];
+            const chosenText = block.shuffledRight.find((r) => r.key === chosenKey)?.text;
+            if (chosenText && chosenText === pair.right) secAutoC += 1;
+          }
+        } else if (block.kind === 'short-answer-group') {
+          for (const item of block.items) {
+            secAutoT += 1;
+            if (isTextAnswerCorrect(textAnswers[item.id], item.modelAnswer, item.acceptedAnswers)) {
+              secAutoC += 1;
+            }
           }
         } else if (block.kind === 'written') {
           secWrittenT += 1;
@@ -1029,23 +1226,27 @@ function UnifiedExamRunner({
     alphaOrders,
     tfAnswers,
     mcqAnswers,
+    matchAnswers,
+    textAnswers,
     selfScores,
   ]);
 
   const handleSubmit = () => {
     if (!submitted && initialMode === 'take' && onFinishExam) {
       const subLower = paper.subject.toLowerCase();
-      const subId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'computer' | 'gk' = subLower.includes('hindi')
+      const subId: 'english' | 'hindi' | 'malayalam' | 'evs' | 'science' | 'computer' | 'gk' = subLower.includes('hindi')
         ? 'hindi'
         : subLower.includes('malayalam')
           ? 'malayalam'
           : subLower.includes('evs')
             ? 'evs'
-            : subLower.includes('computer')
-              ? 'computer'
-              : subLower.includes('gk')
-                ? 'gk'
-                : 'english';
+            : subLower.includes('science')
+              ? 'science'
+              : subLower.includes('computer')
+                ? 'computer'
+                : subLower.includes('gk')
+                  ? 'gk'
+                  : 'english';
       const scoreVal = isSelfCheckOnlySubject
         ? evaluation.combinedCorrect
         : evaluation.autoCorrect;
@@ -1570,36 +1771,92 @@ function UnifiedExamRunner({
                       />
                     </div>
                   )}
-                  <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                    {item.options.map((opt, oIdx) => {
-                      let cls =
-                        'border border-[#DCE3EC] bg-white text-[#374151] hover:border-[#3B7FA6] hover:bg-[#EDF5FA]';
-                      if (submitted && showAnswers) {
-                        if (oIdx === item.correctIndex) {
-                          cls = 'border-[#4E8A6E] bg-[#4E8A6E] text-white';
-                        } else if (oIdx === picked && initialMode === 'take') {
-                          cls = 'border-[#D44F47] bg-[#D44F47] text-white';
-                        } else {
-                          cls = 'border-[#E5EBF1] bg-[#F5F7FA] text-[#9CA3AF]';
-                        }
-                      } else if (picked === oIdx) {
-                        cls = 'border-[#3B7FA6] bg-[#3B7FA6] text-white shadow-sm';
-                      }
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          disabled={submitted}
-                          onClick={() =>
-                            setMcqAnswers((prev) => ({ ...prev, [item.id]: oIdx }))
+                  {block.tickStyle ? (
+                    <div className="mt-2.5 flex flex-wrap gap-2">
+                      {item.options.map((opt, oIdx) => {
+                        const letter = String.fromCharCode(97 + oIdx);
+                        let cls =
+                          'border border-[#DCE3EC] bg-white text-[#374151] hover:border-[#B45309] hover:bg-[#FFFBEB]';
+                        if (submitted && showAnswers) {
+                          if (oIdx === item.correctIndex) {
+                            cls = 'border-[#4E8A6E] bg-[#EEF8F1] text-[#166534]';
+                          } else if (oIdx === picked && initialMode === 'take') {
+                            cls = 'border-[#D44F47] bg-[#FEF2F2] text-[#B91C1C]';
+                          } else {
+                            cls = 'border-[#E5EBF1] bg-[#F5F7FA] text-[#9CA3AF]';
                           }
-                          className={`rounded-xl px-3 py-2 text-left text-xs font-bold transition ${cls}`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
+                        } else if (picked === oIdx) {
+                          cls = 'border-[#B45309] bg-[#FEF3C7] text-[#78350F] shadow-xs';
+                        }
+                        const showTick =
+                          (submitted && showAnswers && oIdx === item.correctIndex) ||
+                          (!submitted && picked === oIdx) ||
+                          (submitted && showAnswers && oIdx === picked && initialMode === 'take');
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            disabled={submitted}
+                            onClick={() =>
+                              setMcqAnswers((prev) => ({ ...prev, [item.id]: oIdx }))
+                            }
+                            className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold transition ${cls}`}
+                          >
+                            <span className="font-extrabold">({letter})</span>
+                            <span>{opt}</span>
+                            <span
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] font-black ${
+                                submitted && showAnswers && oIdx === item.correctIndex
+                                  ? 'border-[#4E8A6E] bg-[#4E8A6E] text-white'
+                                  : submitted &&
+                                      showAnswers &&
+                                      oIdx === picked &&
+                                      oIdx !== item.correctIndex &&
+                                      initialMode === 'take'
+                                    ? 'border-[#D44F47] bg-[#D44F47] text-white'
+                                    : picked === oIdx
+                                      ? 'border-[#B45309] bg-[#B45309] text-white'
+                                      : 'border-[#CBD5E1] bg-white text-transparent'
+                              }`}
+                            >
+                              {showTick ? '✓' : ''}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                      {item.options.map((opt, oIdx) => {
+                        let cls =
+                          'border border-[#DCE3EC] bg-white text-[#374151] hover:border-[#3B7FA6] hover:bg-[#EDF5FA]';
+                        if (submitted && showAnswers) {
+                          if (oIdx === item.correctIndex) {
+                            cls = 'border-[#4E8A6E] bg-[#4E8A6E] text-white';
+                          } else if (oIdx === picked && initialMode === 'take') {
+                            cls = 'border-[#D44F47] bg-[#D44F47] text-white';
+                          } else {
+                            cls = 'border-[#E5EBF1] bg-[#F5F7FA] text-[#9CA3AF]';
+                          }
+                        } else if (picked === oIdx) {
+                          cls = 'border-[#3B7FA6] bg-[#3B7FA6] text-white shadow-sm';
+                        }
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            disabled={submitted}
+                            onClick={() =>
+                              setMcqAnswers((prev) => ({ ...prev, [item.id]: oIdx }))
+                            }
+                            className={`rounded-xl px-3 py-2 text-left text-xs font-bold transition ${cls}`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                   {submitted && showAnswers && (
                     <p className="mt-2 text-xs font-semibold text-[#2E6B47]">
                       {item.explanation}
@@ -1675,6 +1932,288 @@ function UnifiedExamRunner({
                   {submitted && showAnswers && (
                     <p className="mt-2 text-xs font-semibold text-[#2E6B47]">
                       {item.explanation}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    if (block.kind === 'image-identify') {
+      return (
+        <div key={block.id} className="space-y-3">
+          <div className="flex items-start justify-between gap-2 text-sm font-bold text-[#1F2937]">
+            <p>
+              <span className="mr-1.5 text-[#B45309]">{block.numberLabel}</span>
+              {block.prompt}
+            </p>
+            <span className="shrink-0 text-xs font-bold text-[#6B7280]">
+              {block.marksLabel}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {block.items.map((item) => {
+              const userVal = textAnswers[item.id] ?? '';
+              const correct = isTextAnswerCorrect(
+                userVal,
+                item.modelAnswer,
+                item.acceptedAnswers
+              );
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-2xl border p-2 transition ${
+                    submitted && initialMode === 'take'
+                      ? correct
+                        ? 'border-[#C6DCB8] bg-[#F7FBF3]'
+                        : 'border-[#F2C5C2] bg-[#FEF5F4]'
+                      : 'border-[#E6EBEE] bg-[#FAFBFD]'
+                  }`}
+                >
+                  <div className="relative overflow-hidden rounded-xl bg-white">
+                    <span className="absolute top-1.5 left-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-white/95 text-[10px] font-extrabold text-[#1F2937] shadow-xs">
+                      {item.label}
+                    </span>
+                    <img
+                      src={item.imageUrl}
+                      alt={`Identify image ${item.label}`}
+                      className="aspect-square w-full object-cover"
+                    />
+                  </div>
+                  {!submitted ? (
+                    <input
+                      type="text"
+                      value={userVal}
+                      onChange={(e) =>
+                        setTextAnswers((prev) => ({ ...prev, [item.id]: e.target.value }))
+                      }
+                      placeholder="Write name..."
+                      className="mt-2 w-full border-b-2 border-[#CBD5E1] bg-transparent px-1 py-1 text-center text-xs font-bold text-[#1F2937] focus:border-[#B45309] focus:outline-none"
+                    />
+                  ) : (
+                    <div className="mt-2 space-y-0.5 text-center text-[11px]">
+                      {initialMode === 'take' && (
+                        <p className={correct ? 'font-bold text-[#166534]' : 'font-bold text-[#B91C1C]'}>
+                          {userVal || '—'} {correct ? '✓' : '✗'}
+                        </p>
+                      )}
+                      {showAnswers && (
+                        <p className="font-extrabold text-[#2E6B47]">{item.modelAnswer}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    if (block.kind === 'match-pairs') {
+      return (
+        <div key={block.id} className="space-y-3">
+          <div className="flex items-start justify-between gap-2 text-sm font-bold text-[#1F2937]">
+            <p>
+              <span className="mr-1.5 text-[#B45309]">{block.numberLabel}</span>
+              {block.prompt}
+            </p>
+            <span className="shrink-0 text-xs font-bold text-[#6B7280]">
+              {block.marksLabel}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {/* Column A (numbered 1..5 with dropdown selector) */}
+            <div className="space-y-2">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                Column A
+              </p>
+              {block.pairs.map((pair) => {
+                const chosenKey = matchAnswers[pair.id] ?? '';
+                const correctKey =
+                  block.shuffledRight.find((r) => r.text === pair.right)?.key ?? '';
+                const isRight = chosenKey !== '' && chosenKey === correctKey;
+                return (
+                  <div
+                    key={pair.id}
+                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs ${
+                      submitted && initialMode === 'take'
+                        ? isRight
+                          ? 'border-[#C6DCB8] bg-[#F7FBF3]'
+                          : 'border-[#F2C5C2] bg-[#FEF5F4]'
+                        : 'border-[#EEF2F6] bg-[#FAFBFD]'
+                    }`}
+                  >
+                    <span className="font-bold text-[#1F2937]">
+                      <span className="mr-1.5 text-[#B45309]">{pair.leftLabel}</span>
+                      {pair.left}
+                    </span>
+                    {!submitted ? (
+                      <select
+                        value={chosenKey}
+                        onChange={(e) =>
+                          setMatchAnswers((prev) => ({
+                            ...prev,
+                            [pair.id]: e.target.value,
+                          }))
+                        }
+                        aria-label={`Match for ${pair.left}`}
+                        className="shrink-0 rounded-lg border border-[#DCE3EC] bg-white px-2 py-1 text-xs font-extrabold text-[#1F2937] focus:border-[#B45309] focus:outline-none"
+                      >
+                        <option value="">—</option>
+                        {block.shuffledRight.map((r) => (
+                          <option key={r.key} value={r.key}>
+                            {r.key})
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <span className="shrink-0 inline-flex items-center gap-1 font-extrabold">
+                        {initialMode === 'take' && (
+                          <span className={isRight ? 'text-[#166534]' : 'text-[#B91C1C]'}>
+                            {chosenKey ? `${chosenKey})` : '—'} {isRight ? '✓' : '✗'}
+                          </span>
+                        )}
+                        {showAnswers && (!isRight || initialMode === 'view') && (
+                          <span className="rounded bg-[#EEF8F1] px-1.5 py-0.5 text-[10.5px] text-[#166534]">
+                            {correctKey})
+                          </span>
+                        )}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Column B (shuffled a..e) */}
+            <div className="space-y-2">
+              <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#6B7280]">
+                Column B
+              </p>
+              {block.shuffledRight.map((opt) => (
+                <div
+                  key={opt.key}
+                  className="rounded-xl border border-[#EEF2F6] bg-white px-3 py-2 text-xs font-semibold text-[#374151]"
+                >
+                  <span className="mr-1.5 font-extrabold text-[#4E8A6E]">
+                    {opt.key})
+                  </span>
+                  {opt.text}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (block.kind === 'short-answer-group') {
+      return (
+        <div key={block.id} className="space-y-2.5">
+          <div className="flex items-start justify-between gap-2 text-sm font-bold text-[#1F2937]">
+            <p>
+              <span className="mr-1.5 text-[#B45309]">{block.numberLabel}</span>
+              {block.prompt}
+            </p>
+            <span className="shrink-0 text-xs font-bold text-[#6B7280]">
+              {block.marksLabel}
+            </span>
+          </div>
+          <div className="space-y-2.5">
+            {block.items.map((item) => {
+              const userVal = textAnswers[item.id] ?? '';
+              const correct = isTextAnswerCorrect(
+                userVal,
+                item.modelAnswer,
+                item.acceptedAnswers
+              );
+              const blankParts =
+                block.layout === 'blanks' ? item.prompt.split(/_{2,}/) : null;
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-2xl border p-3 text-sm ${
+                    submitted && initialMode === 'take'
+                      ? correct
+                        ? 'border-[#C6DCB8] bg-[#F7FBF3]'
+                        : 'border-[#F2C5C2] bg-[#FEF5F4]'
+                      : 'border-[#EEF2F6] bg-[#FAFBFD]'
+                  }`}
+                >
+                  {block.layout === 'blanks' && blankParts && blankParts.length >= 2 ? (
+                    <p className="flex flex-wrap items-center gap-1.5 font-semibold text-[#1F2937]">
+                      <span className="font-extrabold text-[#B45309]">{item.label}</span>
+                      <span>{blankParts[0]}</span>
+                      {!submitted ? (
+                        <input
+                          type="text"
+                          value={userVal}
+                          onChange={(e) =>
+                            setTextAnswers((prev) => ({
+                              ...prev,
+                              [item.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="________"
+                          className="min-w-[120px] flex-1 max-w-[200px] border-b-2 border-[#B45309]/60 bg-white px-2 py-0.5 text-center text-xs font-bold text-[#1F2937] focus:border-[#B45309] focus:outline-none"
+                        />
+                      ) : (
+                        <span
+                          className={`rounded px-2 py-0.5 text-xs font-extrabold ${
+                            initialMode === 'take'
+                              ? correct
+                                ? 'bg-[#DCFCE7] text-[#166534]'
+                                : 'bg-[#FEE2E2] text-[#B91C1C]'
+                              : 'border-b-2 border-[#CBD5E1] px-4 text-[#9CA3AF]'
+                          }`}
+                        >
+                          {initialMode === 'take' ? userVal || '—' : '________'}
+                        </span>
+                      )}
+                      <span>{blankParts.slice(1).join('____')}</span>
+                    </p>
+                  ) : (
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="font-semibold text-[#1F2937]">
+                        <span className="mr-1.5 font-extrabold text-[#B45309]">
+                          {item.label}
+                        </span>
+                        {item.prompt}
+                      </p>
+                      {!submitted ? (
+                        <input
+                          type="text"
+                          value={userVal}
+                          onChange={(e) =>
+                            setTextAnswers((prev) => ({
+                              ...prev,
+                              [item.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="Write answer..."
+                          className="w-full shrink-0 border-b-2 border-[#CBD5E1] bg-transparent px-1 py-1 text-xs font-bold text-[#1F2937] focus:border-[#B45309] focus:outline-none sm:w-52"
+                        />
+                      ) : (
+                        initialMode === 'take' && (
+                          <span
+                            className={`shrink-0 text-xs font-extrabold ${
+                              correct ? 'text-[#166534]' : 'text-[#B91C1C]'
+                            }`}
+                          >
+                            {userVal || '—'} {correct ? '✓' : '✗'}
+                          </span>
+                        )
+                      )}
+                    </div>
+                  )}
+                  {submitted && showAnswers && (
+                    <p className="mt-1.5 text-xs font-semibold text-[#2E6B47]">
+                      <strong>Answer:</strong> {item.modelAnswer}
+                      {item.explanation ? ` · ${item.explanation}` : ''}
                     </p>
                   )}
                 </div>

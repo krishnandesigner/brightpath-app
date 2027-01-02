@@ -57,6 +57,19 @@ import { GK_CH34_QUESTIONS } from './gkChapter34Activities';
 import { GK_CH35_QUESTIONS } from './gkChapter35Activities';
 import { GK_CH36_QUESTIONS } from './gkChapter36Activities';
 import { GK_CH37_QUESTIONS } from './gkChapter37Activities';
+import { SCI_CH1_QUESTIONS } from './scienceChapter1Activities';
+import { SCI_CH2_QUESTIONS } from './scienceChapter2Activities';
+import { SCI_CH3_QUESTIONS } from './scienceChapter3Activities';
+import { SCI_CH4_QUESTIONS } from './scienceChapter4Activities';
+import { SCI_CH5_QUESTIONS } from './scienceChapter5Activities';
+import { SCI_T2_CH1_QUESTIONS } from './scienceTerm2Chapter1Activities';
+import { SCI_T2_CH2_QUESTIONS } from './scienceTerm2Chapter2Activities';
+import { SCI_T2_CH3_QUESTIONS } from './scienceTerm2Chapter3Activities';
+import { SCI_T2_CH4_QUESTIONS } from './scienceTerm2Chapter4Activities';
+import { SCI_T3_CH1_QUESTIONS } from './scienceTerm3Chapter1Activities';
+import { SCI_T3_CH2_QUESTIONS } from './scienceTerm3Chapter2Activities';
+import { SCI_T3_CH3_QUESTIONS } from './scienceTerm3Chapter3Activities';
+import { SCI_T3_CH4_QUESTIONS } from './scienceTerm3Chapter4Activities';
 import { HINDI_CH1_QUESTIONS } from './hindiChapter1Activities';
 import { HINDI_CH2_QUESTIONS } from './hindiChapter2Activities';
 import { HINDI_CH3_QUESTIONS } from './hindiChapter3Activities';
@@ -88,7 +101,7 @@ export interface ChallengeQuestionItem {
   id: string;
   classLevel: number;
   subject: string;
-  term?: TermLabel;
+  term?: TermLabel | (string & {});
   termShort: string;
   chapterId: string;
   chapterTag: string;
@@ -156,6 +169,19 @@ export const ALL_ACTIVITY_QUESTION_MAPS: Record<string, ActivityQuestion[]> = {
   ...GK_CH35_QUESTIONS,
   ...GK_CH36_QUESTIONS,
   ...GK_CH37_QUESTIONS,
+  ...SCI_CH1_QUESTIONS,
+  ...SCI_CH2_QUESTIONS,
+  ...SCI_CH3_QUESTIONS,
+  ...SCI_CH4_QUESTIONS,
+  ...SCI_CH5_QUESTIONS,
+  ...SCI_T2_CH1_QUESTIONS,
+  ...SCI_T2_CH2_QUESTIONS,
+  ...SCI_T2_CH3_QUESTIONS,
+  ...SCI_T2_CH4_QUESTIONS,
+  ...SCI_T3_CH1_QUESTIONS,
+  ...SCI_T3_CH2_QUESTIONS,
+  ...SCI_T3_CH3_QUESTIONS,
+  ...SCI_T3_CH4_QUESTIONS,
   ...HINDI_CH1_QUESTIONS,
   ...HINDI_CH2_QUESTIONS,
   ...HINDI_CH3_QUESTIONS,
@@ -188,7 +214,7 @@ export interface ChallengeChapterMeta {
   id: string;
   classLevel: number;
   subject: string;
-  term?: TermLabel;
+  term?: TermLabel | (string & {});
   termShort: string;
   chapterTag: string;
   title: string;
@@ -205,7 +231,9 @@ for (const ch of PRACTICE_CHAPTERS) {
       ? 'Hindi'
       : ch.subjectLabel === 'GK'
         ? 'GK'
-        : 'English';
+        : ch.subjectLabel === 'Science'
+          ? 'Science'
+          : 'English';
   const termShort = ch.term ? ch.term.replace('Ribbon Term ', 'Ribbon ') : subject;
   const chapterTag = ch.chapterNumber > 0 ? `Ch ${ch.chapterNumber}` : 'Poem';
   let count = 0;
@@ -255,4 +283,4 @@ export const CHALLENGE_TERMS: TermLabel[] = [
   'Ribbon Term 3',
 ];
 
-export const CHALLENGE_SUBJECTS: string[] = ['English', 'Malayalam', 'Hindi', 'GK'];
+export const CHALLENGE_SUBJECTS: string[] = ['English', 'Malayalam', 'Hindi', 'Science', 'GK'];
